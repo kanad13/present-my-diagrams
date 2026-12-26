@@ -235,10 +235,19 @@ export async function runSiteCheck() {
   );
 
   // Parse and validate `_headers`.
-  const headerRules = parseHeadersFile(fs.readFileSync(path.join(SITE_DIR, '_headers'), 'utf8'));
+  const rawHeaders = fs.readFileSync(path.join(SITE_DIR, '_headers'), 'utf8');
+  assert.ok(
+    rawHeaders.includes('Strict-Transport-Security: max-age=31536000; includeSubDomains'),
+    'dist-site/_headers missing Strict-Transport-Security: max-age=31536000; includeSubDomains (update _headers in 040-scripts/090-build-site.mjs)'
+  );
+  const headerRules = parseHeadersFile(rawHeaders);
 
   // Verify robots.txt, sitemap.xml (including `<lastmod>` when `.git` exists), and llms.txt.
   const robots = fs.readFileSync(path.join(SITE_DIR, 'robots.txt'), 'utf8');
+  assert.ok(
+    robots.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes'),
+    'dist-site/robots.txt missing Content-Signal: search=yes, ai-input=yes, ai-train=yes (update robots.txt in 040-scripts/090-build-site.mjs)'
+  );
   assert.ok(robots.includes(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`), 'robots.txt missing sitemap URL');
 
   const sitemap = fs.readFileSync(path.join(SITE_DIR, 'sitemap.xml'), 'utf8');
@@ -299,7 +308,10 @@ export async function runSiteCheck() {
     assert.equal(rootRes.headers.get('x-content-type-options'), 'nosniff', 'GET / missing X-Content-Type-Options: nosniff');
     assert.equal(rootRes.headers.get('x-frame-options'), 'DENY', 'GET / missing X-Frame-Options: DENY');
     assert.equal(rootRes.headers.get('referrer-policy'), 'no-referrer', 'GET / missing Referrer-Policy: no-referrer');
-    assert.ok((rootRes.headers.get('strict-transport-security') || '').includes('max-age=31536000'), 'GET / missing HSTS');
+    assert.ok(
+      (rootRes.headers.get('strict-transport-security') || '').includes('max-age=31536000; includeSubDomains'),
+      'GET / missing Strict-Transport-Security: max-age=31536000; includeSubDomains'
+    );
 
     const demoRes = await fetch(`${baseUrl}/demo/`);
     assert.equal(demoRes.status, 200);

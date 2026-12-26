@@ -585,7 +585,10 @@ ${pages
 </urlset>
 `
   );
-  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`);
+  write(
+    'robots.txt',
+    `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`
+  );
   // Plain-text copies for AI agents: a short index, and one file with the text of every page.
   const list = (entries) => entries.map((g) => `- [${g.h1}](${SITE_ORIGIN}/${g.slug}/): ${g.description}`).join('\n');
   const raw = `${MADE_WITH.repository.replace('github.com', 'raw.githubusercontent.com')}/main`;
@@ -633,7 +636,7 @@ ${list(guides.filter((g) => !g.nav))}
   Link: </sitemap.xml>; rel="sitemap"; type="application/xml"
   Link: </llms.txt>; rel="service-doc"; type="text/markdown"
   Content-Signal: search=yes, ai-input=yes, ai-train=yes
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
