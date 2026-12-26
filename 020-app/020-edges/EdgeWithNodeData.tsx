@@ -75,7 +75,7 @@ export function EdgeWithNodeData({
             opacity,
           }}
           className={[
-            'z-10 whitespace-nowrap rounded border px-2 py-0.5 font-mono text-[9px] font-medium shadow-xs',
+            'z-10 whitespace-nowrap rounded-md border px-2 py-0.5 font-mono text-[10.5px] font-medium shadow-xs',
             toneStyle.border,
             toneStyle.badgeBg,
             toneStyle.badgeText,

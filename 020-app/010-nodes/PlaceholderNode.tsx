@@ -41,15 +41,15 @@ export function PlaceholderNode({ data, selected }: NodeProps<AppNode>) {
           }}
           className="flex h-full flex-col items-center justify-center overflow-hidden text-center"
         >
-          <span className="rounded border border-dashed border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wide text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-400">
+          <span className="rounded border border-dashed border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-slate-600 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-400">
             {data.tag ?? 'Planned'}
           </span>
-          <div className="mt-1.5 max-w-full break-words text-[12px] font-semibold text-slate-600 dark:text-slate-300">{data.title}</div>
+          <div className="mt-1.5 max-w-full break-words text-[13px] font-semibold text-slate-600 dark:text-slate-300">{data.title}</div>
           {data.subtitle ? (
-            <div className="mt-0.5 max-w-full break-words text-[10px] leading-snug text-slate-600 dark:text-slate-400">{data.subtitle}</div>
+            <div className="mt-0.5 max-w-full break-words text-[11.5px] leading-snug text-slate-600 dark:text-slate-400">{data.subtitle}</div>
           ) : null}
         </div>
-        {renderNodeHandles(data.handles, data.title, data.tone ?? 'neutral', data.diagramDirection)}
+        {renderNodeHandles(data.handles, data.title, data.tone ?? 'neutral', data.diagramDirection, data.hasEdges)}
       </BaseNodeFrame>
       <NodeDiagramLink diagramId={data.opensDiagram} tone={data.tone} />
     </div>

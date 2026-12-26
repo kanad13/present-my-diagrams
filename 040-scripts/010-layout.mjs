@@ -24,13 +24,13 @@ const elk = new ELK();
 // Diagram IDs cannot contain underscores, so no node can share this name.
 const GRAPH_ID = '__root__';
 
-// Fixed spacing constants keep diagrams visually uniform across authoring sessions.
-const CANVAS_PAD = 40; // Leaves room for an outside note on the first card.
-const GROUP_PAD_LABEL = 64; // Clears the corner label.
-const GROUP_PAD = 40; // Keeps lines inside a group clear of its border.
-const NODE_GAP = 72; // Fits two outside notes between stacked cards.
-const LAYER_GAP = 220; // Holds the badge or button in the middle of a line.
-const SLIDE_GAP = 160; // Separates slides, so the camera shows little of the next one.
+// Fixed spacing constants keep diagrams compact, legible at >= 85% overview zoom, and visually uniform.
+const CANVAS_PAD = 36; // Leaves room for an outside note on the first card.
+const GROUP_PAD_LABEL = 58; // Clears the inset corner header badge without leaving an empty ceiling.
+const GROUP_PAD = 28; // Keeps inner cards clear of the solid group border without inflating boxes.
+const NODE_GAP = 48; // Compact vertical rhythm that still clears outside notes between stacked cards.
+const LAYER_GAP = 156; // Holds edge pills and buttons cleanly without stretching diagrams into wide ribbons.
+const SLIDE_GAP = 120; // Separates deck slides tightly without crowding adjacent frames.
 
 const isPinned = (node) => node.pinned === true;
 
@@ -97,42 +97,42 @@ export function estimateNodeSize(node) {
   if (node.kind === 'databaseSchema') {
     const fields = node.fields ?? [];
     const headerColumns =
-      countColumns(node.title) + (node.tag ? countColumns(node.tag) + 3 : 0) + (hasStatus ? 11 : 0);
+      countColumns(node.title) + (node.tag ? countColumns(node.tag) + 3 : 0) + (hasStatus ? 12 : 0);
     const columns = Math.max(
       headerColumns,
-      countColumns(node.subtitle) * 0.65,
+      countColumns(node.subtitle) * 0.72,
       ...fields.map((f) => countColumns(f.name) + countColumns(f.type))
     );
-    return finish(Math.max(272, 110 + columns * 7.5), (node.subtitle ? 58 : 42) + fields.length * 28 + 6);
+    return finish(Math.max(288, 120 + columns * 8.1), (node.subtitle ? 64 : 46) + fields.length * 30 + 8);
   }
 
   if (node.kind === 'placeholder') {
-    const lines = countLines(node.title, 200, 7);
-    const subtitleLines = countLines(node.subtitle, 200, 5.6);
-    return finish(224, Math.max(node.subtitle ? 92 : 76, 45 + lines * 18 + subtitleLines * 14 + 4));
+    const lines = countLines(node.title, 208, 7.6);
+    const subtitleLines = countLines(node.subtitle, 208, 6.2);
+    return finish(236, Math.max(node.subtitle ? 98 : 82, 48 + lines * 19 + subtitleLines * 15.5 + 6));
   }
 
   if (node.kind === 'textCard') {
     const items = node.items ?? [];
     const isLong = items.some((item) => countColumns(item) > 70);
-    const width = isLong ? 420 : 380;
-    const itemHeight = items.reduce((sum, item) => sum + countLines(item, width - 46, 6.6) * 17.4 + 6, 0);
+    const width = isLong ? 436 : 396;
+    const itemHeight = items.reduce((sum, item) => sum + countLines(item, width - 48, 7.2) * 19 + 6, 0);
     const headerHeight =
-      (node.tag || hasStatus ? 17 : 0) +
-      countLines(node.title, width - 32, 8) * 17.5 +
-      countLines(node.subtitle, width - 32, 5.9) * 15.2 +
-      (node.subtitle ? 4 : 0);
-    return finish(width, 60 + headerHeight + itemHeight);
+      (node.tag || hasStatus ? 20 : 0) +
+      countLines(node.title, width - 32, 8.6) * 19 +
+      countLines(node.subtitle, width - 32, 6.4) * 16.5 +
+      (node.subtitle ? 5 : 0);
+    return finish(width, 64 + headerHeight + itemHeight);
   }
 
-  const width = Math.max(240, Math.min(350, 148 + countColumns(node.title) * 4.5));
-  const titleLines = countLines(node.title, width - 32, 7.2);
-  const subtitleLines = countLines(node.subtitle, width - 32, 5.9);
+  const width = Math.max(256, Math.min(368, 156 + countColumns(node.title) * 5.0));
+  const titleLines = countLines(node.title, width - 32, 7.8);
+  const subtitleLines = countLines(node.subtitle, width - 32, 6.4);
   const height =
-    68 +
-    (titleLines - 1) * 17 +
-    (subtitleLines > 0 ? Math.max(26, 4 + subtitleLines * 15.2) : 0) +
-    (node.metric ? 22 : 0);
+    74 +
+    (titleLines - 1) * 18.5 +
+    (subtitleLines > 0 ? Math.max(28, 5 + subtitleLines * 16.5) : 0) +
+    (node.metric ? 24 : 0);
   const size = finish(width, height);
   return { ...size, height: Math.max(size.height, portHeight) };
 }
@@ -271,9 +271,10 @@ function buildElkGraph(doc, nodesByParent, sizes) {
     id: GRAPH_ID,
     layoutOptions: {
       ...spacing,
+      'elk.aspectRatio': '1.6',
       'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
       'elk.spacing.edgeNode': '32',
-      'elk.layered.spacing.edgeNodeBetweenLayers': '48',
+      'elk.layered.spacing.edgeNodeBetweenLayers': '44',
       'elk.layered.nodePlacement.strategy': 'BRANDES_KOEPF',
       'elk.layered.crossingMinimization.strategy': 'LAYER_SWEEP',
       'elk.padding': toElkPadding({ top: CANVAS_PAD, right: CANVAS_PAD, bottom: CANVAS_PAD, left: CANVAS_PAD }),

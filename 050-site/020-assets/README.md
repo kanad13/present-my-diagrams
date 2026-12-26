@@ -21,6 +21,7 @@ Holds the stylesheet, icons, home page pictures, and social preview image copied
 - [120-video-hero.jpg](120-video-hero.jpg): Still shown before the tour video plays.
 - [130-video-present-and-reveal.jpg](130-video-present-and-reveal.jpg): Still for the slides video.
 - [140-video-ai-update.jpg](140-video-ai-update.jpg): Still for the AI assistant video.
+- [150-site.js](150-site.js): Progressive-enhancement script adding a light/dark theme toggle and copy buttons on code blocks, served at `/assets/site.js`.
 
 ## Icon Credit
 

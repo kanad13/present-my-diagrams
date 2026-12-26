@@ -32,7 +32,7 @@ export function LabeledGroupNode({ data, selected }: NodeProps<AppNode>) {
     <div
       data-pmd-node={data.id}
       className={[
-        'relative h-full w-full rounded-xl border-2 border-dashed',
+        'relative h-full w-full rounded-2xl border-[1.5px] shadow-xs',
         toneStyle.groupBg,
         toneStyle.groupBorder,
         selected ? 'ring-2 ring-slate-900/50 dark:ring-slate-100/70' : '',
@@ -50,7 +50,7 @@ export function LabeledGroupNode({ data, selected }: NodeProps<AppNode>) {
         {data.tag ? (
           <span
             className={[
-              'shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wide',
+              'shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide',
               toneStyle.badgeBg,
               toneStyle.badgeText,
             ].join(' ')}
@@ -60,14 +60,14 @@ export function LabeledGroupNode({ data, selected }: NodeProps<AppNode>) {
         ) : null}
         <span
           data-pmd-no-truncate="group title"
-          className={['truncate text-[12px] font-bold', toneStyle.headerText].join(' ')}
+          className={['truncate text-[13px] font-bold', toneStyle.headerText].join(' ')}
         >
           {data.title}
         </span>
         {data.subtitle ? (
           <span
             data-pmd-no-truncate="group subtitle"
-            className="truncate text-[10px] text-slate-600 dark:text-slate-400"
+            className="truncate text-[11px] text-slate-600 dark:text-slate-400"
           >
             {data.subtitle}
           </span>

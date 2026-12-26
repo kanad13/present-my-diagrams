@@ -45,7 +45,7 @@ function DrawerPanel({ payload, onClose }: { payload: DetailPayload; onClose: ()
     <aside
       aria-label="Detail drawer"
       data-pmd-detail-drawer="true"
-      className="absolute inset-y-0 right-0 z-20 flex h-full w-80 max-w-full shrink-0 flex-col break-words lg:static border-l border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900"
+      className="absolute inset-y-0 right-0 z-20 flex h-full w-80 max-w-full shrink-0 flex-col break-words border-l border-slate-200 bg-white shadow-xl lg:static dark:border-slate-700 dark:bg-slate-900"
     >
       <div className={['border-b px-4 py-3', toneStyle.border, toneStyle.headerBg].join(' ')}>
         <div className="flex items-start justify-between gap-2">
@@ -58,12 +58,14 @@ function DrawerPanel({ payload, onClose }: { payload: DetailPayload; onClose: ()
             onClick={onClose}
             aria-label="Close detail drawer"
             title="Close (Esc)"
-            className="rounded px-1.5 py-0.5 font-mono text-xs text-slate-600 hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-300 dark:hover:bg-slate-700"
+            className="flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200/80 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-100"
           >
-            x
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
           </button>
         </div>
-        <h2 className={['mt-1 text-sm font-bold leading-snug', toneStyle.headerText].join(' ')}>
+        <h2 className={['mt-1 text-base font-bold leading-snug', toneStyle.headerText].join(' ')}>
           {payload.title}
         </h2>
         {payload.subtitle ? (
@@ -71,7 +73,7 @@ function DrawerPanel({ payload, onClose }: { payload: DetailPayload; onClose: ()
         ) : null}
       </div>
 
-      <div className="flex-1 space-y-4 overflow-y-auto px-4 py-3 text-xs text-slate-700 dark:text-slate-200">
+      <div className="flex-1 space-y-4 overflow-y-auto px-4 py-3 text-[13px] text-slate-700 dark:text-slate-200">
         {(payload.tag || payload.metric || (payload.status && payload.status !== 'none')) && (
           <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
             {payload.tag ? (

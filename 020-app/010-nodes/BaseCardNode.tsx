@@ -14,6 +14,7 @@ import { BaseNodeFrame, NodeAppendix, NodeDiagramLink, NodeTooltip, StatusIndica
 
 export type FlowNodeData = DiagramNodeSpec & {
   diagramDirection: 'LR' | 'TB';
+  hasEdges?: boolean;
   [key: string]: unknown;
 };
 
@@ -59,7 +60,7 @@ export function BaseCardNode({ data, selected }: NodeProps<AppNode>) {
               {data.tag ? (
                 <span
                   className={[
-                    'inline-block rounded px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wide',
+                    'inline-block rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide',
                     toneStyle.badgeBg,
                     toneStyle.badgeText,
                   ].join(' ')}
@@ -74,23 +75,23 @@ export function BaseCardNode({ data, selected }: NodeProps<AppNode>) {
           ) : null}
 
           <div className="min-w-0">
-            <div className="break-words text-[13px] font-semibold leading-tight text-slate-900 dark:text-slate-50">
+            <div className="break-words text-[14px] font-semibold leading-tight text-slate-900 dark:text-slate-50">
               {data.title}
             </div>
             {data.subtitle ? (
-              <div className="mt-0.5 break-words text-[11px] leading-snug text-slate-600 dark:text-slate-300">
+              <div className="mt-0.5 break-words text-[12px] leading-snug text-slate-600 dark:text-slate-300">
                 {data.subtitle}
               </div>
             ) : null}
           </div>
 
           {data.metric ? (
-            <div className="border-t border-slate-100 pt-1 font-mono text-[10px] font-medium text-slate-700 dark:border-slate-700 dark:text-slate-300">
+            <div className="border-t border-slate-100 pt-1 font-mono text-[11px] font-medium text-slate-700 dark:border-slate-700 dark:text-slate-300">
               {data.metric}
             </div>
           ) : null}
         </div>
-        {renderNodeHandles(data.handles, data.title, data.tone, data.diagramDirection)}
+        {renderNodeHandles(data.handles, data.title, data.tone, data.diagramDirection, data.hasEdges)}
       </BaseNodeFrame>
       <NodeDiagramLink diagramId={data.opensDiagram} tone={data.tone} />
     </div>

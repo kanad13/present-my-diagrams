@@ -48,11 +48,13 @@ const REQUIRED_FILES = [
   '404.html',
   'og-image.png',
   'assets/site.css',
+  'assets/site.js',
 ];
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -303,7 +305,7 @@ export async function runSiteCheck() {
     const rootRes = await fetch(`${baseUrl}/`);
     assert.equal(rootRes.status, 200);
     const rootCsp = rootRes.headers.get('content-security-policy') || '';
-    assert.ok(rootCsp.includes("script-src 'none'"), 'GET / CSP must include script-src none');
+    assert.ok(rootCsp.includes("script-src 'self'"), 'GET / CSP must include script-src self');
     assert.ok(rootCsp.includes("frame-ancestors 'none'"), 'GET / CSP must include frame-ancestors none');
     assert.equal(rootRes.headers.get('x-content-type-options'), 'nosniff', 'GET / missing X-Content-Type-Options: nosniff');
     assert.equal(rootRes.headers.get('x-frame-options'), 'DENY', 'GET / missing X-Frame-Options: DENY');

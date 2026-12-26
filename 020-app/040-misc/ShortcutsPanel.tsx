@@ -47,16 +47,22 @@ export function ShortcutsPanel({ onClose }: { onClose: () => void }) {
           aria-label="Close keyboard shortcuts"
           title="Close (Esc)"
           onClick={onClose}
-          className="rounded px-1 font-mono text-xs text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-400 dark:hover:bg-slate-800"
+          className="flex h-6 w-6 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
         >
-          x
+          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
         </button>
       </div>
-      <dl className="space-y-1 text-[11px] text-slate-700 dark:text-slate-300">
+      <dl className="space-y-1.5 text-[11px] text-slate-700 dark:text-slate-300">
         {SHORTCUTS.map(([action, keys]) => (
-          <div key={action} className="flex justify-between gap-2">
+          <div key={action} className="flex items-center justify-between gap-2">
             <dt>{action}</dt>
-            <dd className="whitespace-nowrap font-mono text-slate-600 dark:text-slate-400">{keys}</dd>
+            <dd>
+              <kbd className="whitespace-nowrap rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-700 shadow-2xs dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                {keys}
+              </kbd>
+            </dd>
           </div>
         ))}
       </dl>

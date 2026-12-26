@@ -44,8 +44,8 @@
         "x": 40,
         "y": 40
       },
-      "width": 328,
-      "height": 148
+      "width": 363,
+      "height": 162
     },
     {
       "id": "orders",
@@ -91,8 +91,8 @@
         "x": 460,
         "y": 40
       },
-      "width": 305,
-      "height": 204
+      "width": 339,
+      "height": 222
     },
     {
       "id": "order-items",
@@ -129,8 +129,8 @@
         "x": 920,
         "y": 40
       },
-      "width": 343,
-      "height": 176
+      "width": 379,
+      "height": 192
     },
     {
       "id": "payments",
@@ -167,8 +167,8 @@
         "x": 460,
         "y": 310
       },
-      "width": 320,
-      "height": 176
+      "width": 355,
+      "height": 192
     }
   ],
   "edges": [

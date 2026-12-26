@@ -21,11 +21,11 @@
       "details": "A frame around related cards. Its label sits in one corner.",
       "opensDiagram": "020-start-here-pizza-order",
       "position": {
-        "x": 40,
-        "y": 40
+        "x": 36,
+        "y": 36
       },
-      "width": 1026,
-      "height": 393
+      "width": 971,
+      "height": 371
     },
     {
       "id": "intake",
@@ -71,11 +71,11 @@
       ],
       "parentId": "core-zone",
       "position": {
-        "x": 40,
-        "y": 134
+        "x": 28,
+        "y": 124
       },
-      "width": 301,
-      "height": 136
+      "width": 322,
+      "height": 146
     },
     {
       "id": "storage-tier",
@@ -88,11 +88,11 @@
       "details": "Shows a group inside another group.",
       "parentId": "core-zone",
       "position": {
-        "x": 566,
-        "y": 64
+        "x": 511,
+        "y": 58
       },
-      "width": 415,
-      "height": 252
+      "width": 427,
+      "height": 248
     },
     {
       "id": "record-store",
@@ -123,11 +123,11 @@
       ],
       "parentId": "storage-tier",
       "position": {
-        "x": 40,
-        "y": 64
+        "x": 28,
+        "y": 58
       },
-      "width": 335,
-      "height": 148
+      "width": 371,
+      "height": 162
     },
     {
       "id": "dispatcher",
@@ -140,11 +140,11 @@
       "metric": "qps 420",
       "details": "Reads updates from work_items and forwards active jobs.",
       "position": {
-        "x": 1291,
-        "y": 184
+        "x": 1168,
+        "y": 170
       },
-      "width": 240,
-      "height": 116
+      "width": 256,
+      "height": 126
     },
     {
       "id": "future-router",
@@ -156,11 +156,11 @@
       "tooltip": "A planned item that does not exist yet.",
       "details": "Will route events by fixed rules.",
       "position": {
-        "x": 1751,
-        "y": 211
+        "x": 1580,
+        "y": 200
       },
-      "width": 224,
-      "height": 92
+      "width": 236,
+      "height": 98
     },
     {
       "id": "fixture-notes",
@@ -173,11 +173,11 @@
         "This diagram shows one of every building block."
       ],
       "position": {
-        "x": 366,
-        "y": 505
+        "x": 326,
+        "y": 455
       },
-      "width": 380,
-      "height": 141
+      "width": 396,
+      "height": 153
     }
   ],
   "edges": [

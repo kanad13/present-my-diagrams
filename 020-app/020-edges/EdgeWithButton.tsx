@@ -37,7 +37,7 @@ export function EdgeWithButton({
   const { onSelectEdge } = useInteraction();
   const toneStyle = getToneStyle(data?.tone);
   const opacity = style?.opacity !== undefined ? Number(style.opacity) : 1;
-  const slideDimmed = opacity <= 0.1;
+  const slideDimmed = Boolean(data?.slideDimmed) || opacity <= 0.25;
 
   const [edgePath, labelX, labelY] = getSmoothStepPath({
     sourceX,
@@ -84,7 +84,7 @@ export function EdgeWithButton({
               onSelectEdge?.(id);
             }}
             className={[
-              'whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500',
+              'whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500',
               toneStyle.border,
               toneStyle.bg,
               toneStyle.badgeText,

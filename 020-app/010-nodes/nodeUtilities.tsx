@@ -37,12 +37,12 @@ export function BaseNodeFrame({
   return (
     <div
       className={[
-        'relative h-full w-full rounded-lg border shadow-xs transition-shadow',
-        dashed ? 'border-dashed bg-slate-50/80 dark:bg-slate-900/80' : toneStyle.bg,
+        'relative h-full w-full rounded-xl border shadow-sm transition-shadow',
+        dashed ? 'border-dashed bg-slate-50/90 dark:bg-slate-900/90' : toneStyle.bg,
         toneStyle.border,
         selected
-          ? 'ring-2 ring-slate-900/70 ring-offset-1 shadow-sm dark:ring-slate-100/80 dark:ring-offset-slate-950'
-          : 'hover:shadow-sm',
+          ? 'ring-2 ring-slate-900/75 ring-offset-2 shadow-md dark:ring-slate-100/80 dark:ring-offset-slate-950'
+          : 'hover:shadow-md',
         className,
       ].join(' ')}
     >
@@ -104,7 +104,7 @@ export function StatusIndicator({ status }: { status?: StatusKind }) {
           meta.spin ? 'pmd-status-spin' : '',
         ].join(' ')}
       />
-      <span className="text-[10px] font-medium uppercase tracking-wide text-slate-600 dark:text-slate-400">
+      <span className="text-[10.5px] font-medium uppercase tracking-wide text-slate-600 dark:text-slate-400">
         {STATUS_LABELS[status]}
       </span>
     </span>
@@ -141,7 +141,7 @@ export function NodeAppendix({
       data-pmd-appendix="true"
       style={belowLink && appendix.position === 'bottom' ? { marginTop: 6 + LINK_OVERHANG_PX } : undefined}
       className={[
-        'pointer-events-none absolute z-10 whitespace-nowrap rounded border px-1.5 py-0.5 text-[10px] font-medium shadow-xs',
+        'pointer-events-none absolute z-10 whitespace-nowrap rounded-md border px-2 py-0.5 text-[10.5px] font-medium shadow-xs',
         toneStyle.border,
         toneStyle.badgeBg,
         toneStyle.badgeText,
@@ -179,7 +179,7 @@ export function NodeDiagramLink({ diagramId, tone = 'neutral' }: { diagramId?: s
         onOpenDiagram?.(diagramId);
       }}
       className={[
-        'nodrag nopan absolute right-3 z-10 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold shadow-xs transition-colors',
+        'nodrag nopan absolute right-3 z-10 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold shadow-sm transition-colors',
         'hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-slate-100 dark:hover:text-slate-900',
         toneStyle.border,
         toneStyle.bg,

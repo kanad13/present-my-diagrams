@@ -51,9 +51,36 @@ import { useTheme } from './theme';
 import type { ThemePreference } from './theme';
 import { CAMERA_MOVE_MS, MAX_ZOOM, MIN_ZOOM, SLIDE_MAX_ZOOM, ZOOM_STEP, ZOOM_STEP_MS, easeCamera, easeStep, getFitPadding } from './viewport';
 
-const SLIDE_DIMMED_OPACITY = 0.06; // Hints at the rest of the diagram without drawing the eye.
+const SLIDE_DIMMED_OPACITY = 0.22; // Keeps surrounding context legible without competing with the active slide.
 const HOVER_DIMMED_OPACITY = 0.35; // Keeps softened text readable.
-const EDGE_LABEL_BG_OPACITY = 0.92; // Hides the line behind a label, but not a crossing one.
+const EDGE_LABEL_BG_OPACITY = 0.96; // Hides the line behind a label, but not a crossing one.
+
+const ICON_SVG = 'h-3.5 w-3.5 shrink-0';
+const ThemeIcon = (
+  <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+  </svg>
+);
+const PauseIcon = (
+  <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="6" y="4" width="4" height="16" rx="1" />
+    <rect x="14" y="4" width="4" height="16" rx="1" />
+  </svg>
+);
+const PlayIcon = (
+  <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polygon points="6 4 20 12 6 20 6 4" />
+  </svg>
+);
+const LayoutIcon = (
+  <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="7" height="7" rx="1" />
+    <rect x="14" y="3" width="7" height="7" rx="1" />
+    <rect x="14" y="14" width="7" height="7" rx="1" />
+    <rect x="3" y="14" width="7" height="7" rx="1" />
+  </svg>
+);
 
 const THEME_LABELS: Record<ThemePreference, string> = {
   system: 'Theme: System',
@@ -92,8 +119,8 @@ const QUIET_BUTTON =
   'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
 const PRESSED_BUTTON =
   'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900';
-const HEADER_BUTTON = `shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${FOCUS_RING}`;
-const BAR_BUTTON = `flex h-6 min-w-6 items-center justify-center rounded border px-1.5 font-mono text-[11px] font-semibold transition-colors ${FOCUS_RING}`;
+const HEADER_BUTTON = `inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 text-xs font-medium transition-colors ${FOCUS_RING}`;
+const BAR_BUTTON = `flex h-7 min-w-7 items-center justify-center rounded border px-2 font-mono text-[11px] font-semibold transition-colors ${FOCUS_RING}`;
 const BAR_DIVIDER = <span className="h-4 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />;
 
 /**
@@ -321,6 +348,7 @@ function DiagramWorkspace({
           focusable: !slideDimmed,
           // Removes the line, its label, its button, and its moving dot together.
           hidden: reveal?.upcomingEdges.has(edge.id) ?? false,
+          data: edge.data ? { ...edge.data, slideDimmed } : edge.data,
           style: { ...edge.style, opacity, pointerEvents: slideDimmed ? 'none' : 'auto' },
           // React Flow draws standard labels beside the path, so they need their own opacity.
           labelStyle: isStandard ? { ...edge.labelStyle, opacity } : edge.labelStyle,
@@ -534,7 +562,7 @@ function DiagramWorkspace({
           {liveAnnouncement}
         </div>
 
-        <header className="flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-slate-200 bg-white px-4 py-2 dark:border-slate-800 dark:bg-slate-900">
+        <header className="relative z-30 flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-slate-200 bg-white px-4 py-2 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex min-w-0 flex-1 basis-80 items-center gap-3">
             <span className="font-mono text-xs font-bold tracking-tight text-slate-900 dark:text-slate-100">
               PresentMyDiagrams
@@ -565,7 +593,7 @@ function DiagramWorkspace({
               ))}
             </select>
             {activeDoc.subtitle ? (
-              <span className="hidden min-w-0 truncate text-xs text-slate-600 lg:inline dark:text-slate-400">
+              <span className="hidden min-w-0 truncate text-xs text-slate-600 xl:inline dark:text-slate-400">
                 {activeDoc.subtitle}
               </span>
             ) : null}
@@ -580,7 +608,8 @@ function DiagramWorkspace({
               onClick={cyclePreference}
               className={`${HEADER_BUTTON} ${QUIET_BUTTON}`}
             >
-              {THEME_LABELS[preference]}
+              {ThemeIcon}
+              <span>{THEME_LABELS[preference]}</span>
             </button>
             <button
               type="button"
@@ -593,7 +622,8 @@ function DiagramWorkspace({
                   : 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-200 dark:hover:bg-amber-500/30'
               }`}
             >
-              {isMotionOn ? 'Pause Motion' : 'Resume Motion'}
+              {isMotionOn ? PauseIcon : PlayIcon}
+              <span>{isMotionOn ? 'Pause Motion' : 'Resume Motion'}</span>
             </button>
             <button
               type="button"
@@ -603,12 +633,13 @@ function DiagramWorkspace({
               onClick={() => setShowDevTools((prev) => !prev)}
               className={`${HEADER_BUTTON} font-mono ${showDevTools ? PRESSED_BUTTON : QUIET_BUTTON}`}
             >
-              Edit Layout
+              {LayoutIcon}
+              <span>Edit Layout</span>
             </button>
           </div>
         </header>
 
-        <div className="relative flex min-h-0 flex-1">
+        <main className="relative flex min-h-0 flex-1">
           <div
             ref={canvasRef}
             tabIndex={-1}
@@ -682,8 +713,8 @@ function DiagramWorkspace({
                 {openPopup === 'shortcuts' ? <ShortcutsPanel onClose={() => setOpenPopup(null)} /> : null}
 
                 <div className="flex items-center gap-2 rounded-md border border-slate-200 bg-white/95 px-2 py-1.5 shadow-xs dark:border-slate-700 dark:bg-slate-900/95">
-                  {/* On a narrow canvas the slider would run under the slide bar; ZoomSelect still covers zooming. */}
-                  <div className="hidden items-center gap-2 @min-[1180px]:flex">
+                  {/* On a narrow canvas (or beside the open DetailDrawer) the slider would run into the slide bar. */}
+                  <div className="hidden items-center gap-2 @min-[1220px]:flex">
                     <ZoomSlider />
                     {BAR_DIVIDER}
                   </div>
@@ -743,7 +774,7 @@ function DiagramWorkspace({
             {showDevTools ? <DevTools key={activeDoc.id} onClose={() => setShowDevTools(false)} /> : null}
           </div>
           <DetailDrawer payload={detail} onClose={() => setDetail(null)} />
-        </div>
+        </main>
       </div>
     </InteractionContext.Provider>
   );

@@ -100,7 +100,7 @@ function LabeledHandle({
         <span
           data-pmd-port-label={spec.id}
           className={[
-            'absolute whitespace-nowrap rounded border px-1 py-0.5 font-mono text-[9px] font-medium leading-none',
+            'absolute whitespace-nowrap rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none',
             toneStyle.border,
             toneStyle.bg,
             'text-slate-700 dark:text-slate-200',
@@ -161,7 +161,7 @@ function ButtonHandle({
           });
         }}
         className={[
-          'nodrag nopan absolute whitespace-nowrap rounded-full border px-1.5 py-0.5 text-[9px] font-semibold leading-none shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500',
+          'nodrag nopan absolute whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-none shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500',
           toneStyle.border,
           toneStyle.bg,
           toneStyle.badgeText,
@@ -188,8 +188,10 @@ export function renderNodeHandles(
   handles: HandleSpec[] | undefined,
   nodeTitle: string,
   tone: Tone | undefined,
-  defaultDirection: 'LR' | 'TB' = 'LR'
+  defaultDirection: 'LR' | 'TB' = 'LR',
+  hasEdges = true
 ) {
+  if ((!handles || handles.length === 0) && !hasEdges) return null;
   const effective: HandleSpec[] =
     handles && handles.length > 0
       ? handles

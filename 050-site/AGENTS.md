@@ -11,7 +11,7 @@
 - Read the search engine sources in the content plan again before changing how pages are found.
 - Write living present-tense English with zero changelogs or status banners.
 - In Markdown guides under `010-guides/`, use full `https://presentmydiagrams.com/...` URLs for internal site routes. The site build converts them to root-relative paths in rendered HTML so `npm run check:structure` passes without false broken-link errors.
-- Keep pages free of runtime JavaScript; the build enforces `script-src 'none'`.
+- Keep marketing pages usable with JavaScript disabled; use only the self-hosted progressive-enhancement script under `script-src 'self'`.
 - Create every link with `link()` in the build script, so it opens in a new tab without a referrer.
 - Link to each destination once per page.
 - Write the privacy and legal notices about the website, in formal legal wording without technical detail. The [license](../LICENSE) covers the software.

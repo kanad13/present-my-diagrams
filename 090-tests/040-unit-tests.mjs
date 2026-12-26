@@ -39,33 +39,33 @@ const bottom = (node) => node.position.y + node.height;
 const overlap = (a, b) => a.position.x < right(b) && right(a) > b.position.x && a.position.y < bottom(b) && bottom(a) > b.position.y;
 
 function assertInside(child, parent) {
-  assert.ok(child.position.x >= 40 && child.position.y >= 40, `${child.id} touches the border of ${parent.id}`);
-  assert.ok(right(child) <= parent.width - 40 && bottom(child) <= parent.height - 40, `${child.id} leaves ${parent.id}`);
+  assert.ok(child.position.x >= 28 && child.position.y >= 28, `${child.id} touches the border of ${parent.id}`);
+  assert.ok(right(child) <= parent.width - 28 && bottom(child) <= parent.height - 28, `${child.id} leaves ${parent.id}`);
 }
 
 describe('card sizes', () => {
   const size = (node) => estimateNodeSize(card('a', node));
 
   it('gives every kind its base size', () => {
-    assert.deepEqual(size({ title: 'API' }), { width: 240, height: 70 });
-    assert.deepEqual(size({ kind: 'placeholder' }), { width: 224, height: 76 });
-    assert.deepEqual(size({ kind: 'databaseSchema', fields: [{ name: 'id', type: 'uuid' }] }), { width: 272, height: 76 });
+    assert.deepEqual(size({ title: 'API' }), { width: 256, height: 74 });
+    assert.deepEqual(size({ kind: 'placeholder' }), { width: 236, height: 82 });
+    assert.deepEqual(size({ kind: 'databaseSchema', fields: [{ name: 'id', type: 'uuid' }] }), { width: 288, height: 84 });
     assert.deepEqual(size({ kind: 'labeledGroup' }), { width: 420, height: 240 });
-    assert.equal(size({ kind: 'textCard', items: ['x'] }).width, 380);
-    assert.equal(size({ kind: 'textCard', items: ['x'.repeat(71)] }).width, 420);
+    assert.equal(size({ kind: 'textCard', items: ['x'] }).width, 396);
+    assert.equal(size({ kind: 'textCard', items: ['x'.repeat(71)] }).width, 436);
   });
 
   it('grows with each part of the content', () => {
     const base = size({ title: 'API' });
-    assert.equal(size({ title: 'API', metric: '5ms' }).height, base.height + 20);
+    assert.equal(size({ title: 'API', metric: '5ms' }).height, base.height + 24);
     assert.ok(size({ title: 'API', subtitle: 'x' }).height > base.height);
     assert.ok(size({ title: 'API', subtitle: 'x'.repeat(80) }).height > size({ title: 'API', subtitle: 'x' }).height);
     assert.ok(size({ title: 'x'.repeat(40) }).width > base.width);
-    assert.equal(size({ title: 'x'.repeat(64) }).width, 350, 'a card stops growing sideways');
+    assert.equal(size({ title: 'x'.repeat(64) }).width, 368, 'a card stops growing sideways');
     const table = (fields, extra) => size({ kind: 'databaseSchema', fields, ...extra });
     const field = { name: 'id', type: 'uuid' };
-    assert.equal(table([field, field]).height - table([field]).height, 28);
-    assert.equal(table([field], { subtitle: 'x' }).height - table([field]).height, 16);
+    assert.equal(table([field, field]).height - table([field]).height, 30);
+    assert.equal(table([field], { subtitle: 'x' }).height - table([field]).height, 18);
     assert.ok(table([{ name: 'n'.repeat(32), type: 't'.repeat(24) }]).width > 500);
     const list = (count) => size({ kind: 'textCard', items: Array(count).fill('One point.') }).height;
     assert.ok(list(6) > list(5));
@@ -77,22 +77,22 @@ describe('card sizes', () => {
 
   it('keeps space for port labels on each side', () => {
     const port = (position, label = 'write order') => ({ id: 'p', type: 'source', position, kind: 'labeled', label });
-    assert.deepEqual(getPillPadding([port('left')]), { left: 101, right: 0, top: 0, bottom: 0 });
+    assert.deepEqual(getPillPadding([port('left')]), { left: 109, right: 0, top: 0, bottom: 0 });
     assert.deepEqual(getPillPadding([port('right', 'a')]), { left: 0, right: 56, top: 0, bottom: 0 });
     assert.deepEqual(getPillPadding([port('top'), port('bottom')]), { left: 0, right: 0, top: 14, bottom: 20 });
     assert.deepEqual(getPillPadding([{ position: 'left' }, { position: 'top', kind: 'base' }]), { left: 0, right: 0, top: 0, bottom: 0 });
     assert.ok(getPillRowWidth([port('top'), port('top')]) > 2 * getPillRowWidth([port('top')]));
-    assert.equal(size({ title: 'API', handles: [port('left')] }).width, 341);
+    assert.equal(size({ title: 'API', handles: [port('left')] }).width, 365);
     const four = Array.from({ length: 4 }, (_, i) => ({ id: `p${i}`, type: 'source', position: 'left' }));
     assert.equal(size({ title: 'API', handles: four }).height, 160);
   });
 
   it('keeps space for an outside note on each side', () => {
     const space = (position, text = 'note', width = 240) => getAppendixSpace({ appendix: { position, text } }, width);
-    assert.deepEqual(space('left'), { left: 44, right: 0, top: 0, bottom: 0 });
-    assert.deepEqual(space('right'), { left: 0, right: 44, top: 0, bottom: 0 });
-    assert.deepEqual(space('top'), { left: 0, right: 0, top: 32, bottom: 0 });
-    assert.deepEqual(space('bottom', 'x'.repeat(40), 100), { left: 80, right: 80, top: 0, bottom: 32 });
+    assert.deepEqual(space('left'), { left: 49, right: 0, top: 0, bottom: 0 });
+    assert.deepEqual(space('right'), { left: 0, right: 49, top: 0, bottom: 0 });
+    assert.deepEqual(space('top'), { left: 0, right: 0, top: 34, bottom: 0 });
+    assert.deepEqual(space('bottom', 'x'.repeat(40), 100), { left: 93, right: 93, top: 0, bottom: 34 });
     const linked = getAppendixSpace({ appendix: { position: 'bottom', text: 'note' }, opensDiagram: '010-x' }, 240);
     assert.ok(linked.bottom > space('bottom').bottom, 'the note needs room below the link button');
     assert.deepEqual(getAppendixSpace({}, 240), { left: 0, right: 0, top: 0, bottom: 0 });
@@ -103,9 +103,9 @@ describe('offline layout', () => {
   it('places cards in line order, across or down', async () => {
     const parts = [[card('a'), card('b')], [line('a', 'b')]];
     const across = await layout(...parts);
-    assert.ok(across.b.position.x >= right(across.a) + 200, 'a line needs room for its badge');
+    assert.ok(across.b.position.x >= right(across.a) + 140, 'a line needs room for its badge');
     const down = await layout(...parts, { direction: 'TB' });
-    assert.ok(down.b.position.y >= bottom(down.a) + 200);
+    assert.ok(down.b.position.y >= bottom(down.a) + 140);
   });
 
   it('keeps the authored order when a reply closes a loop', async () => {
@@ -136,7 +136,7 @@ describe('offline layout', () => {
       assertInside(nodes.inner, nodes.outer);
       for (const id of ['a', 'b']) assertInside(nodes[id], nodes.inner);
       const free = labelPosition === 'top-left' ? nodes.a.position.y : nodes.inner.height - bottom(nodes.a);
-      assert.ok(free >= 64, `the label has only ${free}px`);
+      assert.ok(free >= 58, `the label has only ${free}px`);
     }
   });
 
@@ -219,17 +219,17 @@ describe('offline layout', () => {
   });
 
   it('grows a pinned group only when a pinned child leaves it', async () => {
-    const zone = group('zone', { pinned: true, position: { x: 0, y: 0 }, width: 300, height: 200 });
-    const at = (x, y) => card('a', { parentId: 'zone', pinned: true, position: { x, y }, width: 240, height: 68 });
+    const zone = group('zone', { pinned: true, position: { x: 0, y: 0 }, width: 340, height: 220 });
+    const at = (x, y) => card('a', { parentId: 'zone', pinned: true, position: { x, y }, width: 256, height: 74 });
     const inside = await layout([zone, at(50, 100)]);
-    assert.deepEqual([inside.zone.width, inside.zone.height], [300, 200]);
+    assert.deepEqual([inside.zone.width, inside.zone.height], [340, 220]);
     const outside = await layout([zone, at(200, 150)]);
     assertInside(outside.a, outside.zone);
   });
 
   it('ignores a pin without a position', async () => {
     const { a } = await layout([card('a', { pinned: true })]);
-    assert.ok(a.position.x >= 40 && a.width === 240);
+    assert.ok(a.position.x >= 36 && a.width === 256);
     const deck = makeDoc([card('a'), card('b'), card('c', { pinned: true }), card('d')], [line('a', 'b'), line('c', 'd')], {
       slides: [{ id: 's1', title: 'S1', targetIds: ['a', 'b'] }, { id: 's2', title: 'S2', targetIds: ['c', 'd'] }],
     });
@@ -242,7 +242,7 @@ describe('offline layout', () => {
     const slides = [{ id: 's1', title: 'S1', targetIds: ['b'] }, { id: 's2', title: 'S2', targetIds: ['a', 'c'] }];
     const cards = [card('a'), card('b'), card('c')];
     const row = await layout(cards, [line('a', 'c')], { slides });
-    assert.ok(right(row.b) + 160 <= row.a.position.x && row.a.position.x < row.c.position.x);
+    assert.ok(right(row.b) + 120 <= row.a.position.x && row.a.position.x < row.c.position.x);
     const joined = await layout(cards, [line('a', 'c'), line('c', 'b')], { slides });
     assert.ok(joined.a.position.x < joined.b.position.x, 'lines between slides need one shared layout');
   });

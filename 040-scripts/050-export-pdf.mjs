@@ -62,7 +62,7 @@ function copyCanvas(viewer) {
     const live = document.querySelector('.react-flow');
     // Slide View keeps other slides faintly visible. On paper they look like printing errors.
     for (const element of live.querySelectorAll('.react-flow__viewport *')) {
-      if (Number(getComputedStyle(element).opacity) <= 0.1) element.dataset.pdfSkip = 'true';
+      if (Number(getComputedStyle(element).opacity) <= 0.25) element.dataset.pdfSkip = 'true';
     }
     const canvas = live.cloneNode(true);
     canvas

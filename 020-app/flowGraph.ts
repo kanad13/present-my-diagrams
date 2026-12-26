@@ -80,6 +80,12 @@ export function buildFlowGraph(doc: DiagramDocument): { nodes: AppNode[]; edges:
     return aGroup - bGroup;
   });
 
+  const edgesByNode = new Map<string, number>();
+  for (const edge of doc.edges) {
+    edgesByNode.set(edge.source, (edgesByNode.get(edge.source) ?? 0) + 1);
+    edgesByNode.set(edge.target, (edgesByNode.get(edge.target) ?? 0) + 1);
+  }
+
   const nodes: AppNode[] = orderedSpecs.map((spec) => {
     const isGroup = spec.kind === 'labeledGroup';
     const depth = getDepth(spec.id);
@@ -98,6 +104,7 @@ export function buildFlowGraph(doc: DiagramDocument): { nodes: AppNode[]; edges:
       data: {
         ...spec,
         diagramDirection: doc.direction,
+        hasEdges: (edgesByNode.get(spec.id) ?? 0) > 0,
       },
     };
   });
@@ -116,13 +123,13 @@ export function buildFlowGraph(doc: DiagramDocument): { nodes: AppNode[]; edges:
       ariaLabel: [spec.label, describeEdgeRoute(spec, doc.nodes)].filter(Boolean).join(': '),
       label: isStandard ? spec.label : undefined,
       labelStyle: isStandard
-        ? { fontSize: 10, fontFamily: 'ui-monospace, monospace', fill: 'var(--pmd-edge-label-text)' }
+        ? { fontSize: 11, fontWeight: 500, fontFamily: 'ui-monospace, monospace', fill: 'var(--pmd-edge-label-text)' }
         : undefined,
       labelBgStyle: isStandard
-        ? { fill: 'var(--pmd-edge-label-bg)', fillOpacity: 0.92 }
+        ? { fill: 'var(--pmd-edge-label-bg)', fillOpacity: 0.96, stroke: toneStyle.stroke, strokeWidth: 0.75, strokeOpacity: 0.45 }
         : undefined,
-      labelBgPadding: isStandard ? [4, 2] : undefined,
-      labelBgBorderRadius: isStandard ? 4 : undefined,
+      labelBgPadding: isStandard ? [6, 3] : undefined,
+      labelBgBorderRadius: isStandard ? 6 : undefined,
       style: isStandard
         ? {
             stroke: toneStyle.stroke,

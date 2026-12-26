@@ -119,8 +119,8 @@
         "x": 40,
         "y": 80
       },
-      "width": 240,
-      "height": 94
+      "width": 256,
+      "height": 102
     },
     {
       "id": "order-app",
@@ -165,8 +165,8 @@
         "x": 380,
         "y": 69
       },
-      "width": 240,
-      "height": 130
+      "width": 256,
+      "height": 140
     },
     {
       "id": "payment",
@@ -209,8 +209,8 @@
         "x": 720,
         "y": 59
       },
-      "width": 296,
-      "height": 136
+      "width": 315,
+      "height": 146
     },
     {
       "id": "drone-delivery",
@@ -232,8 +232,8 @@
         "x": 1180,
         "y": 80
       },
-      "width": 224,
-      "height": 92
+      "width": 236,
+      "height": 98
     },
     {
       "id": "your-turn",
@@ -253,8 +253,8 @@
         "x": 40,
         "y": 310
       },
-      "width": 420,
-      "height": 277
+      "width": 436,
+      "height": 301
     },
     {
       "id": "orders-db",
@@ -288,11 +288,11 @@
       ],
       "pinned": true,
       "position": {
-        "x": 470,
+        "x": 500,
         "y": 310
       },
-      "width": 350,
-      "height": 148
+      "width": 387,
+      "height": 162
     },
     {
       "id": "store",
@@ -304,7 +304,7 @@
       "labelPosition": "top-left",
       "pinned": true,
       "position": {
-        "x": 860,
+        "x": 920,
         "y": 290
       },
       "width": 898,
@@ -355,11 +355,11 @@
         }
       ],
       "position": {
-        "x": 40,
-        "y": 64
+        "x": 28,
+        "y": 58
       },
-      "width": 240,
-      "height": 116
+      "width": 256,
+      "height": 126
     },
     {
       "id": "driver",
@@ -385,11 +385,11 @@
         }
       ],
       "position": {
-        "x": 618,
-        "y": 128
+        "x": 542,
+        "y": 116
       },
-      "width": 240,
-      "height": 116
+      "width": 256,
+      "height": 126
     }
   ],
   "edges": [

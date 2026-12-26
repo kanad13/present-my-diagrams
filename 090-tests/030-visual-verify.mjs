@@ -273,7 +273,7 @@ async function findSlideProblems(page, doc, slideIndex, step) {
           if (style.visibility !== 'visible' || Number(style.opacity) !== 1 || card.inert) problems.push(`does not show "${id}" clearly`);
           parts.push(card, ...card.querySelectorAll('[data-pmd-appendix]'));
         } else {
-          const wanted = upcoming.includes(id) ? '0' : '0.06';
+          const wanted = upcoming.includes(id) ? '0' : '0.22';
           if (style.opacity !== wanted) problems.push(`draws "${id}" with opacity ${style.opacity} instead of ${wanted}`);
           if (style.pointerEvents !== 'none' || !card.inert) problems.push(`lets a reader use the hidden card "${id}"`);
         }

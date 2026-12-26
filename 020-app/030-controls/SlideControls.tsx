@@ -147,7 +147,7 @@ export function SlideControls({
       <Panel
         position="bottom-center"
         data-pmd-slide-controls="true"
-        className="flex max-w-[95cqw] flex-col items-center gap-1.5 @max-[860px]:!mb-16"
+        className="flex max-w-[95cqw] flex-col items-center gap-1.5 @max-[880px]:!mb-16"
       >
         <div ref={containerRef} className="relative flex flex-col items-center gap-1.5">
           {pickerOpen ? (
@@ -191,14 +191,14 @@ export function SlideControls({
           ) : null}
 
           {/* Minimum widths on the counter and toggle keep Prev/Next stationary across slides and mode switches. */}
-          <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/95 px-2 py-1.5 shadow-sm dark:border-slate-700 dark:bg-slate-800/95">
+          <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1.5 shadow-sm backdrop-blur-xs dark:border-slate-700 dark:bg-slate-800/95">
             <button
               type="button"
               aria-label="Previous step or slide"
               title="Previous step or slide (←)"
               aria-disabled={isSlides && atFirst}
               onClick={onPrev}
-              className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               Prev
             </button>
@@ -215,7 +215,7 @@ export function SlideControls({
                 onFocusActive();
                 setPickerOpen((prev) => !prev);
               }}
-              className="flex min-w-[96px] items-center justify-center rounded-md px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="flex min-w-[96px] items-center justify-center rounded-md px-2.5 py-1.5 font-mono text-[11px] font-semibold tabular-nums text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               Slide {activeIndex + 1} / {slides.length}
             </button>
@@ -226,7 +226,12 @@ export function SlideControls({
               title="Next step or slide (→)"
               aria-disabled={isSlides && atLast}
               onClick={onNext}
-              className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className={[
+                'rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+                isSlides && !atLast
+                  ? 'border-slate-900 bg-slate-900 text-white hover:bg-slate-800 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700',
+              ].join(' ')}
             >
               Next
             </button>
@@ -242,8 +247,8 @@ export function SlideControls({
                 onToggleMode();
               }}
               className={[
-                'min-w-[116px] shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-center text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500',
-                isSlides
+                'min-w-[116px] shrink-0 whitespace-nowrap rounded-md border px-3 py-1.5 text-center text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500',
+                !isSlides
                   ? 'border-slate-900 bg-slate-900 text-white hover:bg-slate-800 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200'
                   : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700',
               ].join(' ')}

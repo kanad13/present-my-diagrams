@@ -31,7 +31,7 @@ export function AnimatedSvgEdge({
   const { animationsEnabled } = useInteraction();
   const toneStyle = getToneStyle(data?.tone);
   const opacity = style?.opacity !== undefined ? Number(style.opacity) : 1;
-  const slideDimmed = opacity <= 0.1;
+  const slideDimmed = Boolean(data?.slideDimmed) || opacity <= 0.25;
 
   const [edgePath, labelX, labelY] = getSmoothStepPath({
     sourceX,
@@ -73,7 +73,7 @@ export function AnimatedSvgEdge({
               pointerEvents: 'none',
               opacity,
             }}
-            className="whitespace-nowrap rounded border border-slate-200 bg-white/95 px-1.5 py-0.5 font-mono text-[9px] font-medium text-slate-700 shadow-xs dark:border-slate-600 dark:bg-slate-800/95 dark:text-slate-200"
+            className="whitespace-nowrap rounded-md border border-slate-300/90 bg-white/95 px-2 py-0.5 font-mono text-[10.5px] font-medium text-slate-700 shadow-xs backdrop-blur-xs dark:border-slate-600 dark:bg-slate-800/95 dark:text-slate-200"
           >
             {data.label}
           </div>

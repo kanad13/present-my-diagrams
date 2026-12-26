@@ -50,7 +50,7 @@ export function TextCardNode({ data, selected }: NodeProps<AppNode>) {
               {data.tag ? (
                 <span
                   className={[
-                    'inline-block rounded px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wide',
+                    'inline-block rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide',
                     toneStyle.badgeBg,
                     toneStyle.badgeText,
                   ].join(' ')}
@@ -65,17 +65,17 @@ export function TextCardNode({ data, selected }: NodeProps<AppNode>) {
           ) : null}
 
           <div className="min-w-0 border-b border-slate-100 pb-2 dark:border-slate-700">
-            <div className="break-words text-[14px] font-bold leading-tight text-slate-900 dark:text-slate-50">
+            <div className="break-words text-[15px] font-bold leading-tight text-slate-900 dark:text-slate-50">
               {data.title}
             </div>
             {data.subtitle ? (
-              <div className="mt-1 break-words text-[11px] leading-snug text-slate-600 dark:text-slate-400">
+              <div className="mt-1 break-words text-[12px] leading-snug text-slate-600 dark:text-slate-400">
                 {data.subtitle}
               </div>
             ) : null}
           </div>
 
-          <ul className="space-y-1.5 text-[12px] leading-[1.45] text-slate-700 dark:text-slate-200">
+          <ul className="space-y-1.5 text-[13px] leading-[1.45] text-slate-700 dark:text-slate-200">
             {items.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span
@@ -88,7 +88,7 @@ export function TextCardNode({ data, selected }: NodeProps<AppNode>) {
             ))}
           </ul>
         </div>
-        {renderNodeHandles(data.handles, data.title, data.tone, data.diagramDirection)}
+        {renderNodeHandles(data.handles, data.title, data.tone, data.diagramDirection, data.hasEdges)}
       </BaseNodeFrame>
       <NodeDiagramLink diagramId={data.opensDiagram} tone={data.tone} />
     </div>

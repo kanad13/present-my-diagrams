@@ -11,11 +11,11 @@
  *   check fails when real text does not fit.
  */
 
-const PILL_CHAR_PX = 6.6;
-const PILL_FRAME_PX = 28; // Border inset, pill padding, and the gap to the text.
-const APPENDIX_CHAR_PX = 6;
-const APPENDIX_FRAME_PX = 20; // Pill padding and the gap to the card.
-const APPENDIX_HEIGHT_PX = 32;
+const PILL_CHAR_PX = 7.2;
+const PILL_FRAME_PX = 30; // Border inset, pill padding, and the gap to the text.
+const APPENDIX_CHAR_PX = 6.6;
+const APPENDIX_FRAME_PX = 22; // Pill padding and the gap to the card.
+const APPENDIX_HEIGHT_PX = 34;
 
 /** How far the link button hangs below the bottom border of its card. */
 export const LINK_OVERHANG_PX = 14;

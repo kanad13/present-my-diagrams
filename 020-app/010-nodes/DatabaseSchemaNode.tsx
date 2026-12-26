@@ -54,7 +54,7 @@ export function DatabaseSchemaNode({ data, selected }: NodeProps<AppNode>) {
             <div className="flex items-center justify-between gap-2">
               <div
                 data-pmd-no-truncate="table title"
-                className={['truncate font-mono text-[12px] font-bold', toneStyle.headerText].join(' ')}
+                className={['truncate font-mono text-[13px] font-bold', toneStyle.headerText].join(' ')}
               >
                 {data.title}
               </div>
@@ -62,7 +62,7 @@ export function DatabaseSchemaNode({ data, selected }: NodeProps<AppNode>) {
                 {data.tag ? (
                   <span
                     className={[
-                      'rounded px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase',
+                      'rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase',
                       toneStyle.badgeBg,
                       toneStyle.badgeText,
                     ].join(' ')}
@@ -74,7 +74,7 @@ export function DatabaseSchemaNode({ data, selected }: NodeProps<AppNode>) {
               </div>
             </div>
             {data.subtitle ? (
-              <div data-pmd-no-truncate="table subtitle" className="mt-0.5 truncate text-[10px] text-slate-600 dark:text-slate-300">{data.subtitle}</div>
+              <div data-pmd-no-truncate="table subtitle" className="mt-0.5 truncate text-[11px] text-slate-600 dark:text-slate-300">{data.subtitle}</div>
             ) : null}
           </div>
 
@@ -83,7 +83,7 @@ export function DatabaseSchemaNode({ data, selected }: NodeProps<AppNode>) {
               <div
                 key={field.name}
                 style={sidePadding}
-                className="relative flex h-[28px] items-center justify-between gap-3 font-mono text-[11px]"
+                className="relative flex h-[30px] items-center justify-between gap-3 font-mono text-[12px]"
               >
                 {(field.handle === 'target' || field.handle === 'both') && (
                   <Handle
@@ -97,7 +97,7 @@ export function DatabaseSchemaNode({ data, selected }: NodeProps<AppNode>) {
                   />
                 )}
                 <span data-pmd-no-truncate="field name" className="truncate font-medium text-slate-800 dark:text-slate-100">{field.name}</span>
-                <span className="shrink-0 text-[10px] text-slate-600 dark:text-slate-400">{field.type}</span>
+                <span className="shrink-0 text-[11px] text-slate-600 dark:text-slate-400">{field.type}</span>
                 {(field.handle === 'source' || field.handle === 'both') && (
                   <Handle
                     id={`${field.name}-out`}
@@ -114,7 +114,7 @@ export function DatabaseSchemaNode({ data, selected }: NodeProps<AppNode>) {
           </div>
         </div>
         {data.handles && data.handles.length > 0
-          ? renderNodeHandles(data.handles, data.title, data.tone, data.diagramDirection)
+          ? renderNodeHandles(data.handles, data.title, data.tone, data.diagramDirection, data.hasEdges)
           : null}
       </BaseNodeFrame>
       <NodeDiagramLink diagramId={data.opensDiagram} tone={data.tone} />

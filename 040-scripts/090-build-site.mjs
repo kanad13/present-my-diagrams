@@ -55,6 +55,7 @@ const ISSUES_URL = `${MADE_WITH.repository}/issues`;
 const ASSETS = {
   '010-favicon.svg': 'favicon.svg',
   '020-site.css': 'assets/site.css',
+  '150-site.js': 'assets/site.js',
   '030-og-image.png': 'og-image.png',
   '040-apple-touch-icon.png': 'apple-touch-icon.png',
   '050-hero-light.png': 'assets/ai-diagram-presentation.png',
@@ -70,7 +71,7 @@ const ASSETS = {
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'none'",
+  "script-src 'self'",
   // A GitHub attachment redirects to a signed address on Amazon S3, so both hosts need access.
   "media-src https://github.com https://*.s3.amazonaws.com",
   "object-src 'none'",
@@ -88,9 +89,10 @@ function escapeHtml(value) {
 }
 
 /** Builds every anchor on the site, so no link can skip the new-tab and no-referrer rule. */
-function link(href, label, className) {
+function link(href, label, className, current) {
   const cls = className ? ` class="${className}"` : '';
-  return `<a${cls} href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  const aria = current ? ' aria-current="page"' : '';
+  return `<a${cls}${aria} href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 }
 
 /** Draws one viewer screenshot with its caption. */
@@ -238,7 +240,7 @@ function renderPage({ title, description, route, ogType = 'website', graph, body
   // The home page shows its own GitHub button, so its header leaves the repository out.
   const nav = loadGuides()
     .filter((p) => p.nav)
-    .map((p) => link(`/${p.slug}/`, escapeHtml(p.nav)));
+    .map((p) => link(`/${p.slug}/`, escapeHtml(p.nav), route === `/${p.slug}/` ? 'nav-active' : '', route === `/${p.slug}/`));
   if (route !== '/') nav.push(link(MADE_WITH.repository, 'GitHub'));
   const canonical = `${SITE_ORIGIN}${route}`;
   const image = `${SITE_ORIGIN}/og-image.png`;
@@ -258,6 +260,7 @@ function renderPage({ title, description, route, ogType = 'website', graph, body
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/assets/site.css" />
+    <script defer src="/assets/site.js"></script>
     ${meta('property', 'og:type', ogType)}
     ${meta('property', 'og:site_name', MADE_WITH.tool)}
     ${meta('property', 'og:url', canonical)}
