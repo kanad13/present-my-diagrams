@@ -36,6 +36,7 @@
     "check:navigation": "node 090-tests/050-navigation-verify.mjs",
     "check:export": "node 090-tests/060-export-verify.mjs",
     "check:site": "node 090-tests/100-site-check.mjs",
+    "smoke:site": "node 090-tests/110-site-smoke.mjs",
     "verify": "npm run check:structure && npm run check:docs && npm run check:schema && npm run check:unit && npm run build && npm run check:visual && npm run check:navigation && npm run check:export && npm run build:site && npm run check:site"
   },
   "dependencies": {

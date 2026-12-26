@@ -27,6 +27,7 @@ const ROOT_FILES = new Set([
   'package.json',
   'tsconfig.json',
   'vite.config.ts',
+  'wrangler.jsonc',
 ]);
 const ROOT_DOT_FOLDERS = new Set(['.github']);
 // Viewer source files keep their component names instead of numbers.

@@ -10,3 +10,5 @@ exports/
 .idea/
 .vscode/
 .env
+.wrangler/
+.dev.vars

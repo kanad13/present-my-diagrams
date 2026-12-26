@@ -1,5 +1,6 @@
 # Runs the documented verification command on a clean machine, so a pass never
-# depends on one contributor's cached browser or local files.
+# depends on one contributor's cached browser or local files, then deploys
+# presentmydiagrams.com to Cloudflare Workers when main passes.
 name: verify
 
 on:
@@ -7,6 +8,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,6 +19,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # The sitemap dates each page from its last commit.
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -25,3 +29,28 @@ jobs:
       # Linux runners also need the system libraries that --with-deps installs.
       - run: npx playwright install --with-deps chromium
       - run: npm run verify
+      - uses: actions/upload-artifact@v4
+        if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+        with:
+          name: dist-site
+          path: dist-site
+          include-hidden-files: true # Includes `_headers`.
+
+  deploy:
+    needs: verify
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: deploy-site
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-site
+          path: dist-site
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

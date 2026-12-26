@@ -28,7 +28,8 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 | `npm run check:visual` | Changing a diagram or the viewer | In every diagram, slide, and step, everything in the file appears, no text is hidden or cut off, and nothing overlaps. |
 | `npm run check:navigation` | Changing the viewer | The controls, tooltips, mouse gestures, shortcuts, and page addresses of the viewer work. The user guide names only controls that exist, and lists every shortcut. On a Mac, it runs in the engines of both Chrome and Safari. The file carries its credit and licenses. |
 | `npm run check:export` | Changing the viewer or the export | Each diagram prints to a PDF with the right pages, cards, lines, and text. A failed export writes no file. |
-| `npm run check:site` | Changing `050-site/` or `090-build-site.mjs` | The built `dist-site/` has every required page, valid SEO metadata, JSON-LD, sitemap, `robots.txt`, `llms.txt`, `llms-full.txt`, `CNAME`, valid local links, links that open in a new tab without a referrer, no destination linked twice on a page, and a byte-identical `/demo/index.html` that opens cleanly. |
+| `npm run check:site` | Changing `050-site/`, `090-build-site.mjs`, or `wrangler.jsonc` | The built `dist-site/` has every required page including `404.html`, valid SEO metadata, JSON-LD, sitemap with `<lastmod>`, `robots.txt`, `llms.txt`, `llms-full.txt`, `_headers`, valid `wrangler.jsonc`, Cloudflare hosting in the Privacy Notice, valid local links, links that open in a new tab without a referrer, no destination linked twice on a page, enforced HTTP headers and CSP on `/` and `/demo/`, and a byte-identical `/demo/index.html` that opens cleanly over HTTP and `file://`. |
+| `npm run smoke:site` | After deploying `presentmydiagrams.com` | Live Cloudflare edge returns `200` with `_headers` security/CSP rules on `/` and `/demo/`, `ETag` without `immutable` on `/assets/site.css`, `404` on `/nonexistent`, `301` from `www` (HTTP and HTTPS) to apex, and renders `/demo/` in Chromium with zero errors. Excluded from offline `npm run verify`. |
 
 - The last three commands need a current build, and stop when the build is older than its sources.
 - They open the built file over `file://` and fail on any network request.
@@ -49,6 +50,7 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 - **Videos:** No check watches a video. The recorder rejects a padded frame, and you open each contact sheet in `exports/videos/` before you publish. That test skips without `ffmpeg`.
 - **Glide speed:** The scenario `zooms glide gently instead of jumping` fails on some runs, mostly in WebKit, because it times real frames. Run `npm run check:navigation` again, and never loosen its limit to get a pass.
 - **Deleted samples:** `check:navigation` uses the bundled samples. It skips a scenario whose sample is missing, and prints how many it skipped. `check:docs` skips the screenshots when any of their samples is missing.
+- **Live edge routing:** `npm run verify` runs offline and does not check Cloudflare DNS, TLS, `www` redirects, or edge `_headers` execution. Run `npm run smoke:site` after deploying to `presentmydiagrams.com`.
 - **Scripts and tests:** TypeScript checks only `020-app/`.
 
 ## Contents
@@ -63,7 +65,8 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 - [070-contract-tests.mjs](070-contract-tests.mjs): Accepted and rejected input for the three static checkers.
 - [080-docs-check.mjs](080-docs-check.mjs): Screenshots against the viewer sources that they show.
 - [090-video-tests.mjs](090-video-tests.mjs): Video publishing against a throwaway workspace and a fake GitHub CLI.
-- [100-site-check.mjs](100-site-check.mjs): Static SEO site, metadata, structured data, links, and `/demo/` viewer check.
+- [100-site-check.mjs](100-site-check.mjs): Static SEO site, metadata, structured data, `_headers`, `wrangler.jsonc`, links, and HTTP/offline `/demo/` viewer check.
+- [110-site-smoke.mjs](110-site-smoke.mjs): Post-deploy live smoke check for `https://presentmydiagrams.com`.
 
 ## Navigation
 

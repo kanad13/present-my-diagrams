@@ -401,8 +401,7 @@ function noticePages() {
         <h2>Information we collect</h2>
         <p>This website does not collect, store, or sell personal information. It offers no user accounts or forms, and it uses no cookies, analytics, advertising, or tracking technologies.</p>
         <h2>Hosting provider</h2>
-        <p>This website is hosted by GitHub, Inc. through its GitHub Pages service. As the hosting provider, GitHub may record technical information, including visitors' IP addresses, for security purposes. Such information may be processed in the United States. GitHub's handling of it is governed by the ${link('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub General Privacy Statement')}.</p>
-        <p>Cloudflare, Inc. provides domain name services for this website.</p>
+        <p>Cloudflare, Inc. hosts this website and provides domain name services for it. As the hosting and network provider, Cloudflare may process technical information, including visitors' IP addresses, to deliver and secure this website. Such information may be processed in the United States and other countries. Cloudflare's handling of it is governed by the ${link('https://www.cloudflare.com/privacypolicy/', 'Cloudflare Privacy Policy')}.</p>
         <h2>Preferences stored on your device</h2>
         <p>The demonstration page may store your display preferences in your own browser. These preferences are not transmitted to us or to any other party.</p>
         <h2>Videos</h2>
@@ -625,7 +624,27 @@ ${list(guides.filter((g) => !g.nav))}
       ...guides.map((g) => `# ${g.h1}\n\nURL: ${SITE_ORIGIN}/${g.slug}/\n\n${g.lead}\n\n${plain(g.body)}`),
     ].join('\n\n') + '\n'
   );
-  write('CNAME', 'presentmydiagrams.com\n');
+  // Cloudflare Workers Static Assets reads `_headers` from the asset directory.
+  // The space after `!` is mandatory to detach the earlier rule on `/demo/*`.
+  write(
+    '_headers',
+    `/*
+  Link: </robots.txt>; rel="service-doc"; type="text/plain"
+  Link: </sitemap.xml>; rel="sitemap"; type="application/xml"
+  Link: </llms.txt>; rel="service-doc"; type="text/markdown"
+  Content-Signal: search=yes, ai-input=yes, ai-train=yes
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: ${CSP}; frame-ancestors 'none'
+
+/demo/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+`
+  );
   return { routes };
 }
 

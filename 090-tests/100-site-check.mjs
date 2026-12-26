@@ -2,17 +2,22 @@
  * Validates the generated SEO website in `dist-site/` and its `/demo/` viewer.
  *
  * Architectural Purpose:
- *   Ensures every landing page, guide page, legal/privacy page, metadata tag,
- *   structured-data block, internal link, external link safety attribute,
- *   sitemap entry, `robots.txt`, `llms.txt`, and `CNAME` is valid before
- *   deploying to GitHub Pages. Also renders the landing page across light,
- *   dark, and mobile viewports and verifies contrast and zero overflow.
+ *   Ensures every landing page, guide page, legal/privacy page, `404.html`,
+ *   metadata tag, structured-data block, internal link, external link safety
+ *   attribute, sitemap entry with `<lastmod>`, `robots.txt`, `llms.txt`,
+ *   `_headers`, and `wrangler.jsonc` is valid before deploying to Cloudflare
+ *   Workers Static Assets. Also serves `dist-site/` with parsed `_headers`
+ *   rules and verifies light, dark, mobile viewports and `/demo/` CSP execution
+ *   in Chromium.
  *
  * Approach & Invariants:
- *   Parses local HTML files directly, serves `dist-site/` over a throwaway
- *   127.0.0.1 HTTP server to capture real CSS/image renders in Chromium, and
- *   confirms `dist-site/demo/index.html` matches `dist/index.html` byte-for-byte
- *   and loads offline over `file://` with zero console errors or network requests.
+ *   Parses local HTML files directly, parses `dist-site/_headers` with
+ *   Cloudflare's UTF-8 rule order, strict `! <Header>` detach syntax, and
+ *   repeated-header merging, serves `dist-site/` over a throwaway 127.0.0.1
+ *   HTTP server with those headers and `404.html` status handling, confirms
+ *   `dist-site/demo/index.html` matches `dist/index.html` byte-for-byte, and
+ *   loads both HTTP `/demo/` and offline `file://` `/demo/` with zero console
+ *   or CSP errors.
  *
  * Usage: npm run check:site
  */
@@ -26,6 +31,7 @@ import { DIST_HTML, ROOT, assertFreshBuild, isCommand } from '../040-scripts/060
 import { SITE_DIR, SITE_ORIGIN, loadGuides } from '../040-scripts/090-build-site.mjs';
 
 const ARTIFACTS_DIR = path.join(ROOT, '.verify-artifacts');
+const WRANGLER_FILE = path.join(ROOT, 'wrangler.jsonc');
 const REQUIRED_FILES = [
   'index.html',
   'demo/index.html',
@@ -35,7 +41,7 @@ const REQUIRED_FILES = [
   'robots.txt',
   'llms.txt',
   'llms-full.txt',
-  'CNAME',
+  '_headers',
   'favicon.svg',
   'apple-touch-icon.png',
   'favicon.ico',
@@ -49,6 +55,7 @@ const MIME = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
 };
@@ -60,28 +67,142 @@ function checkTargetExists(href) {
   return fs.existsSync(path.join(SITE_DIR, rel)) || fs.existsSync(path.join(SITE_DIR, rel, 'index.html'));
 }
 
-function startStaticServer() {
+/**
+ * Strips single-line comments and parses `wrangler.jsonc` safely.
+ *
+ * @param {string} text Raw JSONC text.
+ * @returns {object} Parsed configuration object.
+ */
+function parseJsonc(text) {
+  const withoutComments = text.replace(/^\s*\/\/.*$/gm, '');
+  return JSON.parse(withoutComments);
+}
+
+/**
+ * Parses a Cloudflare `_headers` file into sorted path rules.
+ *
+ * Enforces Cloudflare's mandatory space after `!` on detach lines (`! Header-Name`)
+ * and sorts rules in UTF-8 byte order to match Workers Static Assets evaluation.
+ *
+ * @param {string} text Raw `_headers` contents.
+ * @returns {Array<{ pattern: string, ops: Array<{ detach?: string, name?: string, value?: string }> }>}
+ */
+function parseHeadersFile(text) {
+  const rules = [];
+  let current = null;
+  for (const [index, rawLine] of text.split(/\r?\n/).entries()) {
+    const trimmed = rawLine.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    if (!/^[ \t]/.test(rawLine)) {
+      current = { pattern: trimmed, ops: [] };
+      rules.push(current);
+      continue;
+    }
+    assert.ok(current, `_headers line ${index + 1}: header without a path pattern`);
+    if (trimmed.startsWith('!')) {
+      assert.ok(
+        trimmed.startsWith('! ') && trimmed.slice(2).trim().length > 0,
+        `_headers line ${index + 1}: detach rule must use "! Header-Name" with a space after "!"`
+      );
+      current.ops.push({ detach: trimmed.slice(2).trim().toLowerCase() });
+      continue;
+    }
+    const colon = trimmed.indexOf(':');
+    assert.ok(colon > 0, `_headers line ${index + 1}: expected "Header-Name: value"`);
+    const name = trimmed.slice(0, colon).trim().toLowerCase();
+    const value = trimmed.slice(colon + 1).trim();
+    current.ops.push({ name, value });
+  }
+  return rules.sort((a, b) => Buffer.compare(Buffer.from(a.pattern, 'utf8'), Buffer.from(b.pattern, 'utf8')));
+}
+
+function matchesHeaderPattern(pattern, pathname) {
+  const escaped = pattern
+    .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+    .replace(/\*/g, '.*');
+  return new RegExp(`^${escaped}$`).test(pathname);
+}
+
+function resolveHeaders(rules, pathname) {
+  const headers = new Map();
+  for (const rule of rules) {
+    if (!matchesHeaderPattern(rule.pattern, pathname)) continue;
+    for (const op of rule.ops) {
+      if (op.detach) {
+        headers.delete(op.detach);
+      } else if (headers.has(op.name)) {
+        headers.set(op.name, `${headers.get(op.name)}, ${op.value}`);
+      } else {
+        headers.set(op.name, op.value);
+      }
+    }
+  }
+  return Object.fromEntries(headers);
+}
+
+function startStaticServer(headerRules) {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const reqPath = (req.url || '/').split('?')[0].split('#')[0];
+      const appliedHeaders = resolveHeaders(headerRules, reqPath);
       let filePath = path.join(SITE_DIR, reqPath === '/' ? 'index.html' : reqPath);
       if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
         filePath = path.join(filePath, 'index.html');
       }
       if (!fs.existsSync(filePath)) {
-        res.writeHead(404);
-        res.end('Not found');
+        const notFound = path.join(SITE_DIR, '404.html');
+        res.writeHead(404, { ...appliedHeaders, 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(fs.existsSync(notFound) ? fs.readFileSync(notFound) : 'Not found');
         return;
       }
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream' });
+      res.writeHead(200, { ...appliedHeaders, 'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream' });
       fs.createReadStream(filePath).pipe(res);
     });
     server.listen(0, '127.0.0.1', () => resolve(server));
   });
 }
 
+function validateHtmlPage(rel, { requireNoindex = false } = {}) {
+  const html = fs.readFileSync(path.join(SITE_DIR, rel), 'utf8');
+  assert.ok(/<title>.+<\/title>/.test(html), `${rel}: missing <title>`);
+  assert.ok(/<meta name="description" content="[^"]+"/.test(html), `${rel}: missing meta description`);
+  if (requireNoindex) {
+    assert.ok(/<meta name="robots" content="noindex"/.test(html), `${rel}: missing noindex meta tag`);
+  } else {
+    assert.ok(/<link rel="canonical" href="https:\/\/presentmydiagrams\.com\/[^"]*"/.test(html), `${rel}: missing canonical`);
+  }
+  assert.ok(/property="og:title"/.test(html), `${rel}: missing og:title`);
+  assert.ok(/property="og:description"/.test(html), `${rel}: missing og:description`);
+  assert.ok(/property="og:image"/.test(html), `${rel}: missing og:image`);
+  assert.ok(/name="twitter:card"/.test(html), `${rel}: missing twitter:card`);
+  assert.ok(!/DrawMyDiagram|draw-my-diagram/i.test(html), `${rel}: contains old brand name`);
+
+  const ldMatch = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html);
+  assert.ok(ldMatch, `${rel}: missing JSON-LD`);
+  const parsedLd = JSON.parse(ldMatch[1]);
+  assert.ok(Array.isArray(parsedLd['@graph']) && parsedLd['@graph'].length > 0, `${rel}: invalid JSON-LD @graph`);
+
+  // Every local href/src must resolve inside dist-site/.
+  for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+    assert.ok(checkTargetExists(match[1]), `${rel}: broken local link ${match[1]}`);
+  }
+
+  // Every link opens in a new tab without a referrer, and no page repeats a destination.
+  const seen = new Set();
+  for (const [, attrs] of html.matchAll(/<a\b([^>]*)>/gi)) {
+    assert.ok(/target="_blank"/.test(attrs), `${rel}: link missing target="_blank": ${attrs}`);
+    assert.ok(/rel="noopener noreferrer"/.test(attrs), `${rel}: link missing rel="noopener noreferrer": ${attrs}`);
+    const href = /href="([^"]*)"/.exec(attrs)[1];
+    assert.ok(!seen.has(href), `${rel}: links to ${href} more than once`);
+    seen.add(href);
+  }
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) assert.ok(/ alt="/.test(tag), `${rel}: image without alt: ${tag}`);
+  assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `${rel}: expected exactly one <h1>`);
+  return html;
+}
+
 /**
- * Checks all static artifacts, SEO metadata, links, rendered themes, and `/demo/` runtime.
+ * Checks all static artifacts, Cloudflare config, SEO metadata, HTTP headers, rendered themes, and `/demo/` runtime.
  */
 export async function runSiteCheck() {
   assertFreshBuild();
@@ -99,8 +220,24 @@ export async function runSiteCheck() {
     'dist-site/demo/index.html differs from dist/index.html'
   );
 
-  // Verify CNAME, robots.txt, sitemap.xml, and llms.txt.
-  assert.equal(fs.readFileSync(path.join(SITE_DIR, 'CNAME'), 'utf8').trim(), 'presentmydiagrams.com');
+  // Validate Cloudflare Workers config (`wrangler.jsonc`).
+  assert.ok(fs.existsSync(WRANGLER_FILE), 'Missing wrangler.jsonc at repository root.');
+  const wrangler = parseJsonc(fs.readFileSync(WRANGLER_FILE, 'utf8'));
+  assert.equal(wrangler.assets?.directory, './dist-site', 'wrangler.jsonc assets.directory must be ./dist-site');
+  assert.equal(wrangler.assets?.html_handling, 'auto-trailing-slash', 'wrangler.jsonc assets.html_handling must be auto-trailing-slash');
+  assert.equal(wrangler.assets?.not_found_handling, '404-page', 'wrangler.jsonc assets.not_found_handling must be 404-page');
+  assert.equal(wrangler.workers_dev, false, 'wrangler.jsonc workers_dev must be false');
+  assert.equal(wrangler.preview_urls, false, 'wrangler.jsonc preview_urls must be false');
+  assert.ok(
+    Array.isArray(wrangler.routes) &&
+      wrangler.routes.some((r) => r.pattern === 'presentmydiagrams.com' && r.custom_domain === true),
+    'wrangler.jsonc routes must bind custom_domain presentmydiagrams.com'
+  );
+
+  // Parse and validate `_headers`.
+  const headerRules = parseHeadersFile(fs.readFileSync(path.join(SITE_DIR, '_headers'), 'utf8'));
+
+  // Verify robots.txt, sitemap.xml (including `<lastmod>` when `.git` exists), and llms.txt.
   const robots = fs.readFileSync(path.join(SITE_DIR, 'robots.txt'), 'utf8');
   assert.ok(robots.includes(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`), 'robots.txt missing sitemap URL');
 
@@ -112,8 +249,13 @@ export async function runSiteCheck() {
     `${SITE_ORIGIN}/privacy/`,
     `${SITE_ORIGIN}/legal/`,
   ];
+  const hasGit = fs.existsSync(path.join(ROOT, '.git'));
   for (const route of expectedRoutes) {
     assert.ok(sitemap.includes(`<loc>${route}</loc>`), `sitemap.xml missing ${route}`);
+    if (hasGit) {
+      const entryRe = new RegExp(`<url><loc>${route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc><lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod></url>`);
+      assert.ok(entryRe.test(sitemap), `sitemap.xml entry for ${route} is missing a valid <lastmod> date`);
+    }
   }
 
   const llms = fs.readFileSync(path.join(SITE_DIR, 'llms.txt'), 'utf8');
@@ -123,56 +265,58 @@ export async function runSiteCheck() {
     assert.ok(llms.includes(`${SITE_ORIGIN}/${g.slug}/`), `llms.txt missing ${g.slug}`);
   }
 
-  // Validate HTML pages (landing + guides + privacy + legal).
+  // Validate HTML pages (landing + guides + privacy + legal + 404).
   const htmlPages = ['index.html', 'privacy/index.html', 'legal/index.html', ...guides.map((g) => `${g.slug}/index.html`)];
   for (const rel of htmlPages) {
-    const html = fs.readFileSync(path.join(SITE_DIR, rel), 'utf8');
-    assert.ok(/<title>.+<\/title>/.test(html), `${rel}: missing <title>`);
-    assert.ok(/<meta name="description" content="[^"]+"/.test(html), `${rel}: missing meta description`);
-    assert.ok(/<link rel="canonical" href="https:\/\/presentmydiagrams\.com\/[^"]*"/.test(html), `${rel}: missing canonical`);
-    assert.ok(/property="og:title"/.test(html), `${rel}: missing og:title`);
-    assert.ok(/property="og:description"/.test(html), `${rel}: missing og:description`);
-    assert.ok(/property="og:image"/.test(html), `${rel}: missing og:image`);
-    assert.ok(/name="twitter:card"/.test(html), `${rel}: missing twitter:card`);
-    assert.ok(!/DrawMyDiagram|draw-my-diagram/i.test(html), `${rel}: contains old brand name`);
-
-    const ldMatch = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html);
-    assert.ok(ldMatch, `${rel}: missing JSON-LD`);
-    const parsedLd = JSON.parse(ldMatch[1]);
-    assert.ok(Array.isArray(parsedLd['@graph']) && parsedLd['@graph'].length > 0, `${rel}: invalid JSON-LD @graph`);
-
-    // Every local href/src must resolve inside dist-site/.
-    for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
-      assert.ok(checkTargetExists(match[1]), `${rel}: broken local link ${match[1]}`);
+    const html = validateHtmlPage(rel);
+    if (rel === 'privacy/index.html') {
+      assert.ok(html.includes('Cloudflare, Inc.'), 'privacy/index.html must name Cloudflare, Inc. as hosting provider');
+      assert.ok(html.includes('https://www.cloudflare.com/privacypolicy/'), 'privacy/index.html must link to Cloudflare Privacy Policy');
+      assert.ok(!/GitHub Pages/i.test(html), 'privacy/index.html must not claim GitHub Pages hosts the site');
     }
-
-    // Every link opens in a new tab without a referrer, and no page repeats a destination.
-    const seen = new Set();
-    for (const [, attrs] of html.matchAll(/<a\b([^>]*)>/gi)) {
-      assert.ok(/target="_blank"/.test(attrs), `${rel}: link missing target="_blank": ${attrs}`);
-      assert.ok(/rel="noopener noreferrer"/.test(attrs), `${rel}: link missing rel="noopener noreferrer": ${attrs}`);
-      const href = /href="([^"]*)"/.exec(attrs)[1];
-      assert.ok(!seen.has(href), `${rel}: links to ${href} more than once`);
-      seen.add(href);
-    }
-    for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) assert.ok(/ alt="/.test(tag), `${rel}: image without alt: ${tag}`);
-    assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, `${rel}: expected exactly one <h1>`);
   }
+  validateHtmlPage('404.html', { requireNoindex: true });
 
   for (const rel of ['index.html', 'features/index.html', 'get-started/index.html']) {
     const html = fs.readFileSync(path.join(SITE_DIR, rel), 'utf8');
     assert.ok(/<video [^>]*preload="none"[^>]*src="https:\/\/github\.com\/user-attachments\//.test(html), `${rel}: missing video`);
   }
 
-  // Render landing page in light, dark, and mobile viewports and save screenshots.
+  // Serve dist-site/ with parsed `_headers` and verify HTTP responses + Chromium rendering.
   fs.mkdirSync(ARTIFACTS_DIR, { recursive: true });
-  const server = await startStaticServer();
+  const server = await startStaticServer(headerRules);
   const port = server.address().port;
-  const baseUrl = `http://127.0.0.1:${port}/`;
+  const baseUrl = `http://127.0.0.1:${port}`;
   const browser = await launchChromium();
   const errors = [];
 
   try {
+    const rootRes = await fetch(`${baseUrl}/`);
+    assert.equal(rootRes.status, 200);
+    const rootCsp = rootRes.headers.get('content-security-policy') || '';
+    assert.ok(rootCsp.includes("script-src 'none'"), 'GET / CSP must include script-src none');
+    assert.ok(rootCsp.includes("frame-ancestors 'none'"), 'GET / CSP must include frame-ancestors none');
+    assert.equal(rootRes.headers.get('x-content-type-options'), 'nosniff', 'GET / missing X-Content-Type-Options: nosniff');
+    assert.equal(rootRes.headers.get('x-frame-options'), 'DENY', 'GET / missing X-Frame-Options: DENY');
+    assert.equal(rootRes.headers.get('referrer-policy'), 'no-referrer', 'GET / missing Referrer-Policy: no-referrer');
+    assert.ok((rootRes.headers.get('strict-transport-security') || '').includes('max-age=31536000'), 'GET / missing HSTS');
+
+    const demoRes = await fetch(`${baseUrl}/demo/`);
+    assert.equal(demoRes.status, 200);
+    const demoCsp = demoRes.headers.get('content-security-policy') || '';
+    assert.ok(!demoCsp.includes("script-src 'none'"), 'GET /demo/ CSP must detach script-src none');
+    assert.ok(demoCsp.includes("script-src 'self' 'unsafe-inline'"), 'GET /demo/ CSP must allow inline scripts');
+    assert.ok(demoCsp.includes("frame-ancestors 'none'"), 'GET /demo/ CSP must include frame-ancestors none');
+
+    const cssRes = await fetch(`${baseUrl}/assets/site.css`);
+    assert.equal(cssRes.status, 200);
+    assert.ok(!(cssRes.headers.get('cache-control') || '').includes('immutable'), 'Unhashed /assets/* must not use immutable cache');
+
+    const notFoundRes = await fetch(`${baseUrl}/nonexistent`);
+    assert.equal(notFoundRes.status, 404, 'GET /nonexistent must return 404');
+    assert.ok((await notFoundRes.text()).includes('Page not found'), 'GET /nonexistent must serve 404.html');
+    assert.equal(notFoundRes.headers.get('x-content-type-options'), 'nosniff', 'GET /nonexistent missing security headers');
+
     const viewports = [
       { name: 'site-light-desktop.png', width: 1280, height: 800, colorScheme: 'light' },
       { name: 'site-dark-desktop.png', width: 1280, height: 800, colorScheme: 'dark' },
@@ -188,7 +332,7 @@ export async function runSiteCheck() {
         if (msg.type() === 'error') errors.push(`${vp.name}: console error: ${msg.text()}`);
       });
       page.on('pageerror', (err) => errors.push(`${vp.name}: page error: ${err.message}`));
-      await page.goto(baseUrl, { waitUntil: 'networkidle' });
+      await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
       const check = await page.evaluate(() => {
         const overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth;
         const brokenImgs = [...document.querySelectorAll('img')]
@@ -202,28 +346,47 @@ export async function runSiteCheck() {
       await ctx.close();
     }
 
-    // Confirm the copied `/demo/` viewer opens offline with zero errors.
+    // Confirm `/demo/` runs cleanly under HTTP with the exact `/demo/*` CSP header.
+    const httpDemoCtx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const httpDemoPage = await httpDemoCtx.newPage();
+    await httpDemoPage.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(baseUrl) || url.startsWith('data:')) return route.continue();
+      errors.push(`HTTP /demo/ unexpected external request: ${url}`);
+      return route.abort();
+    });
+    httpDemoPage.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(`HTTP /demo/ console error: ${msg.text()}`);
+    });
+    httpDemoPage.on('pageerror', (err) => errors.push(`HTTP /demo/ page error: ${err.message}`));
+    await httpDemoPage.goto(`${baseUrl}/demo/`, { waitUntil: 'load' });
+    await httpDemoPage.locator('.react-flow__node').first().waitFor({ timeout: 10000 });
+    assert.equal(await httpDemoPage.title(), 'PresentMyDiagrams');
+    await httpDemoCtx.close();
+
+    // Confirm the copied `/demo/` viewer also opens offline over `file://` with zero errors.
     const demoCtx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
     const demoPage = await demoCtx.newPage();
     await blockNetwork(demoPage, errors);
     demoPage.on('console', (msg) => {
-      if (msg.type() === 'error') errors.push(`demo console error: ${msg.text()}`);
+      if (msg.type() === 'error') errors.push(`file:// demo console error: ${msg.text()}`);
     });
-    demoPage.on('pageerror', (err) => errors.push(`demo page error: ${err.message}`));
+    demoPage.on('pageerror', (err) => errors.push(`file:// demo page error: ${err.message}`));
     await demoPage.goto(pathToFileURL(path.join(SITE_DIR, 'demo', 'index.html')).toString(), { waitUntil: 'load' });
     await demoPage.locator('.react-flow__node').first().waitFor({ timeout: 10000 });
     assert.equal(await demoPage.title(), 'PresentMyDiagrams');
-    assert.equal(errors.length, 0, errors.join('\n'));
     await demoCtx.close();
+
+    assert.equal(errors.length, 0, errors.join('\n'));
   } finally {
     await browser.close();
     server.close();
   }
 
-  return { pages: htmlPages.length, routes: expectedRoutes.length };
+  return { pages: htmlPages.length + 1, routes: expectedRoutes.length };
 }
 
 if (isCommand(import.meta.url)) {
   const { pages, routes } = await runSiteCheck();
-  console.log(`Site check passed (${pages} HTML pages, ${routes} sitemap routes, 3 viewports + demo/index.html verified).`);
+  console.log(`Site check passed (${pages} HTML pages, ${routes} sitemap routes, _headers + wrangler.jsonc + 3 viewports + HTTP/offline demo verified).`);
 }

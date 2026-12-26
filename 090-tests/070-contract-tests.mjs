@@ -382,6 +382,8 @@ describe('structure checker', () => {
     ['the folder number zero', { '000-x/README.md': '', '000-x/AGENTS.md': '' }, '000-x: number must be a multiple of 10'],
     ['a stray root file', { 'notes.txt': '' }, 'notes.txt: unexpected file at the root'],
     ['ignored folders and files in a download without Git', { '.gitignore': 'node_modules/\n.DS_Store\n', 'node_modules/x/README.md': '[x](nope.md)', '.DS_Store': '' }, null],
+    ['wrangler.jsonc at the root', { 'wrangler.jsonc': '{}' }, null],
+    ['an ignored .wrangler folder', { '.gitignore': '.wrangler/\n', '.wrangler/state/x': '' }, null],
     ['a stray root folder', { '.cache/x': '' }, '.cache: unexpected folder at the root'],
     ['GitHub workflows', { '.github/workflows/verify.yml': '' }, null],
     ['unnumbered Markdown', { '010-docs/notes.md': '' }, '010-docs/notes.md: name must look like'],
@@ -443,6 +445,11 @@ describe('structure checker', () => {
       assert.equal(run.status, 1);
       assert.match(run.stderr, /README\.md is missing/);
     }));
+
+  it('ignores local .wrangler state in the repository', () => {
+    const gitignore = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
+    assert.match(gitignore, /^\.wrangler\/$/m);
+  });
 });
 
 describe('screenshot checker', () => {

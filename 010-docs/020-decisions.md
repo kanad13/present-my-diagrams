@@ -312,7 +312,7 @@ This file holds the fixed project context and the active architectural decision 
 
 ---
 
-## ADR-130 - Static SEO website and read-only demo on GitHub Pages
+## ADR-130 - Static SEO website and read-only demo on Cloudflare Workers
 
 ### Selected approach
 
@@ -322,10 +322,10 @@ This file holds the fixed project context and the active architectural decision 
 - Decide page topics and feature ranks in the [website content plan](050-website-content.md).
 - Write the website for readers who are not programmers. Keep implementation detail in the repository documents.
 - Open every link in a new tab without a referrer, and link to each destination once per page.
-- Serve script-free pages with a strict Content Security Policy, plus `sitemap.xml`, `robots.txt`, `llms.txt`, a social preview image, JSON-LD structured data, and `CNAME`.
+- Serve script-free pages with strict HTTP security and discovery headers (`_headers`, with a `/demo/*` CSP detach and override for the single-file viewer), `wrangler.jsonc` (static-only Worker with `workers_dev: false`, `preview_urls: false`, `html_handling: "auto-trailing-slash"`, `not_found_handling: "404-page"`, and custom domain `presentmydiagrams.com`), plus `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, a social preview image, and JSON-LD structured data.
 - Embed the tour, slides, and AI assistant videos from their GitHub attachment addresses. Load nothing until a reader plays one.
 - Write short legal notices about the website that name no person and give GitHub tickets as the only contact. The owner accepts that they leave out items that EU and German law list.
-- Deploy `dist-site/` through `.github/workflows/pages.yml` on push to `main` and manual dispatch.
+- Deploy `dist-site/` through `.github/workflows/verify.yml` (`deploy` job gated on `needs: verify`) using `cloudflare/wrangler-action@v4` on push to `main` and manual `workflow_dispatch`.
 - Keep user authoring, layout, verification, PDF export, and personal diagrams 100% local and offline.
 
 ### Rejected approaches
