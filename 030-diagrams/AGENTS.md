@@ -8,14 +8,16 @@ Extends [../AGENTS.md](../AGENTS.md) for files inside `030-diagrams/`. This file
 
 ## How to Design Readable Diagrams
 
-- **Avoid zoomed-out wide chains:** Do not stretch more than 4 cards in one horizontal row. Long rows force overview zoom below 45% and shrink text. Arrange medium diagrams in compact 2-row grids (pinning top-level row positions when needed) or use `"direction": "TB"` for hierarchies and entity models. Target at least 55% overview zoom on small and medium diagrams.
+- **Target compact `1.4:1–1.9:1` aspect ratio and `>= 75%` overview zoom:** Do not stretch more than 3–4 cards in one horizontal row. Wrap medium diagrams into balanced 2-row grids (pinning top-level row positions when needed) and tuck `placeholder` or tertiary nodes into an unused row or quadrant instead of extending the right edge into a wide ribbon.
+- **Never open a revealing slide with a lonely 1-card void:** Put at least 2 connected nodes in `steps[0].show` so the opening frame reads immediately as an active flow. Put delayed replies in a final `showEdges`-only step.
+- **Spread multi-branch outputs across distinct sides:** Give each outgoing branch its own `sourceHandle` on a separate edge (`left`/`bottom`/`right` for `"TB"` diagrams; `top`/`right`/`bottom` for `"LR"` diagrams), and give each incoming branch its own `targetHandle` so routed lines never stack or cross another label.
+- **Keep landing/hub diagrams to 6–8 focused cards:** Use a balanced 2-row grid and link deeper subsystems via `opensDiagram` rather than cramming everything onto one canvas.
 - **Match the visual archetype to the subject:**
-  - *Process or request flow:* `baseCard` chain with `animatedSvg` traffic and top or bottom return paths.
+  - *Process or request flow:* `baseCard` flow with `animatedSvg` traffic and top or bottom return paths.
   - *Cloud, VPC, or zone topology:* Nested `labeledGroup` regions and zones with policy `edgeWithButton` rules.
   - *Entity-relationship or data model:* `databaseSchema` tables connected field-to-field (`"handle": "source"`, `"target"`, or `"both"`).
   - *Walkthrough presentation:* `slides` with `textCard` summaries and `steps` reveal.
-- **Split depth with `opensDiagram`:** Keep top-level diagrams to 6–10 focused cards and link dense subsystems or data models into their own diagram file instead of cramming everything onto one canvas.
-- **Give each branch its own port:** Keep separate `sourceHandle` and `targetHandle` IDs so lines never share a path or cross another label.
+- **Restrain status indicators:** Leave `status` off non-runtime, prose, and planned cards, and keep pulsing statuses (`active`, `warning`, `error`) below half of all cards.
 
 ## Starting a Clean User Workspace
 
