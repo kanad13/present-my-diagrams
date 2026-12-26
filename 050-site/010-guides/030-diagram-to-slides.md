@@ -12,7 +12,7 @@ lead: Present the diagram itself instead of pasting pictures of it into a slide 
 Each slide moves the view to one part of the diagram and fades the rest. Your audience always sees where that part fits. When a box changes, every slide that shows it changes too.
 
 
-![A pizza order diagram shown as slide 1 of 5](../../010-docs/010-assets/010-start-here-slide.png "A slide is a view of the diagram itself")
+![AtlasPay Checkout diagram shown as slide 1 of 4](../../010-docs/010-assets/010-start-here-slide.png "A slide is a view of the diagram itself")
 
 @video(present-and-reveal "Slides move around one diagram. The arrow keys reveal cards and reply lines one at a time.")
 

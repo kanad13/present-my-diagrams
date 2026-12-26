@@ -3,7 +3,7 @@
  *
  * SVG moves the dot, so the viewer needs no animation library. The dot disappears
  * while motion is paused or a slide fades the line. Hover softening keeps it, because
- * its opacity stays above the `0.1` limit.
+ * its opacity stays above the `0.25` limit.
  */
 import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath } from '@xyflow/react';
 import type { EdgeProps } from '@xyflow/react';

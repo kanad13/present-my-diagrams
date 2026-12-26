@@ -6,7 +6,7 @@
  *   position, the camera, and the open panels.
  *
  * Approach & Invariants:
- *   Hides cards that a later reveal step shows. Fades other elements to `0.06` in
+ *   Hides cards that a later reveal step shows. Fades other elements to `0.22` in
  *   Slide View and to `0.35` when a reader points at a card in Overview. Every
  *   camera move that waits for a new layout goes through `scheduleCamera`, so a newer
  *   move always replaces an older one. `Escape` closes one layer at a time: zoom box,

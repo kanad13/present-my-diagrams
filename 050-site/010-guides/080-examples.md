@@ -14,7 +14,7 @@ Show how an order, request, or approval moves from start to finish.
 
 *Ask: "Draw how our checkout works, from the customer to delivery."*
 
-![Flowchart of a pizza order from customer through payment and kitchen to delivery](../../010-docs/010-assets/020-start-here-overview.png "A pizza order, with the store's steps grouped together")
+![AtlasPay Checkout hub linking cloud, data, ML, and executive slide deck diagrams](../../010-docs/010-assets/020-start-here-overview.png "A compact 2x3 hub linking every diagram archetype")
 
 ## Cloud architecture diagram
 

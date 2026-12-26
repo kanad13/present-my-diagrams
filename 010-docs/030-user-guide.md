@@ -62,7 +62,7 @@ Say what you want in your own words. You never need to name a feature or a file 
   - Ask your agent to delete the samples after you add your first diagram. It follows [the cleanup steps](../030-diagrams/AGENTS.md#starting-a-clean-user-workspace).
 - **Ask in plain English:**
   - Create a diagram: *"Draw our incident process: alert, triage, root cause, a table of action items, and a timeline we plan to add later."*
-  - Follow a code change: *"Update the pizza diagram: add a Loyalty Program card connected to Order App."*
+  - Follow a code change: *"Update the AtlasPay diagram: add a Loyalty Program card connected to Checkout API."*
   - Add a deck: *"Let me present the multi-cloud diagram in four slides."*
   - Add a reveal: *"On the AWS slide, show one card at a time."*
   - Delay a reply: *"Show the bank's answer only after the request."*

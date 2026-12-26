@@ -8,7 +8,7 @@
  * Invariants:
  *   - Every link opens in a new tab and sends no referrer.
  *   - A page links to each destination once.
- *   - Pages run no scripts. Only videos load from another host, and only when a reader plays one.
+ *   - Pages stay readable with scripts disabled; `assets/site.js` adds theme toggle and copy buttons. Only videos load from another host, and only when a reader plays one.
  *   - Guide Markdown uses absolute site URLs, which the build makes root-relative.
  *
  * Usage: npm run build:site

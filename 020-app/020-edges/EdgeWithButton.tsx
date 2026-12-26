@@ -3,7 +3,7 @@
  *
  * The button names a rule and opens its details. A line that a slide fades cannot be
  * clicked or focused. Hover softening keeps the button live, because its opacity
- * stays above the `0.1` limit.
+ * stays above the `0.25` limit.
  */
 import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath } from '@xyflow/react';
 import type { Edge, EdgeProps } from '@xyflow/react';
