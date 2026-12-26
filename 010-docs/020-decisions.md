@@ -325,7 +325,8 @@ This file holds the fixed project context and the active architectural decision 
 - Serve script-free pages with strict HTTP security and discovery headers (`_headers`, with a `/demo/*` CSP detach and override for the single-file viewer), `wrangler.jsonc` (static-only Worker with `workers_dev: false`, `preview_urls: false`, `html_handling: "auto-trailing-slash"`, `not_found_handling: "404-page"`, and custom domain `presentmydiagrams.com`), plus `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, a social preview image, and JSON-LD structured data.
 - Embed the tour, slides, and AI assistant videos from their GitHub attachment addresses. Load nothing until a reader plays one.
 - Write short legal notices about the website that name no person and give GitHub tickets as the only contact. The owner accepts that they leave out items that EU and German law list.
-- Deploy `dist-site/` through `.github/workflows/verify.yml` (`deploy` job gated on `needs: verify`) using `cloudflare/wrangler-action@v4` on push to `main` and manual `workflow_dispatch`.
+- Deploy `dist-site/` through `.github/workflows/verify.yml` (`deploy` job gated on `needs: verify`) using `cloudflare/wrangler-action@v4` on push to `main` and manual `workflow_dispatch`, authenticating with a scoped Account API token instead of the Cloudflare GitHub App so tests stay blocking and GitHub permissions stay minimal.
+- Omit `immutable` caching on unhashed `/assets/*` files so Cloudflare's default `must-revalidate` + `ETag` keeps edits fresh, and detach `Content-Security-Policy` on `/demo/*` with `! Content-Security-Policy` so the single-file viewer runs while marketing pages keep `script-src 'none'`. See [050-site/README.md](../050-site/README.md#hosting-and-deployment) for configuration and primary Cloudflare and GitHub citations.
 - Keep user authoring, layout, verification, PDF export, and personal diagrams 100% local and offline.
 
 ### Rejected approaches
