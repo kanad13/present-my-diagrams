@@ -123,7 +123,7 @@
         "y": 24
       },
       "pinned": true,
-      "width": 1503,
+      "width": 1316,
       "height": 340
     },
     {
@@ -392,9 +392,17 @@
         "Remains unprovisioned in production until the clouds share a key management service (KMS)."
       ],
       "position": {
-        "x": 2163,
+        "x": 2040,
         "y": 240
       },
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left",
+          "kind": "base"
+        }
+      ],
       "pinned": true,
       "width": 236,
       "height": 98

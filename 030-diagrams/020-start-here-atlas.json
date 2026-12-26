@@ -1,0 +1,367 @@
+{
+  "id": "020-start-here-atlas",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Start Here: AtlasPay Checkout",
+  "subtitle": "Interactive hub: explore, present slides, and drill into cloud, data, ML, and postmortems",
+  "direction": "LR",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "slide-1-request",
+      "title": "1. Checkout Request Path",
+      "caption": "Step forward to trace a live checkout request from client through fraud scoring.",
+      "targetIds": [
+        "client",
+        "edge-gateway",
+        "checkout-api",
+        "fraud-engine"
+      ],
+      "steps": [
+        {
+          "show": [
+            "client",
+            "edge-gateway"
+          ],
+          "caption": "Customers submit checkouts through the global Anycast edge gateway."
+        },
+        {
+          "show": [
+            "checkout-api"
+          ],
+          "caption": "Checkout API validates the cart, prices taxes, and holds an idempotency key."
+        },
+        {
+          "show": [
+            "fraud-engine"
+          ],
+          "caption": "The ML fraud engine scores every order before card capture."
+        },
+        {
+          "showEdges": [
+            "e-confirm-reply"
+          ],
+          "caption": "A dashed async reply returns the receipt and ETA once checks pass."
+        }
+      ]
+    },
+    {
+      "id": "slide-2-policies",
+      "title": "2. Click Lines, Ports & Cards for Details",
+      "caption": "Click the idempotency rule button, the declined? port, or any card to open the Detail Drawer.",
+      "targetIds": [
+        "checkout-api",
+        "orders-db",
+        "fraud-engine"
+      ]
+    },
+    {
+      "id": "slide-3-drill",
+      "title": "3. Drill Into Cloud, Data & ML Diagrams",
+      "caption": "Select Open on Edge Gateway, orders, or Fraud & Risk Engine, then return with Back to.",
+      "targetIds": [
+        "edge-gateway",
+        "orders-db",
+        "fraud-engine"
+      ]
+    },
+    {
+      "id": "slide-4-deck",
+      "title": "4. Open the Executive Slide Deck",
+      "caption": "Select Open on Q3 Outage Postmortem to launch a standalone walkthrough deck, or switch to Overview.",
+      "targetIds": [
+        "incident-deck"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "client",
+      "kind": "baseCard",
+      "title": "Web & Mobile Client",
+      "subtitle": "Submits checkout and tracks status",
+      "tag": "START",
+      "tone": "blue",
+      "tooltip": "Entry point for shopper checkouts across web, iOS, and Android.",
+      "details": [
+        "Sends signed checkout requests over HTTPS with a client-generated idempotency key.",
+        "Receives asynchronous receipt and ETA updates as soon as fraud and payment clear."
+      ],
+      "handles": [
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "reply-in",
+          "type": "target",
+          "position": "top"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 80
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "edge-gateway",
+      "kind": "baseCard",
+      "title": "Edge Gateway",
+      "subtitle": "Anycast DNS, WAF & AWS/GCP failover",
+      "tag": "CLOUD",
+      "tone": "blue",
+      "status": "active",
+      "metric": "18k rps",
+      "opensDiagram": "040-multi-cloud-deployment",
+      "tooltip": "Click Open to inspect the AWS Primary and GCP Standby VPC topology.",
+      "details": [
+        "Terminates TLS 1.3 at the edge and applies WAF rate limits before routing to AWS us-east-1.",
+        "Select Open to drill into the full multi-cloud failover architecture and Azure DR roadmap."
+      ],
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 430,
+        "y": 70
+      },
+      "width": 256,
+      "height": 126
+    },
+    {
+      "id": "checkout-api",
+      "kind": "baseCard",
+      "title": "Checkout API",
+      "subtitle": "Validates carts, taxes & order writes",
+      "tag": "API",
+      "tone": "blue",
+      "status": "active",
+      "metric": "p99 38ms",
+      "tooltip": "Core orchestrator connecting the edge, orders store, and fraud scorer.",
+      "details": [
+        "Validates inventory reservations, tax calculation, and idempotency keys before charging cards.",
+        "Writes pending order records synchronously to PostgreSQL prior to risk scoring."
+      ],
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "risk-out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "db-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "confirm-out",
+          "type": "source",
+          "position": "top",
+          "kind": "labeled",
+          "label": "receipt"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 820,
+        "y": 66
+      },
+      "width": 256,
+      "height": 150
+    },
+    {
+      "id": "orders-db",
+      "kind": "databaseSchema",
+      "title": "orders",
+      "subtitle": "Core transactional order records",
+      "tag": "DATA MODEL",
+      "tone": "violet",
+      "status": "success",
+      "metric": "42k rows",
+      "opensDiagram": "030-orders-data-model",
+      "tooltip": "Click Open to inspect the full Entity-Relationship schema.",
+      "details": [
+        "Stores authoritative order state, risk scores, and payment references.",
+        "Select Open to view related customers, order_items, and payments tables."
+      ],
+      "fields": [
+        {
+          "name": "order_id",
+          "type": "uuid PK",
+          "handle": "target"
+        },
+        {
+          "name": "status",
+          "type": "enum"
+        },
+        {
+          "name": "risk_score",
+          "type": "float"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 310
+      },
+      "width": 371,
+      "height": 162
+    },
+    {
+      "id": "fraud-engine",
+      "kind": "baseCard",
+      "title": "Fraud & Risk Engine",
+      "subtitle": "Scores orders in real time before capture",
+      "tag": "ML PIPELINE",
+      "tone": "amber",
+      "status": "active",
+      "metric": "99.4% ok",
+      "opensDiagram": "060-fraud-decision-engine",
+      "tooltip": "Click Open to explore the vertical ML scoring and async queue pipeline.",
+      "details": [
+        "Combines Redis velocity features, deterministic rules, and an ML risk model under 14ms p99.",
+        "Select Open to drill into approve, 3DS challenge, and block escalation branches."
+      ],
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "ok-out",
+          "type": "source",
+          "position": "right",
+          "kind": "labeled",
+          "label": "approved"
+        },
+        {
+          "id": "declined",
+          "type": "source",
+          "position": "bottom",
+          "kind": "button",
+          "label": "declined?",
+          "actionNote": "Soft-declined orders wait 5 minutes for retry or 3DS challenge before auto-canceling."
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 470,
+        "y": 310
+      },
+      "width": 344,
+      "height": 156
+    },
+    {
+      "id": "incident-deck",
+      "kind": "textCard",
+      "title": "Q3 Outage Postmortem",
+      "subtitle": "Executive walkthrough deck (4 slides)",
+      "tag": "SLIDE DECK",
+      "tone": "emerald",
+      "opensDiagram": "050-incident-walkthrough",
+      "tooltip": "Click Open to launch the Q3 checkout incident review deck.",
+      "details": [
+        "Standalone executive presentation covering the Aug 14 connection-pool outage.",
+        "Select Open to step through the summary, timeline reveals, and root-cause flow."
+      ],
+      "items": [
+        "31-minute checkout outage in us-east-1 with zero lost orders.",
+        "Timeline reveals one incident event per arrow-key press.",
+        "Includes root-cause service graph and remediation owners."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 860,
+        "y": 300
+      },
+      "width": 396,
+      "height": 257
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-client-edge",
+      "source": "client",
+      "target": "edge-gateway",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "label": "HTTPS",
+      "tone": "blue",
+      "durationSec": 1.8
+    },
+    {
+      "id": "e-edge-api",
+      "source": "edge-gateway",
+      "target": "checkout-api",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "label": "gRPC",
+      "tone": "blue",
+      "durationSec": 1.8
+    },
+    {
+      "id": "e-api-risk",
+      "source": "checkout-api",
+      "target": "fraud-engine",
+      "sourceHandle": "risk-out",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "label": "score risk",
+      "tone": "amber",
+      "durationSec": 2
+    },
+    {
+      "id": "e-app-db",
+      "source": "checkout-api",
+      "target": "orders-db",
+      "sourceHandle": "db-out",
+      "targetHandle": "order_id-in",
+      "kind": "edgeWithButton",
+      "label": "Idempotency Rule",
+      "buttonLabel": "idempotency rule",
+      "tone": "violet",
+      "details": [
+        "Every checkout request carries a unique client idempotency key stored in orders.",
+        "Duplicate retries return the existing order record instead of double-charging."
+      ]
+    },
+    {
+      "id": "e-confirm-reply",
+      "source": "checkout-api",
+      "target": "client",
+      "sourceHandle": "confirm-out",
+      "targetHandle": "reply-in",
+      "kind": "standard",
+      "label": "ETA & receipt",
+      "tone": "neutral",
+      "dashed": true,
+      "details": "Asynchronous confirmation pushed back to the client after risk approval."
+    }
+  ]
+}

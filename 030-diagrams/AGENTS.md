@@ -55,7 +55,7 @@ Choose the outcome above, then follow these steps in order for every new or chan
 
 1. Create or edit `<NNN>-<kebab-name>.json` in this folder. Give a new file the next free multiple of ten.
 2. Add or update its one-line entry in [README.md](README.md).
-3. Run `npm run layout -- <diagram-id>`, for example `npm run layout -- 020-start-here-pizza-order`. It sizes and places every card in that file.
+3. Run `npm run layout -- <diagram-id>`, for example `npm run layout -- 020-start-here-atlas`. It sizes and places every card in that file.
 4. Run `npm run verify`. Fix each reported problem in the JSON, then repeat step 3.
 5. Open every picture of the diagram in `.verify-artifacts/`: `<diagram-id>-overview.png`, and `<diagram-id>-slide-<n>.png` for each slide. A slide picture shows the last reveal step.
 6. In each picture, confirm that every label clearly belongs to one line. Confirm that no line runs behind an unrelated card, and that the text is large enough to read. The checks cannot judge these points.
@@ -161,7 +161,7 @@ Add `steps` to a slide to build its picture one part at a time:
 - **Size:** Target about 6 nodes or fewer per slide, because the camera frames all targets from the first step.
 - **Shape:** Keep a single row to 3 or 4 cards. A longer row shrinks the text, so pin the cards in two rows or split the slide. The visual check rejects a slide whose text is too small.
 
-[050-incident-walkthrough.json](050-incident-walkthrough.json) uses `steps` on its second slide. [020-start-here-pizza-order.json](020-start-here-pizza-order.json) uses `showEdges` on its first slide.
+[050-incident-walkthrough.json](050-incident-walkthrough.json) uses `steps` on its second slide. [020-start-here-atlas.json](020-start-here-atlas.json) uses `showEdges` on its first slide.
 
 ## Links Between Diagrams
 
@@ -177,7 +177,7 @@ Set `opensDiagram` on a node to open another diagram file when a reader wants mo
 - **Overview first:** Keep the parent diagram readable on its own. Move extra detail into the linked file instead of repeating it.
 - **When to use `details` instead:** Put a few sentences about one node in `details`. Use `opensDiagram` when the detail needs its own nodes and lines.
 
-[020-start-here-pizza-order.json](020-start-here-pizza-order.json) links its `orders-db` table to [030-orders-data-model.json](030-orders-data-model.json).
+[020-start-here-atlas.json](020-start-here-atlas.json) links its `orders-db` table to [030-orders-data-model.json](030-orders-data-model.json), its `edge-gateway` to [040-multi-cloud-deployment.json](040-multi-cloud-deployment.json), its `fraud-engine` to [060-fraud-decision-engine.json](060-fraud-decision-engine.json), and its `incident-deck` to [050-incident-walkthrough.json](050-incident-walkthrough.json).
 
 ## Utility Guidance
 
@@ -290,7 +290,7 @@ All edges accept `tone`, `dashed`, `label`, and `details`. Selecting any line op
 
 ## Reference Example
 
-[090-smoke-fixture.json](090-smoke-fixture.json) shows every node, port, and edge kind in one small file. [020-start-here-pizza-order.json](020-start-here-pizza-order.json) shows slides, reveals, and a link.
+[090-smoke-fixture.json](090-smoke-fixture.json) shows every node, port, and edge kind in one small file. [020-start-here-atlas.json](020-start-here-atlas.json) shows slides, reveals, and links to every archetype.
 
 ## Articulation
 

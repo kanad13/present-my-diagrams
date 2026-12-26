@@ -1,0 +1,306 @@
+{
+  "id": "060-fraud-decision-engine",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Real-Time Fraud & Risk Pipeline",
+  "subtitle": "Vertical ML scoring flow with feature enrichment, rules, and escalation branches",
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "order-event",
+      "kind": "baseCard",
+      "title": "Checkout Event",
+      "subtitle": "Signed order payload from Checkout API",
+      "tag": "INGRESS",
+      "tone": "blue",
+      "status": "active",
+      "metric": "18k/s peak",
+      "tooltip": "Entry event streamed for synchronous pre-capture scoring.",
+      "details": [
+        "Carries masked PAN token, device fingerprint, shipping hash, and basket total.",
+        "Must complete scoring within a 50ms budget before payment authorization."
+      ],
+      "handles": [
+        {
+          "id": "rules-out",
+          "type": "source",
+          "position": "left"
+        },
+        {
+          "id": "feat-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 380,
+        "y": 36
+      },
+      "width": 256,
+      "height": 136
+    },
+    {
+      "id": "feature-store",
+      "kind": "databaseSchema",
+      "title": "risk_features",
+      "subtitle": "Sub-millisecond Redis velocity store",
+      "tag": "REDIS",
+      "tone": "violet",
+      "status": "success",
+      "tooltip": "Rolling velocity counters keyed by card, device, and IP.",
+      "fields": [
+        {
+          "name": "card_1h_count",
+          "type": "int",
+          "handle": "both"
+        },
+        {
+          "name": "ip_velocity",
+          "type": "float"
+        },
+        {
+          "name": "device_trust",
+          "type": "enum"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 580,
+        "y": 240
+      },
+      "width": 387,
+      "height": 162
+    },
+    {
+      "id": "rules-engine",
+      "kind": "baseCard",
+      "title": "Deterministic Rules",
+      "subtitle": "Blocklists, geo mismatch & amount caps",
+      "tag": "POLICY",
+      "tone": "blue",
+      "status": "active",
+      "metric": "42 rules",
+      "tooltip": "Instant hard-stop and allowlist checks evaluated ahead of ML inference.",
+      "details": [
+        "Catches known stolen cards, sanctioned regions, and extreme order spikes in under 2ms.",
+        "Emits reason codes forwarded to the dispute console."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 120,
+        "y": 252
+      },
+      "width": 256,
+      "height": 136
+    },
+    {
+      "id": "ml-scorer",
+      "kind": "baseCard",
+      "title": "XGBoost Risk Scorer",
+      "subtitle": "Outputs fraud probability between 0 and 1",
+      "tag": "ML MODEL",
+      "tone": "amber",
+      "status": "active",
+      "metric": "p99 14ms",
+      "tooltip": "Model v3.8 trained on rolling 90-day chargeback labels.",
+      "details": [
+        "Combines 64 engineered features into a calibrated fraud probability.",
+        "Routes low risk directly to capture, medium risk to 3DS challenge, and high risk to review."
+      ],
+      "handles": [
+        {
+          "id": "in-left",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "in-right",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "low-out",
+          "type": "source",
+          "position": "left",
+          "kind": "labeled",
+          "label": "< 0.2"
+        },
+        {
+          "id": "mid-out",
+          "type": "source",
+          "position": "bottom",
+          "kind": "labeled",
+          "label": "0.2–0.7"
+        },
+        {
+          "id": "high-out",
+          "type": "source",
+          "position": "right",
+          "kind": "labeled",
+          "label": "> 0.7"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 360,
+        "y": 480
+      },
+      "width": 388,
+      "height": 156
+    },
+    {
+      "id": "approve-queue",
+      "kind": "baseCard",
+      "title": "Auto-Approve",
+      "subtitle": "Fast-lane capture with zero friction",
+      "tag": "LOW RISK",
+      "tone": "emerald",
+      "status": "success",
+      "metric": "94.1% share",
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 730
+      },
+      "width": 256,
+      "height": 136
+    },
+    {
+      "id": "challenge-3ds",
+      "kind": "baseCard",
+      "title": "3DS Challenge",
+      "subtitle": "Step-up bank verification for shopper",
+      "tag": "STEP-UP",
+      "tone": "amber",
+      "status": "idle",
+      "metric": "4.6% share",
+      "pinned": true,
+      "position": {
+        "x": 388,
+        "y": 730
+      },
+      "width": 256,
+      "height": 136
+    },
+    {
+      "id": "block-alert",
+      "kind": "baseCard",
+      "title": "Hold & Review",
+      "subtitle": "Blocks capture and alerts risk analyst",
+      "tag": "HIGH RISK",
+      "tone": "rose",
+      "status": "warning",
+      "metric": "1.3% share",
+      "pinned": true,
+      "position": {
+        "x": 736,
+        "y": 730
+      },
+      "width": 256,
+      "height": 136
+    },
+    {
+      "id": "graph-model",
+      "kind": "placeholder",
+      "title": "Graph Fraud Ring Model",
+      "subtitle": "Detects linked mule accounts (Q2)",
+      "tag": "PLANNED",
+      "tone": "neutral",
+      "pinned": true,
+      "position": {
+        "x": 746,
+        "y": 940
+      },
+      "width": 236,
+      "height": 98
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-evt-feat",
+      "source": "order-event",
+      "target": "feature-store",
+      "sourceHandle": "feat-out",
+      "targetHandle": "card_1h_count-in",
+      "kind": "animatedSvg",
+      "label": "lookup",
+      "tone": "violet",
+      "durationSec": 1.6
+    },
+    {
+      "id": "e-evt-rules",
+      "source": "order-event",
+      "target": "rules-engine",
+      "sourceHandle": "rules-out",
+      "kind": "animatedSvg",
+      "label": "check",
+      "tone": "blue",
+      "durationSec": 1.6
+    },
+    {
+      "id": "e-feat-ml",
+      "source": "feature-store",
+      "target": "ml-scorer",
+      "sourceHandle": "card_1h_count-out",
+      "targetHandle": "in-left",
+      "kind": "standard",
+      "label": "features",
+      "tone": "violet"
+    },
+    {
+      "id": "e-rules-ml",
+      "source": "rules-engine",
+      "target": "ml-scorer",
+      "targetHandle": "in-right",
+      "kind": "standard",
+      "label": "signals",
+      "tone": "blue"
+    },
+    {
+      "id": "e-ml-approve",
+      "source": "ml-scorer",
+      "target": "approve-queue",
+      "sourceHandle": "low-out",
+      "kind": "animatedSvg",
+      "label": "capture",
+      "tone": "emerald",
+      "durationSec": 1.8
+    },
+    {
+      "id": "e-ml-3ds",
+      "source": "ml-scorer",
+      "target": "challenge-3ds",
+      "sourceHandle": "mid-out",
+      "kind": "edgeWithButton",
+      "buttonLabel": "SCA rule",
+      "tone": "amber",
+      "details": [
+        "Triggers Strong Customer Authentication (3DS2) when risk sits between 0.2 and 0.7.",
+        "Exempts repeat trusted devices below €100 under PSD2 rules."
+      ]
+    },
+    {
+      "id": "e-ml-block",
+      "source": "ml-scorer",
+      "target": "block-alert",
+      "sourceHandle": "high-out",
+      "kind": "standard",
+      "label": "escalate",
+      "tone": "rose"
+    },
+    {
+      "id": "e-block-graph",
+      "source": "block-alert",
+      "target": "graph-model",
+      "kind": "standard",
+      "label": "future feed",
+      "tone": "neutral",
+      "dashed": true
+    }
+  ]
+}

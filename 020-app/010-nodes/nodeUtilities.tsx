@@ -179,14 +179,17 @@ export function NodeDiagramLink({ diagramId, tone = 'neutral' }: { diagramId?: s
         onOpenDiagram?.(diagramId);
       }}
       className={[
-        'nodrag nopan absolute right-3 z-10 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold shadow-sm transition-colors',
+        'nodrag nopan absolute right-3 z-10 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold shadow-sm transition-colors',
         'hover:bg-slate-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-slate-100 dark:hover:text-slate-900',
         toneStyle.border,
-        toneStyle.bg,
+        toneStyle.badgeBg,
         toneStyle.badgeText,
       ].join(' ')}
     >
-      Open &rsaquo;
+      <span>Open</span>
+      <svg className="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
     </button>
   );
 }

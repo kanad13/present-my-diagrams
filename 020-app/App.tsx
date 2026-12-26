@@ -184,6 +184,7 @@ function DiagramWorkspace({
   const canvasRef = useRef<HTMLDivElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
   const cancelCameraRef = useRef<() => void>(() => {});
+  const suppressHoverUntilRef = useRef(0);
   const zoomGlideRef = useRef({ target: 1, endsAt: 0 });
   const { fitView, getNodesBounds, getViewport, getZoom, setViewport, zoomTo } = useReactFlow();
   const switcherBlur = usePointerBlur();
@@ -290,6 +291,8 @@ function DiagramWorkspace({
     setEdges(initial.edges);
     setDetail(null);
     setHoveredNodeId(null);
+    // Suppress accidental hover dimming/tooltips immediately after a drill-down or switch.
+    suppressHoverUntilRef.current = performance.now() + 350;
     frameRequestRef.current();
     // Following a link removes the button that had focus, so continue from the canvas.
     if (document.activeElement === document.body) canvasRef.current?.focus();
@@ -658,6 +661,7 @@ function DiagramWorkspace({
               onNodeClick={(_, node) => selectNode(node.id)}
               onEdgeClick={(_, edge) => selectEdge(edge.id)}
               onNodeMouseEnter={(_, node) => {
+                if (performance.now() < suppressHoverUntilRef.current) return;
                 if (node.data.kind !== 'labeledGroup') setHoveredNodeId(node.id);
               }}
               onNodeMouseLeave={() => setHoveredNodeId(null)}

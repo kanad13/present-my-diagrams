@@ -23,15 +23,15 @@ PresentMyDiagrams keeps architecture diagrams and walkthrough decks current. You
   - On Linux, run `npx playwright install --with-deps chromium` instead. It also installs system libraries.
 - **Switch between diagrams:**
   - Use the **Diagrams** dropdown at the top left.
-  - The viewer opens the diagram with the lowest file number first. In a fresh clone, that is **Start Here: Pizza Order**.
+  - The viewer opens the diagram with the lowest file number first. In a fresh clone, that is **Start Here: AtlasPay Checkout**.
 - **See your changes:**
   - Run `npm run verify` after a diagram changes. It checks everything and rebuilds the file.
   - Reload the page.
   - Or run `npm run dev` to see each edit at once while you work.
 
-![Start Here: Pizza Order slide 1 fully revealed](010-assets/010-start-here-slide.png)
+![Start Here: AtlasPay Checkout slide 1 fully revealed](010-assets/010-start-here-slide.png)
 
-![Start Here: Pizza Order full overview canvas](010-assets/020-start-here-overview.png)
+![Start Here: AtlasPay Checkout full overview canvas](010-assets/020-start-here-overview.png)
 
 ## 2. Choose Your Outcome
 
@@ -42,8 +42,8 @@ Say what you want in your own words. You never need to name a feature or a file 
 | **Diagram** | *"Draw how our order system fits together."* | One canvas to explore | Pan, zoom, search, and select cards | Multi-Cloud Active-Passive Deployment |
 | **Diagram plus deck** | *"Draw our order system. I also want to present it."* | The full canvas, with slides ready | Select **Present Slides** | Any deck sample, after you select **Overview** |
 | **Deck** | *"Make slides that walk the team through the outage."* | A presentation that opens on slide 1 | Select **Next** or press `ArrowRight` | Incident Walkthrough Deck |
-| **Revealing deck** | *"Explain the outage one piece at a time."* | Slides that show cards step by step | Select **Next** to reveal, **Prev** to undo | Start Here: Pizza Order, slide 1 |
-| **Linked diagrams** | *"Start simple, and let people click into payments for detail."* | A card that opens a second diagram | Select **Open**, then **Back to** | Start Here: Pizza Order, orders table |
+| **Revealing deck** | *"Explain the outage one piece at a time."* | Slides that show cards step by step | Select **Next** to reveal, **Prev** to undo | Start Here: AtlasPay Checkout, slide 1 |
+| **Linked diagrams** | *"Start simple, and let people click into payments for detail."* | A card that opens a second diagram | Select **Open**, then **Back to** | Start Here: AtlasPay Checkout, orders table |
 
 - **Combine outcomes:**
   - Ask for several at once: *"Present checkout step by step, and let people click into payments."*
@@ -145,15 +145,15 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
   - Point at a card to read a short note, if it has one.
   - Select a card or a line to open the detail drawer.
   - Click anywhere outside the drawer or press `Escape` to close it. A click on another card shows that card instead.
-  - Select a button on a line, such as `refund rule` in **Start Here: Pizza Order**, to read the rule behind it.
-  - Select a button on a card edge, such as `declined?` on `Payment` in **Start Here: Pizza Order**, to read what that port does.
+  - Select a button on a line, such as `idempotency rule` in **Start Here: AtlasPay Checkout**, to read the rule behind it.
+  - Select a button on a card edge, such as `declined?` on `Fraud & Risk Engine` in **Start Here: AtlasPay Checkout**, to read what that port does.
 
 ![Detail drawer opened from the refund rule button on a line](010-assets/030-interactive-drawer.png)
 
 - **Open a linked diagram:**
   - Select **Open** on a card, or **Open diagram** in the detail drawer.
   - Select **Back to** at the top left, or use your browser's Back button. You return to the same slide and step.
-  - Try the `orders` table in **Start Here: Pizza Order**.
+  - Try the `orders` table in **Start Here: AtlasPay Checkout**.
 
 ![Linked diagram with the Back to button in the top-left corner](010-assets/090-linked-diagram.png)
 

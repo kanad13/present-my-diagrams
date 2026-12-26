@@ -31,11 +31,11 @@ const fit = (page) => page.locator('select[aria-label="Zoom preset"]').selectOpt
 
 /** One entry per picture: file name, start address, optional colorScheme, and preparation steps. */
 export const SHOTS = [
-  { file: '010-start-here-slide.png', address: '020-start-here-pizza-order/slide/1/step/5' },
-  { file: '020-start-here-overview.png', address: '020-start-here-pizza-order/overview' },
+  { file: '010-start-here-slide.png', address: '020-start-here-atlas/slide/1/step/4' },
+  { file: '020-start-here-overview.png', address: '020-start-here-atlas/overview' },
   {
     file: '030-interactive-drawer.png',
-    address: '020-start-here-pizza-order/overview',
+    address: '020-start-here-atlas/overview',
     prepare: async (page) => {
       await page.locator('[data-pmd-edge-button="e-app-db"]').click();
       await page.locator('[data-pmd-detail-drawer="true"]').waitFor();
@@ -64,7 +64,7 @@ export const SHOTS = [
   { file: '080-reveal-steps.png', address: '050-incident-walkthrough/slide/2/step/2' },
   {
     file: '090-linked-diagram.png',
-    address: '020-start-here-pizza-order/slide/3',
+    address: '020-start-here-atlas/slide/3',
     prepare: async (page) => {
       await page.locator('[data-pmd-node="orders-db"] [data-pmd-diagram-link]').click();
       await page.locator('[data-pmd-back="true"]').waitFor();

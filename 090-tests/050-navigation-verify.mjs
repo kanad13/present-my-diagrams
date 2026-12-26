@@ -26,7 +26,7 @@ const VIEWER_URL = pathToFileURL(DIST_HTML).toString();
 const PARALLEL_PAGES = 4;
 
 const DOCS = readDiagrams();
-const TOUR = '020-start-here-pizza-order';
+const TOUR = '020-start-here-atlas';
 const TICKETS = '030-orders-data-model';
 const CLOUD = '040-multi-cloud-deployment';
 const DECK_ID = '050-incident-walkthrough';
@@ -256,16 +256,16 @@ const SCENARIOS = {
 
   'a reply line waits for its own step': async (page) => {
     const readStep = async (step) => {
-      await page.goto(`${VIEWER_URL}#/020-start-here-pizza-order/slide/1/step/${step}`);
+      await page.goto(`${VIEWER_URL}#/020-start-here-atlas/slide/1/step/${step}`);
       await settle(page);
       return readDeck(page);
     };
-    const before = await readStep(4);
-    assert.equal(before.cards.oven, 'shown');
-    assert.ok(before.edges.includes('e-pay-oven') && !before.edges.includes('e-confirm-reply'));
+    const before = await readStep(3);
+    assert.equal(before.cards['fraud-engine'], 'shown');
+    assert.ok(before.edges.includes('e-api-risk') && !before.edges.includes('e-confirm-reply'));
     await next(page);
     const after = await readDeck(page);
-    assert.equal(after.step, 'Step 5 of 5');
+    assert.equal(after.step, 'Step 4 of 4');
     assert.ok(after.edges.includes('e-confirm-reply'), 'the reply line never appeared');
     assert.deepEqual([after.cards, after.camera], [before.cards, before.camera], 'a line-only step changed the cards');
     await move(page, () => toggle(page).click());
@@ -348,12 +348,12 @@ const SCENARIOS = {
     assert.equal(await back(page).count(), 0);
     await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
     assert.equal(await selected(page), TICKETS);
-    assert.match(await back(page).innerText(), /Back to Start Here: Pizza Order/);
+    assert.match(await back(page).innerText(), /Back to Start Here: AtlasPay Checkout/);
     assert.equal(await page.locator('[data-pmd-detail-drawer="true"]').count(), 0);
     await move(page, () => back(page).click());
     assert.equal(await selected(page), TOUR);
     assert.equal(await back(page).count(), 0);
-    assert.equal((await readDeck(page)).counter, 'Slide 3 / 5');
+    assert.equal((await readDeck(page)).counter, 'Slide 3 / 4');
 
     // Enter through the drawer, from a deck position, and return with the browser's Back button.
     await page.goto(`${VIEWER_URL}${DECK}/slide/2/step/3`);
@@ -414,7 +414,7 @@ const SCENARIOS = {
     await openDiagram(page, TOUR);
     await move(page, () => page.goBack());
     const recorded = await page.evaluate(() => window.recorded);
-    assert.deepEqual([...new Set(recorded)], ['#/020-start-here-pizza-order/slide/1', `${DECK}/slide/3`]);
+    assert.deepEqual([...new Set(recorded)], ['#/020-start-here-atlas/slide/1', `${DECK}/slide/3`]);
   },
 
   'guided tour runs from first slide to linked diagram and back': async (page) => {
@@ -422,16 +422,16 @@ const SCENARIOS = {
     const seen = new Set();
     for (let press = 0; press < 20 && (await button(page, 'Next step or slide').getAttribute('aria-disabled')) !== 'true'; press += 1) {
       const { counter: place } = await readDeck(page);
-      if (place === 'Slide 3 / 5' && !seen.has(place)) {
-        await move(page, () => page.locator('[data-pmd-diagram-link]').click());
+      if (place === 'Slide 3 / 4' && !seen.has(place)) {
+        await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
         assert.equal(await selected(page), TICKETS);
         await move(page, () => back(page).click());
-        assert.equal((await readDeck(page)).counter, 'Slide 3 / 5', 'the tour lost its place');
+        assert.equal((await readDeck(page)).counter, 'Slide 3 / 4', 'the tour lost its place');
       }
       seen.add(place);
       await next(page);
     }
-    assert.deepEqual([...seen, (await readDeck(page)).counter], ['Slide 1 / 5', 'Slide 2 / 5', 'Slide 3 / 5', 'Slide 4 / 5', 'Slide 5 / 5']);
+    assert.deepEqual([...seen, (await readDeck(page)).counter], ['Slide 1 / 4', 'Slide 2 / 4', 'Slide 3 / 4', 'Slide 4 / 4']);
   },
 
   'info popup shows safe links and licenses, and closes by layer': async (page) => {
@@ -498,7 +498,7 @@ const SCENARIOS = {
     await open(page, `#/${TOUR}/slide/3`);
     await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
     await move(page, () => page.reload());
-    assert.match(await back(page).innerText(), /Back to Start Here: Pizza Order/);
+    assert.match(await back(page).innerText(), /Back to Start Here: AtlasPay Checkout/);
   },
 
   'search finds every text of a card and centers the match': async (page) => {
@@ -632,7 +632,7 @@ const SCENARIOS = {
   'the drawer shows the details of cards, lines, and ports': async (page) => {
     await open(page, `#/${TOUR}/overview`);
     const doc = DOCS.find((entry) => entry.id === TOUR);
-    const node = doc.nodes.find((entry) => entry.id === 'order-app');
+    const node = doc.nodes.find((entry) => entry.id === 'checkout-api');
     const expectText = async (texts) => {
       const shown = await drawer(page).innerText();
       for (const text of texts) assert.ok(shown.includes(text), `the drawer misses "${text}"`);
@@ -657,8 +657,8 @@ const SCENARIOS = {
       assert.equal(await drawer(page).count(), 0, `a click on the ${name} left the drawer open`);
     }
     await card(page, node.id).click({ position: { x: 60, y: 40 } });
-    await card(page, 'customer').click({ position: { x: 60, y: 40 } });
-    await expectText([doc.nodes.find((entry) => entry.id === 'customer').title]);
+    await card(page, 'client').click({ position: { x: 60, y: 40 } });
+    await expectText([doc.nodes.find((entry) => entry.id === 'client').title]);
     await page.mouse.move(30, 300);
     await page.mouse.down();
     await page.mouse.move(60, 330, { steps: 5 });
@@ -682,7 +682,7 @@ const SCENARIOS = {
     const edge = doc.edges.find((entry) => entry.id === 'e-app-db');
     await page.locator('[data-pmd-edge-button="e-app-db"]').click();
     await expectText([edge.label, ...edge.details]);
-    const payNode = doc.nodes.find((entry) => entry.id === 'payment');
+    const payNode = doc.nodes.find((entry) => entry.id === 'fraud-engine');
     const port = payNode.handles.find((handle) => handle.id === 'declined');
     await page.locator('[data-pmd-button-handle="declined"]').click();
     await expectText([port.label, port.actionNote]);
@@ -945,7 +945,7 @@ const SCENARIOS = {
     };
     await open(page, `#/${TOUR}/overview`);
     await look();
-    await page.locator('[data-pmd-node="payment"]').click({ position: { x: 60, y: 40 } });
+    await page.locator('[data-pmd-node="fraud-engine"]').click({ position: { x: 60, y: 40 } });
     await look();
     await page.locator('[data-pmd-devtools]').click();
     await button(page, 'Toggle about panel').click();
@@ -1226,7 +1226,7 @@ const SCENARIOS = {
     };
     await open(page, `#/${TOUR}/overview`);
     await look();
-    await page.locator('[data-pmd-node="payment"]').click({ position: { x: 60, y: 40 } });
+    await page.locator('[data-pmd-node="fraud-engine"]').click({ position: { x: 60, y: 40 } });
     await look();
     await page.locator('[data-pmd-devtools]').click();
     await button(page, 'Toggle about panel').click();
