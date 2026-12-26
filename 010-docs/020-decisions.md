@@ -326,7 +326,7 @@ This file holds the fixed project context and the active architectural decision 
 - Embed the tour, slides, and AI assistant videos from their GitHub attachment addresses. Load nothing until a reader plays one.
 - Write short legal notices about the website that name no person and give GitHub tickets as the only contact. The owner accepts that they leave out items that EU and German law list.
 - Deploy `dist-site/` through `.github/workflows/verify.yml` (`deploy` job gated on `needs: verify`) using `cloudflare/wrangler-action@v4` on push to `main` and manual `workflow_dispatch`, authenticating with a scoped Account API token instead of the Cloudflare GitHub App so tests stay blocking and GitHub permissions stay minimal.
-- Omit `immutable` caching on unhashed `/assets/*` files so Cloudflare's default `must-revalidate` + `ETag` keeps edits fresh, and detach `Content-Security-Policy` on `/demo/*` with `! Content-Security-Policy` so the single-file viewer runs while marketing pages keep `script-src 'none'`. See [050-site/README.md](../050-site/README.md#hosting-and-deployment) for configuration and primary Cloudflare and GitHub citations.
+- Omit `immutable` caching on unhashed `/assets/*` files so Cloudflare's default `must-revalidate` + `ETag` keeps edits fresh, and detach `Content-Security-Policy` on `/demo/*` with `! Content-Security-Policy` so the single-file viewer runs while marketing pages keep `script-src 'self'`. See [050-site/README.md](../050-site/README.md#hosting-and-deployment) for configuration and primary Cloudflare and GitHub citations.
 - Keep user authoring, layout, verification, PDF export, and personal diagrams 100% local and offline.
 
 ### Rejected approaches

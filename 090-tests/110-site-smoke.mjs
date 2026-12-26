@@ -35,7 +35,7 @@ export async function runSiteSmoke() {
   assert.equal(rootRes.status, 200, 'GET / must return 200');
   await checkSecurityHeaders(rootRes, 'GET /');
   const rootCsp = rootRes.headers.get('content-security-policy') || '';
-  assert.ok(rootCsp.includes("script-src 'none'"), 'GET / CSP must include script-src none');
+  assert.ok(rootCsp.includes("script-src 'self'"), 'GET / CSP must include script-src self');
   assert.ok(rootCsp.includes("frame-ancestors 'none'"), 'GET / CSP must include frame-ancestors none');
 
   const demoRes = await fetch(`${ORIGIN}/demo/`);

@@ -30,7 +30,7 @@ lead: Your AI assistant draws the diagram. You explore it, present it, and share
 - **Details on click.** Select a box, a line, or a button on a line to read the explanation in a side panel.
 - **Linked diagrams.** Open a deeper diagram from a box, then go back to the same slide.
 
-![Diagram with a side panel explaining the refund rule](../../010-docs/010-assets/030-interactive-drawer.png "The panel explains a rule without crowding the picture")
+![Diagram with a side panel explaining the idempotency rule](../../010-docs/010-assets/030-interactive-drawer.png "The panel explains a rule without crowding the picture")
 
 ## Find your way around
 

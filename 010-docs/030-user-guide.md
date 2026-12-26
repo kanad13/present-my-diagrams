@@ -148,7 +148,7 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
   - Select a button on a line, such as `idempotency rule` in **Start Here: AtlasPay Checkout**, to read the rule behind it.
   - Select a button on a card edge, such as `declined?` on `Fraud & Risk Engine` in **Start Here: AtlasPay Checkout**, to read what that port does.
 
-![Detail drawer opened from the refund rule button on a line](010-assets/030-interactive-drawer.png)
+![Detail drawer opened from the idempotency rule button on a line](010-assets/030-interactive-drawer.png)
 
 - **Open a linked diagram:**
   - Select **Open** on a card, or **Open diagram** in the detail drawer.
