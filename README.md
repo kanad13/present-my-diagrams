@@ -105,7 +105,7 @@ https://github.com/user-attachments/assets/c9e094f2-5140-4046-9da9-8a3816be3eb6
 2. Drag any card to adjust spacing, then open **Edit Layout** in the top bar and click **Copy Positions**.
 3. Paste that JSON to your AI agent so future runs of `npm run layout` keep those cards pinned in place.
 
-![Dark mode view of the Multi-Cloud Active-Passive Deployment diagram](010-docs/010-assets/060-dark-mode-multi-cloud.png)
+![Dark mode view of the Multi-AZ High-Availability VPC diagram](010-docs/010-assets/060-dark-mode-multi-cloud.png)
 
 ## Inside `dist/index.html`: Screen Map
 
@@ -120,7 +120,7 @@ When you open the [live demo](https://presentmydiagrams.com/demo/) or double-cli
 - **Canvas:**
   - **Hover** a card in Overview for its quick note and neighbor highlighting.
   - **Click** a card, line button, or port button to open the **Detail Drawer** on the right.
-  - **Click Open** on a linked card to jump to a deeper diagram; click **Back to** (top left) to return to the exact slide and step.
+  - **Click Open** on a linked card to jump to a deeper diagram; click **Back to** (top left) or **Home** (header) to return.
   - **Right-drag** a box to zoom in; **double right-click** to reset the zoom.
 - **Bottom-center bar (on diagrams with slides):**
   - **Prev / Next** (`←` / `→`) step through reveal steps and slides.
@@ -134,8 +134,8 @@ When you open the [live demo](https://presentmydiagrams.com/demo/) or double-cli
 You need [Node.js 22 or newer](https://nodejs.org), which includes `npm`. Clone into a folder whose path has no `#` character.
 
 1. Run `npm install && npm run build`.
-2. Double-click `dist/index.html`. It opens **Start Here: AtlasPay Checkout** with zero servers, accounts, or network requests.
-3. Step through the 4 slides, click **Open** on `Edge Gateway`, `orders`, `Fraud & Risk Engine`, or `Q3 Outage Postmortem` to explore every archetype (cloud VPC, ER data model, ML pipeline, and executive slide deck), and return with **Back to**.
+2. Double-click `dist/index.html`. It opens **Start Here: Diagram & Slide Hub** with zero servers, accounts, or network requests.
+3. Browse the two catalog slides (`Architecture & Cloud` and `Data, Workflows & Slides`) and click **Open** on any template (C4 Container, Multi-AZ VPC, Multi-Plane Cloud App, Event-Driven Microservices, Dual-Path RAG Pipeline, Orders Data Model, Cross-Functional Swimlane, Release Promotion Policy, or Presentation Slide Layouts). Return with the **Back to** pill or **Home** button.
 4. Open the folder with your AI coding agent (Claude Code, Codex, or Cursor) and describe your system in plain English:
    - *"Draw our checkout flow: API, payment retry queue, orders table, and the fraud scoring we plan to add."*
    - *"Make slides that walk new hires through our checkout flow."*
@@ -152,7 +152,7 @@ You need [Node.js 22 or newer](https://nodejs.org), which includes `npm`. Clone 
 - **Use every control and workflow:** [User guide](010-docs/030-user-guide.md)
 - **Commands, pipeline diagram, and folder layout:** [Documentation & contributor reference](010-docs/README.md)
 - **Compare with draw.io, Excalidraw, Mermaid, D2, and tldraw:** [Tool comparison](010-docs/040-tool-comparison.md)
-- **Read the diagram format and samples:** [Diagrams index](030-diagrams/README.md), [authoring rules](030-diagrams/AGENTS.md), [schema](030-diagrams/010-schema.json), and [template library](060-templates/README.md)
+- **Read the diagram format and templates:** [Diagrams & templates index](030-diagrams/README.md), [authoring rules](030-diagrams/AGENTS.md), and [schema](030-diagrams/010-schema.json)
 - **Change the viewer or scripts:** [Repository rules](AGENTS.md), [viewer architecture](020-app/README.md#architecture-and-how-to-extend), [scripts](040-scripts/README.md), [website source](050-site/README.md), and [checks](090-tests/README.md)
 - **Plan and design decisions:** [Plan](010-docs/010-plan.md) and [decisions](010-docs/020-decisions.md)
 

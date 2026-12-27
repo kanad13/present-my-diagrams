@@ -343,23 +343,22 @@ This file holds the fixed project context and the active architectural decision 
 
 ---
 
-## ADR-140 - Separate offline template library bundle in `dist-templates/`
+## ADR-140 - Unified template-first diagram catalog and Hub navigation
 
 ### Selected approach
 
-- Store reusable diagram templates in [060-templates/](../060-templates/README.md) (`NNN-kebab-case.json` + `README.md` + `AGENTS.md`).
-- Open the template viewer on `020-template-handbook.json`, which presents universal design principles and an `opensDiagram` template atlas.
-- Embed per-template drivers, constraints, and adaptation notes inside each template JSON via a dedicated `Template Guide` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained in `dist-templates/index.html` and adapt cleanly without boilerplate leaks.
+- Ship reusable diagram and presentation templates directly in [030-diagrams/](../030-diagrams/README.md) (`020`–`110`), with [990-smoke-fixture.json](../030-diagrams/990-smoke-fixture.json) last as the agent building-block reference.
+- Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), which presents architecture, cloud, data, workflow, and slide templates via `opensDiagram` links plus universal quality drivers and declined patterns.
+- Give each pattern template (`030`–`110`) a dedicated `Template Guide` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained and blind-reader ready.
 - Keep raw schema limits and port-spreading rules centralized in [030-diagrams/AGENTS.md](../030-diagrams/AGENTS.md) so template notes never drift from the contract.
-- Validate templates with the shared [030-diagrams/010-schema.json](../030-diagrams/010-schema.json), [040-scripts/010-layout.mjs](../040-scripts/010-layout.mjs), and [090-tests/030-visual-verify.mjs](../090-tests/030-visual-verify.mjs).
-- Build a standalone offline HTML bundle at `dist-templates/index.html` with `PMD_BUNDLE=templates` in [vite.config.ts](../vite.config.ts) (`npm run build:templates`), leaving `020-app/` and `dist/index.html` unchanged so doc screenshot fingerprints stay valid.
+- Pair a high-contrast `Back to` pill (`window.history.back()`) with a persistent header `Home` button whenever the reader leaves the landing diagram.
 
 ### Rejected approaches
 
-- `Bundling templates in 030-diagrams/`: Bloats `dist/index.html` and the public `/demo/`, and complicates clean-workspace deletion.
-- `Writing dist/templates.html`: Breaks the single-file check (`dist/` must contain only `index.html`) in [090-tests/030-visual-verify.mjs](../090-tests/030-visual-verify.mjs).
+- `Separate 060-templates/ folder and dist-templates/ bundle`: Duplicates build scripts, checks, and HTML outputs while splitting the interactive gallery from the main viewer.
 - `Custom metadata keys in 010-schema.json`: Adds viewer and schema churn when `textCard` and `details` already carry structured guidance.
+- `Back button only on link navigation`: Leaves dropdown and deep-link visitors with no one-click path back to the landing hub.
 
 ### Revisit when
 
-- Template authoring needs a dedicated metadata drawer outside `textCard` and `details`, or users want templates merged into the main viewer.
+- `dist/index.html` approaches 5 MB or template authoring needs metadata fields that `textCard` and `details` cannot express.

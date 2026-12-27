@@ -31,13 +31,13 @@ const fit = (page) => page.locator('select[aria-label="Zoom preset"]').selectOpt
 
 /** One entry per picture: file name, start address, optional colorScheme, and preparation steps. */
 export const SHOTS = [
-  { file: '010-start-here-slide.png', address: '020-start-here-atlas/slide/1/step/4' },
-  { file: '020-start-here-overview.png', address: '020-start-here-atlas/overview' },
+  { file: '010-start-here-slide.png', address: '020-start-here-hub/slide/1' },
+  { file: '020-start-here-overview.png', address: '020-start-here-hub/overview' },
   {
     file: '030-interactive-drawer.png',
-    address: '020-start-here-atlas/overview',
+    address: '040-multi-az-vpc/overview',
     prepare: async (page) => {
-      await page.locator('[data-pmd-edge-button="e-app-db"]').click();
+      await page.locator('[data-pmd-edge-button="e-alb-az2"]').click();
       await page.locator('[data-pmd-detail-drawer="true"]').waitFor();
       await page.waitForTimeout(300);
       await fit(page);
@@ -45,38 +45,38 @@ export const SHOTS = [
   },
   {
     file: '040-edit-layout-and-search.png',
-    address: '040-multi-cloud-deployment/overview',
+    address: '040-multi-az-vpc/overview',
     prepare: async (page) => {
       await page.locator('[data-pmd-devtools]').click();
       await page.locator('aside[aria-label="Edit Layout panel"]').waitFor();
       await page.waitForTimeout(300);
       await fit(page);
-      await page.locator('input[aria-label="Search cards"]').fill('AWS');
+      await page.locator('input[aria-label="Search cards"]').fill('Database');
       await page.locator('[data-pmd-search-result]').first().waitFor();
     },
   },
-  { file: '050-slide-walkthrough.png', address: '050-incident-walkthrough/slide/2/step/3' },
+  { file: '050-slide-walkthrough.png', address: '110-presentation-slide-layouts/slide/3/step/3' },
   {
     file: '060-dark-mode-multi-cloud.png',
-    address: '040-multi-cloud-deployment/overview',
+    address: '040-multi-az-vpc/overview',
     colorScheme: 'dark',
   },
-  { file: '080-reveal-steps.png', address: '050-incident-walkthrough/slide/2/step/2' },
+  { file: '080-reveal-steps.png', address: '110-presentation-slide-layouts/slide/3/step/2' },
   {
     file: '090-linked-diagram.png',
-    address: '020-start-here-atlas/slide/3',
+    address: '020-start-here-hub/slide/2',
     prepare: async (page) => {
-      await page.locator('[data-pmd-node="orders-db"] [data-pmd-diagram-link]').click();
+      await page.locator('[data-pmd-node="hub-er"] [data-pmd-diagram-link]').click();
       await page.locator('[data-pmd-back="true"]').waitFor();
     },
   },
-  { file: '110-building-blocks.png', address: '090-smoke-fixture/overview' },
+  { file: '110-building-blocks.png', address: '990-smoke-fixture/overview' },
   {
     file: '120-zoom-to-area.png',
-    address: '040-multi-cloud-deployment/overview',
+    address: '040-multi-az-vpc/overview',
     prepare: async (page) => {
       const boxes = await Promise.all(
-        ['aws-api-gateway', 'aws-primary-db'].map((id) => page.locator(`.react-flow__node[data-id="${id}"]`).boundingBox())
+        ['proxy-az1', 'db-primary'].map((id) => page.locator(`.react-flow__node[data-id="${id}"]`).boundingBox())
       );
       const margin = 14;
       await page.mouse.move(Math.min(...boxes.map((b) => b.x)) - margin, Math.min(...boxes.map((b) => b.y)) - margin);

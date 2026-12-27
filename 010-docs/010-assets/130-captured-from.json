@@ -38,11 +38,11 @@
   "020-app/viewerLocation.ts": "4dec9cefc713a3e8",
   "020-app/viewport.ts": "57ba0e69240b9424",
   "020-app/vite-env.d.ts": "7bfe9898dc68da5d",
-  "030-diagrams/020-start-here-atlas.json": "f4390fc03f305d7e",
-  "030-diagrams/040-multi-cloud-deployment.json": "0fea8e62669871a6",
-  "030-diagrams/050-incident-walkthrough.json": "70354feb15eeecd9",
-  "030-diagrams/090-smoke-fixture.json": "31154ee68e9579c2",
-  "040-scripts/020-capture-doc-assets.mjs": "d3a1c46002e5a9d9",
+  "030-diagrams/020-start-here-hub.json": "bf897cb977f845bf",
+  "030-diagrams/040-multi-az-vpc.json": "56b0b0d6e47397ba",
+  "030-diagrams/110-presentation-slide-layouts.json": "fe1ce1c0ff2c413e",
+  "030-diagrams/990-smoke-fixture.json": "a67d7244c7d977b7",
+  "040-scripts/020-capture-doc-assets.mjs": "a0ade8fa99eb639e",
   "index.html": "a9a13f94c14e8a4e",
   "package.json (credit and version)": "3079d7df18e2d0d9"
 }

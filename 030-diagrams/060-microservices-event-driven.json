@@ -1,0 +1,520 @@
+{
+  "id": "060-microservices-event-driven",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Event-Driven Microservices",
+  "subtitle": "Async queue decoupling, database-per-service fan-out, and side platform group",
+  "direction": "TB",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "microservices-overview",
+      "title": "1. Event-Driven Microservices & Platform",
+      "caption": "Service Bus decouples ingestion from workflow; each domain service owns its store. Click retry policy on Service Bus.",
+      "targetIds": [
+        "http-ingress",
+        "service-bus",
+        "aca-env",
+        "db-doc",
+        "db-cosmos",
+        "db-redis",
+        "platform-group"
+      ]
+    },
+    {
+      "id": "template-guide-slide",
+      "title": "2. Template Guide & Adaptation",
+      "caption": "Open the card details for why platform services sit in a side group.",
+      "targetIds": [
+        "template-guide"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "http-ingress",
+      "kind": "baseCard",
+      "title": "HTTP Traffic",
+      "subtitle": "API clients & webhooks",
+      "tag": "INGRESS",
+      "tone": "neutral",
+      "handles": [
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 236
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "service-bus",
+      "kind": "baseCard",
+      "title": "Azure Service Bus",
+      "subtitle": "Async message broker & DLQ",
+      "tag": "QUEUE",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "dlq",
+          "type": "source",
+          "position": "top",
+          "kind": "button",
+          "label": "retry / DLQ",
+          "actionNote": "Retries failed messages 5 times with exponential backoff before moving poison messages to the dead-letter queue (DLQ)."
+        }
+      ],
+      "details": [
+        "Decouples synchronous HTTP ingestion from asynchronous job orchestration.",
+        "Holds poison messages in a dead-letter queue (DLQ) for replay and inspection."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 540,
+        "y": 46
+      },
+      "width": 256,
+      "height": 116
+    },
+    {
+      "id": "aca-env",
+      "kind": "labeledGroup",
+      "title": "Container Apps Environment",
+      "tone": "blue",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 380,
+        "y": 192
+      },
+      "width": 980,
+      "height": 344
+    },
+    {
+      "id": "svc-ingest",
+      "kind": "baseCard",
+      "parentId": "aca-env",
+      "title": "Ingestion Service",
+      "subtitle": "Validates HTTP payloads",
+      "tag": "CONTAINER",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "bus-out",
+          "type": "source",
+          "position": "top"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 56
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "svc-workflow",
+      "kind": "baseCard",
+      "parentId": "aca-env",
+      "title": "Workflow Service",
+      "subtitle": "Orchestrates domain jobs",
+      "tag": "CONTAINER",
+      "tone": "blue",
+      "status": "active",
+      "handles": [
+        {
+          "id": "bus-in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "pkg-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "drone-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "del-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "obs-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 362,
+        "y": 56
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "svc-package",
+      "kind": "baseCard",
+      "parentId": "aca-env",
+      "title": "Package Service",
+      "subtitle": "Parcel dimensions & labels",
+      "tag": "CONTAINER",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "db-out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 214
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "svc-drone",
+      "kind": "baseCard",
+      "parentId": "aca-env",
+      "title": "Drone Scheduler",
+      "subtitle": "Assigns flight routes",
+      "tag": "CONTAINER",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "db-out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 362,
+        "y": 214
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "svc-delivery",
+      "kind": "baseCard",
+      "parentId": "aca-env",
+      "title": "Delivery Service",
+      "subtitle": "Tracks live drop status",
+      "tag": "CONTAINER",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "db-out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 688,
+        "y": 214
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "db-doc",
+      "kind": "baseCard",
+      "title": "Azure DocumentDB",
+      "subtitle": "Package records",
+      "tag": "DB-PER-SVC",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 416,
+        "y": 592
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "db-cosmos",
+      "kind": "baseCard",
+      "title": "Cosmos DB NoSQL",
+      "subtitle": "Flight & schedule state",
+      "tag": "DB-PER-SVC",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 742,
+        "y": 592
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "db-redis",
+      "kind": "baseCard",
+      "title": "Managed Redis",
+      "subtitle": "Live delivery cache",
+      "tag": "DB-PER-SVC",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1068,
+        "y": 592
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "platform-group",
+      "kind": "labeledGroup",
+      "title": "Platform & Observability",
+      "tone": "neutral",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 1450,
+        "y": 46
+      },
+      "width": 330,
+      "height": 646
+    },
+    {
+      "id": "plat-telemetry",
+      "kind": "baseCard",
+      "parentId": "platform-group",
+      "title": "Azure Monitor",
+      "subtitle": "App Insights & Log Analytics",
+      "tag": "TELEMETRY",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 64
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "plat-keyvault",
+      "kind": "baseCard",
+      "parentId": "platform-group",
+      "title": "Azure Key Vault",
+      "subtitle": "Secrets & TLS certs",
+      "tag": "SECRETS",
+      "tone": "neutral",
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 244
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "plat-acr",
+      "kind": "baseCard",
+      "parentId": "platform-group",
+      "title": "Container Registry",
+      "subtitle": "Docker images for apps",
+      "tag": "REGISTRY",
+      "tone": "neutral",
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 424
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "template-guide",
+      "kind": "textCard",
+      "title": "Template Guide: Microservices",
+      "subtitle": "Replace or remove this card when adapting for your services",
+      "tag": "TEMPLATE GUIDE",
+      "tone": "neutral",
+      "items": [
+        "A/B winner (single canvas + side Platform group): prevents readers guessing secrets are hidden inside compute.",
+        "Keep database-per-service ownership explicit by placing each store directly under its owning container.",
+        "Never attach telemetry arrows to a labeledGroup border; route one dashed edge from the orchestrator.",
+        "Put queue retry and dead-letter rules on a button handle (retry / DLQ) beside the broker."
+      ],
+      "details": [
+        "Drivers: Slide 1 must show the async queue loop, each domain service's isolated data store, and where telemetry, secrets, and images live.",
+        "How to adapt: Rename cloud services (e.g., SQS/Kafka, ECS/Cloud Run, RDS/DynamoDB) and update the retry / DLQ actionNote with real backoff limits. Replace or remove this Template Guide slide."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1860,
+        "y": 46
+      },
+      "width": 436,
+      "height": 320
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-http-ing",
+      "source": "http-ingress",
+      "sourceHandle": "out",
+      "target": "svc-ingest",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "HTTPS"
+    },
+    {
+      "id": "e-ing-bus",
+      "source": "svc-ingest",
+      "sourceHandle": "bus-out",
+      "target": "service-bus",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "amber",
+      "label": "enqueue"
+    },
+    {
+      "id": "e-bus-wf",
+      "source": "service-bus",
+      "sourceHandle": "out",
+      "target": "svc-workflow",
+      "targetHandle": "bus-in",
+      "kind": "animatedSvg",
+      "tone": "amber",
+      "label": "consume"
+    },
+    {
+      "id": "e-wf-pkg",
+      "source": "svc-workflow",
+      "sourceHandle": "pkg-out",
+      "target": "svc-package",
+      "targetHandle": "in",
+      "tone": "blue"
+    },
+    {
+      "id": "e-wf-drone",
+      "source": "svc-workflow",
+      "sourceHandle": "drone-out",
+      "target": "svc-drone",
+      "targetHandle": "in",
+      "tone": "blue"
+    },
+    {
+      "id": "e-wf-del",
+      "source": "svc-workflow",
+      "sourceHandle": "del-out",
+      "target": "svc-delivery",
+      "targetHandle": "in",
+      "tone": "blue"
+    },
+    {
+      "id": "e-pkg-db",
+      "source": "svc-package",
+      "sourceHandle": "db-out",
+      "target": "db-doc",
+      "targetHandle": "in",
+      "tone": "violet"
+    },
+    {
+      "id": "e-drone-db",
+      "source": "svc-drone",
+      "sourceHandle": "db-out",
+      "target": "db-cosmos",
+      "targetHandle": "in",
+      "tone": "violet"
+    },
+    {
+      "id": "e-del-db",
+      "source": "svc-delivery",
+      "sourceHandle": "db-out",
+      "target": "db-redis",
+      "targetHandle": "in",
+      "tone": "violet"
+    },
+    {
+      "id": "e-wf-obs",
+      "source": "svc-workflow",
+      "sourceHandle": "obs-out",
+      "target": "plat-telemetry",
+      "targetHandle": "in",
+      "dashed": true,
+      "tone": "emerald",
+      "label": "logs & traces"
+    }
+  ]
+}

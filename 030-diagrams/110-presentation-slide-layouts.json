@@ -1,0 +1,536 @@
+{
+  "id": "110-presentation-slide-layouts",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Presentation Slide Layouts",
+  "subtitle": "Five Google-Slides-inspired templates: summary, comparison, split, reveal, and roadmap",
+  "direction": "LR",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "layout-exec-summary",
+      "title": "1. Full-Text Executive Summary",
+      "caption": "Focal textCard with an outside KPI badge and deeper talking points in the drawer.",
+      "targetIds": [
+        "exec-summary"
+      ]
+    },
+    {
+      "id": "layout-comparison",
+      "title": "2. Two-Column Comparison & Decision",
+      "caption": "Side-by-side Option A vs. Option B cards paired with a clear recommendation below.",
+      "targetIds": [
+        "cmp-option-a",
+        "cmp-option-b",
+        "cmp-decision"
+      ]
+    },
+    {
+      "id": "layout-split-diagram",
+      "title": "3. Split Layout: Diagram + Key Takeaways",
+      "caption": "Stacked A/B winner (135% zoom): step forward to reveal the bottleneck beside summary bullets.",
+      "targetIds": [
+        "split-notes",
+        "split-group"
+      ],
+      "steps": [
+        {
+          "show": [
+            "sp-req",
+            "sp-queue"
+          ],
+          "caption": "Requests hit the Payment Retry Queue, where 429 bursts collect."
+        },
+        {
+          "show": [
+            "sp-ledger"
+          ],
+          "caption": "Settled transactions commit safely to the Ledger with zero loss."
+        },
+        {
+          "showEdges": [
+            "e-sp-reply"
+          ],
+          "caption": "An async confirmation returns once the queue drains."
+        }
+      ]
+    },
+    {
+      "id": "layout-progressive-reveal",
+      "title": "4. Full-Canvas Progressive Reveal",
+      "caption": "Build a request flow step by step while keeping the camera locked.",
+      "targetIds": [
+        "rv-client",
+        "rv-api",
+        "rv-bank"
+      ],
+      "steps": [
+        {
+          "show": [
+            "rv-client",
+            "rv-api"
+          ],
+          "caption": "The client submits a signed charge request to the API."
+        },
+        {
+          "show": [
+            "rv-bank"
+          ],
+          "caption": "The API forwards authorization to the issuing bank."
+        },
+        {
+          "showEdges": [
+            "e-rv-reply"
+          ],
+          "caption": "The bank returns an approval token on the bottom return path."
+        }
+      ]
+    },
+    {
+      "id": "layout-roadmap",
+      "title": "5. Now / Next / Planned Roadmap",
+      "caption": "Status-tagged columns mix live milestones with dashed placeholder items (zero fake arrows).",
+      "targetIds": [
+        "rm-now",
+        "rm-next",
+        "rm-planned"
+      ]
+    },
+    {
+      "id": "template-guide-slide",
+      "title": "6. Template Guide & Declined Slides",
+      "caption": "Open the card details for which slide layouts fit this viewer.",
+      "targetIds": [
+        "template-guide"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "exec-summary",
+      "kind": "textCard",
+      "title": "Q3 Checkout Performance Summary",
+      "subtitle": "Executive headline, outcome, and next decision",
+      "tag": "SUMMARY",
+      "tone": "blue",
+      "appendix": {
+        "position": "top",
+        "text": "p99 42ms target"
+      },
+      "items": [
+        "Checkout uptime held at 99.97% across peak seasonal traffic.",
+        "Retry storms caused 78% of transient p99 latency spikes.",
+        "Adding jittered backoff cuts queue depth by 52% in staging.",
+        "Decision needed: approve rollout to 100% of production workers."
+      ],
+      "details": [
+        "Copy this layout for Slide 1 of status reviews, postmortems, or leadership proposals.",
+        "Keep 3 to 4 crisp outcome bullets on the card and move supporting metrics into details."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 80
+      },
+      "width": 396,
+      "height": 301
+    },
+    {
+      "id": "cmp-option-a",
+      "kind": "textCard",
+      "title": "Option A: Managed Queue",
+      "subtitle": "Lower ops effort, fixed retry ceilings",
+      "tag": "OPTION A",
+      "tone": "emerald",
+      "items": [
+        "Ships in 1 sprint with zero broker maintenance.",
+        "Built-in dead-letter queue and autoscaling.",
+        "Trade-off: less control over custom partition keys."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 620,
+        "y": 40
+      },
+      "width": 396,
+      "height": 219
+    },
+    {
+      "id": "cmp-option-b",
+      "kind": "textCard",
+      "title": "Option B: Self-Hosted Broker",
+      "subtitle": "Maximum control, ongoing ops cost",
+      "tag": "OPTION B",
+      "tone": "amber",
+      "items": [
+        "Full tuning over ordering, TTL, and compression.",
+        "Runs inside existing VPC with private links.",
+        "Trade-off: requires 24/7 on-call and patching."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1060,
+        "y": 40
+      },
+      "width": 396,
+      "height": 200
+    },
+    {
+      "id": "cmp-decision",
+      "kind": "baseCard",
+      "title": "Recommendation: Start with Option A",
+      "subtitle": "Revisit Option B only above 50k msg/s or strict custom ordering",
+      "tag": "DECISION",
+      "tone": "blue",
+      "details": [
+        "Copy this two-column + decision layout for architecture RFCs and build-vs-buy reviews."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 860,
+        "y": 324
+      },
+      "width": 331,
+      "height": 112
+    },
+    {
+      "id": "split-group",
+      "kind": "labeledGroup",
+      "title": "Checkout Bottleneck Flow",
+      "tone": "blue",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 1620,
+        "y": 40
+      },
+      "width": 1040,
+      "height": 230
+    },
+    {
+      "id": "sp-req",
+      "kind": "baseCard",
+      "parentId": "split-group",
+      "title": "Checkout Request",
+      "subtitle": "Customer submits order",
+      "tag": "STEP 1",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "reply-in",
+          "type": "target",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 64
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "sp-queue",
+      "kind": "baseCard",
+      "parentId": "split-group",
+      "title": "Payment Retry Queue",
+      "subtitle": "Buffers 429 & timeouts",
+      "tag": "BOTTLENECK",
+      "tone": "amber",
+      "status": "warning",
+      "metric": "p99 4.2s",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 388,
+        "y": 54
+      },
+      "width": 256,
+      "height": 126
+    },
+    {
+      "id": "sp-ledger",
+      "kind": "baseCard",
+      "parentId": "split-group",
+      "title": "Ledger Commit",
+      "subtitle": "Records settled order",
+      "tag": "STEP 3",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "reply-out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 740,
+        "y": 64
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "split-notes",
+      "kind": "textCard",
+      "title": "Key Takeaways",
+      "subtitle": "Why jittered backoff fixes latency",
+      "tag": "SUMMARY",
+      "tone": "neutral",
+      "items": [
+        "Queue backpressure accounts for 78% of p99 delay.",
+        "Exponential backoff cuts retry storms in half.",
+        "Ledger commits preserve zero lost orders."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1920,
+        "y": 310
+      },
+      "width": 396,
+      "height": 219
+    },
+    {
+      "id": "rv-client",
+      "kind": "baseCard",
+      "title": "Client App",
+      "subtitle": "Signed charge request",
+      "tag": "STEP 1",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 2840,
+        "y": 110
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "rv-api",
+      "kind": "baseCard",
+      "title": "Payments API",
+      "subtitle": "Checks idempotency key",
+      "tag": "STEP 2",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "reply-in",
+          "type": "target",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 3220,
+        "y": 110
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "rv-bank",
+      "kind": "baseCard",
+      "title": "Issuing Bank",
+      "subtitle": "Authorizes card funds",
+      "tag": "STEP 3",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "reply-out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 3600,
+        "y": 110
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "rm-now",
+      "kind": "baseCard",
+      "title": "Now: Jittered Backoff",
+      "subtitle": "Live in staging; ready for rollout",
+      "tag": "NOW",
+      "tone": "emerald",
+      "status": "success",
+      "pinned": true,
+      "position": {
+        "x": 4060,
+        "y": 110
+      },
+      "width": 261,
+      "height": 102
+    },
+    {
+      "id": "rm-next",
+      "kind": "baseCard",
+      "title": "Next: Adaptive Rate Cap",
+      "subtitle": "Protects downstream DB pools",
+      "tag": "NEXT",
+      "tone": "amber",
+      "status": "idle",
+      "pinned": true,
+      "position": {
+        "x": 4370,
+        "y": 110
+      },
+      "width": 271,
+      "height": 102
+    },
+    {
+      "id": "rm-planned",
+      "kind": "placeholder",
+      "title": "Planned: Multi-Region Queue",
+      "subtitle": "Failover broker under evaluation",
+      "tag": "PLANNED",
+      "tone": "neutral",
+      "pinned": true,
+      "position": {
+        "x": 4680,
+        "y": 110
+      },
+      "width": 236,
+      "height": 98
+    },
+    {
+      "id": "template-guide",
+      "kind": "textCard",
+      "title": "Template Guide: Slide Layouts",
+      "subtitle": "Copy individual slides into your own deck JSON",
+      "tag": "TEMPLATE GUIDE",
+      "tone": "neutral",
+      "items": [
+        "5 reusable slide patterns: summary, comparison, stacked split, progressive reveal, and roadmap.",
+        "Stacked split (flow above, takeaways below) beat horizontal split in A/B testing (135% vs 90% zoom).",
+        "Keep steps[0].show at 2+ connected cards and reserve final showEdges steps for delayed replies.",
+        "Declined Google Slides patterns: photo heroes, pie/bar charts, wide data tables, and chevron lists."
+      ],
+      "details": [
+        "Drivers: Every slide fits inside one camera frame with crisp >= 75% readability and zero overlapping bars.",
+        "How to adapt: Copy any single slide plus its target nodes into your deck in 030-diagrams/, delete unused layouts, and remove this Template Guide slide."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 5100,
+        "y": 60
+      },
+      "width": 436,
+      "height": 301
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-sp-1",
+      "source": "sp-req",
+      "sourceHandle": "out",
+      "target": "sp-queue",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "submit"
+    },
+    {
+      "id": "e-sp-2",
+      "source": "sp-queue",
+      "sourceHandle": "out",
+      "target": "sp-ledger",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "emerald",
+      "label": "settle"
+    },
+    {
+      "id": "e-sp-reply",
+      "source": "sp-ledger",
+      "sourceHandle": "reply-out",
+      "target": "sp-req",
+      "targetHandle": "reply-in",
+      "dashed": true,
+      "tone": "emerald",
+      "label": "receipt"
+    },
+    {
+      "id": "e-rv-1",
+      "source": "rv-client",
+      "sourceHandle": "out",
+      "target": "rv-api",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "charge card"
+    },
+    {
+      "id": "e-rv-2",
+      "source": "rv-api",
+      "sourceHandle": "out",
+      "target": "rv-bank",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "violet",
+      "label": "authorize"
+    },
+    {
+      "id": "e-rv-reply",
+      "source": "rv-bank",
+      "sourceHandle": "reply-out",
+      "target": "rv-api",
+      "targetHandle": "reply-in",
+      "dashed": true,
+      "tone": "emerald",
+      "label": "approved"
+    }
+  ]
+}

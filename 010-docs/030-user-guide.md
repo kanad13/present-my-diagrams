@@ -24,15 +24,15 @@ PresentMyDiagrams keeps architecture diagrams and walkthrough decks current. You
 - **Switch between diagrams:**
   - Use the **Diagrams** dropdown at the top left.
   - Select **Home** beside the dropdown to return to the landing diagram from any page.
-  - The viewer opens the diagram with the lowest file number first. In a fresh clone, that is **Start Here: AtlasPay Checkout**.
+  - The viewer opens the diagram with the lowest file number first. In a fresh clone, that is **Start Here: Diagram & Slide Hub**.
 - **See your changes:**
   - Run `npm run verify` after a diagram changes. It checks everything and rebuilds the file.
   - Reload the page.
   - Or run `npm run dev` to see each edit at once while you work.
 
-![Start Here: AtlasPay Checkout slide 1 fully revealed](010-assets/010-start-here-slide.png)
+![Start Here: Diagram & Slide Hub slide 1 template catalog](010-assets/010-start-here-slide.png)
 
-![Start Here: AtlasPay Checkout full overview canvas](010-assets/020-start-here-overview.png)
+![Start Here: Diagram & Slide Hub full overview canvas](010-assets/020-start-here-overview.png)
 
 ## 2. Choose Your Outcome
 
@@ -40,11 +40,11 @@ Say what you want in your own words. You never need to name a feature or a file 
 
 | Outcome | What to say | What you get | How to use it | Sample to try |
 | :--- | :--- | :--- | :--- | :--- |
-| **Diagram** | *"Draw how our order system fits together."* | One canvas to explore | Pan, zoom, search, and select cards | Multi-Cloud Active-Passive Deployment |
-| **Diagram plus deck** | *"Draw our order system. I also want to present it."* | The full canvas, with slides ready | Select **Present Slides** | Any deck sample, after you select **Overview** |
-| **Deck** | *"Make slides that walk the team through the outage."* | A presentation that opens on slide 1 | Select **Next** or press `ArrowRight` | Incident Walkthrough Deck |
-| **Revealing deck** | *"Explain the outage one piece at a time."* | Slides that show cards step by step | Select **Next** to reveal, **Prev** to undo | Start Here: AtlasPay Checkout, slide 1 |
-| **Linked diagrams** | *"Start simple, and let people click into payments for detail."* | A card that opens a second diagram | Select **Open**, then **Back to** | Start Here: AtlasPay Checkout, orders table |
+| **Diagram** | *"Draw how our order system fits together."* | One canvas to explore | Pan, zoom, search, and select cards | Multi-AZ High-Availability VPC |
+| **Diagram plus deck** | *"Draw our order system. I also want to present it."* | The full canvas, with slides ready | Select **Present Slides** | Any template, after you select **Overview** |
+| **Deck** | *"Make slides that walk the team through our plan."* | A presentation that opens on slide 1 | Select **Next** or press `ArrowRight` | Presentation Slide Layouts |
+| **Revealing deck** | *"Explain the flow one piece at a time."* | Slides that show cards step by step | Select **Next** to reveal, **Prev** to undo | Presentation Slide Layouts, slide 3 |
+| **Linked diagrams** | *"Start simple, and let people click into payments for detail."* | A card that opens a second diagram | Select **Open**, then **Back to** or **Home** | Start Here: Diagram & Slide Hub, Orders Data Model |
 
 - **Combine outcomes:**
   - Ask for several at once: *"Present checkout step by step, and let people click into payments."*
@@ -63,7 +63,7 @@ Say what you want in your own words. You never need to name a feature or a file 
   - Ask your agent to delete the samples after you add your first diagram. It follows [the cleanup steps](../030-diagrams/AGENTS.md#starting-a-clean-user-workspace).
 - **Ask in plain English:**
   - Create a diagram: *"Draw our incident process: alert, triage, root cause, a table of action items, and a timeline we plan to add later."*
-  - Follow a code change: *"Update the AtlasPay diagram: add a Loyalty Program card connected to Checkout API."*
+  - Follow a code change: *"Update the C4 Container diagram: add a Cache card connected to API Service."*
   - Add a deck: *"Let me present the multi-cloud diagram in four slides."*
   - Add a reveal: *"On the AWS slide, show one card at a time."*
   - Delay a reply: *"Show the bank's answer only after the request."*
@@ -104,8 +104,8 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
 ![Incident Walkthrough Deck in Slide View](010-assets/050-slide-walkthrough.png)
 
 - **Export a PDF:**
-  - Ask your agent, or run `npm run export:pdf -- 050-incident-walkthrough`.
-  - Open `exports/050-incident-walkthrough.pdf`.
+  - Ask your agent, or run `npm run export:pdf -- 110-presentation-slide-layouts`.
+  - Open `exports/110-presentation-slide-layouts.pdf`.
   - Each slide becomes one page with every step revealed and the caption of its last step.
   - A diagram without slides becomes one page.
   - Each linked diagram needs its own export.
@@ -146,17 +146,17 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
   - Point at a card to read a short note, if it has one.
   - Select a card or a line to open the detail drawer.
   - Click anywhere outside the drawer or press `Escape` to close it. A click on another card shows that card instead.
-  - Select a button on a line, such as `idempotency rule` in **Start Here: AtlasPay Checkout**, to read the rule behind it.
-  - Select a button on a card edge, such as `declined?` on `Fraud & Risk Engine` in **Start Here: AtlasPay Checkout**, to read what that port does.
+  - Select a button on a line, such as `failover rule` in **Multi-AZ High-Availability VPC**, to read the rule behind it.
+  - Select a button on a card edge, such as `retry / DLQ` on `Azure Service Bus` in **Event-Driven Microservices**, to read what that port does.
 
-![Detail drawer opened from the idempotency rule button on a line](010-assets/030-interactive-drawer.png)
+![Detail drawer opened from the failover rule button on a line](010-assets/030-interactive-drawer.png)
 
 - **Open a linked diagram:**
   - Select **Open** on a card, or **Open diagram** in the detail drawer.
   - Select **Back to** at the top left, select **Home** in the header, or use your browser's Back button. **Back to** and the browser's Back button return you to the same slide and step.
-  - Try the `orders` table in **Start Here: AtlasPay Checkout**.
+  - Try `Orders Data Model` in **Start Here: Diagram & Slide Hub**.
 
-![Linked diagram with the Back to button in the top-left corner](010-assets/090-linked-diagram.png)
+![Linked diagram with the Back to pill and Home button](010-assets/090-linked-diagram.png)
 
 - **Share or bookmark a position:**
   - The page address names the diagram, slide, and step. Copy it to reopen the same position.

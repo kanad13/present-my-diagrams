@@ -1,5 +1,5 @@
 {
-  "id": "030-orders-data-model",
+  "id": "080-orders-data-model",
   "madeWith": {
     "tool": "PresentMyDiagrams",
     "creator": "Kunal Pathak",
@@ -7,8 +7,30 @@
     "repository": "https://github.com/kanad13/present-my-diagrams"
   },
   "title": "Orders Data Model",
-  "subtitle": "Entity-relationship schema opened from the orders table",
+  "subtitle": "Entity-relationship schema with field-to-field PK/FK links and cascade rules",
   "direction": "LR",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "er-schema-slide",
+      "title": "1. Orders Entity-Relationship Schema",
+      "caption": "Field ports join exact primary and foreign keys. Fields marked 'to confirm' flag unverified types.",
+      "targetIds": [
+        "customers",
+        "orders",
+        "order-items",
+        "payments"
+      ]
+    },
+    {
+      "id": "template-guide-slide",
+      "title": "2. Template Guide & Adaptation",
+      "caption": "Open the card details for schema modeling rules and adaptation steps.",
+      "targetIds": [
+        "template-guide"
+      ]
+    }
+  ],
   "nodes": [
     {
       "id": "customers",
@@ -98,13 +120,13 @@
       "id": "order-items",
       "kind": "databaseSchema",
       "title": "order_items",
-      "subtitle": "Pizzas and quantities per order",
+      "subtitle": "Line items and quantities per order",
       "tag": "ENTITY",
       "tone": "emerald",
       "status": "success",
       "metric": "96k rows",
       "tooltip": "Line items removed automatically if a draft order is deleted.",
-      "details": "Each order contains one or more pizza SKU line items.",
+      "details": "Each order contains one or more product SKU line items.",
       "fields": [
         {
           "name": "item_id",
@@ -116,7 +138,7 @@
           "handle": "target"
         },
         {
-          "name": "pizza_sku",
+          "name": "product_sku",
           "type": "text"
         },
         {
@@ -169,6 +191,31 @@
       },
       "width": 355,
       "height": 192
+    },
+    {
+      "id": "template-guide",
+      "kind": "textCard",
+      "title": "Template Guide: ER Data Model",
+      "subtitle": "Replace or remove this card when adapting for your schema",
+      "tag": "TEMPLATE GUIDE",
+      "tone": "neutral",
+      "items": [
+        "Use databaseSchema nodes only when field names are known; write 'to confirm' for unknown types.",
+        "Attach handles ('source', 'target', or 'both') directly to PK and FK fields.",
+        "Use edgeWithButton for cascade, retention, or soft-delete rules between tables.",
+        "Keep central hub tables in the middle column so foreign-key arrows stay short and clean."
+      ],
+      "details": [
+        "Drivers: Readers must trace exact foreign-key links, cardinality (1 : N), and deletion rules directly on Slide 1.",
+        "How to adapt: Replace tables and columns with real SQL/ORM definitions, preserve 'to confirm' for unverified fields, and replace or remove this Template Guide slide."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1460,
+        "y": 40
+      },
+      "width": 436,
+      "height": 301
     }
   ],
   "edges": [
@@ -195,7 +242,7 @@
       "tone": "emerald",
       "details": [
         "Deleting an unpaid draft order cascades to its order_items rows.",
-        "Submitted or baked orders are immutable and soft-canceled instead."
+        "Submitted orders are immutable and soft-canceled instead."
       ]
     },
     {

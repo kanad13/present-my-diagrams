@@ -17,7 +17,7 @@ Ask your AI assistant to export the diagram as a PDF. To do it yourself, run the
 
 ```
 npm run setup:browser
-npm run export:pdf -- 020-start-here-atlas
+npm run export:pdf -- 020-start-here-hub
 ```
 
 The PDF appears in the `exports` folder.

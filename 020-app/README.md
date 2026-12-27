@@ -49,7 +49,7 @@ A diagram file passes through four stages:
 2. Write the component in [`010-nodes/`](010-nodes/README.md) and register it in [010-nodes/index.ts](010-nodes/index.ts). Add its reader-facing name to `KIND_LABELS` in [interactionContext.tsx](interactionContext.tsx).
 3. Add its size to `estimateNodeSize` in [../040-scripts/010-layout.mjs](../040-scripts/010-layout.mjs), with a test in [../090-tests/040-unit-tests.mjs](../090-tests/040-unit-tests.mjs).
 4. Add accepted and rejected examples to [../090-tests/070-contract-tests.mjs](../090-tests/070-contract-tests.mjs).
-5. Add one example to [../030-diagrams/090-smoke-fixture.json](../030-diagrams/090-smoke-fixture.json) and guidance to [../030-diagrams/AGENTS.md](../030-diagrams/AGENTS.md).
+5. Add one example to [../030-diagrams/990-smoke-fixture.json](../030-diagrams/990-smoke-fixture.json) and guidance to [../030-diagrams/AGENTS.md](../030-diagrams/AGENTS.md).
 
 ### Add an Edge Kind
 

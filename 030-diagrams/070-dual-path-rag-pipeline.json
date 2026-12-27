@@ -1,0 +1,568 @@
+{
+  "id": "070-dual-path-rag-pipeline",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Dual-Path RAG & Multimodal Retrieval",
+  "subtitle": "Compares managed option-driven vs. custom ingestion feeding a multimodal query runtime",
+  "direction": "LR",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "full-rag-overview",
+      "title": "1. Dual-Path Ingestion & Multimodal Retrieval",
+      "caption": "Path A (managed) and Path B (custom) converge on the Knowledge Base while extracted images flow through the asset store.",
+      "targetIds": [
+        "sources-group",
+        "path-a-group",
+        "path-b-group",
+        "runtime-group"
+      ]
+    },
+    {
+      "id": "path-a-managed",
+      "title": "2. Path A: Managed Option-Driven Ingestion",
+      "caption": "Use when default chunking, embeddings, and image verbalization cover your scenario with minimal code.",
+      "targetIds": [
+        "sources-group",
+        "path-a-group",
+        "kb-index"
+      ]
+    },
+    {
+      "id": "path-b-custom",
+      "title": "3. Path B: Self-Managed Custom Ingestion",
+      "caption": "Use when you need full control over OCR, custom skills, index projections, and schema.",
+      "targetIds": [
+        "sources-group",
+        "path-b-group",
+        "kb-index"
+      ]
+    },
+    {
+      "id": "runtime-retrieval",
+      "title": "4. Runtime Query & Multimodal Serving",
+      "caption": "Knowledge Base queries the multimodal model and fetches images from the asset store; apps display authorized images directly.",
+      "targetIds": [
+        "runtime-group"
+      ]
+    },
+    {
+      "id": "template-guide-slide",
+      "title": "5. Template Guide & Adaptation",
+      "caption": "Open the card details for comparison-diagram guidance and adaptation steps.",
+      "targetIds": [
+        "template-guide"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sources-group",
+      "kind": "labeledGroup",
+      "title": "Source Repositories",
+      "tone": "neutral",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "width": 328,
+      "height": 620
+    },
+    {
+      "id": "src-blob",
+      "kind": "baseCard",
+      "parentId": "sources-group",
+      "title": "Blob / ADLS Gen2",
+      "subtitle": "Unstructured docs & PDFs",
+      "tag": "SOURCE",
+      "tone": "neutral",
+      "handles": [
+        {
+          "id": "a-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 80
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "src-onelake",
+      "kind": "baseCard",
+      "parentId": "sources-group",
+      "title": "OneLake & SharePoint",
+      "subtitle": "Lakehouse & M365 docs",
+      "tag": "SOURCE",
+      "tone": "neutral",
+      "handles": [
+        {
+          "id": "b-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 380
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "path-a-group",
+      "kind": "labeledGroup",
+      "title": "Path A: Managed Option-Driven",
+      "tone": "emerald",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 468,
+        "y": 40
+      },
+      "width": 730,
+      "height": 270
+    },
+    {
+      "id": "a-config",
+      "kind": "baseCard",
+      "parentId": "path-a-group",
+      "title": "Source API & Options",
+      "subtitle": "Embeddings & verbalization",
+      "tag": "PATH A",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 90
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "a-orch",
+      "kind": "baseCard",
+      "parentId": "path-a-group",
+      "title": "Managed Orchestration",
+      "subtitle": "Auto indexer & image_path",
+      "tag": "PATH A",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "idx-out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "img-out",
+          "type": "source",
+          "position": "top"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 400,
+        "y": 90
+      },
+      "width": 261,
+      "height": 102
+    },
+    {
+      "id": "path-b-group",
+      "kind": "labeledGroup",
+      "title": "Path B: Self-Managed Custom",
+      "tone": "blue",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 468,
+        "y": 390
+      },
+      "width": 730,
+      "height": 270
+    },
+    {
+      "id": "b-skillset",
+      "kind": "baseCard",
+      "parentId": "path-b-group",
+      "title": "Indexer & Skillset",
+      "subtitle": "OCR, chunking & custom API",
+      "tag": "PATH B",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "img-out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 90
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "b-index",
+      "kind": "baseCard",
+      "parentId": "path-b-group",
+      "title": "Custom Multimodal Index",
+      "subtitle": "Full schema & projection control",
+      "tag": "PATH B",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "idx-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 400,
+        "y": 90
+      },
+      "width": 271,
+      "height": 102
+    },
+    {
+      "id": "runtime-group",
+      "kind": "labeledGroup",
+      "title": "Query & Multimodal Runtime",
+      "tone": "violet",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 1410,
+        "y": 40
+      },
+      "width": 700,
+      "height": 620
+    },
+    {
+      "id": "app-agent",
+      "kind": "baseCard",
+      "parentId": "runtime-group",
+      "title": "Application / Agent",
+      "subtitle": "Sends queries & renders UI",
+      "tag": "CALLER",
+      "tone": "neutral",
+      "handles": [
+        {
+          "id": "kb-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "asset-in",
+          "type": "target",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 64
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "kb-index",
+      "kind": "baseCard",
+      "parentId": "runtime-group",
+      "title": "Knowledge Base",
+      "subtitle": "Hybrid vector & ranker",
+      "tag": "RETRIEVAL",
+      "tone": "violet",
+      "status": "active",
+      "handles": [
+        {
+          "id": "a-in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "b-in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "app-in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "mm-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "asset-in",
+          "type": "target",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 244
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "mm-model",
+      "kind": "baseCard",
+      "parentId": "runtime-group",
+      "title": "Multimodal Model",
+      "subtitle": "Synthesizes text & images",
+      "tag": "LLM / VLM",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 444
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "asset-store",
+      "kind": "baseCard",
+      "parentId": "runtime-group",
+      "title": "Asset Blob Store",
+      "subtitle": "Extracted & projected images",
+      "tag": "IMAGES",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "a-img-in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "b-img-in",
+          "type": "target",
+          "position": "right"
+        },
+        {
+          "id": "kb-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "app-out",
+          "type": "source",
+          "position": "left"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 416,
+        "y": 64
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "template-guide",
+      "kind": "textCard",
+      "title": "Template Guide: Dual-Path RAG",
+      "subtitle": "Replace or remove this card when adapting for an AI architecture",
+      "tag": "TEMPLATE GUIDE",
+      "tone": "neutral",
+      "items": [
+        "Combines Option A vs. Option B trade-off comparison with multimodal retrieval in one layout.",
+        "Keep both ingestion paths inside separate labeledGroups (emerald managed vs. blue custom).",
+        "Route extracted images cleanly through Asset Blob Store rather than overlapping group borders.",
+        "Use edgeWithButton on path convergence edges to document exact selection criteria."
+      ],
+      "details": [
+        "Drivers: A blind reader must tell Path A apart from Path B, see where both converge, and trace how images reach both the Knowledge Base and the calling App.",
+        "How to adapt: Replace source names, search service, and VLM provider (e.g., S3, OpenSearch, Bedrock/Vertex). Update the edgeWithButton details with real selection trade-offs. Replace or remove this Template Guide slide."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 2200,
+        "y": 40
+      },
+      "width": 436,
+      "height": 317
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-blob-a",
+      "source": "src-blob",
+      "sourceHandle": "a-out",
+      "target": "a-config",
+      "targetHandle": "in",
+      "tone": "emerald",
+      "label": "managed path"
+    },
+    {
+      "id": "e-a-orch",
+      "source": "a-config",
+      "sourceHandle": "out",
+      "target": "a-orch",
+      "targetHandle": "in",
+      "tone": "emerald",
+      "label": "configure"
+    },
+    {
+      "id": "e-a-kb",
+      "source": "a-orch",
+      "sourceHandle": "idx-out",
+      "target": "kb-index",
+      "targetHandle": "a-in",
+      "kind": "edgeWithButton",
+      "tone": "emerald",
+      "label": "managed index",
+      "buttonLabel": "when Path A?",
+      "details": "Choose Path A (Managed) when built-in chunking, embeddings, and image verbalization suffice and faster setup matters more than custom schema control."
+    },
+    {
+      "id": "e-lake-b",
+      "source": "src-onelake",
+      "sourceHandle": "b-out",
+      "target": "b-skillset",
+      "targetHandle": "in",
+      "tone": "blue",
+      "label": "custom path"
+    },
+    {
+      "id": "e-b-idx",
+      "source": "b-skillset",
+      "sourceHandle": "out",
+      "target": "b-index",
+      "targetHandle": "in",
+      "tone": "blue",
+      "label": "project"
+    },
+    {
+      "id": "e-b-kb",
+      "source": "b-index",
+      "sourceHandle": "idx-out",
+      "target": "kb-index",
+      "targetHandle": "b-in",
+      "kind": "edgeWithButton",
+      "tone": "blue",
+      "label": "custom index",
+      "buttonLabel": "when Path B?",
+      "details": "Choose Path B (Custom) when you require custom OCR pipelines, bespoke skill ordering, strict schema projections, or domain-specific enrichment."
+    },
+    {
+      "id": "e-a-img",
+      "source": "a-orch",
+      "sourceHandle": "img-out",
+      "target": "asset-store",
+      "targetHandle": "a-img-in",
+      "dashed": true,
+      "tone": "amber",
+      "label": "extracted images"
+    },
+    {
+      "id": "e-b-img",
+      "source": "b-skillset",
+      "sourceHandle": "img-out",
+      "target": "asset-store",
+      "targetHandle": "b-img-in",
+      "dashed": true,
+      "tone": "amber",
+      "label": "projected images"
+    },
+    {
+      "id": "e-app-kb",
+      "source": "app-agent",
+      "sourceHandle": "kb-out",
+      "target": "kb-index",
+      "targetHandle": "app-in",
+      "kind": "animatedSvg",
+      "tone": "violet",
+      "label": "retrieve"
+    },
+    {
+      "id": "e-kb-mm",
+      "source": "kb-index",
+      "sourceHandle": "mm-out",
+      "target": "mm-model",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "violet",
+      "label": "synthesize"
+    },
+    {
+      "id": "e-img-kb",
+      "source": "asset-store",
+      "sourceHandle": "kb-out",
+      "target": "kb-index",
+      "targetHandle": "asset-in",
+      "dashed": true,
+      "tone": "amber",
+      "label": "answer images"
+    },
+    {
+      "id": "e-img-app",
+      "source": "asset-store",
+      "sourceHandle": "app-out",
+      "target": "app-agent",
+      "targetHandle": "asset-in",
+      "dashed": true,
+      "tone": "amber",
+      "label": "display images"
+    }
+  ]
+}

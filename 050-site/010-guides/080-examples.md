@@ -14,7 +14,7 @@ Show how an order, request, or approval moves from start to finish.
 
 *Ask: "Draw how our checkout works, from the customer to delivery."*
 
-![AtlasPay Checkout hub linking cloud, data, ML, and executive slide deck diagrams](../../010-docs/010-assets/020-start-here-overview.png "A compact 2x3 hub linking every diagram archetype")
+![Start Here: Diagram & Slide Hub linking architecture, cloud, AI, data, workflow, and slide templates](../../010-docs/010-assets/020-start-here-overview.png "Interactive template gallery linking every archetype")
 
 ## Cloud architecture diagram
 

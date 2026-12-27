@@ -26,14 +26,15 @@ const VIEWER_URL = pathToFileURL(DIST_HTML).toString();
 const PARALLEL_PAGES = 4;
 
 const DOCS = readDiagrams();
-const TOUR = '020-start-here-atlas';
-const TICKETS = '030-orders-data-model';
-const CLOUD = '040-multi-cloud-deployment';
-const DECK_ID = '050-incident-walkthrough';
+const TOUR = '020-start-here-hub';
+const TICKETS = '080-orders-data-model';
+const CLOUD = '040-multi-az-vpc';
+const MICRO = '060-microservices-event-driven';
+const DECK_ID = '110-presentation-slide-layouts';
 const DECK = `#/${DECK_ID}`;
-// Three cards that the incident deck reveals one at a time, and the lines between them.
-const TIMELINE = ['ev-deploy', 'ev-outage', 'ev-recover'];
-const TIMELINE_EDGES = ['e-ev-1-2', 'e-ev-2-3'];
+// Slide 3 of Presentation Slide Layouts reveals these nodes and reply line step by step.
+const TIMELINE = ['sp-req', 'sp-queue', 'sp-ledger'];
+const TIMELINE_EDGES = ['e-sp-2', 'e-sp-reply'];
 
 const button = (page, label) => page.locator(`button[aria-label="${label}"]`);
 const toggle = (page) => page.locator('[data-pmd-slide-toggle]');
@@ -172,48 +173,49 @@ const readDeck = (page) =>
 /** Bundled samples that each scenario drives. */
 const NEEDS = {
   'reveal steps move forward and back without moving the camera': [DECK_ID],
-  'a reply line waits for its own step': [TOUR],
+  'a reply line waits for its own step': [DECK_ID],
   'upcoming cards and their lines are unreachable': [DECK_ID],
   'overview, search, and the slide picker respect reveal steps': [DECK_ID],
-  'drill-down returns to the same slide and step': [TICKETS, DECK_ID],
+  'drill-down returns to the same slide and step': [TOUR, TICKETS, DECK_ID],
   'addresses reopen a position and survive bad input': [TOUR, TICKETS, DECK_ID],
   'switching diagrams never records a stale position': [TOUR, DECK_ID],
   'guided tour runs from first slide to linked diagram and back': [TOUR, TICKETS],
   'bottom bars never overlap while the detail drawer narrows the canvas': [DECK_ID],
   'returning from a linked diagram restores the slide behind Overview': [DECK_ID, TICKETS],
-  'a linked diagram keeps its Back button after a reload': [DECK_ID, TICKETS],
+  'a linked diagram keeps its Back button after a reload': [TOUR, TICKETS],
   'Home button returns to the landing diagram from any page': [TOUR, CLOUD],
   'search finds every text of a card and centers the match': [CLOUD],
   'keyboard shortcuts work, and form fields and the browser keep their own keys': [DECK_ID],
   'Escape closes one layer at a time': [DECK_ID],
   'cards and lines open with the keyboard and give focus back': [CLOUD],
-  'the drawer shows the details of cards, lines, and ports': [TICKETS],
+  'the drawer shows the details of cards, lines, and ports': [CLOUD, MICRO, TICKETS],
   'zoom controls reach every level and Fit View shows the whole diagram': [CLOUD],
   'the minimap hides, moves the canvas, and stays closed on narrow windows': [CLOUD],
   'hovering a card keeps only its own lines and neighbors clear': [CLOUD],
-  'pausing motion stops dots, status lights, and camera moves': [TICKETS],
+  'pausing motion stops dots, status lights, and camera moves': [MICRO, TICKETS],
   'DevTools lists every card and copies only moved ones': [CLOUD],
   'a right-button box fills the canvas, and a double right-click frames the view again': [CLOUD],
   'a box on a slide keeps the slide, and the next step frames it again': [DECK_ID],
   'a box leaves cards and the drawer alone, and left-drag and the wheel keep working': [CLOUD],
-  'every button, dropdown, and text box explains itself in a tooltip': [TICKETS, DECK_ID, CLOUD],
+  'every button, dropdown, and text box explains itself in a tooltip': [TOUR, TICKETS, DECK_ID, CLOUD],
   'slips, slow clicks, and canceled boxes move nothing': [CLOUD],
   'the browser menu opens in text boxes only': [CLOUD],
   'zooms glide gently instead of jumping': [CLOUD],
   'plus and minus zoom one step on the center of the canvas': [CLOUD],
   'Shift selects several cards to move, and a double-click zooms in on its spot': [CLOUD],
-  'the user guide names only controls and shortcuts that exist': [TICKETS, DECK_ID, CLOUD],
+  'the user guide names only controls and shortcuts that exist': [TOUR, TICKETS, DECK_ID, CLOUD, MICRO],
 };
 
 const SCENARIOS = {
   'reveal steps move forward and back without moving the camera': async (page) => {
     await openDiagram(page, DECK_ID);
     await next(page);
+    await next(page);
     const first = await readDeck(page);
-    assert.equal(first.counter, 'Slide 2 / 4');
+    assert.equal(first.counter, 'Slide 3 / 6');
     assert.equal(first.step, 'Step 1 of 3');
-    assert.equal(first.cards['timeline-notes'], 'shown', 'an unlisted target must show from the start');
-    assert.deepEqual(TIMELINE.map((id) => first.cards[id]), ['shown', 'hidden', 'hidden']);
+    assert.equal(first.cards['split-notes'], 'shown', 'an unlisted target must show from the start');
+    assert.deepEqual(TIMELINE.map((id) => first.cards[id]), ['shown', 'shown', 'hidden']);
     assert.equal(first.cards['exec-summary'], 'dimmed', 'cards of other slides keep the dimmed look');
 
     const cut = await page.evaluate((ids) => {
@@ -227,59 +229,61 @@ const SCENARIOS = {
 
     await next(page);
     const second = await readDeck(page);
-    assert.deepEqual(TIMELINE.map((id) => second.cards[id]), ['shown', 'shown', 'hidden']);
+    assert.deepEqual(TIMELINE.map((id) => second.cards[id]), ['shown', 'shown', 'shown']);
     assert.notEqual(second.caption, first.caption, 'step caption did not replace the slide caption');
     assert.ok(second.announced.includes('Step 2 of 3') && second.announced.includes(second.caption));
 
     await next(page);
     const third = await readDeck(page);
     assert.deepEqual(TIMELINE.map((id) => third.cards[id]), ['shown', 'shown', 'shown']);
+    assert.ok(third.edges.includes('e-sp-reply'), 'step 3 must reveal the delayed reply');
     assert.deepEqual([second.camera, third.camera], [first.camera, first.camera], 'camera moved between steps');
 
     await next(page);
-    assert.equal((await readDeck(page)).counter, 'Slide 3 / 4');
+    assert.equal((await readDeck(page)).counter, 'Slide 4 / 6');
     const isFramed = (id) =>
       card(page, id).evaluate((element) => {
         const [box, canvas] = [element, document.querySelector('.react-flow')].map((part) => part.getBoundingClientRect());
         return box.left >= canvas.left && box.right <= canvas.right && box.top >= canvas.top && box.bottom <= canvas.bottom;
       });
-    assert.ok(await isFramed('root-cause-group'), 'Next must move the camera to the next slide');
+    assert.ok(await isFramed('rv-bank'), 'Next must move the camera to the next slide');
     await page.setViewportSize({ width: 900, height: 700 });
     await settle(page);
-    assert.ok(await isFramed('root-cause-group'), 'a smaller window must frame the slide again');
+    assert.ok(await isFramed('rv-bank'), 'a smaller window must frame the slide again');
     await page.setViewportSize({ width: 1440, height: 900 });
     await settle(page);
     await move(page, () => page.keyboard.press('ArrowLeft'));
     const back = await readDeck(page);
-    assert.deepEqual([back.counter, back.step], ['Slide 2 / 4', 'Step 3 of 3'], 'Prev must undo Next');
+    assert.deepEqual([back.counter, back.step], ['Slide 3 / 6', 'Step 3 of 3'], 'Prev must undo Next');
     await move(page, () => page.keyboard.press('ArrowLeft'));
     assert.deepEqual((await readDeck(page)).cards, second.cards);
   },
 
   'a reply line waits for its own step': async (page) => {
     const readStep = async (step) => {
-      await page.goto(`${VIEWER_URL}#/020-start-here-atlas/slide/1/step/${step}`);
+      await page.goto(`${VIEWER_URL}${DECK}/slide/4/step/${step}`);
       await settle(page);
       return readDeck(page);
     };
-    const before = await readStep(3);
-    assert.equal(before.cards['fraud-engine'], 'shown');
-    assert.ok(before.edges.includes('e-api-risk') && !before.edges.includes('e-confirm-reply'));
+    const before = await readStep(2);
+    assert.equal(before.cards['rv-bank'], 'shown');
+    assert.ok(before.edges.includes('e-rv-2') && !before.edges.includes('e-rv-reply'));
     await next(page);
     const after = await readDeck(page);
-    assert.equal(after.step, 'Step 4 of 4');
-    assert.ok(after.edges.includes('e-confirm-reply'), 'the reply line never appeared');
+    assert.equal(after.step, 'Step 3 of 3');
+    assert.ok(after.edges.includes('e-rv-reply'), 'the reply line never appeared');
     assert.deepEqual([after.cards, after.camera], [before.cards, before.camera], 'a line-only step changed the cards');
     await move(page, () => toggle(page).click());
-    assert.ok((await readDeck(page)).edges.includes('e-confirm-reply'), 'Overview must show every line');
+    assert.ok((await readDeck(page)).edges.includes('e-rv-reply'), 'Overview must show every line');
   },
 
   'upcoming cards and their lines are unreachable': async (page) => {
     await openDiagram(page, DECK_ID);
     await next(page);
+    await next(page);
     const state = await readDeck(page);
     for (const id of TIMELINE_EDGES) assert.ok(!state.edges.includes(id), `line ${id} is still drawn`);
-    assert.ok(!/\+7 min|\+31 min/.test(state.labels), 'a hidden line left its label behind');
+    assert.ok(!/receipt/.test(state.labels), 'a hidden line left its label behind');
     const reachable = await page.evaluate((ids) => {
       const found = [];
       for (const id of ids) {
@@ -291,12 +295,13 @@ const SCENARIOS = {
         if (node.contains(hit)) found.push(`${id} takes clicks`);
       }
       return found;
-    }, TIMELINE.slice(1));
+    }, TIMELINE.slice(2));
     assert.deepEqual(reachable, []);
   },
 
   'overview, search, and the slide picker respect reveal steps': async (page) => {
     await openDiagram(page, DECK_ID);
+    await next(page);
     await next(page);
     await next(page);
     await move(page, () => toggle(page).click());
@@ -312,13 +317,13 @@ const SCENARIOS = {
     assert.equal((await readDeck(page)).step, 'Step 2 of 3', 'presenting again must resume the same step');
 
     await page.keyboard.press('Home');
-    await page.locator('input[aria-label="Search cards"]').fill(TIMELINE[2]);
+    await page.locator('input[aria-label="Search cards"]').fill('rv-bank');
     await move(page, () => results(page).first().click());
     const found = await readDeck(page);
-    assert.deepEqual([found.step, found.cards[TIMELINE[2]]], ['Step 3 of 3', 'shown'], 'search must reveal its match');
+    assert.deepEqual([found.step, found.cards['rv-bank']], ['Step 2 of 3', 'shown'], 'search must reveal its match');
 
     await counter(page).click();
-    await move(page, () => page.locator('[data-pmd-slide-picker="true"] button').nth(1).click());
+    await move(page, () => page.locator('[data-pmd-slide-picker="true"] button').nth(2).click());
     assert.equal((await readDeck(page)).step, 'Step 1 of 3', 'the picker must open a slide on its first step');
     assert.match(await focusName(page), /choose a slide/, 'choosing a slide must give focus back to the counter');
     await move(page, () => page.keyboard.press('Home'));
@@ -346,24 +351,24 @@ const SCENARIOS = {
   },
 
   'drill-down returns to the same slide and step': async (page) => {
-    await open(page, `#/${TOUR}/slide/3`);
+    await open(page, `#/${TOUR}/slide/2`);
     assert.equal(await back(page).count(), 0);
     await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
     assert.equal(await selected(page), TICKETS);
-    assert.match(await back(page).innerText(), /Back to Start Here: AtlasPay Checkout/);
+    assert.match(await back(page).innerText(), /Back to Start Here: Diagram & Slide Hub/);
     assert.equal(await page.locator('[data-pmd-detail-drawer="true"]').count(), 0);
     await move(page, () => back(page).click());
     assert.equal(await selected(page), TOUR);
     assert.equal(await back(page).count(), 0);
-    assert.equal((await readDeck(page)).counter, 'Slide 3 / 4');
+    assert.equal((await readDeck(page)).counter, 'Slide 2 / 4');
 
     // Enter through the drawer, from a deck position, and return with the browser's Back button.
-    await page.goto(`${VIEWER_URL}${DECK}/slide/2/step/3`);
+    await page.goto(`${VIEWER_URL}${DECK}/slide/3/step/3`);
     await settle(page);
     const before = await readDeck(page);
     await openDiagram(page, TOUR);
     await move(page, () => page.keyboard.press('0'));
-    await page.locator('[data-pmd-node="orders-db"]').click({ position: { x: 60, y: 40 } });
+    await page.locator('[data-pmd-node="hub-er"]').click({ position: { x: 60, y: 40 } });
     await move(page, () => drawer(page).getByRole('button', { name: 'Open diagram: Orders Data Model' }).click());
     assert.equal(await back(page).count(), 1);
     await move(page, () => page.goBack());
@@ -373,20 +378,20 @@ const SCENARIOS = {
 
   'addresses reopen a position and survive bad input': async (page) => {
     const first = DOCS[0];
-    const home = first.initialView === 'slides' && first.slides?.length ? `#/${first.id}/slide/1` : `#/${first.id}/overview`;
-    const firstStep = home.endsWith('/slide/1') && first.slides[0].steps ? `Step 1 of ${first.slides[0].steps.length}` : '';
+    const homeAddr = first.initialView === 'slides' && first.slides?.length ? `#/${first.id}/slide/1` : `#/${first.id}/overview`;
+    const firstStep = homeAddr.endsWith('/slide/1') && first.slides[0].steps ? `Step 1 of ${first.slides[0].steps.length}` : '';
     const cases = {
-      [`${DECK}/slide/2/step/3`]: [`${DECK}/slide/2/step/3`, 'Step 3 of 3'],
-      [`${DECK}/slide/99/step/99`]: [`${DECK}/slide/4`, ''],
+      [`${DECK}/slide/3/step/3`]: [`${DECK}/slide/3/step/3`, 'Step 3 of 3'],
+      [`${DECK}/slide/99/step/99`]: [`${DECK}/slide/6`, ''],
       [`${DECK}/slide/0`]: [`${DECK}/slide/1`, ''],
       [`${DECK}/overview`]: [`${DECK}/overview`, ''],
       [DECK]: [`${DECK}/slide/1`, ''],
-      [`${DECK}/slide/2`]: [`${DECK}/slide/2`, 'Step 1 of 3'],
+      [`${DECK}/slide/3`]: [`${DECK}/slide/3`, 'Step 1 of 3'],
       [`${DECK}/zzz`]: [`${DECK}/slide/1`, ''],
-      '#/030-orders-data-model/slide/2': ['#/030-orders-data-model/overview', ''],
-      '#/999-missing/slide/2': [home, firstStep],
-      '#nonsense': [home, firstStep],
-      '': [home, firstStep],
+      [`#/${TICKETS}/slide/2`]: [`#/${TICKETS}/slide/2`, ''],
+      '#/999-missing/slide/2': [homeAddr, firstStep],
+      '#nonsense': [homeAddr, firstStep],
+      '': [homeAddr, firstStep],
     };
     for (const [input, [expected, step]] of Object.entries(cases)) {
       await page.goto('about:blank');
@@ -395,15 +400,15 @@ const SCENARIOS = {
       await settle(page);
       assert.deepEqual([await address(page), (await readDeck(page)).step], [expected, step], `opened ${input}`);
     }
-    await page.goto(`${VIEWER_URL}${DECK}/slide/3`);
+    await page.goto(`${VIEWER_URL}${DECK}/slide/5`);
     await move(page, () => page.reload());
-    assert.equal((await readDeck(page)).counter, 'Slide 3 / 4', 'reload lost the slide');
-    await move(page, () => page.evaluate((hash) => { window.location.hash = hash; }, `${DECK}/slide/2/step/2`));
+    assert.equal((await readDeck(page)).counter, 'Slide 5 / 6', 'reload lost the slide');
+    await move(page, () => page.evaluate((hash) => { window.location.hash = hash; }, `${DECK}/slide/3/step/2`));
     assert.equal((await readDeck(page)).step, 'Step 2 of 3', 'a hand-edited address was ignored');
   },
 
   'switching diagrams never records a stale position': async (page) => {
-    await page.goto(`${VIEWER_URL}${DECK}/slide/3`);
+    await page.goto(`${VIEWER_URL}${DECK}/slide/5`);
     await settle(page);
     await page.evaluate(() => {
       const original = window.history.replaceState;
@@ -416,7 +421,7 @@ const SCENARIOS = {
     await openDiagram(page, TOUR);
     await move(page, () => page.goBack());
     const recorded = await page.evaluate(() => window.recorded);
-    assert.deepEqual([...new Set(recorded)], ['#/020-start-here-atlas/slide/1', `${DECK}/slide/3`]);
+    assert.deepEqual([...new Set(recorded)], [`#/${TOUR}/slide/1`, `${DECK}/slide/5`]);
   },
 
   'guided tour runs from first slide to linked diagram and back': async (page) => {
@@ -424,11 +429,11 @@ const SCENARIOS = {
     const seen = new Set();
     for (let press = 0; press < 20 && (await button(page, 'Next step or slide').getAttribute('aria-disabled')) !== 'true'; press += 1) {
       const { counter: place } = await readDeck(page);
-      if (place === 'Slide 3 / 4' && !seen.has(place)) {
+      if (place === 'Slide 2 / 4' && !seen.has(place)) {
         await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
         assert.equal(await selected(page), TICKETS);
         await move(page, () => back(page).click());
-        assert.equal((await readDeck(page)).counter, 'Slide 3 / 4', 'the tour lost its place');
+        assert.equal((await readDeck(page)).counter, 'Slide 2 / 4', 'the tour lost its place');
       }
       seen.add(place);
       await next(page);
@@ -487,20 +492,20 @@ const SCENARIOS = {
   },
 
   'returning from a linked diagram restores the slide behind Overview': async (page) => {
-    await open(page, `${DECK}/slide/2/step/3`);
+    await open(page, `${DECK}/slide/3/step/3`);
     await move(page, () => toggle(page).click());
     await openDiagram(page, TICKETS);
     await move(page, () => page.goBack());
     assert.equal(await address(page), `${DECK}/overview`);
     await move(page, () => page.keyboard.press('ArrowRight'));
-    assert.deepEqual([(await readDeck(page)).counter, (await readDeck(page)).step], ['Slide 2 / 4', 'Step 3 of 3']);
+    assert.deepEqual([(await readDeck(page)).counter, (await readDeck(page)).step], ['Slide 3 / 6', 'Step 3 of 3']);
   },
 
   'a linked diagram keeps its Back button after a reload': async (page) => {
-    await open(page, `#/${TOUR}/slide/3`);
+    await open(page, `#/${TOUR}/slide/2`);
     await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
     await move(page, () => page.reload());
-    assert.match(await back(page).innerText(), /Back to Start Here: AtlasPay Checkout/);
+    assert.match(await back(page).innerText(), /Back to Start Here: Diagram & Slide Hub/);
   },
 
   'Home button returns to the landing diagram from any page': async (page) => {
@@ -517,7 +522,7 @@ const SCENARIOS = {
 
   'search finds every text of a card and centers the match': async (page) => {
     await open(page, `#/${CLOUD}/overview`);
-    const target = DOCS.find((doc) => doc.id === CLOUD).nodes.find((node) => node.id === 'azure-dr');
+    const target = DOCS.find((doc) => doc.id === CLOUD).nodes.find((node) => node.id === 'db-standby');
     for (const query of [target.title, target.subtitle, target.id]) {
       await search(page).fill(query);
       assert.equal(await results(page).count(), 1, `"${query}" must find one card`);
@@ -539,21 +544,21 @@ const SCENARIOS = {
   },
 
   'keyboard shortcuts work, and form fields and the browser keep their own keys': async (page) => {
-    await open(page, `${DECK}/slide/2/step/1`);
+    await open(page, `${DECK}/slide/3/step/1`);
     for (const keys of ['/', 'ControlOrMeta+k']) {
       await page.keyboard.press(keys);
       assert.equal(await focusName(page), 'Search cards', `${keys} must focus the search box`);
       await page.keyboard.press('ArrowRight');
-      assert.equal((await readDeck(page)).counter, 'Slide 2 / 4', 'typing in the search box moved the deck');
+      assert.equal((await readDeck(page)).counter, 'Slide 3 / 6', 'typing in the search box moved the deck');
       await page.keyboard.press('Escape');
       assert.notEqual(await focusName(page), 'Search cards');
-      assert.equal((await readDeck(page)).counter, 'Slide 2 / 4');
+      assert.equal((await readDeck(page)).counter, 'Slide 3 / 6');
       assert.ok(await page.locator('[data-pmd-slide-title-banner]').count(), 'Escape in the search box left the slides');
     }
     await presets(page).focus();
     await page.keyboard.press('Home');
     await page.locator('select[aria-label="Select diagram"]').focus();
-    assert.equal((await readDeck(page)).counter, 'Slide 2 / 4', 'a menu lost its Home key');
+    assert.equal((await readDeck(page)).counter, 'Slide 3 / 6', 'a menu lost its Home key');
     await page.evaluate(() => document.activeElement.blur());
     const taken = await page.evaluate(() =>
       [
@@ -566,9 +571,9 @@ const SCENARIOS = {
     );
     assert.equal(taken, 0, 'the viewer blocked a browser shortcut');
     await move(page, () => page.keyboard.press('End'));
-    assert.equal((await readDeck(page)).counter, 'Slide 4 / 4');
+    assert.equal((await readDeck(page)).counter, 'Slide 6 / 6');
     await move(page, () => page.keyboard.press('Home'));
-    assert.equal((await readDeck(page)).counter, 'Slide 1 / 4');
+    assert.equal((await readDeck(page)).counter, 'Slide 1 / 6');
     await move(page, () => page.keyboard.press('0'));
     assert.equal(await address(page), `${DECK}/overview`);
     await page.keyboard.press('?');
@@ -576,9 +581,9 @@ const SCENARIOS = {
   },
 
   'Escape closes one layer at a time': async (page) => {
-    await open(page, `${DECK}/slide/4`);
+    await open(page, `${DECK}/slide/6`);
     await page.locator('[data-pmd-devtools]').click();
-    await card(page, 'remediation-plan').click({ position: { x: 60, y: 60 } });
+    await card(page, 'template-guide').click({ position: { x: 60, y: 60 } });
     await page.keyboard.press('?');
     const listOpen = async () => [
       await shortcuts(page).count(),
@@ -598,7 +603,7 @@ const SCENARIOS = {
     await counter(page).click();
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('[data-pmd-slide-picker]').count(), 0);
-    assert.equal((await readDeck(page)).counter, 'Slide 4 / 4');
+    assert.equal((await readDeck(page)).counter, 'Slide 6 / 6');
     assert.equal(await page.locator('[data-pmd-slide-title-banner]').count(), 1, 'closing the picker left the slides');
     await page.keyboard.press('?');
     await dragTo(page, [300, 300], [600, 500], 'right');
@@ -610,29 +615,29 @@ const SCENARIOS = {
 
   'cards and lines open with the keyboard and give focus back': async (page) => {
     await open(page, `#/${CLOUD}/overview`);
-    await card(page, 'azure-dr').focus();
+    await card(page, 'db-standby').focus();
     await page.keyboard.press('Enter');
     assert.equal(await focusName(page), 'Close detail drawer');
     await page.keyboard.press('Escape');
-    assert.equal(await focusName(page), 'azure-dr');
+    assert.equal(await focusName(page), 'db-standby');
     // Opening a second card must return focus to that card, not to the first one.
     await page.keyboard.press('Enter');
-    await card(page, 'global-edge').focus();
+    await card(page, 'alb').focus();
     await page.keyboard.press('Enter');
     assert.equal(await focusName(page), 'Close detail drawer');
     await page.keyboard.press('Enter');
-    assert.equal(await focusName(page), 'global-edge');
+    assert.equal(await focusName(page), 'alb');
     await page.locator('[data-pmd-devtools]').focus();
     await page.keyboard.press('Enter');
     assert.equal(await focusName(page), 'Close Edit Layout');
     await page.keyboard.press('Enter');
     assert.ok(await page.locator('[data-pmd-devtools]:focus').count(), 'closing DevTools must give focus back to its button');
-    await page.locator('.react-flow__edge[data-id="e-awsdb-azure"]').focus();
+    await page.locator('.react-flow__edge[data-id="e-alb-az2"]').focus();
     await page.keyboard.press('Enter');
-    assert.match(await drawer(page).innerText(), /Planned Phase 3 asynchronous snapshot/);
+    assert.match(await drawer(page).innerText(), /3 consecutive failed health checks/);
     await page.keyboard.press('Escape');
     // React Flow deletes only a selected card, so select it with a click first.
-    await card(page, 'azure-dr').click({ position: { x: 60, y: 40 } });
+    await card(page, 'db-standby').click({ position: { x: 60, y: 40 } });
     // The test build of WebKit answers a real Backspace by leaving the page, so send only the event.
     await page.evaluate(() => {
       for (const type of ['keydown', 'keyup']) {
@@ -640,23 +645,19 @@ const SCENARIOS = {
       }
     });
     await settle(page);
-    assert.equal(await card(page, 'azure-dr').count(), 1, 'Backspace deleted a card');
+    assert.equal(await card(page, 'db-standby').count(), 1, 'Backspace deleted a card');
   },
 
   'the drawer shows the details of cards, lines, and ports': async (page) => {
-    await open(page, `#/${TOUR}/overview`);
-    const doc = DOCS.find((entry) => entry.id === TOUR);
-    const node = doc.nodes.find((entry) => entry.id === 'checkout-api');
+    await open(page, `#/${CLOUD}/overview`);
+    const doc = DOCS.find((entry) => entry.id === CLOUD);
+    const node = doc.nodes.find((entry) => entry.id === 'alb');
     const expectText = async (texts) => {
       const shown = await drawer(page).innerText();
       for (const text of texts) assert.ok(shown.includes(text), `the drawer misses "${text}"`);
     };
-    await card(page, node.id).hover({ position: { x: 60, y: 40 } });
-    await page.locator('.react-flow__node-toolbar').waitFor();
-    assert.equal((await page.locator('.react-flow__node-toolbar').innerText()).trim(), node.tooltip);
     await card(page, node.id).click({ position: { x: 60, y: 40 } });
-    await expectText([node.title, node.subtitle, node.metric, node.tooltip, ...node.details]);
-    assert.equal(await page.locator('.react-flow__node-toolbar').count(), 0, 'the hover note stayed over the open card');
+    await expectText([node.title, node.subtitle, ...node.details]);
     await page.locator('.react-flow__pane').click({ position: { x: 30, y: 200 } });
     assert.equal(await drawer(page).count(), 0, 'a click on the canvas left the drawer open');
     const outside = { 'top bar': 'header', 'view bar': '[data-pmd-map]', minimap: '.react-flow__minimap' };
@@ -671,19 +672,36 @@ const SCENARIOS = {
       assert.equal(await drawer(page).count(), 0, `a click on the ${name} left the drawer open`);
     }
     await card(page, node.id).click({ position: { x: 60, y: 40 } });
-    await card(page, 'client').click({ position: { x: 60, y: 40 } });
-    await expectText([doc.nodes.find((entry) => entry.id === 'client').title]);
+    await card(page, 'users').click({ position: { x: 60, y: 40 } });
+    await expectText([doc.nodes.find((entry) => entry.id === 'users').title]);
     await page.mouse.move(30, 300);
     await page.mouse.down();
     await page.mouse.move(60, 330, { steps: 5 });
     await page.mouse.up();
     assert.equal(await drawer(page).count(), 1, 'moving the canvas closed the drawer');
     await page.locator('.react-flow__pane').click({ position: { x: 30, y: 200 } });
-    const plain = doc.edges.find((entry) => (entry.kind ?? 'standard') === 'standard' && entry.details);
+    const edge = doc.edges.find((entry) => entry.id === 'e-alb-az2');
+    await page.locator('[data-pmd-edge-button="e-alb-az2"]').click();
+    await expectText([edge.label, ...[edge.details].flat()]);
+    await open(page, `#/${MICRO}/overview`);
+    const microDoc = DOCS.find((entry) => entry.id === MICRO);
+    const bus = microDoc.nodes.find((entry) => entry.id === 'service-bus');
+    const port = bus.handles.find((handle) => handle.id === 'dlq');
+    await page.locator('[data-pmd-button-handle="dlq"]').click();
+    await expectText([port.label, port.actionNote]);
+    await open(page, `#/${TICKETS}/overview`);
+    const erDoc = DOCS.find((entry) => entry.id === TICKETS);
+    const cust = erDoc.nodes.find((entry) => entry.id === 'customers');
+    await card(page, cust.id).hover({ position: { x: 60, y: 40 } });
+    await page.locator('.react-flow__node-toolbar').waitFor();
+    assert.equal((await page.locator('.react-flow__node-toolbar').innerText()).trim(), cust.tooltip);
+    await card(page, cust.id).click({ position: { x: 60, y: 40 } });
+    assert.equal(await page.locator('.react-flow__node-toolbar').count(), 0, 'the hover note stayed over the open card');
+    await page.locator('.react-flow__pane').click({ position: { x: 30, y: 200 } });
+    const plain = erDoc.edges.find((entry) => (entry.kind ?? 'standard') === 'standard' && entry.details);
     const onLine = await page.evaluate((id) => {
       const path = document.querySelector(`.react-flow__edge[data-id="${id}"] .react-flow__edge-path`);
       const matrix = path.getScreenCTM();
-      // Labels cover the middle of a line, so look for a free point along it.
       for (let part = 0.1; part < 1; part += 0.05) {
         const point = path.getPointAtLength(path.getTotalLength() * part).matrixTransform(matrix);
         if (document.elementFromPoint(point.x, point.y)?.closest(`.react-flow__edge[data-id="${id}"]`)) return { x: point.x, y: point.y };
@@ -693,13 +711,6 @@ const SCENARIOS = {
     assert.ok(onLine, `the line "${plain.id}" cannot be clicked`);
     await page.mouse.click(onLine.x, onLine.y);
     await expectText([plain.details].flat());
-    const edge = doc.edges.find((entry) => entry.id === 'e-app-db');
-    await page.locator('[data-pmd-edge-button="e-app-db"]').click();
-    await expectText([edge.label, ...edge.details]);
-    const payNode = doc.nodes.find((entry) => entry.id === 'fraud-engine');
-    const port = payNode.handles.find((handle) => handle.id === 'declined');
-    await page.locator('[data-pmd-button-handle="declined"]').click();
-    await expectText([port.label, port.actionNote]);
   },
 
   'zoom controls reach every level and Fit View shows the whole diagram': async (page) => {
@@ -747,7 +758,7 @@ const SCENARIOS = {
 
   'hovering a card keeps only its own lines and neighbors clear': async (page) => {
     await open(page, `#/${CLOUD}/overview`);
-    await card(page, 'aws-app-workers').hover({ position: { x: 60, y: 40 } });
+    await card(page, 'app-az1').hover({ position: { x: 60, y: 40 } });
     await page.waitForTimeout(300);
     const clear = await page.evaluate(() => ({
       cards: [...document.querySelectorAll('.react-flow__node')].filter((n) => getComputedStyle(n).opacity === '1').map((n) => n.dataset.id),
@@ -755,8 +766,8 @@ const SCENARIOS = {
         .filter((e) => getComputedStyle(e.querySelector('.react-flow__edge-path')).opacity === '1')
         .map((e) => e.dataset.id),
     }));
-    assert.deepEqual(clear.cards.sort(), ['aws-api-gateway', 'aws-app-workers', 'aws-primary', 'aws-primary-db']);
-    assert.deepEqual(clear.lines.sort(), ['e-aws-gw-workers', 'e-aws-workers-db']);
+    assert.deepEqual(clear.cards.sort(), ['app-az1', 'az1', 'db-primary', 'proxy-az1', 'vpc']);
+    assert.deepEqual(clear.lines.sort(), ['e-app-db-1', 'e-proxy-app-1']);
     await page.mouse.move(2, 2);
     await page.waitForTimeout(300);
     assert.ok(Object.values((await readDeck(page)).cards).every((state) => state === 'shown'));
@@ -788,7 +799,7 @@ const SCENARIOS = {
   },
 
   'pausing motion stops dots, status lights, and camera moves': async (page) => {
-    await open(page, `#/${TOUR}/overview`);
+    await open(page, `#/${MICRO}/overview`);
     const dots = page.locator('[data-pmd-animated-dot]');
     const pulse = () =>
       page.evaluate(() => {
@@ -827,19 +838,19 @@ const SCENARIOS = {
     const copy = devTools(page).getByRole('button', { name: 'Copy Positions' });
     await copy.click();
     assert.match(await devTools(page).innerText(), /Drag a card first/);
-    const box = await card(page, 'global-edge').boundingBox();
+    const box = await card(page, 'alb').boundingBox();
     const zoom = await zoomOf(page);
     await page.mouse.move(box.x + 40, box.y + 25);
     await page.mouse.down();
     await page.mouse.move(box.x + 40, box.y + 85, { steps: 8 });
     await page.mouse.up();
     // A drag starts after a few pixels, so compare with the distance that the card really moved.
-    const moved = ((await card(page, 'global-edge').boundingBox()).y - box.y) / zoom;
+    const moved = ((await card(page, 'alb').boundingBox()).y - box.y) / zoom;
     assert.ok(moved > 40, 'the card did not follow the pointer');
     await copy.click();
     const [entry, ...others] = JSON.parse(await page.evaluate(() => window.copied));
-    const start = doc.nodes.find((node) => node.id === 'global-edge').position;
-    assert.deepEqual([entry.id, entry.pinned, others.length], ['global-edge', true, 0]);
+    const start = doc.nodes.find((node) => node.id === 'alb').position;
+    assert.deepEqual([entry.id, entry.pinned, others.length], ['alb', true, 0]);
     assert.ok(Math.abs(entry.position.x - start.x) <= 1 && Math.abs(entry.position.y - start.y - moved) <= 1, JSON.stringify(entry));
     await page.evaluate(() => { window.refuse = true; });
     await copy.click();
@@ -848,11 +859,11 @@ const SCENARIOS = {
 
   'a right-button box fills the canvas, and a double right-click frames the view again': async (page) => {
     await open(page, `#/${CLOUD}/overview`);
-    const place = () => card(page, 'global-edge').evaluate((element) => element.style.transform);
+    const place = () => card(page, 'alb').evaluate((element) => element.style.transform);
     const before = await viewOf(page);
     const placed = await place();
     // Start on a card, because a box must never drag the card below it.
-    const box = await card(page, 'global-edge').boundingBox();
+    const box = await card(page, 'alb').boundingBox();
     const from = [Math.round(box.x + 20), Math.round(box.y + 20)];
     const to = [from[0] + 400, from[1] + 300];
     await dragTo(page, from, to, 'right');
@@ -907,14 +918,14 @@ const SCENARIOS = {
   },
 
   'a box on a slide keeps the slide, and the next step frames it again': async (page) => {
-    await open(page, `${DECK}/slide/2/step/1`);
+    await open(page, `${DECK}/slide/3/step/1`);
     const before = await viewOf(page);
     await drawBox(page, [400, 300], [760, 520]);
     assert.ok((await viewOf(page)).zoom > before.zoom, 'the box did not zoom');
-    assert.equal(await address(page), `${DECK}/slide/2`);
+    assert.equal(await address(page), `${DECK}/slide/3`);
     await doubleRightClick(page, 600, 400);
     assertSameView(await viewOf(page), before, 'a double right-click did not frame the slide');
-    assert.equal(await address(page), `${DECK}/slide/2`, 'a double right-click left the slide');
+    assert.equal(await address(page), `${DECK}/slide/3`, 'a double right-click left the slide');
     await drawBox(page, [400, 300], [760, 520]);
     await move(page, () => page.keyboard.press('ArrowRight'));
     assertSameView(await viewOf(page), before, 'the next step did not frame the slide');
@@ -922,11 +933,11 @@ const SCENARIOS = {
 
   'a box leaves cards and the drawer alone, and left-drag and the wheel keep working': async (page) => {
     await open(page, `#/${CLOUD}/overview`);
-    const place = () => card(page, 'global-edge').evaluate((element) => element.style.transform);
+    const place = () => card(page, 'alb').evaluate((element) => element.style.transform);
     const placed = await place();
-    await card(page, 'azure-dr').click();
+    await card(page, 'db-standby').click();
     const shown = await drawer(page).innerText();
-    const box = await card(page, 'global-edge').boundingBox();
+    const box = await card(page, 'alb').boundingBox();
     const start = [box.x + 20, box.y + 20];
     await drawBox(page, start, [start[0] + 240, start[1] + 160]);
     assert.equal(await place(), placed, 'the box dragged the card below it');
@@ -959,7 +970,7 @@ const SCENARIOS = {
     };
     await open(page, `#/${TOUR}/overview`);
     await look();
-    await page.locator('[data-pmd-node="fraud-engine"]').click({ position: { x: 60, y: 40 } });
+    await page.locator('[data-pmd-node="hub-er"]').click({ position: { x: 60, y: 40 } });
     await look();
     await page.locator('[data-pmd-devtools]').click();
     await button(page, 'Toggle about panel').click();
@@ -1056,7 +1067,7 @@ const SCENARIOS = {
     });
     const places = {
       canvas: () => page.mouse.click(...spot, { button: 'right' }),
-      card: () => card(page, 'global-edge').click({ button: 'right', position: { x: 60, y: 40 } }),
+      card: () => card(page, 'alb').click({ button: 'right', position: { x: 60, y: 40 } }),
       'top bar': () => page.locator('header').click({ button: 'right', position: { x: 5, y: 5 } }),
       'bottom bar': () => button(page, 'Toggle about panel').click({ button: 'right' }),
       popup: () => about(page).click({ button: 'right', position: { x: 10, y: 10 } }),
@@ -1196,12 +1207,12 @@ const SCENARIOS = {
     await move(page, () => page.mouse.dblclick(...spot));
     await page.keyboard.up('Shift');
     assertSameView(await viewOf(page), start, 'Shift and a double-click must zoom back out');
-    await move(page, () => card(page, 'global-edge').dblclick({ position: { x: 60, y: 40 } }));
+    await move(page, () => card(page, 'alb').dblclick({ position: { x: 60, y: 40 } }));
     assert.equal((await viewOf(page)).zoom, start.zoom, 'a double-click on a card must not zoom');
     await page.keyboard.press('Escape');
     await move(page, () => page.keyboard.press('0'));
 
-    const ids = ['global-edge', 'aws-api-gateway'];
+    const ids = ['alb', 'users'];
     const boxes = await Promise.all(ids.map((id) => card(page, id).boundingBox()));
     await page.keyboard.down('Shift');
     await drawBox(
@@ -1240,19 +1251,19 @@ const SCENARIOS = {
     };
     await open(page, `#/${TOUR}/overview`);
     await look();
-    await page.locator('[data-pmd-node="fraud-engine"]').click({ position: { x: 60, y: 40 } });
+    await page.locator('[data-pmd-node="hub-er"]').click({ position: { x: 60, y: 40 } });
     await look();
     await page.locator('[data-pmd-devtools]').click();
     await button(page, 'Toggle about panel').click();
     await look();
     await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).first().click());
     await look();
-    await open(page, `#/${DECK_ID}/slide/1`);
+    await open(page, `#/${DECK_ID}/slide/2`);
     await next(page);
     await look();
     await move(page, () => toggle(page).click());
     await look();
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${MICRO}/overview`);
     await look();
     // No sample shows every status, so take their words from the source.
     const statuses = fs.readFileSync(path.join(ROOT, '020-app', 'interactionContext.tsx'), 'utf8').split('STATUS_LABELS')[1].split('};')[0];

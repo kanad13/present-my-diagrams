@@ -428,8 +428,8 @@ function buildAfterHtml() {
  */
 export const CLIPS = {
   hero: {
-    address: '020-start-here-pizza-order/overview',
-    diagrams: ['020-start-here-pizza-order', '030-orders-data-model', '040-multi-cloud-deployment'],
+    address: '020-start-here-hub/overview',
+    diagrams: ['020-start-here-hub', '080-orders-data-model', '040-multi-az-vpc'],
     needsAfterBuild: true,
     intro: {
       tag: 'PresentMyDiagrams · Full Walkthrough · No Sound',
@@ -501,7 +501,7 @@ export const CLIPS = {
       await waitCamera(page, 1600);
 
       // Beat 5: Switch diagrams top-left, search, dark mode, Edit Layout.
-      await openAddress(page, '040-multi-cloud-deployment/overview', 1000);
+      await openAddress(page, '040-multi-az-vpc/overview', 1000);
       await showDivider(page, '5 of 5', 'Switch diagrams, search & dark mode');
       await setChapter(page, 'Search any card with /');
       await page.keyboard.press('/');
@@ -558,8 +558,8 @@ export const CLIPS = {
     },
   },
   'switch-and-explore': {
-    address: '020-start-here-pizza-order/overview',
-    diagrams: ['020-start-here-pizza-order', '040-multi-cloud-deployment'],
+    address: '020-start-here-hub/overview',
+    diagrams: ['020-start-here-hub', '040-multi-az-vpc'],
     intro: {
       tag: 'Explore · Multi-Diagram Viewer',
       headline: 'Multiple diagrams, search, and detail drawers.',
@@ -581,7 +581,7 @@ export const CLIPS = {
       await setChapter(page, 'Switch diagrams with the top-left dropdown');
       await parkPointer(page, at);
       await page.waitForTimeout(1200);
-      await page.locator('#pmd-diagram-select').selectOption('040-multi-cloud-deployment');
+      await page.locator('#pmd-diagram-select').selectOption('040-multi-az-vpc');
       await waitCamera(page, 1600);
       await setChapter(page, 'Search any card with /');
       await page.keyboard.press('/');
@@ -597,8 +597,8 @@ export const CLIPS = {
     },
   },
   'present-and-reveal': {
-    address: '050-incident-walkthrough/slide/2',
-    diagrams: ['050-incident-walkthrough'],
+    address: '110-presentation-slide-layouts/slide/3',
+    diagrams: ['110-presentation-slide-layouts'],
     intro: {
       tag: 'Present · Same Live Canvas',
       headline: 'Present step-by-step slides over the live diagram.',
@@ -633,8 +633,8 @@ export const CLIPS = {
     },
   },
   'drill-and-zoom': {
-    address: '020-start-here-pizza-order/slide/3',
-    diagrams: ['020-start-here-pizza-order', '030-orders-data-model'],
+    address: '020-start-here-hub/slide/2',
+    diagrams: ['020-start-here-hub', '080-orders-data-model'],
     intro: {
       tag: 'Navigate · Depth & Zoom',
       headline: 'Drill into an ER data model and zoom to any area.',
@@ -671,8 +671,8 @@ export const CLIPS = {
     },
   },
   'theme-and-pin': {
-    address: '040-multi-cloud-deployment/overview',
-    diagrams: ['040-multi-cloud-deployment'],
+    address: '040-multi-az-vpc/overview',
+    diagrams: ['040-multi-az-vpc'],
     intro: {
       tag: 'Customize · Theme & Layout Pinning',
       headline: 'Dark mode and layout pinning for your AI agent.',
@@ -699,7 +699,7 @@ export const CLIPS = {
       await parkPointer(page, at);
       await page.waitForTimeout(1600);
       await setChapter(page, 'Drag a card to fine-tune its spot');
-      const card = await page.locator('.react-flow__node[data-id="azure-dr"]').boundingBox();
+      const card = await page.locator('.react-flow__node[data-id="db-standby"]').boundingBox();
       if (card) {
         await glide(page, at, card.x + card.width / 2, card.y + card.height / 2, 750);
         await page.mouse.down();

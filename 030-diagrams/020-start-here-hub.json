@@ -1,0 +1,288 @@
+{
+  "id": "020-start-here-hub",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Start Here: Diagram & Slide Hub",
+  "subtitle": "Interactive template gallery: open any archetype, inspect details, or step through slides",
+  "direction": "LR",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "architecture-cloud-catalog",
+      "title": "1. Architecture & Cloud Templates",
+      "caption": "Select Open on any card to inspect a template. Click any card or line for details, or press → for more templates.",
+      "targetIds": [
+        "hub-c4",
+        "hub-multiaz",
+        "hub-multiplane",
+        "hub-micro",
+        "hub-rag"
+      ]
+    },
+    {
+      "id": "data-workflow-slides-catalog",
+      "title": "2. Data, Workflows & Slide Templates",
+      "caption": "Open the ER schema, swimlane workflow, release policy, or reusable presentation slide layouts.",
+      "targetIds": [
+        "hub-er",
+        "hub-swimlane",
+        "hub-release",
+        "hub-slides"
+      ]
+    },
+    {
+      "id": "quality-drivers",
+      "title": "3. What Makes a Good Diagram",
+      "caption": "Every template passes a blind-reader check on Slide 1 with zero drawer text.",
+      "targetIds": [
+        "guide-drivers"
+      ]
+    },
+    {
+      "id": "constraints-declines",
+      "title": "4. Constraints & Declined Patterns",
+      "caption": "Play to PresentMyDiagrams strengths. Decline ornaments without graph structure.",
+      "targetIds": [
+        "guide-constraints"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hub-c4",
+      "kind": "baseCard",
+      "title": "C4 Container",
+      "subtitle": "System boundary, actors & runtime apps",
+      "tag": "ARCHITECTURE",
+      "tone": "blue",
+      "opensDiagram": "030-c4-container",
+      "details": [
+        "Use for Level 2 runtime boundaries showing people, external systems, owned containers, and protocol labels.",
+        "Includes a Template Guide slide with design rationale and adaptation steps."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "width": 256,
+      "height": 112
+    },
+    {
+      "id": "hub-multiaz",
+      "kind": "baseCard",
+      "title": "Multi-AZ HA VPC",
+      "subtitle": "Active-standby zones, failover & DB sync",
+      "tag": "CLOUD",
+      "tone": "violet",
+      "opensDiagram": "040-multi-az-vpc",
+      "details": [
+        "Use for single-VPC active-standby resilience with public DMZ vs. private subnet tiers and failover rules.",
+        "Keeps group nesting at 2 levels (VPC -> AZ) and labels subnet tiers via card tags."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 360,
+        "y": 40
+      },
+      "width": 256,
+      "height": 112
+    },
+    {
+      "id": "hub-multiplane",
+      "kind": "baseCard",
+      "title": "Multi-Plane Cloud App",
+      "subtitle": "CI/CD, sync API & async telemetry bands",
+      "tag": "SYSTEM FLOW",
+      "tone": "amber",
+      "opensDiagram": "050-multi-plane-cloud-app",
+      "details": [
+        "Separates build pipelines, live user requests, and background event enrichment into 3 horizontal planes.",
+        "Includes one focused slide per plane plus a full overview."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 680,
+        "y": 40
+      },
+      "width": 261,
+      "height": 112
+    },
+    {
+      "id": "hub-micro",
+      "kind": "baseCard",
+      "title": "Event-Driven Microservices",
+      "subtitle": "Async queue, DB-per-service & platform",
+      "tag": "MICROSERVICES",
+      "tone": "blue",
+      "opensDiagram": "060-microservices-event-driven",
+      "details": [
+        "Models HTTP ingress -> Service Bus queue -> Workflow fan-out -> 3 domain services with dedicated stores.",
+        "Places observability, secrets, and container registry in a clean side Platform group."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 160,
+        "y": 212
+      },
+      "width": 286,
+      "height": 102
+    },
+    {
+      "id": "hub-rag",
+      "kind": "baseCard",
+      "title": "Dual-Path RAG Pipeline",
+      "subtitle": "Managed vs. custom ingestion & serving",
+      "tag": "AI / RAG",
+      "tone": "emerald",
+      "opensDiagram": "070-dual-path-rag-pipeline",
+      "details": [
+        "Compares option-driven managed ingestion against custom self-managed indexing on one diagram.",
+        "Shows multimodal asset storage feeding both answer synthesis and authorized client display."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 540,
+        "y": 212
+      },
+      "width": 266,
+      "height": 112
+    },
+    {
+      "id": "hub-er",
+      "kind": "baseCard",
+      "title": "Orders Data Model",
+      "subtitle": "Field-to-field ER schema & FK rules",
+      "tag": "DATA MODEL",
+      "tone": "violet",
+      "opensDiagram": "080-orders-data-model",
+      "details": [
+        "Use for relational schemas with known column types, PK/FK port connections, and cascade policy edges.",
+        "Marks unknown fields as 'to confirm' instead of inventing types."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1140,
+        "y": 40
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "hub-swimlane",
+      "kind": "baseCard",
+      "title": "Cross-Functional Swimlane",
+      "subtitle": "Horizontal team lanes & rework loop",
+      "tag": "PROCESS",
+      "tone": "emerald",
+      "opensDiagram": "090-cross-functional-swimlane",
+      "details": [
+        "Use when multiple teams hand off work across decision gates with exception loops.",
+        "Reserves empty vertical corridors so rising rejection and report lines never cross cards."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1460,
+        "y": 40
+      },
+      "width": 281,
+      "height": 102
+    },
+    {
+      "id": "hub-release",
+      "kind": "baseCard",
+      "title": "Release Promotion Policy",
+      "subtitle": "Branch gates, hotfixes & backport path",
+      "tag": "DELIVERY",
+      "tone": "rose",
+      "opensDiagram": "100-release-promotion-policy",
+      "details": [
+        "Explains PR/CI/QA promotion gates, emergency hotfixes, and dashed cherry-pick backports.",
+        "Includes a step-by-step reveal comparing normal release flow vs. incident patching."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1140,
+        "y": 212
+      },
+      "width": 276,
+      "height": 102
+    },
+    {
+      "id": "hub-slides",
+      "kind": "baseCard",
+      "title": "Presentation Slide Layouts",
+      "subtitle": "5 Google-Slides-inspired deck templates",
+      "tag": "SLIDES",
+      "tone": "amber",
+      "opensDiagram": "110-presentation-slide-layouts",
+      "details": [
+        "Showcases full-text summary, two-column comparison, stacked split diagram+text, progressive reveal, and roadmap grid.",
+        "Use as a starting kit when turning technical notes into an executive walkthrough deck."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1460,
+        "y": 212
+      },
+      "width": 286,
+      "height": 102
+    },
+    {
+      "id": "guide-drivers",
+      "kind": "textCard",
+      "title": "What Makes a Good Diagram",
+      "subtitle": "Four drivers for every template in this file",
+      "tag": "PRINCIPLES",
+      "tone": "blue",
+      "items": [
+        "Blind-reader legibility: Slide 1 explains structure, flow, and failure paths with zero drawer text.",
+        "Semantic compression: Every border, tone, dash, or port label encodes a real domain distinction.",
+        "Explicit operational paths: Draw live traffic, rework loops, and failure routes instead of static boxes.",
+        "Agent maintainability: Conform to 030-diagrams/010-schema.json and let elkjs compute unpinned geometry."
+      ],
+      "details": [
+        "Every template in this catalog passes a blind comprehension check using Slide 1 PNG alone.",
+        "Keep details drawers for owners, SLAs, protocols, and step-by-step adaptation instructions.",
+        "Full schema caps and port-spreading rules live in 030-diagrams/AGENTS.md (one home per fact)."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1920,
+        "y": 40
+      },
+      "width": 436,
+      "height": 301
+    },
+    {
+      "id": "guide-constraints",
+      "kind": "textCard",
+      "title": "Constraints & Declined Patterns",
+      "subtitle": "Play to PresentMyDiagrams strengths and skip ornament",
+      "tag": "BOUNDARIES",
+      "tone": "neutral",
+      "items": [
+        "Fixed vocabulary: 5 node kinds, 4 edge kinds, 3 handle kinds, and 6 semantic tones.",
+        "Max 2 nested labeledGroup levels; edges always join leaf cards, never groups.",
+        "Cards start at 256 px wide: long chains of tiny dots shrink overview zoom below readable size.",
+        "Declined: 20-dot commit graphs, decorative timelines, pill/chevron lists, icon walls, and photo/pie slides."
+      ],
+      "details": [
+        "Use Markdown tables or textCard slide decks for flat checklists and dated linear milestones.",
+        "When adapting a template for your own system, rewrite or remove its Template Guide slide with real-system rationale."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 2480,
+        "y": 40
+      },
+      "width": 436,
+      "height": 301
+    }
+  ],
+  "edges": []
+}

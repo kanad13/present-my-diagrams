@@ -275,7 +275,7 @@ function checkSteps(slide, doc, nodeMap, report) {
  * Validates one parsed diagram.
  *
  * @param {object} doc Parsed diagram JSON.
- * @param {string} fileName File name, such as `090-smoke-fixture.json`.
+ * @param {string} fileName File name, such as `990-smoke-fixture.json`.
  * @returns {string[]} One message per problem; empty when the diagram is valid.
  */
 export function validateDiagramObject(doc, fileName) {

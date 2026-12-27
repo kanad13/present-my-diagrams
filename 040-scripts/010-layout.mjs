@@ -537,23 +537,14 @@ async function layoutDiagramFile(filePath) {
 }
 
 async function main() {
-  const args = process.argv.slice(2);
-  let targetDir = DIAGRAMS_DIR;
-  const dirFlag = args.indexOf('--dir');
-  if (dirFlag !== -1) {
-    const folder = args[dirFlag + 1];
-    if (!folder) throw new Error('Missing folder after --dir');
-    targetDir = path.resolve(folder);
-    args.splice(dirFlag, 2);
-  }
-  const wanted = args.map((arg) => path.basename(arg, '.json'));
-  const available = listDiagramIds(targetDir);
+  const wanted = process.argv.slice(2).map((arg) => path.basename(arg, '.json'));
+  const available = listDiagramIds();
   const unknown = wanted.filter((id) => !available.includes(id));
   if (unknown.length > 0 || available.length === 0) {
-    throw new Error(`No diagram "${unknown.join('", "')}" in ${path.basename(targetDir)}/. Available: ${available.join(', ') || 'none'}`);
+    throw new Error(`No diagram "${unknown.join('", "')}" in 030-diagrams/. Available: ${available.join(', ') || 'none'}`);
   }
   for (const id of wanted.length > 0 ? wanted : available) {
-    await layoutDiagramFile(path.join(targetDir, `${id}.json`));
+    await layoutDiagramFile(path.join(DIAGRAMS_DIR, `${id}.json`));
   }
 }
 

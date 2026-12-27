@@ -18,16 +18,17 @@ Extends [../AGENTS.md](../AGENTS.md) for files inside `030-diagrams/`. This file
   - *Entity-relationship or data model:* `databaseSchema` tables connected field-to-field (`"handle": "source"`, `"target"`, or `"both"`).
   - *Walkthrough presentation:* `slides` with `textCard` summaries and `steps` reveal.
 - **Restrain status indicators:** Leave `status` off non-runtime, prose, and planned cards, and keep pulsing statuses (`active`, `warning`, `error`) below half of all cards.
+- **Template Guide slide convention:** For reusable templates (`030`–`110`), keep Slide 1 free of authoring notes and put drivers, constraints, color/layout rationale, and adaptation instructions on a final `Template Guide` slide (`textCard` with `id: "template-guide"` and `tag: "TEMPLATE GUIDE"`). When adapting a template into a real diagram, rewrite or remove that slide so zero template boilerplate remains.
 
 ## Starting a Clean User Workspace
 
 Offer this once, when a user has their first own diagram beside the bundled samples. [README.md](README.md) marks each **bundled sample**.
 
 1. Ask whether to work on a new Git branch, so `main` stays ready for updates from the original repository.
-2. Ask whether to delete the samples. Keep [090-smoke-fixture.json](090-smoke-fixture.json), because it is the working reference for agents.
+2. Ask whether to delete the samples. Keep [990-smoke-fixture.json](990-smoke-fixture.json), because it is the working reference for agents.
 3. For each deleted sample, remove its line in [README.md](README.md), every sentence in this file that links to it, and every `opensDiagram` that names it, also in the smoke fixture. Replace its ID in the example commands of this file and of the [user guide](../010-docs/030-user-guide.md).
-4. If the guided tour is gone, renumber the user's main diagram to `020-`, because the viewer opens the lowest number first. Change the file name, the `id`, and the links to it.
-5. In the root [README.md](../README.md), correct the step that says the guided tour opens, and remove the "See It Work" section. Its videos show the samples.
+4. If the landing hub is gone, renumber the user's main diagram to `020-`, because the viewer opens the lowest number first. Change the file name, the `id`, and the links to it.
+5. In the root [README.md](../README.md), correct the step that says the landing hub opens, and remove the "See It Work" section. Its videos show the samples.
 6. Run `npm run verify`. The navigation check skips scenarios whose sample is missing, and the docs check skips the screenshots. Do not run `npm run capture:docs`, because it needs every sample.
 
 ## Choose the Outcome
@@ -57,7 +58,7 @@ Choose the outcome above, then follow these steps in order for every new or chan
 
 1. Create or edit `<NNN>-<kebab-name>.json` in this folder. Give a new file the next free multiple of ten.
 2. Add or update its one-line entry in [README.md](README.md).
-3. Run `npm run layout -- <diagram-id>`, for example `npm run layout -- 020-start-here-atlas`. It sizes and places every card in that file.
+3. Run `npm run layout -- <diagram-id>`, for example `npm run layout -- 020-start-here-hub`. It sizes and places every card in that file.
 4. Run `npm run verify`. Fix each reported problem in the JSON, then repeat step 3.
 5. Open every picture of the diagram in `.verify-artifacts/`: `<diagram-id>-overview.png`, and `<diagram-id>-slide-<n>.png` for each slide. A slide picture shows the last reveal step.
 6. In each picture, confirm that every label clearly belongs to one line. Confirm that no line runs behind an unrelated card, and that the text is large enough to read. The checks cannot judge these points.
@@ -163,7 +164,7 @@ Add `steps` to a slide to build its picture one part at a time:
 - **Size:** Target about 6 nodes or fewer per slide, because the camera frames all targets from the first step.
 - **Shape:** Keep a single row to 3 or 4 cards. A longer row shrinks the text, so pin the cards in two rows or split the slide. The visual check rejects a slide whose text is too small.
 
-[050-incident-walkthrough.json](050-incident-walkthrough.json) uses `steps` on its second slide. [020-start-here-atlas.json](020-start-here-atlas.json) uses `showEdges` on its first slide.
+[110-presentation-slide-layouts.json](110-presentation-slide-layouts.json) uses `steps` and `showEdges` on slides 3 and 4.
 
 ## Links Between Diagrams
 
@@ -179,7 +180,7 @@ Set `opensDiagram` on a node to open another diagram file when a reader wants mo
 - **Overview first:** Keep the parent diagram readable on its own. Move extra detail into the linked file instead of repeating it.
 - **When to use `details` instead:** Put a few sentences about one node in `details`. Use `opensDiagram` when the detail needs its own nodes and lines.
 
-[020-start-here-atlas.json](020-start-here-atlas.json) links its `orders-db` table to [030-orders-data-model.json](030-orders-data-model.json), its `edge-gateway` to [040-multi-cloud-deployment.json](040-multi-cloud-deployment.json), its `fraud-engine` to [060-fraud-decision-engine.json](060-fraud-decision-engine.json), and its `incident-deck` to [050-incident-walkthrough.json](050-incident-walkthrough.json).
+[020-start-here-hub.json](020-start-here-hub.json) links to every template archetype (`030`–`110`), including [080-orders-data-model.json](080-orders-data-model.json), [040-multi-az-vpc.json](040-multi-az-vpc.json), [060-microservices-event-driven.json](060-microservices-event-driven.json), [070-dual-path-rag-pipeline.json](070-dual-path-rag-pipeline.json), and [110-presentation-slide-layouts.json](110-presentation-slide-layouts.json).
 
 ## Utility Guidance
 
@@ -292,7 +293,7 @@ All edges accept `tone`, `dashed`, `label`, and `details`. Selecting any line op
 
 ## Reference Example
 
-[090-smoke-fixture.json](090-smoke-fixture.json) shows every node, port, and edge kind in one small file. [020-start-here-atlas.json](020-start-here-atlas.json) shows slides, reveals, and links to every archetype.
+[990-smoke-fixture.json](990-smoke-fixture.json) shows every node, port, and edge kind in one small file. [020-start-here-hub.json](020-start-here-hub.json) is the landing hub linking every diagram and slide template.
 
 ## Articulation
 

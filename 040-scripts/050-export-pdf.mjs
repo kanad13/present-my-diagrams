@@ -163,7 +163,7 @@ export async function exportPdf(browser, diagramId, outFile, htmlFile = DIST_HTM
 async function main() {
   const [name, ...extra] = process.argv.slice(2);
   if (!name || extra.length > 0) {
-    throw new Error('Name exactly one diagram: npm run export:pdf -- 050-incident-walkthrough');
+    throw new Error('Name exactly one diagram: npm run export:pdf -- 110-presentation-slide-layouts');
   }
   assertFreshBuild();
   const diagramId = name.replace(/\.json$/, '');
