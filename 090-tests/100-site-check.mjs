@@ -29,6 +29,7 @@ import { pathToFileURL } from 'node:url';
 import { blockNetwork, launchChromium } from '../040-scripts/030-browser.mjs';
 import { DIST_HTML, ROOT, assertFreshBuild, isCommand } from '../040-scripts/060-project-files.mjs';
 import { SITE_DIR, SITE_ORIGIN, loadGuides, loadTemplates } from '../040-scripts/090-build-site.mjs';
+import DEMO from '../demo-video.config.mjs';
 
 const ARTIFACTS_DIR = path.join(ROOT, '.verify-artifacts');
 const WRANGLER_FILE = path.join(ROOT, 'wrangler.jsonc');
@@ -308,6 +309,11 @@ export async function runSiteCheck() {
     }
   }
   validateHtmlPage('404.html', { requireNoindex: true });
+
+  // The user guide promises a video for every task, so a new video has to appear there.
+  const guide = fs.readFileSync(path.join(ROOT, '010-docs', '030-user-guide.md'), 'utf8');
+  const unplayed = Object.keys(DEMO.clips).filter((name) => !new RegExp(`<!-- video:${name} -->\\s*https://`).test(guide));
+  assert.deepEqual(unplayed, [], 'the user guide plays no video for these clips');
 
   for (const rel of ['index.html', 'features/index.html', 'get-started/index.html', 'how-to/index.html']) {
     const html = fs.readFileSync(path.join(SITE_DIR, rel), 'utf8');

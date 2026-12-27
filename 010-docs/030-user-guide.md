@@ -1,6 +1,14 @@
 # PresentMyDiagrams User Guide
 
-You tell an AI coding assistant what to draw. The assistant edits a diagram file, and one command turns every diagram into a single HTML file that opens offline. Each task below has a short silent video and a few steps.
+You tell an AI coding assistant what to draw. The assistant edits a diagram file, and one command turns every diagram into a single HTML file that opens offline. Most tasks below have a short silent video and a few steps.
+
+Start with the one-minute tour, or jump to your task.
+
+<!-- video:hero -->
+
+https://github.com/user-attachments/assets/0a58ab41-73ab-4841-b3ad-8deb7578d163
+
+<!-- /video:hero -->
 
 ## What do you want to do?
 
@@ -115,7 +123,7 @@ https://github.com/user-attachments/assets/b89534ab-9266-479b-9315-5652f291466f
 
 ### Export a PDF
 
-Ask your assistant for a PDF, or run `npm run export:pdf -- 110-presentation-slide-layouts`. The file appears in `exports/`.
+Ask your assistant for a PDF, or run `npm run export:pdf -- <id>`. The ID is the diagram file name without `.json`, such as `040-multi-az-vpc`. The PDF appears in the `exports/` folder of the project. The export needs `npm run setup:browser` once.
 
 - Each slide becomes one page with every step revealed.
 - A diagram without slides becomes one page.
@@ -213,7 +221,9 @@ https://github.com/user-attachments/assets/7c8ada76-5f73-468c-a30c-726c318af973
 
 <!-- /video:switch-and-explore -->
 
-- **Share a position:** the page address names the diagram, slide, and step. Another person needs their own copy of the file.
+### Share your place
+
+The page address names the diagram, slide, and step. Another person needs their own copy of the file.
 
 ### Change the theme and the motion
 
@@ -256,13 +266,13 @@ Press `Tab` to move between cards and lines, and `Enter` to open one. Letter and
 | `?` | Show the shortcut list |
 | `Escape` | Close the top layer, in this order: zoom box, slide list, popup, detail drawer, Edit Layout, Slide View |
 
-- **Creator and licenses:** select **i** at the bottom left, then **Show licenses**.
+To see the creator and licenses, select **i** at the bottom left, then **Show licenses**.
 
 ## 6. Adjust and Pin Layouts with Edit Layout
 
 Dragging a card in the browser does not change the file. Copy the new positions to your assistant to keep them.
 
-Drag a card, copy its position, and paste it to your assistant.
+Watch a card move, and its position go to the assistant.
 
 <!-- video:pin-positions -->
 
@@ -270,7 +280,7 @@ https://github.com/user-attachments/assets/36e68749-259d-44b6-9f25-76d93fb7c2b8
 
 <!-- /video:pin-positions -->
 
-1. Drag the cards. To move several at once, hold `Shift`, drag a box around them, then drag the box.
+1. Drag the cards, with or without the Edit Layout panel open. To move several at once, hold `Shift`, drag a box around them, then drag the box.
 2. Open **Settings**, select **Edit Layout**, then **Copy Positions**. It copies only the cards that you moved.
 3. If the browser blocks the clipboard, copy the text from the box that appears.
 4. Paste it to your assistant and say *"Apply these positions and verify."*

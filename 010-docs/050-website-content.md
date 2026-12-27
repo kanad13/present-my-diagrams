@@ -33,7 +33,7 @@ A visitor who has never heard of the tool leaves knowing five things: an AI assi
 | 8 | Start | The commands and what a visitor needs |
 | 9 | Fit and questions | Who it suits, what it cannot do |
 
-The eight text tiles of features give way to sections 4 and 6, which show each feature. The three close-up pictures lead the template section.
+The eight text tiles of features give way to sections 4 and 6, which show each feature. The three close-up pictures lead the template section. The home page drops its full-window screenshot, which is unreadable at its displayed size, and its link to more videos, which the videos on the page and the How to page replace.
 
 ## What Search Engines Ask For
 

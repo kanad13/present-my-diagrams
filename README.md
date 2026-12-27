@@ -4,7 +4,7 @@
 
 Describe a system or a process in plain English to Claude Code, Codex, or Cursor. You get interactive diagrams and slide walkthroughs in one HTML file that opens offline. It is free and MIT-licensed.
 
-**[Try the live demo](https://presentmydiagrams.com/demo/)** · **[Watch how to do each task](010-docs/030-user-guide.md)** · **[Website](https://presentmydiagrams.com)**
+**[Try the live demo](https://presentmydiagrams.com/demo/)** · **[How to do each task, with videos](010-docs/030-user-guide.md)** · **[Website](https://presentmydiagrams.com)**
 
 ## One-minute tour
 
@@ -18,11 +18,19 @@ https://github.com/user-attachments/assets/0a58ab41-73ab-4841-b3ad-8deb7578d163
 
 You need [Node.js 22 or newer](https://nodejs.org) and an AI coding assistant.
 
-1. **Get it.** Clone this repository, then run `npm install && npm run build`.
-2. **Look.** Double-click `dist/index.html` to open the sample diagrams.
-3. **Ask.** Open the folder in your assistant and say *"Draw how our checkout works."*
+1. **Get it.** Run these once:
 
-To use it inside an existing repository instead, install the package from GitHub Packages:
+   ```bash
+   git clone https://github.com/kanad13/present-my-diagrams.git
+   cd present-my-diagrams
+   npm install
+   npm run build
+   ```
+
+2. **Look.** Double-click `dist/index.html` to open the sample diagrams.
+3. **Ask.** Open the `present-my-diagrams` folder in your assistant and say *"Draw how our checkout works."* The assistant reads the rules in this folder, draws, checks, and rebuilds. Reload `dist/index.html` to see your diagram.
+
+To use it inside an existing repository instead, install the package from GitHub Packages. GitHub asks for an access token even for public packages, so [set up npm for GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry) first. The `init` command creates the `diagrams` folder, and `pmd` arranges, checks, and builds its diagrams:
 
 ```bash
 npx @kanad13/present-my-diagrams init ./diagrams

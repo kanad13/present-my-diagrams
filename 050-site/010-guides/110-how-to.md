@@ -12,7 +12,7 @@ lead: Pick your task and watch it. Each video is short and silent, with the step
 
 ### Ask for a change
 
-Tell your AI assistant what to add or fix, in one sentence.
+Open the project folder in your AI assistant and say what to add or fix, in one sentence. You do not add boxes by hand.
 
 @video(ai-update "Ask for a change, and the assistant updates and checks the diagram.")
 
@@ -24,7 +24,7 @@ Open a sample that looks like your problem, then ask the assistant to adapt it.
 
 ### Keep a card where you put it
 
-Drag the card, copy its position, and paste it to your assistant.
+Drag the card. Select the gear button at the bottom right, then **Edit Layout**, then **Copy Positions**. Paste the text to your assistant and ask it to save the positions.
 
 @video(pin-positions "Edit Layout copies the positions of the cards that you moved.")
 
@@ -32,13 +32,13 @@ Drag the card, copy its position, and paste it to your assistant.
 
 ### Run a slide walkthrough
 
-Press the right arrow to move on. Press Escape to look around, then return to the same step.
+Select **Present Slides** at the bottom center. The right arrow shows the next step, then the next slide. Press Escape to look around, and select **Present Slides** to return.
 
 @video(present-and-reveal "Reveal a slide step by step, see the whole diagram, and resume.")
 
 ### Jump to a slide
 
-Select the slide number to skip ahead when someone asks a question.
+Select the counter at the bottom center, such as **Slide 1 / 6**, then choose a slide.
 
 @video(jump-to-slide "Choose any slide from the list.")
 
@@ -52,13 +52,13 @@ Press the slash key and type a name.
 
 ### Zoom in on one part
 
-Hold the right mouse button and drag a box. Press 0 to see everything again.
+Hold the right mouse button and drag a box. Press 0 to see everything again. On a trackpad, pinch or scroll to zoom.
 
 @video(zoom-to-area "Draw a box to zoom in.")
 
 ### Read the details of a line
 
-Select the button on a line to read the rule behind it.
+Some lines carry a small labeled button, such as **failover rule**. Select it to read the rule.
 
 @video(line-details "A side panel explains the line.")
 
@@ -84,7 +84,7 @@ Select Open on a card, and Back to when you are done.
 
 ### Switch to dark mode
 
-Select the gear button, then Theme.
+Select the gear button at the bottom right, then **Theme**.
 
 @video(dark-theme "Choose light, dark, or your system setting.")
 

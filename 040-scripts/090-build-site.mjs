@@ -561,6 +561,7 @@ const HOME_QUESTIONS = [
   ['What do I need?', 'A computer with Node.js 22 or newer, and an AI coding assistant.'],
   ['Where do my diagrams go?', 'They stay on your computer. A cloud AI assistant still sends what it reads to its provider.'],
   ['What can it not do?', 'It has no freehand drawing, shared live editing, cloud vendor icons, or PowerPoint export.'],
+  ['Can I use it without an AI assistant?', 'You can open and present diagrams without one. To create or change one, ask an assistant or edit its text file by hand.'],
 ];
 
 function homeBody(guides, templates) {
@@ -581,6 +582,7 @@ function homeBody(guides, templates) {
         <h1>Say it. Your AI draws it. You present it.</h1>
         <p class="lead">Describe a system, a process, or a plan in everyday words. Get a diagram you can click through and present as slides, in one file that stays on your computer.</p>
         <p class="actions">${link('/demo/', 'Try the live demo', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
+        <p class="sub-note">The demo runs in your browser. Nothing to install, no sign-up.</p>
       </div>
       <figure class="ask">
         <p class="bubble"><span>You tell your AI assistant</span>“Make a slide that shows where checkout gets stuck.”</p>
@@ -631,12 +633,13 @@ function homeBody(guides, templates) {
 
     <section class="narrow">
       <h2>Start in a few minutes</h2>
-      <p>You need a computer with <strong>Node.js 22 or newer</strong> and an AI coding assistant such as Claude Code, Codex, or Cursor. Run these once:</p>
+      <p>You need a computer with <strong>Node.js 22 or newer</strong> and an AI coding assistant such as Claude Code, Codex, or Cursor. In a terminal (the window where you type commands), run these once:</p>
       <pre><code>git clone ${MADE_WITH.repository}.git
 cd present-my-diagrams
 npm install
 npm run build</code></pre>
       <p>Open <code>dist/index.html</code> to see the samples. Then open the folder in your assistant and say what to draw.</p>
+      <p>Never used a terminal? Give your assistant the GitHub address and ask it to install and open the project.</p>
     </section>
 
     <section class="narrow">
