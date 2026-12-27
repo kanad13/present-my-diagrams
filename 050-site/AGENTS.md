@@ -9,12 +9,12 @@
 - Show pictures that stay readable at their displayed size. Crop to a few boxes instead of shrinking the whole window.
 - Recapture the pictures in `020-assets/` after the viewer or a sample changes. No check detects stale ones.
 - Read the search engine sources in the content plan again before changing how pages are found.
-- Write living present-tense English with zero changelogs or status banners.
+- **Articulation:** Write for non-programmers in plain present-tense sentences per root [AGENTS.md](../AGENTS.md).
 - In Markdown guides under `010-guides/`, use full `https://presentmydiagrams.com/...` URLs for internal site routes. The site build converts them to root-relative paths in rendered HTML so `npm run check:structure` passes without false broken-link errors.
 - Keep marketing pages usable with JavaScript disabled; use only the self-hosted progressive-enhancement script under `script-src 'self'`.
 - Create every link with `link()` in the build script, so it opens in a new tab without a referrer.
 - Link to each destination once per page.
 - Write the privacy and legal notices about the website, in formal legal wording without technical detail. The [license](../LICENSE) covers the software.
-- Name no responsible person in the notices and give no personal profile. A GitHub ticket is the only contact.
+- Name no responsible person in the notices and give no personal profile. A GitHub issue is the only contact.
 - Keep lists of visitor rights and complaint routes out of the notices, unless the owner asks for them.
 - Match every claim on the site to the current viewer, schema, and scripts.

@@ -1,115 +1,72 @@
 # Website Content Plan
 
-This plan decides what [presentmydiagrams.com](https://presentmydiagrams.com) says, on which page, and why. The [website source](../050-site/README.md) follows it.
+This plan defines what [presentmydiagrams.com](https://presentmydiagrams.com) publishes, on which page, and why. The [website source](../050-site/README.md) follows it.
 
-## Who Reads the Site
+## Audience
 
-- **A person who has to explain a system or process:** wants to see the result and know what it costs.
-- **A developer who uses an AI coding assistant:** wants the source code, the requirements, and the first command.
-- **A person comparing diagram tools:** wants an honest table and the limits.
+- **People who explain systems or processes:** want to see real output, confirm it is free and private, and try the live demo with zero setup.
+- **Developers using AI coding assistants:** want exact standalone clone commands, existing-repository CLI commands, and schema reliability.
+- **Evaluators comparing tools:** want honest side-by-side limits against draw.io, Excalidraw, Mermaid, D2, and tldraw.
 
-## How Readers Use the Site
+## Information Architecture
 
-Readers arrive with a task, such as presenting a diagram. They scan for that task, watch it, and leave.
+Top navigation holds five links (`Templates`, `How to`, `Features`, `Get started`, `Compare`), plus `GitHub` outside the home page. `/templates/` serves as the single consolidated visual catalog for every diagram pattern, preview image, and prompt.
 
-- Organize pages by task. Name each section after what the reader wants to do.
-- Put a short video directly after the sentence that introduces its task.
-- Keep the text before each video to one or two sentences, and the steps after it to four at most.
-- Say what to ask the AI assistant, in the reader's own words.
-
-## The Home Page
-
-A visitor who has never heard of the tool leaves knowing five things: an AI assistant draws diagrams and slides from plain sentences; changing them is one more sentence; it is free and open source; the files stay on their computer; and how to start.
-
-| Order | Section | Job |
+| Page | Title Target / Search Intent | Unique Job |
 | :--- | :--- | :--- |
-| 1 | Headline beside a request and its result | Say what it is, with the demo and the code one click away |
-| 2 | Three trust points | Free and open source, no account, files stay on your computer |
-| 3 | One-minute tour | Show the whole loop |
-| 4 | Ask, change, present | One sentence to say and one video for each |
-| 5 | Templates, named by the job they do | Let a visitor find their own case and open it in the demo |
-| 6 | Features in use | Details, search, zoom, and placement, each as a video |
-| 7 | Privacy | What stays local, and what a cloud AI assistant receives |
-| 8 | Start | The commands and what a visitor needs |
-| 9 | Fit and questions | Who it suits, what it cannot do |
+| `/` | AI architecture diagram generator offline | Contrast manual drawing and static AI images against offline interactive diagrams; host tour video, template showcase, and dual-track quickstart. |
+| `/demo/` | Interactive architecture diagram live demo | Serve a byte-identical online copy of `dist/index.html` with zero sign-up. |
+| `/templates/` | AI diagram and slide templates | Consolidate all 10 reusable templates, preview images, and the building-block reference in one gallery. |
+| `/templates/<slug>/` | One query per diagram pattern (for example, C4, VPC, ER, RAG, swimlane) | Provide a preview, copyable AI prompt, layout rules, structure counts, and deep link into `/demo/`. |
+| `/how-to/` | PresentMyDiagrams video tutorials | Present the focused 10-clip video catalog (4 tours and 6 feature clips) mapped to reader tasks. |
+| `/features/` | Interactive HTML diagram viewer features | List viewer, authoring, navigation, sharing, and PDF export capabilities in one reference sheet. |
+| `/get-started/` | Install PresentMyDiagrams standalone or CLI | Document zero-terminal AI setup, standalone clone, and `@kanad13/present-my-diagrams` (`--dir`, token note, Playwright PDF). |
+| `/compare/` | Best AI diagram tool comparison | Compare PresentMyDiagrams honestly with Mermaid, D2, draw.io, Excalidraw, and tldraw. |
+| `/vs-mermaid/` | Mermaid alternative with slides | Compare inline Markdown charts with interactive clickable diagrams and slides. |
+| `/vs-drawio/` | draw.io alternative AI | Compare manual shape placement and vendor icons with AI-maintained JSON and pinned layout. |
+| `/diagram-to-slides/` | Interactive diagram presentation slides | Explain camera-framed slides, step-by-step reveals, and live Overview switching. |
+| `/ai-agent-diagrams/` | Keep architecture diagrams updated with AI | Explain the closed contract, offline layout, automated checks, and human fact review. |
+| `/offline-html-diagrams/` | Offline single-file HTML architecture diagram | Explain zero-network viewing, file sharing, and what cloud AI assistants receive. |
+| `/diagram-to-pdf/` | Diagram to PDF local | Explain Playwright setup and local PDF export (one landscape page per slide). |
+| `/privacy/` | Privacy Notice | Disclose zero cookies/analytics, Cloudflare hosting, local display preferences, and on-play GitHub/AWS video fetches. |
+| `/legal/` | Legal Notice | State non-commercial nature, warranty disclaimer, MIT license, and GitHub issues contact. |
 
-The eight text tiles of features give way to sections 4 and 6, which show each feature. The three close-up pictures lead the template section. The home page drops its full-window screenshot, which is unreadable at its displayed size, and its link to more videos, which the videos on the page and the How to page replace.
+## Home Page Structure
 
-## What Search Engines Ask For
+A first-time visitor leaves knowing four facts: an AI assistant draws and updates diagrams from plain English; the same diagram presents as interactive slides; it is free and MIT-licensed; and the finished HTML stays private and offline on their computer.
 
-| Guidance                                                                   | Source                                                                                                       | What the site does                                           |
-| :------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------- |
-| Give each URL one topic and put the key information near the top.          | [Bing guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a)                        | One page per question. The first paragraph answers it.       |
-| Thin and duplicate pages lose visibility.                                  | Bing guidelines                                                                                              | Pages answer their question fully. Detail lives on one page. |
-| Images support the text and carry alt text and descriptive file names.     | Bing guidelines                                                                                              | Screenshots have alt text, captions, and descriptive names.  |
-| Sitemaps carry accurate `lastmod` dates.                                   | Bing guidelines                                                                                              | The build takes each date from Git.                          |
-| Submit changed URLs with IndexNow.                                         | Bing guidelines                                                                                              | Not set up. It needs the owner's approval.                   |
-| There is no ideal page length. Unique, useful content with images matters. | [Google AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) | No filler. Real screenshots of the tool.                     |
-| Google Search ignores `llms.txt` and needs no special AI markup.           | Google AI optimization guide                                                                                 | `llms.txt` stays as a plain index. No effort goes into it.   |
-| A software rich result needs a rating or review.                           | [Google software markup](https://developers.google.com/search/docs/appearance/structured-data/software-app)  | The markup describes the tool. No invented rating.           |
+1. **Above-the-fold hero:** Pain-point headline (*"Stop dragging boxes. Stop pasting screenshots into slides."*), plain-English lead, primary demo button, GitHub button, prompt-and-slide visual, and three trust points (free MIT, offline single file, private by default).
+2. **One-minute tour:** Plays the `hero` video starting from the 10-template hub through AI editing, box zoom, slide reveal, linked drill-down, and dark mode.
+3. **Why alternatives break down:** Short table contrasting drag-and-drop tools and static AI images against PresentMyDiagrams, linking to `/vs-drawio/`, `/vs-mermaid/`, and `/compare/`.
+4. **Ask, change, and present:** Three sequential steps using `pick-a-template`, `ai-update`, and `present-and-reveal`.
+5. **Explore without clutter:** Showcases `drill-and-zoom`, `line-details`, `find-a-card`, `pin-positions`, `dark-theme`, and `shortcuts-help`.
+6. **Pick a template by job:** Close-up previews for cloud VPC, ER data model, and slide deck plus links to the remaining templates on `/templates/`.
+7. **Privacy and local delivery:** Explains offline viewing, zero telemetry, and what a cloud AI provider receives.
+8. **Start in 60 seconds:** Shows the zero-terminal AI prompt, standalone clone commands, and `@kanad13/present-my-diagrams` CLI workflow side by side.
+9. **Honest limits and guides:** States explicit non-goals (no freehand drawing, shared live editing, vendor icons, or PowerPoint export), answers common questions, and links to the six focused guides.
 
-The site has no keyword volume data. Page topics come from the questions above, and Search Console data can change them.
+## Demo Video Catalog (10 Clips)
 
-## Access for Crawlers and AI Agents
+- **Tours (4):** `hero`, `pick-a-template`, `ai-update`, `present-and-reveal`.
+- **Feature clips (6):** `drill-and-zoom`, `line-details`, `find-a-card`, `pin-positions`, `dark-theme`, `shortcuts-help`.
 
-| File | Purpose |
-| :--- | :--- |
-| `/robots.txt` | Allows every crawler and names the sitemap. A list of bot names adds nothing to `Allow: /`. |
-| `/sitemap.xml` | Lists every page with its last change. |
-| `/llms.txt` | Indexes the pages and the source documents for agents that look for it. |
-| `/llms-full.txt` | Holds the text of every page in one file. |
+Videos stay on GitHub as defined in [ADR-120](020-decisions.md#adr-120---demo-videos-as-github-attachments-published-by-hand) and load nothing until a visitor presses play.
 
-Pages are static HTML without scripts, so any crawler reads them. The `/demo/` viewer needs JavaScript, so its content is not visible to a crawler that runs none.
+## Search Engine and Crawler Standards
 
-## Inventory and Rank
+| Guidance | Source | Implementation |
+| :--- | :--- | :--- |
+| One topic per URL with direct answer near the top | [Bing guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a) | Every route targets one unique query and answers it in the opening paragraph. |
+| Descriptive images, alt text, and sitemap `<lastmod>` | Bing guidelines | Screenshots use descriptive filenames, alt text, and Git commit dates in `sitemap.xml`. |
+| IndexNow submission | Bing guidelines | Pending owner approval. |
+| Useful static HTML without filler | [Google AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) | All pages render static HTML without requiring scripts. |
+| Honest structured data | [Google software markup](https://developers.google.com/search/docs/appearance/structured-data/software-app) | `SoftwareApplication` metadata omits invented ratings or reviews. |
 
-Rank 1 decides whether a visitor stays. Rank 2 decides whether they try the tool. Rank 3 helps a person who already uses it.
+Crawler support files: `/robots.txt` (`Allow: /` + `Content-Signal`), `/sitemap.xml`, `/llms.txt`, and `/llms-full.txt`.
 
-| Rank | Offering                                                                          | Where it appears             |
-| :--- | :-------------------------------------------------------------------------------- | :--------------------------- |
-| 1    | An AI assistant draws and updates the diagram                                     | Home headline, Get started   |
-| 1    | The same diagram is a presentation                                                | Home headline, Features      |
-| 1    | Free and open source (MIT), code on GitHub                                        | Home button and section      |
-| 1    | One file that opens offline, with no account                                      | Home, offline guide          |
-| 1    | A live demo                                                                       | Home button                  |
-| 2    | Kinds of diagram: C4 container, cloud VPC, microservices, AI/RAG, data models, workflows, slide decks | Home, Examples               |
-| 2    | Step-by-step reveal                                                               | Home, Features, slides guide |
-| 2    | Click a box, line, or port for details                                            | Home, Features               |
-| 2    | Linked diagrams with a way back                                                   | Home, Features               |
-| 2    | Automatic layout, with boxes you can pin                                          | Home, Features               |
-| 2    | Comparison with Mermaid, draw.io, Excalidraw, D2, tldraw                          | Compare, two guides          |
-| 2    | Limits: no freehand drawing, shared editing, vendor icons, or PowerPoint export   | Home questions, Compare      |
-| 2    | Requirements and first commands                                                   | Get started                  |
-| 3    | PDF export                                                                        | Features, PDF guide          |
-| 3    | Search, zoom to an area, small map                                                | Features                     |
-| 3    | Dark mode, moving lines, pause motion, keyboard use                               | Features                     |
-| 3    | Shareable position in the page address                                            | Features                     |
-| 3    | Checks for overlapping boxes and cut-off text                                     | AI assistant guide           |
-| 3    | Building blocks: cards, tables, planned items, groups, text cards                 | Examples                     |
+## Off-Site Discoverability Actions (Owner Accounts)
 
-## How the Pages Are Organized
-
-| Page            | Question it answers                                     |
-| :-------------- | :------------------------------------------------------ |
-| `/`             | What is this, what does it cost, and where do I try it? |
-| `/how-to/`      | How do I do one particular thing? A video for each task |
-| `/templates/`   | Which reusable diagram and slide templates are ready?   |
-| `/templates/<slug>/` | Preview, AI prompt, and design rules for one template |
-| `/features/`    | What can it do?                                         |
-| `/examples/`    | What kinds of diagram can I make?                       |
-| `/get-started/` | How do I make my first one?                             |
-| `/compare/`     | How does it differ from the tool I use?                 |
-| Six guides      | One narrower question each                              |
-
-- The header links Templates, How to, Features, Examples, Get started, and Compare.
-- A page links to each destination once.
-- The home page shows two buttons: the demo and the GitHub repository.
-- Videos stay on GitHub, where [ADR-120](020-decisions.md#adr-120---demo-videos-as-github-attachments-published-by-hand) keeps them. The site plays them from there, and loads nothing until a reader plays one.
-- The home page plays the tour and the two videos that show the main promise: ask for a change, and present.
-
-## Off the Website
-
-Pages alone do not earn visibility for a new domain. These steps need the owner's accounts:
-
-- Add the site to Google Search Console and Bing Webmaster Tools, and submit the sitemap.
-- Earn links from relevant places, such as a launch post, a community forum, or a curated list.
+- Submit `https://presentmydiagrams.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+- Add concise GitHub repository description, homepage URL (`https://presentmydiagrams.com`), and topics (`architecture-diagrams`, `ai-agents`, `react-flow`, `offline-html`, `c4-model`, `slide-deck`, `elkjs`).
+- Publish `@kanad13/present-my-diagrams` (or an unscoped package) to public `npmjs.org` via npm Trusted Publishing so `npx` requires zero GitHub Packages token.
+- Share launch posts and contribute links to curated architecture-diagram and AI-coding lists.

@@ -12,13 +12,18 @@ Extends [../AGENTS.md](../AGENTS.md) for files inside `030-diagrams/`. This file
 - **Never open a revealing slide with a lonely 1-card void:** Put at least 2 connected nodes in `steps[0].show` so the opening frame reads immediately as an active flow. Put delayed replies in a final `showEdges`-only step.
 - **Spread multi-branch outputs across distinct sides:** Give each outgoing branch its own `sourceHandle` on a separate edge (`left`/`bottom`/`right` for `"TB"` diagrams; `top`/`right`/`bottom` for `"LR"` diagrams), and give each incoming branch its own `targetHandle` so routed lines never stack or cross another label.
 - **Keep landing/hub Slide 1 compact and complete:** Arrange linked cards in a balanced 3-column multi-row grid so every bundled template and reference (`030`–`990`) stays readable on arrival (`>= 75%` zoom) alongside a short welcome `textCard`. Link deeper subsystems via `opensDiagram` rather than cramming internal architecture onto one canvas.
-- **Match the visual archetype to the subject:**
+- **Match the visual pattern to the subject:**
   - *Process or request flow:* `baseCard` flow with `animatedSvg` traffic and top or bottom return paths.
   - *Cloud, VPC, or zone topology:* Nested `labeledGroup` regions and zones with policy `edgeWithButton` rules.
   - *Entity-relationship or data model:* `databaseSchema` tables connected field-to-field (`"handle": "source"`, `"target"`, or `"both"`).
   - *Walkthrough presentation:* `slides` with `textCard` summaries and `steps` reveal.
 - **Restrain status indicators:** Leave `status` off non-runtime, prose, and planned cards, and keep pulsing statuses (`active`, `warning`, `error`) below half of all cards.
 - **Template Guide slide convention:** For reusable templates (`030`–`110`), keep Slide 1 free of authoring notes and put drivers, constraints, color/layout rationale, and adaptation instructions on a final `Template Guide` slide (`textCard` with `id: "template-guide"` and `tag: "TEMPLATE GUIDE"`). When adapting a template into a real diagram, rewrite or remove that slide so zero template boilerplate remains.
+
+## Landing Hub and Help Links
+
+- **One standalone diagram:** Open directly on that diagram. The viewer's built-in **`i`** button provides the website, how-to videos, GitHub repository, and licenses, and **`?`** lists shortcuts.
+- **Two or more diagrams:** Keep [020-start-here-hub.json](020-start-here-hub.json) (lowest number opens first) with a welcome `textCard` pointing readers to **`?`** for shortcuts and **`i`** for how-to videos, docs, and licenses, plus one `opensDiagram` card per diagram.
 
 ## Starting a Clean User Workspace
 
@@ -28,7 +33,7 @@ Offer this once, when a user has their first own diagram beside the bundled samp
 2. Ask whether to delete the samples. Keep [990-building-blocks.json](990-building-blocks.json), because it is the working reference for agents.
 3. For each deleted sample, remove its line in [README.md](README.md), every sentence in this file that links to it, and every `opensDiagram` that names it, also in the building blocks reference. Replace its ID in the example commands of this file and of the [user guide](../010-docs/030-user-guide.md).
 4. If the landing hub is gone, renumber the user's main diagram to `020-`, because the viewer opens the lowest number first. Change the file name, the `id`, and the links to it.
-5. In the root [README.md](../README.md), correct the step that says the landing hub opens, and remove the "See It Work" section. Its videos show the samples.
+5. In the root [README.md](../README.md), update the opening step and remove or replace any sample tour video blocks that show deleted samples.
 6. Run `npm run verify`. The navigation check skips scenarios whose sample is missing, and the docs check skips the screenshots. Do not run `npm run capture:docs`, because it needs every sample.
 
 ## Choose the Outcome
@@ -65,7 +70,7 @@ Choose the outcome above, then follow these steps in order for every new or chan
 
 ## Identifiers and Top-Level Fields
 
-- **Document `id`:** Required. It equals the file name without `.json`, in the form `030-ticket-management`.
+- **Document `id`:** Required. It equals the file name without `.json`, in the form `030-order-checkout`.
 - **Document `madeWith`:** Optional credit for the tool. `npm run layout` writes it. Never type or edit it.
 - **Document `title`:** Required.
 - **Document `subtitle`:** Optional. The top bar shows it on wide windows.
@@ -82,7 +87,7 @@ Choose the outcome above, then follow these steps in order for every new or chan
 | `baseCard` | Concrete system, service, team step, queue, gateway, or decision point. | `id`, `kind`, `title` | Data table schemas, unbuilt future items, or outer containers. |
 | `databaseSchema` | Table, record, or message whose fields are known. Write `to confirm` for a field type that the user did not give. | `id`, `kind`, `title`, `fields` (`[{ name, type, handle? }]`) | A table whose fields the user did not give. Use a `baseCard` instead of inventing fields. |
 | `placeholder` | Planned, deferred, or future TBD capability (dashed border, muted style). | `id`, `kind`, `title` | Active production steps. |
-| `labeledGroup` | Outer boundary grouping related nodes (cloud region, VPC, support tier, team lane). | `id`, `kind`, `title` | Leaf steps or cards that carry edges directly. |
+| `labeledGroup` | Outer boundary grouping related nodes (cloud region, VPC, team lane, plane). | `id`, `kind`, `title` | Leaf steps or cards that carry edges directly. |
 | `textCard` | Plain-text bulleted card for slide-camera decks or concise contextual notes. | `id`, `kind`, `title`, `items` (`1–6` strings, `≤120` chars each) | Prose essays, Markdown tables, or code blocks. |
 
 ### Group Rules (`labeledGroup`)
@@ -122,7 +127,7 @@ Aim for the **recommended target**. The schema check rejects values beyond the *
 | `doc.subtitle` | ≤12 words | ≤120 chars |
 | `node.title` | ≤5 words | 1–64 chars; ≤8 words on non-group nodes |
 | `node.subtitle` | ≤8 words | ≤80 chars |
-| `node.tag` | 1–2 uppercase words (`AWS`, `L1`) | ≤16 chars |
+| `node.tag` | 1–2 uppercase words (`AWS`, `API`) | ≤16 chars |
 | `appendix.text` | ≤3 words (`SLA 15m`, `RPO < 1m`) | 1–40 chars |
 | `tooltip` | 1 short sentence | ≤160 chars |
 | `metric` | 1 short value (`p99 42ms`, `SLA 4h`) | ≤24 chars |
@@ -180,7 +185,7 @@ Set `opensDiagram` on a node to open another diagram file when a reader wants mo
 - **Overview first:** Keep the parent diagram readable on its own. Move extra detail into the linked file instead of repeating it.
 - **When to use `details` instead:** Put a few sentences about one node in `details`. Use `opensDiagram` when the detail needs its own nodes and lines.
 
-[020-start-here-hub.json](020-start-here-hub.json) links to every template archetype (`030`–`110`), including [080-orders-data-model.json](080-orders-data-model.json), [040-multi-az-vpc.json](040-multi-az-vpc.json), [060-microservices-event-driven.json](060-microservices-event-driven.json), [070-dual-path-rag-pipeline.json](070-dual-path-rag-pipeline.json), and [110-presentation-slide-layouts.json](110-presentation-slide-layouts.json).
+[020-start-here-hub.json](020-start-here-hub.json) links to every template pattern (`030`–`110`), including [080-orders-data-model.json](080-orders-data-model.json), [040-multi-az-vpc.json](040-multi-az-vpc.json), [060-microservices-event-driven.json](060-microservices-event-driven.json), [070-dual-path-rag-pipeline.json](070-dual-path-rag-pipeline.json), and [110-presentation-slide-layouts.json](110-presentation-slide-layouts.json).
 
 ## Utility Guidance
 
@@ -286,7 +291,7 @@ All edges accept `tone`, `dashed`, `label`, and `details`. Selecting any line op
 ## Layout and Pinning Rules
 
 - Leave out `position`, `width`, and `height` on a new node. `npm run layout` writes them, and the schema check rejects a file without them.
-- Pin a node (`"pinned": true` with a `position`) when the automatic order reads badly, such as a long chain of support tiers. Pin a top-level card or group first. Pin a card inside a group only when the order inside reads badly.
+- Pin a node (`"pinned": true` with a `position`) when the automatic order reads badly, such as multi-row grids or stacked swimlanes. Pin a top-level card or group first. Pin a card inside a group only when the order inside reads badly.
 - A pinned node never moves. It grows when its content no longer fits, and a pinned group grows when a card leaves it on the right or at the bottom. Unpinned nodes make room for it. The layout removes a pin that has no `position`.
 - To apply positions from Edit Layout, copy `position` and `pinned` from each entry into the node with the same `id`. Then run the layout.
 - When a line would pass behind other cards, start it at the `"bottom"` or `"top"` of its card.

@@ -19,7 +19,7 @@ Read [AGENTS.md](AGENTS.md) before you change a script. [Documentation & Contrib
 - [060-project-files.mjs](060-project-files.mjs): Shared paths, diagram list, and the check for an outdated build.
 - [090-build-site.mjs](090-build-site.mjs): Builds the static SEO website, `/templates/` directory, per-template pages, and `/demo/` bundle into `dist-site/`.
 - [100-capture-site-assets.mjs](100-capture-site-assets.mjs): Captures marketing PNGs, `030-og-image.png`, and 10 template previews from `dist/index.html`.
-- [110-cli.mjs](110-cli.mjs): Package CLI (`pmd` / `present-my-diagrams`) for `init`, `layout`, `check`, `build`, and `export-pdf`.
+- [110-cli.mjs](110-cli.mjs): Package CLI (`pmd` / `present-my-diagrams`) for `init`, `layout`, `check`, `build`, and `export-pdf`, with `--dir <path>` workspace targeting.
 - [120-demo-video/](120-demo-video/README.md): Records and publishes the demo videos.
 - [130-build-video-variant.mjs](130-build-video-variant.mjs): Builds the changed viewer that the AI agent videos show.
 - [140-copy-video-posters.mjs](140-copy-video-posters.mjs): Copies a still of each recorded video into the website source.

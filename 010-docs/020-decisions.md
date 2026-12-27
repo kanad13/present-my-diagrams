@@ -152,7 +152,7 @@ This file holds the fixed project context and the active architectural decision 
 - Open the details of a focused card or line with `Enter`. A panel opened from the keyboard takes focus and gives it back when it closes.
 - Leave browser shortcuts and form fields their own keys.
 - Close the detail drawer on a click anywhere outside it. Moving the canvas keeps it open.
-- Close one layer per `Escape`: zoom box, slide list, popup, detail drawer, Edit Layout, then Slide View.
+- Close one layer per `Escape`: zoom box, slide list, popup, detail drawer, Edit Layout panel, then Slide View.
 - Soften cards without a direct line to the hovered card to `0.35`, in Overview only.
 - Keep every control usable in narrow windows.
 
@@ -175,11 +175,12 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Store the creator, personal website (`author.url`), project website, repository, version, and license in [package.json](../package.json). Read them through [040-credits.mjs](../040-scripts/040-credits.mjs), exposing `TOOL_AUTHOR_URL` separately so `MADE_WITH` and existing diagram JSONs stay unchanged.
-- Write the credit into the built HTML and the rebuilt info popup (`AboutPanel`), with clickable links to the website, GitHub repository, and creator website.
+- Store the creator, personal website (`author.url`), project website, repository, version, and license in [package.json](../package.json). Read them through [040-credits.mjs](../040-scripts/040-credits.mjs), exposing `TOOL_AUTHOR_URL` separately so `MADE_WITH` stays compact in diagram JSON files.
+- Write the credit into the built HTML and the info popup (`AboutPanel`), with clickable links to the website, how-to videos (`/how-to/`), GitHub repository, and creator website.
+- Also link `/how-to/` from `ShortcutsPanel`, so readers pressing `?` reach the video tutorials in one click.
 - Embed the license text of every bundled package. Fail the build when a package has none.
 - Let `npm run layout` write the credit into the `madeWith` field of each diagram. The field names the tool's creator, never the author of a diagram.
-- Open links in the info popup only on click.
+- Open links in the info and shortcuts popups only on click.
 
 ### Rejected approaches
 
@@ -288,7 +289,7 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Record and publish with the scripts of the `demo-video` skill, copied unchanged into [040-scripts/120-demo-video/](../040-scripts/120-demo-video/README.md). The skill owns every rule about how a video looks, moves, and is encoded.
-- Film one short clip for each task that the documents explain, plus longer tours that join several tasks. Show each clip in the user guide, next to the steps of its task.
+- Maintain a focused 10-clip catalog (4 end-to-end tours and 6 single-feature clips) covering every major workflow and control without overlap. Embed matching clips in the README, user guide, and website.
 - Keep only repository facts in [demo-video.config.mjs](../demo-video.config.mjs): what each video shows, its sources, and where addresses go.
 - Record from `dist/index.html`. Show a requested change with a second build from [130-build-video-variant.mjs](../040-scripts/130-build-video-variant.mjs), which never edits `030-diagrams/`.
 - Upload to issue 4, which stays closed and locked. Keep the addresses in [140-videos.json](010-assets/140-videos.json).
@@ -321,8 +322,9 @@ This file holds the fixed project context and the active architectural decision 
 - Write the website for readers who are not programmers. Keep implementation detail in the repository documents.
 - Open every link in a new tab without a referrer, and link to each destination once per page.
 - Serve pages with a strict Content Security Policy (`script-src 'self'`, `frame-ancestors 'none'`) and a minimal self-hosted progressive-enhancement script (`assets/site.js`) for theme toggling and code-block copy buttons.
-- Organize the pages by reader task, and play the matching video beside each task from its GitHub attachment address. Load nothing until a reader plays one. Take each video label from [demo-video.config.mjs](../demo-video.config.mjs) and each still from [050-site/040-video-posters/](../050-site/040-video-posters/README.md).
-- Write short legal notices about the website that name no person and give GitHub tickets as the only contact. The owner accepts that they leave out items that EU and German law list.
+- Organize the site around pain-point contrast, search-intent titles, a consolidated `/templates/` gallery (no separate `/examples/` route), and dual-track onboarding (zero-terminal AI prompt, standalone clone, and Node CLI).
+- Play each task video from its GitHub attachment address and load nothing until a reader plays it. Take each video label from [demo-video.config.mjs](../demo-video.config.mjs) and each still from [050-site/040-video-posters/](../050-site/040-video-posters/README.md).
+- Write short legal notices about the website that name no person and give GitHub issues as the only contact. The owner accepts that they leave out items that EU and German law list.
 - Deploy `dist-site/` through `.github/workflows/verify.yml` (`deploy` job gated on `needs: verify`) using `cloudflare/wrangler-action@v4` on push to `main` and manual `workflow_dispatch`, authenticating with a scoped Account API token instead of the Cloudflare GitHub App so tests stay blocking and GitHub permissions stay minimal.
 - Omit `immutable` caching on unhashed `/assets/*` files so Cloudflare's default `must-revalidate` + `ETag` keeps edits fresh, and detach `Content-Security-Policy` on `/demo/*` with `! Content-Security-Policy` so the single-file viewer runs while marketing pages keep `script-src 'self'`. See [050-site/README.md](../050-site/README.md#hosting-and-deployment) for configuration and primary Cloudflare and GitHub citations.
 - Keep user authoring, layout, verification, PDF export, and personal diagrams 100% local and offline.
@@ -347,7 +349,8 @@ This file holds the fixed project context and the active architectural decision 
 
 - Ship reusable diagram and presentation templates directly in [030-diagrams/](../030-diagrams/README.md) (`020`–`110`), with [990-building-blocks.json](../030-diagrams/990-building-blocks.json) last as the agent building-block reference.
 - Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), whose Slide 1 shows an orientation card plus all 10 templates and reference diagrams (`030`–`990`) via `opensDiagram` links, with Slides 2 and 3 holding universal quality drivers and scope boundaries.
-- Give each pattern template (`030`–`110`) a dedicated `Template Guide` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained and blind-reader ready.
+- Give each pattern template (`030`–`110`) a dedicated `Template Guide` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained at a glance without side-panel text.
+- Require a landing hub only when a workspace holds two or more diagrams. Single-diagram workspaces open directly on that diagram and rely on the viewer's built-in `i` and `?` popups for how-to videos, docs, GitHub, and shortcuts.
 - Keep raw schema limits and port-spreading rules centralized in [030-diagrams/AGENTS.md](../030-diagrams/AGENTS.md) so template notes never drift from the contract.
 - Show a high-contrast `Back to` pill (`window.history.back()`) after following any diagram link; keep the top bar free of a separate `Home` button because the `Diagrams` selector already jumps to any file.
 
@@ -368,8 +371,10 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Publish `@kanad13/present-my-diagrams` (binary names `present-my-diagrams` and `pmd`) to `https://npm.pkg.github.com` from [040-scripts/110-cli.mjs](../040-scripts/110-cli.mjs).
-- Run `layout`, `check`, `build`, and `export-pdf` against the caller's working directory via `PMD_WORKDIR` in [040-scripts/060-project-files.mjs](../040-scripts/060-project-files.mjs).
-- Verify the real packed `.tgz` in an isolated temporary consumer directory on every run via [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`), including an offline Chromium load check of the built `dist/index.html`.
+- Run `layout`, `check`, `build`, and `export-pdf` against the caller's working directory or explicit `--dir <path>` via `PMD_WORKDIR` in [040-scripts/060-project-files.mjs](../040-scripts/060-project-files.mjs).
+- Generate a standalone consumer `030-diagrams/AGENTS.md` on `pmd init` using `npx pmd` commands and zero links to internal repository folders.
+- Resolve optional Playwright lazily in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs) from the package tree or caller workspace, printing install guidance when absent.
+- Verify the real packed `.tgz` in an isolated temporary consumer directory on every run via [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`), covering `--dir`, standalone consumer `AGENTS.md` integrity, Playwright-missing `export-pdf` handling, and an offline Chromium load check of `dist/index.html`.
 - Build and upload the `npm-package` tarball artifact on every branch and `main` push in [verify.yml](../.github/workflows/verify.yml); publish new versions to GitHub Packages on `main` only when that version does not already exist.
 - Move runtime build dependencies (`vite`, `elkjs`, `tailwindcss`, `@tailwindcss/vite`, `@vitejs/plugin-react`, `vite-plugin-singlefile`) into `dependencies` while keeping Playwright optional for `export-pdf`.
 
