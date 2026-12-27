@@ -40,6 +40,7 @@ const toggle = (page) => page.locator('[data-pmd-slide-toggle]');
 const counter = (page) => page.locator('[data-pmd-slide-counter]');
 const card = (page, id) => page.locator(`.react-flow__node[data-id="${id}"]`);
 const back = (page) => page.locator('[data-pmd-back="true"]');
+const home = (page) => page.locator('[data-pmd-home="true"]');
 const drawer = (page) => page.locator('[data-pmd-detail-drawer="true"]');
 const devTools = (page) => page.locator('aside[aria-label="Edit Layout panel"]');
 const search = (page) => page.locator('input[aria-label="Search cards"]');
@@ -181,6 +182,7 @@ const NEEDS = {
   'bottom bars never overlap while the detail drawer narrows the canvas': [DECK_ID],
   'returning from a linked diagram restores the slide behind Overview': [DECK_ID, TICKETS],
   'a linked diagram keeps its Back button after a reload': [DECK_ID, TICKETS],
+  'Home button returns to the landing diagram from any page': [TOUR, CLOUD],
   'search finds every text of a card and centers the match': [CLOUD],
   'keyboard shortcuts work, and form fields and the browser keep their own keys': [DECK_ID],
   'Escape closes one layer at a time': [DECK_ID],
@@ -499,6 +501,18 @@ const SCENARIOS = {
     await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
     await move(page, () => page.reload());
     assert.match(await back(page).innerText(), /Back to Start Here: AtlasPay Checkout/);
+  },
+
+  'Home button returns to the landing diagram from any page': async (page) => {
+    const landingId = DOCS[0].id;
+    await open(page, `#/${landingId}/overview`);
+    assert.equal(await home(page).count(), 0, 'Home button must stay hidden on the landing diagram');
+    await openDiagram(page, CLOUD);
+    assert.equal(await home(page).count(), 1, 'Home button must appear after leaving the landing diagram');
+    assert.ok((await home(page).getAttribute('title'))?.includes(DOCS[0].title));
+    await move(page, () => home(page).click());
+    assert.equal(await selected(page), landingId);
+    assert.equal(await home(page).count(), 0);
   },
 
   'search finds every text of a card and centers the match': async (page) => {

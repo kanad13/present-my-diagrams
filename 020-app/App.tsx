@@ -81,6 +81,18 @@ const LayoutIcon = (
     <rect x="3" y="14" width="7" height="7" rx="1" />
   </svg>
 );
+const HomeIcon = (
+  <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 10.5 12 3l9 7.5" />
+    <path d="M5 10v10h14V10" />
+  </svg>
+);
+const BackArrowIcon = (
+  <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M19 12H5" />
+    <path d="m12 19-7-7 7-7" />
+  </svg>
+);
 
 const THEME_LABELS: Record<ThemePreference, string> = {
   system: 'Theme: System',
@@ -551,6 +563,8 @@ function DiagramWorkspace({
         .join('. ')
     : '';
   const returnTitle = returnTo ? getDiagramTitle(returnTo) : null;
+  const homeDoc = REGISTERED_DIAGRAMS[0];
+  const isHome = activeDoc.id === homeDoc.id;
 
   return (
     <InteractionContext.Provider value={contextValue}>
@@ -577,6 +591,18 @@ function DiagramWorkspace({
             >
               Diagrams
             </label>
+            {!isHome ? (
+              <button
+                type="button"
+                data-pmd-home="true"
+                title={`Return to ${homeDoc.title}`}
+                onClick={() => onOpenDiagram(homeDoc.id)}
+                className={`${HEADER_BUTTON} ${QUIET_BUTTON}`}
+              >
+                {HomeIcon}
+                <span>Home</span>
+              </button>
+            ) : null}
             <select
               id="pmd-diagram-select"
               aria-label="Select diagram"
@@ -702,9 +728,10 @@ function DiagramWorkspace({
                     data-pmd-back="true"
                     title={`Go back to ${returnTitle}`}
                     onClick={() => window.history.back()}
-                    className="max-w-60 truncate rounded-md border border-slate-300 bg-white/95 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-600 dark:bg-slate-800/95 dark:text-slate-200 dark:hover:bg-slate-700"
+                    className="inline-flex max-w-80 items-center gap-1.5 rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200 dark:focus-visible:ring-offset-slate-950"
                   >
-                    &lsaquo; Back to {returnTitle}
+                    {BackArrowIcon}
+                    <span className="truncate">Back to {returnTitle}</span>
                   </button>
                 </Panel>
               ) : null}

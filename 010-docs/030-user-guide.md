@@ -23,6 +23,7 @@ PresentMyDiagrams keeps architecture diagrams and walkthrough decks current. You
   - On Linux, run `npx playwright install --with-deps chromium` instead. It also installs system libraries.
 - **Switch between diagrams:**
   - Use the **Diagrams** dropdown at the top left.
+  - Select **Home** beside the dropdown to return to the landing diagram from any page.
   - The viewer opens the diagram with the lowest file number first. In a fresh clone, that is **Start Here: AtlasPay Checkout**.
 - **See your changes:**
   - Run `npm run verify` after a diagram changes. It checks everything and rebuilds the file.
@@ -152,7 +153,7 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
 
 - **Open a linked diagram:**
   - Select **Open** on a card, or **Open diagram** in the detail drawer.
-  - Select **Back to** at the top left, or use your browser's Back button. You return to the same slide and step.
+  - Select **Back to** at the top left, select **Home** in the header, or use your browser's Back button. **Back to** and the browser's Back button return you to the same slide and step.
   - Try the `orders` table in **Start Here: AtlasPay Checkout**.
 
 ![Linked diagram with the Back to button in the top-left corner](010-assets/090-linked-diagram.png)
