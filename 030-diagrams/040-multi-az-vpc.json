@@ -290,6 +290,10 @@
       "tag": "PRIVATE DB",
       "tone": "violet",
       "status": "idle",
+      "details": [
+        "Maintains a synchronous copy of the Primary Database in Availability Zone 2.",
+        "Promotes to primary automatically during AZ 1 failover with zero committed-data loss."
+      ],
       "handles": [
         {
           "id": "in",

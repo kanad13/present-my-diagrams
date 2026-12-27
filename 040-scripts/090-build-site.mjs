@@ -589,7 +589,7 @@ function homeBody(guides, templates) {
     <section class="hero hero-home">
       <div>
         <p class="eyebrow">Free · MIT License · Offline HTML</p>
-        <h1>Stop dragging boxes. Stop pasting screenshots into slides.</h1>
+        <h1>Say it. Your AI draws it. You present it.</h1>
         <p class="lead">Describe a system or process in any language (English, German, French, Spanish, Japanese, and more) to Claude Code, Codex, or Cursor. Get clickable diagrams and live slides in one private HTML file.</p>
         <p class="actions">${link('/demo/', 'Try the live demo', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
         <p class="sub-note">Runs in your browser. Zero install, zero account, zero tracking.</p>

@@ -38,7 +38,7 @@ Top navigation displays five links (`Templates`, `How to`, `Features`, `Get star
 
 First-time visitors learn five core facts on `/`. An AI assistant draws diagrams in any language. The same diagram presents as live slides. The tool is free and MIT-licensed. The output is Git-native JSON and one offline HTML file built for privacy and enterprise hosting.
 
-1. **Above-the-fold hero:** Pain-point headline, multilingual lead, live demo button, GitHub button, prompt-and-slide visual, and three trust points (free MIT, Git-native and enterprise ready, multilingual and offline).
+1. **Above-the-fold hero:** Headline (*"Say it. Your AI draws it. You present it."*), multilingual lead, live demo button, GitHub button, prompt-and-slide visual, and three trust points (free MIT, Git-native and enterprise ready, multilingual and offline).
 2. **One-minute tour:** Plays the `hero` video from the 10-template hub through AI editing, box zoom, slide reveal, linked drill-down, and info popup.
 3. **Why alternatives break down:** Short table contrasting drag-and-drop tools and static AI images against PresentMyDiagrams.
 4. **Ask, change, and present:** Three steps using `pick-a-template`, `ai-update`, and `present-and-reveal`.

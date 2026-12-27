@@ -356,7 +356,7 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Rejected approaches
 
-- `Separate 060-templates/ folder and dist-templates/ bundle`: Duplicates build scripts, checks, and HTML outputs while splitting the interactive gallery from the main viewer.
+- `Separate templates folder and second HTML bundle`: Duplicates build scripts, checks, and HTML outputs while splitting the interactive gallery from the main viewer.
 - `Custom metadata keys in 010-schema.json`: Adds viewer and schema churn when `textCard` and `details` already carry structured guidance.
 - `Persistent Home button in the top bar`: Crowds the diagram selector and subtitle while duplicating the `Diagrams` dropdown and `Back to` pill.
 

@@ -1,6 +1,6 @@
 # PresentMyDiagrams
 
-**Stop dragging boxes. Stop pasting screenshots into slides.**
+**Say it. Your AI draws it. You present it.**
 
 Describe a system, workflow, or plan in any language (English, German, French, Spanish, Japanese, and more) to Claude Code, Codex, or Cursor. You get clickable diagrams and live slides inside one offline HTML file (`dist/index.html`). The tool is free and MIT-licensed.
 

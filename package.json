@@ -1,7 +1,7 @@
 {
   "name": "@kanad13/present-my-diagrams",
   "version": "1.0.0",
-  "description": "Interactive architecture diagrams and walkthrough decks maintained by AI coding agents and shipped as one offline HTML file.",
+  "description": "Say it. Your AI draws it. You present it. Free, offline, multilingual HTML diagrams and slides maintained by AI agents.",
   "license": "MIT",
   "author": {
     "name": "Kunal Pathak",
