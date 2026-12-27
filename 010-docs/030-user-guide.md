@@ -4,7 +4,7 @@ PresentMyDiagrams lets your AI assistant draw diagrams and slides. You describe 
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/612ab764-dd81-45da-b534-0efbfbfd4a75
+https://github.com/user-attachments/assets/1e68f70d-c131-473a-a971-bced29a0ef57
 
 <!-- /video:hero -->
 
@@ -47,7 +47,7 @@ Open `diagrams/dist/index.html` in Chrome or Safari. The viewer opens on **Start
 
 <!-- video:pick-a-template -->
 
-https://github.com/user-attachments/assets/b0b373f8-3a91-4af7-8ad1-0e06b1375315
+https://github.com/user-attachments/assets/c4c6f0c1-652e-4739-8df5-2b5ca7716c09
 
 <!-- /video:pick-a-template -->
 
@@ -56,7 +56,8 @@ https://github.com/user-attachments/assets/b0b373f8-3a91-4af7-8ad1-0e06b1375315
 - **What `init` creates:**
   - `diagrams/AGENTS.md` and `diagrams/README.md` tell Claude Code, Codex, and Cursor how to run `pmd`.
   - `diagrams/030-diagrams/AGENTS.md` holds standalone authoring rules with zero external repository links.
-  - `diagrams/030-diagrams/010-schema.json` and the bundled templates (or pass `--minimal` for only the schema, hub, and building-block reference).
+  - `diagrams/030-diagrams/010-schema.json` describes the diagram format, next to the bundled templates.
+  - Pass `--minimal` to get only the schema, the sample hub, and the building-block reference.
   - Run `npx -y present-my-diagrams init .` to place the workspace at the repository root.
 - **CLI command reference:**
 
@@ -130,11 +131,11 @@ Describe what you want in plain words. Your assistant picks the matching format 
 
 ## 3. Create and Update Diagrams with an AI Agent
 
-Open your workspace folder in Claude Code, Codex, or Cursor and describe your system or edit. Your assistant edits one JSON file in `030-diagrams/`, lays out the cards, checks the file, and builds the page. It marks missing facts as `to confirm`.
+Open your workspace folder in Claude Code, Codex, or Cursor and describe your system or edit. Your assistant edits one JSON file in `030-diagrams/`, lays out the cards, checks the file, and builds the page. The assistant marks missing facts as `to confirm`.
 
 <!-- video:ai-update -->
 
-https://github.com/user-attachments/assets/4f500f40-d07b-413e-85e2-502905e1cbcd
+https://github.com/user-attachments/assets/e37c52dc-e2e2-482f-a285-0a65ee8f6c8b
 
 <!-- /video:ai-update -->
 
@@ -158,7 +159,7 @@ A diagram with slides displays a slide bar at the bottom center. Slide View fram
 
 <!-- video:present-and-reveal -->
 
-https://github.com/user-attachments/assets/e90e3491-563b-4927-97fb-f043f6c20f23
+https://github.com/user-attachments/assets/b7be24b0-ba5e-4e33-8bbc-3d9177c00b68
 
 <!-- /video:present-and-reveal -->
 
@@ -196,7 +197,7 @@ Rest the pointer on any control to read its tooltip and shortcut key.
 
 <!-- video:find-a-card -->
 
-https://github.com/user-attachments/assets/bec5d5f2-b979-4f43-9284-4cf87017e3e4
+https://github.com/user-attachments/assets/4b98fb4d-528c-4e3a-898d-3cfc09a43063
 
 <!-- /video:find-a-card -->
 
@@ -222,7 +223,7 @@ https://github.com/user-attachments/assets/bec5d5f2-b979-4f43-9284-4cf87017e3e4
 
 <!-- video:line-details -->
 
-https://github.com/user-attachments/assets/6239a54a-092b-4742-92a6-f7e46721256a
+https://github.com/user-attachments/assets/f9c8834f-e7dc-4fb9-b431-26e02222fd9f
 
 <!-- /video:line-details -->
 
@@ -238,7 +239,7 @@ https://github.com/user-attachments/assets/6239a54a-092b-4742-92a6-f7e46721256a
 
 <!-- video:drill-and-zoom -->
 
-https://github.com/user-attachments/assets/8bf84710-c059-49dd-8499-945af364c3f7
+https://github.com/user-attachments/assets/ab89b39a-358c-487b-b023-fc546996bdb1
 
 <!-- /video:drill-and-zoom -->
 
@@ -254,7 +255,7 @@ https://github.com/user-attachments/assets/8bf84710-c059-49dd-8499-945af364c3f7
 
 <!-- video:dark-theme -->
 
-https://github.com/user-attachments/assets/e069032f-ecb9-4645-ba26-410ef689610e
+https://github.com/user-attachments/assets/4ca6e888-1503-4e1e-b1d9-5cba1d88eab6
 
 <!-- /video:dark-theme -->
 
@@ -269,7 +270,7 @@ https://github.com/user-attachments/assets/e069032f-ecb9-4645-ba26-410ef689610e
 
 <!-- video:shortcuts-help -->
 
-https://github.com/user-attachments/assets/28bcde23-df69-4317-b1f0-eb29c71ac636
+https://github.com/user-attachments/assets/2515e3c0-e794-4348-a9b6-5a87b5dcc20c
 
 <!-- /video:shortcuts-help -->
 
@@ -296,7 +297,7 @@ Dragging a card in the browser leaves the JSON file unchanged. Copy moved coordi
 
 <!-- video:pin-positions -->
 
-https://github.com/user-attachments/assets/c36f4368-09ff-4594-98eb-42f4accc8faf
+https://github.com/user-attachments/assets/5a7cfb1e-986e-47e3-ba08-702ed37f05c4
 
 <!-- /video:pin-positions -->
 

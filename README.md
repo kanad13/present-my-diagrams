@@ -41,7 +41,7 @@ Open a detail, reveal steps, and open an example.
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/612ab764-dd81-45da-b534-0efbfbfd4a75
+https://github.com/user-attachments/assets/1e68f70d-c131-473a-a971-bced29a0ef57
 
 <!-- /video:hero -->
 
@@ -51,7 +51,7 @@ Ask for a change in one sentence. Your assistant edits the diagram file, lays ou
 
 <!-- video:ai-update -->
 
-https://github.com/user-attachments/assets/4f500f40-d07b-413e-85e2-502905e1cbcd
+https://github.com/user-attachments/assets/e37c52dc-e2e2-482f-a285-0a65ee8f6c8b
 
 <!-- /video:ai-update -->
 
@@ -61,7 +61,7 @@ Reveal one step at a time, jump to any slide, and see all slides at once.
 
 <!-- video:present-and-reveal -->
 
-https://github.com/user-attachments/assets/e90e3491-563b-4927-97fb-f043f6c20f23
+https://github.com/user-attachments/assets/b7be24b0-ba5e-4e33-8bbc-3d9177c00b68
 
 <!-- /video:present-and-reveal -->
 
