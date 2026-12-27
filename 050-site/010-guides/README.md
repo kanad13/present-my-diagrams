@@ -17,6 +17,7 @@ Holds Markdown source files for the plain-language guides compiled to `https://p
 - [080-examples.md](080-examples.md): Main page showing the kinds of diagram.
 - [090-get-started.md](090-get-started.md): Main page for making a first diagram.
 - [100-compare.md](100-compare.md): Main page comparing diagram tools.
+- [110-how-to.md](110-how-to.md): Main page with a video for each task.
 
 ## Navigation
 

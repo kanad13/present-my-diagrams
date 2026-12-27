@@ -16,6 +16,8 @@ Each slide moves the view to one part of the diagram and fades the rest. Your au
 
 @video(present-and-reveal "Slides move around one diagram. The arrow keys reveal cards and reply lines one at a time.")
 
+@video(jump-to-slide "Skip to any slide when a question comes up.")
+
 ## What to ask for
 
 - *"Make slides that walk new staff through our checkout."*

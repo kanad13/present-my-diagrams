@@ -309,7 +309,7 @@ export async function runSiteCheck() {
   }
   validateHtmlPage('404.html', { requireNoindex: true });
 
-  for (const rel of ['index.html', 'features/index.html', 'get-started/index.html']) {
+  for (const rel of ['index.html', 'features/index.html', 'get-started/index.html', 'how-to/index.html']) {
     const html = fs.readFileSync(path.join(SITE_DIR, rel), 'utf8');
     assert.ok(/<video [^>]*preload="none"[^>]*src="https:\/\/github\.com\/user-attachments\//.test(html), `${rel}: missing video`);
   }

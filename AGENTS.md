@@ -41,6 +41,8 @@ After a visible change:
 3. Run `node 040-scripts/120-demo-video/publish.mjs`. It previews and uploads nothing.
 4. After the owner approves the upload, run `node 040-scripts/120-demo-video/publish.mjs --yes`.
 
+After the videos are recorded, run `node 040-scripts/140-copy-video-posters.mjs` so the website stills match them.
+
 What each video shows is in `demo-video.config.mjs`. Never edit a video address by hand.
 
 ## Writing & Articulation Standard

@@ -21,6 +21,8 @@ npm run build
 
 Open `dist/index.html` in your browser to see the sample diagrams.
 
+@video(pick-a-template "The first page links to every sample.")
+
 ## 2. Ask your assistant
 
 Open the project folder in your AI coding assistant and describe what you want.

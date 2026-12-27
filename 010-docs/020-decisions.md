@@ -288,6 +288,7 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Record and publish with the scripts of the `demo-video` skill, copied unchanged into [040-scripts/120-demo-video/](../040-scripts/120-demo-video/README.md). The skill owns every rule about how a video looks, moves, and is encoded.
+- Film one short clip for each task that the documents explain, plus longer tours that join several tasks. Show each clip in the user guide, next to the steps of its task.
 - Keep only repository facts in [demo-video.config.mjs](../demo-video.config.mjs): what each video shows, its sources, and where addresses go.
 - Record from `dist/index.html`. Show a requested change with a second build from [130-build-video-variant.mjs](../040-scripts/130-build-video-variant.mjs), which never edits `030-diagrams/`.
 - Upload to issue 4, which stays closed and locked. Keep the addresses in [140-videos.json](010-assets/140-videos.json).
@@ -320,7 +321,7 @@ This file holds the fixed project context and the active architectural decision 
 - Write the website for readers who are not programmers. Keep implementation detail in the repository documents.
 - Open every link in a new tab without a referrer, and link to each destination once per page.
 - Serve pages with a strict Content Security Policy (`script-src 'self'`, `frame-ancestors 'none'`) and a minimal self-hosted progressive-enhancement script (`assets/site.js`) for theme toggling and code-block copy buttons.
-- Embed the tour, slides, and AI assistant videos from their GitHub attachment addresses. Load nothing until a reader plays one.
+- Organize the pages by reader task, and play the matching video beside each task from its GitHub attachment address. Load nothing until a reader plays one. Take each video label from [demo-video.config.mjs](../demo-video.config.mjs) and each still from [050-site/040-video-posters/](../050-site/040-video-posters/README.md).
 - Write short legal notices about the website that name no person and give GitHub tickets as the only contact. The owner accepts that they leave out items that EU and German law list.
 - Deploy `dist-site/` through `.github/workflows/verify.yml` (`deploy` job gated on `needs: verify`) using `cloudflare/wrangler-action@v4` on push to `main` and manual `workflow_dispatch`, authenticating with a scoped Account API token instead of the Cloudflare GitHub App so tests stay blocking and GitHub permissions stay minimal.
 - Omit `immutable` caching on unhashed `/assets/*` files so Cloudflare's default `must-revalidate` + `ETag` keeps edits fresh, and detach `Content-Security-Policy` on `/demo/*` with `! Content-Security-Policy` so the single-file viewer runs while marketing pages keep `script-src 'self'`. See [050-site/README.md](../050-site/README.md#hosting-and-deployment) for configuration and primary Cloudflare and GitHub citations.

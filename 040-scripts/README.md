@@ -22,6 +22,7 @@ Read [AGENTS.md](AGENTS.md) before you change a script. [Documentation & Contrib
 - [110-cli.mjs](110-cli.mjs): Package CLI (`pmd` / `present-my-diagrams`) for `init`, `layout`, `check`, `build`, and `export-pdf`.
 - [120-demo-video/](120-demo-video/README.md): Records and publishes the demo videos.
 - [130-build-video-variant.mjs](130-build-video-variant.mjs): Builds the changed viewer that the AI agent videos show.
+- [140-copy-video-posters.mjs](140-copy-video-posters.mjs): Copies a still of each recorded video into the website source.
 
 ## Navigation
 

@@ -8,6 +8,33 @@ This plan decides what [presentmydiagrams.com](https://presentmydiagrams.com) sa
 - **A developer who uses an AI coding assistant:** wants the source code, the requirements, and the first command.
 - **A person comparing diagram tools:** wants an honest table and the limits.
 
+## How Readers Use the Site
+
+Readers arrive with a task, such as presenting a diagram. They scan for that task, watch it, and leave.
+
+- Organize pages by task. Name each section after what the reader wants to do.
+- Put a short video directly after the sentence that introduces its task.
+- Keep the text before each video to one or two sentences, and the steps after it to four at most.
+- Say what to ask the AI assistant, in the reader's own words.
+
+## The Home Page
+
+A visitor who has never heard of the tool leaves knowing five things: an AI assistant draws diagrams and slides from plain sentences; changing them is one more sentence; it is free and open source; the files stay on their computer; and how to start.
+
+| Order | Section | Job |
+| :--- | :--- | :--- |
+| 1 | Headline beside a request and its result | Say what it is, with the demo and the code one click away |
+| 2 | Three trust points | Free and open source, no account, files stay on your computer |
+| 3 | One-minute tour | Show the whole loop |
+| 4 | Ask, change, present | One sentence to say and one video for each |
+| 5 | Templates, named by the job they do | Let a visitor find their own case and open it in the demo |
+| 6 | Features in use | Details, search, zoom, and placement, each as a video |
+| 7 | Privacy | What stays local, and what a cloud AI assistant receives |
+| 8 | Start | The commands and what a visitor needs |
+| 9 | Fit and questions | Who it suits, what it cannot do |
+
+The eight text tiles of features give way to sections 4 and 6, which show each feature. The three close-up pictures lead the template section.
+
 ## What Search Engines Ask For
 
 | Guidance                                                                   | Source                                                                                                       | What the site does                                           |
@@ -65,6 +92,7 @@ Rank 1 decides whether a visitor stays. Rank 2 decides whether they try the tool
 | Page            | Question it answers                                     |
 | :-------------- | :------------------------------------------------------ |
 | `/`             | What is this, what does it cost, and where do I try it? |
+| `/how-to/`      | How do I do one particular thing? A video for each task |
 | `/templates/`   | Which reusable diagram and slide templates are ready?   |
 | `/templates/<slug>/` | Preview, AI prompt, and design rules for one template |
 | `/features/`    | What can it do?                                         |
@@ -73,10 +101,11 @@ Rank 1 decides whether a visitor stays. Rank 2 decides whether they try the tool
 | `/compare/`     | How does it differ from the tool I use?                 |
 | Six guides      | One narrower question each                              |
 
-- The header links the four main pages.
+- The header links Templates, How to, Features, Examples, Get started, and Compare.
 - A page links to each destination once.
 - The home page shows two buttons: the demo and the GitHub repository.
-- Videos stay on GitHub, where [ADR-120](020-decisions.md#adr-120---demo-videos-as-github-attachments-published-by-hand) keeps them. The site links to the walkthrough.
+- Videos stay on GitHub, where [ADR-120](020-decisions.md#adr-120---demo-videos-as-github-attachments-published-by-hand) keeps them. The site plays them from there, and loads nothing until a reader plays one.
+- The home page plays the tour and the two videos that show the main promise: ask for a change, and present.
 
 ## Off the Website
 

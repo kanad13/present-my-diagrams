@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { MADE_WITH, TOOL_AUTHOR_URL } from './040-credits.mjs';
 import { DIST_HTML, ROOT, assertFreshBuild, isCommand } from './060-project-files.mjs';
+import DEMO from '../demo-video.config.mjs';
 
 export const SITE_ORIGIN = 'https://presentmydiagrams.com';
 export const SITE_DIR = path.join(ROOT, 'dist-site');
@@ -148,11 +149,7 @@ const SHOTS = {
 
 // The publish script writes the upload addresses, so no page holds one that someone typed.
 const VIDEOS_FILE = path.join(ROOT, '010-docs', '010-assets', '140-videos.json');
-const VIDEOS = {
-  hero: { poster: '120-video-hero.jpg', label: 'Tour of PresentMyDiagrams' },
-  'present-and-reveal': { poster: '130-video-present-and-reveal.jpg', label: 'Presenting a diagram step by step' },
-  'ai-update': { poster: '140-video-ai-update.jpg', label: 'Asking an AI assistant to change a diagram' },
-};
+const POSTERS_SRC = path.join(SITE_SRC, '040-video-posters');
 
 const AUTHOR_URL = TOOL_AUTHOR_URL;
 const ISSUES_URL = `${MADE_WITH.repository}/issues`;
@@ -207,12 +204,23 @@ function figure(source, alt, caption) {
   return `<figure><img class="shot" src="/assets/${name}" alt="${escapeHtml(alt)}" width="1280" height="720" loading="lazy" /><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
 }
 
+/** Finds the committed still of a video. Its number only orders the folder. */
+function poster(name) {
+  const file = fs.readdirSync(POSTERS_SRC).find((entry) => entry.replace(/^\d{3}-/, '') === `${name}.jpg`);
+  if (!file) throw new Error(`050-site: no still for ${name}. Run 040-scripts/140-copy-video-posters.mjs.`);
+  return path.join(POSTERS_SRC, file);
+}
+
+/** Videos that some page plays, so the build copies only their stills. */
+const played = new Set();
+
 /** Draws one silent video that downloads nothing until the reader presses play. */
 function video(name, caption) {
-  const clip = VIDEOS[name];
+  const clip = DEMO.clips[name];
   const url = JSON.parse(fs.readFileSync(VIDEOS_FILE, 'utf8')).clips[name]?.url;
-  if (!clip || !url) throw new Error(`050-site: no video named ${name}. Check VIDEOS and 140-videos.json.`);
-  return `<figure><video class="shot" controls muted playsinline preload="none" poster="/assets/video-${name}.jpg" aria-label="${escapeHtml(clip.label)}" src="${escapeHtml(url)}"></video><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
+  if (!clip || !url) throw new Error(`050-site: no published video named ${name}. Check demo-video.config.mjs and 140-videos.json.`);
+  played.add(name);
+  return `<figure><video class="shot" controls muted playsinline preload="none" width="1280" height="720" poster="/assets/video-${name}.jpg" aria-label="${escapeHtml(clip.title)}" src="${escapeHtml(url)}"></video><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
 }
 
 /** Parses inline Markdown bold, italic, code, and links. */
@@ -521,10 +529,31 @@ const HOME_FEATURES = [
   ['Share or print', 'Send the file, or export a PDF with one page per slide.'],
 ];
 
-const HOME_KINDS = [
-  ['cloud-architecture-example.png', 'Cloud architecture (Multi-AZ VPC)', 'Multi-AZ High-Availability VPC with public DMZ and private tiers across two zones', '/templates/multi-az-vpc/'],
-  ['data-model-example.png', 'Entity-relationship (ER) diagrams', 'Entity-relationship diagram linking customers, orders, order items, and payments', '/templates/orders-data-model/'],
-  ['slide-deck-example.png', 'Presentation slide decks', 'Stacked split slide pairing a live reveal diagram above summary takeaways', '/templates/presentation-slide-layouts/'],
+/** Templates on the home page, named by the job a visitor has, with a readable close-up for the first three. */
+const HOME_TEMPLATES = [
+  ['040-multi-az-vpc', 'Show where your system runs', 'cloud-architecture-example.png'],
+  ['080-orders-data-model', 'Explain how your data fits together', 'data-model-example.png'],
+  ['110-presentation-slide-layouts', 'Pitch a proposal as slides', 'slide-deck-example.png'],
+  ['030-c4-container', 'Draw how your app is built'],
+  ['090-cross-functional-swimlane', 'Map a process across teams'],
+  ['070-dual-path-rag-pipeline', 'Compare two ways to do something'],
+  ['060-microservices-event-driven', 'Show services that pass messages'],
+  ['050-multi-plane-cloud-app', 'Separate releases, requests, and data'],
+  ['100-release-promotion-policy', 'Write down how changes get released'],
+];
+
+/** The loop a visitor follows: a number, what to do, what to say, and the video that shows it. */
+const HOME_STEPS = [
+  ['Ask', 'Describe it the way you would to a colleague. No shapes to drag.', 'Draw how our checkout works.', 'pick-a-template', 'Or start from a template and adapt it.'],
+  ['Change', 'Things change. Say what is different, and the picture is redrawn and checked.', 'Add a loyalty program connected to the API.', 'ai-update', 'A new card appears, connected and in place.'],
+  ['Present', 'The same picture is your slide deck. Walk people through it one piece at a time.', 'Make slides that walk new hires through it.', 'present-and-reveal', 'Step through, look around, and return to the same step.'],
+];
+
+const HOME_USES = [
+  ['line-details', 'Keep the picture simple', 'Put explanations behind boxes and lines. People click what they care about.'],
+  ['find-a-card', 'Find anything', 'Type a name and the view moves to it.'],
+  ['zoom-to-area', 'Zoom to what matters', 'Draw a box around a part of a large diagram.'],
+  ['pin-positions', 'Place things your way', 'Drag a box and ask your assistant to keep it there.'],
 ];
 
 const HOME_QUESTIONS = [
@@ -534,70 +563,87 @@ const HOME_QUESTIONS = [
   ['What can it not do?', 'It has no freehand drawing, shared live editing, cloud vendor icons, or PowerPoint export.'],
 ];
 
-function homeBody(guides) {
+function homeBody(guides, templates) {
+  const template = (id) => templates.find((t) => t.id === id);
+  const card = ([id, job, closeUp]) => {
+    const t = template(id);
+    const image = closeUp ? `/assets/${closeUp}` : `/assets/templates/${t.slug}.png`;
+    return `<li class="pick${closeUp ? ' pick-lead' : ''}">
+      <div class="pick-shot"><img src="${image}" alt="${escapeHtml(t.title)} template" width="1280" height="${closeUp ? 853 : 720}" loading="lazy" /></div>
+      <h3>${escapeHtml(job)}</h3>
+      <p>${link(`/demo/#/${t.demoAddress}`, 'Try it now', 'pick-try')} ${link(`/templates/${t.slug}/`, 'Copy the prompt')}</p>
+    </li>`;
+  };
   return `
-    <section class="hero">
-      <h1>Open-source diagrams and presentations, drawn by your AI assistant</h1>
-      <p class="lead">Describe a system or a process in everyday words. Get a diagram you can click through and present as slides, in one file that works offline.</p>
-      <p class="actions">${link('/demo/', 'Try the live demo', 'button')}${link(MADE_WITH.repository, 'View the code on GitHub', 'button secondary')}</p>
-      <p class="note">Free under the MIT license. No sign-up.</p>
+    <section class="hero hero-home">
+      <div>
+        <p class="eyebrow">Free and open source</p>
+        <h1>Say it. Your AI draws it. You present it.</h1>
+        <p class="lead">Describe a system, a process, or a plan in everyday words. Get a diagram you can click through and present as slides, in one file that stays on your computer.</p>
+        <p class="actions">${link('/demo/', 'Try the live demo', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
+      </div>
+      <figure class="ask">
+        <p class="bubble"><span>You tell your AI assistant</span>“Make a slide that shows where checkout gets stuck.”</p>
+        <img class="shot" src="/assets/slide-deck-example.png" width="1280" height="853" alt="A slide with a three-step checkout flow and its key takeaways" />
+      </figure>
     </section>
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="/assets/ai-diagram-presentation-dark.png" />
-      <img class="shot" src="/assets/ai-diagram-presentation.png" width="1530" height="870" alt="Interactive system diagram presented as the first slide in PresentMyDiagrams" />
-    </picture>
+
+    <ul class="trust">
+      <li><strong>Free, forever yours</strong>MIT license. Use it at work and change it.</li>
+      <li><strong>No account</strong>Nothing to sign up for. One file opens in your browser.</li>
+      <li><strong>Your files stay with you</strong>The tool uploads nothing and works offline.</li>
+    </ul>
 
     <section class="narrow">
       <h2>See it in one minute</h2>
-      ${video('hero', 'Silent tour: ask for a diagram, present it step by step, open the details, and zoom in.')}
+      ${video('hero', 'Silent tour: ask for a change, present it step by step, and open the details.')}
     </section>
 
     <section>
-      <h2>What you get</h2>
-      <ul class="grid">${HOME_FEATURES.map(([h, t]) => `<li><h3>${h}</h3><p>${t}</p></li>`).join('')}</ul>
+      <h2>From a sentence to a presentation</h2>
+      <ol class="flow">${HOME_STEPS.map(
+        ([name, text, say, clip, caption], i) => `<li>
+          <div><p class="flow-number">${i + 1}</p><h3>${name}</h3><p>${text}</p><p class="bubble"><span>You say</span>“${say}”</p></div>
+          ${video(clip, caption)}
+        </li>`
+      ).join('')}</ol>
     </section>
 
     <section>
-      <h2>Diagrams you can make</h2>
-      <div class="kinds">
-        ${HOME_KINDS.map(
-          ([name, label, alt, href]) =>
-            `<figure><img class="shot" src="/assets/${name}" alt="${alt}" width="900" height="600" loading="lazy" /><figcaption>${link(href, label)}</figcaption></figure>`
-        ).join('')}
-        <div class="kinds-all-card">
-          <div>
-            <h3>All 10 diagram &amp; slide templates</h3>
-            <ul>
-              <li>C4 Container &amp; Multi-Plane Cloud App</li>
-              <li>Event-Driven Microservices</li>
-              <li>Dual-Path RAG Pipeline</li>
-              <li>Cross-Functional Swimlane</li>
-              <li>Git Release Policy &amp; Building Blocks</li>
-            </ul>
-          </div>
-          ${link('/templates/#all-templates', 'Browse all templates', 'button')}
-        </div>
+      <h2>What do you need to explain?</h2>
+      <p class="sub">Each template is ready to open. Try it, then copy its prompt and make it yours.</p>
+      <ul class="picks">${HOME_TEMPLATES.map(card).join('')}</ul>
+    </section>
+
+    <section>
+      <h2>Made for explaining</h2>
+      <ul class="uses">${HOME_USES.map(([clip, heading, text]) => `<li><h3>${heading}</h3><p>${text}</p>${video(clip, DEMO.clips[clip].outcome)}</li>`).join('')}</ul>
+    </section>
+
+    <section class="band">
+      <h2>Your work stays yours</h2>
+      <div class="private">
+        <div><h3>On your computer</h3><p>Diagrams are small text files in a folder you own. The finished page opens with the internet switched off.</p></div>
+        <div><h3>No middleman</h3><p>There is no PresentMyDiagrams server, account, or tracking. This website sets no cookies.</p></div>
+        <div><h3>One thing to know</h3><p>A cloud AI assistant sends what you tell it to its provider. Check its terms before you describe a private system.</p></div>
       </div>
     </section>
 
     <section class="narrow">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><h3>Download it</h3><p>Copy the project from GitHub and set it up once.</p></li>
-        <li><h3>Ask</h3><p>Tell your AI assistant: <em>“Draw how our checkout works, and make slides for new staff.”</em></p></li>
-        <li><h3>Present</h3><p>Open the file in your browser and use the arrow keys.</p></li>
-      </ol>
-    </section>
-
-    <section class="band">
-      <h2>Open source, and yours to change</h2>
-      <p>The whole tool is public: the viewer, the layout, the checks, and this website. Use it at work, copy it, and change it under the ${link(`${MADE_WITH.repository}/blob/main/LICENSE`, 'MIT license')}.</p>
-      <p class="links">${link(`${MADE_WITH.repository}#see-every-interaction-in-action`, 'Watch more videos')}${link(`${MADE_WITH.repository}/blob/main/010-docs/030-user-guide.md`, 'Read the user guide')}${link(ISSUES_URL, 'Report a problem or suggest a feature')}</p>
+      <h2>Start in a few minutes</h2>
+      <p>You need a computer with <strong>Node.js 22 or newer</strong> and an AI coding assistant such as Claude Code, Codex, or Cursor. Run these once:</p>
+      <pre><code>git clone ${MADE_WITH.repository}.git
+cd present-my-diagrams
+npm install
+npm run build</code></pre>
+      <p>Open <code>dist/index.html</code> to see the samples. Then open the folder in your assistant and say what to draw.</p>
     </section>
 
     <section class="narrow">
-      <h2>Common questions</h2>
+      <h2>Is it for you?</h2>
+      <p>It suits people who explain things that change: team leads, founders, engineers, analysts, and teachers. It has no freehand drawing, shared live editing, cloud vendor icons, or PowerPoint export.</p>
       <dl class="questions">${HOME_QUESTIONS.map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl>
+      <p class="links">${link(`${MADE_WITH.repository}/blob/main/010-docs/030-user-guide.md`, 'Read the user guide')}${link(ISSUES_URL, 'Report a problem or suggest a feature')}${link(`${MADE_WITH.repository}/blob/main/LICENSE`, 'MIT license')}</p>
     </section>
 
     <section class="narrow">
@@ -687,10 +733,6 @@ export function buildSite() {
     write(target, fs.readFileSync(path.join(ASSETS_SRC, source)));
   }
 
-  for (const [name, clip] of Object.entries(VIDEOS)) {
-    write(`assets/video-${name}.jpg`, fs.readFileSync(path.join(ASSETS_SRC, clip.poster)));
-  }
-
   const guides = loadGuides();
   const templates = loadTemplates();
   for (const [source, name] of Object.entries(SHOTS)) {
@@ -725,7 +767,7 @@ export function buildSite() {
           author,
         },
       ],
-      body: homeBody(guides),
+      body: homeBody(guides, templates),
     })
   );
 
@@ -863,6 +905,7 @@ ${pages
     `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`
   );
   // Plain-text copies for AI agents: a short index, and one file with the text of every page.
+  for (const name of played) write(`assets/video-${name}.jpg`, fs.readFileSync(poster(name)));
   const list = (entries) => entries.map((g) => `- [${g.h1}](${SITE_ORIGIN}/${g.slug}/): ${g.description}`).join('\n');
   const raw = `${MADE_WITH.repository.replace('github.com', 'raw.githubusercontent.com')}/main`;
   const templateList = templates.map((t) => `- [${t.h1}](${SITE_ORIGIN}/templates/${t.slug}/): ${t.seoDescription}`).join('\n');

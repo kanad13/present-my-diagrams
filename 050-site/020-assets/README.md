@@ -17,9 +17,6 @@ Holds the stylesheet, icons, home page pictures, and social preview image copied
 - [090-cloud-architecture.png](090-cloud-architecture.png): Home page close-up of the Multi-AZ High-Availability VPC diagram.
 - [100-data-model.png](100-data-model.png): Home page close-up of the Orders Data Model ER diagram.
 - [110-slide-deck.png](110-slide-deck.png): Home page close-up of the stacked Presentation Slide Layouts deck.
-- [120-video-hero.jpg](120-video-hero.jpg): Still shown before the tour video plays.
-- [130-video-present-and-reveal.jpg](130-video-present-and-reveal.jpg): Still for the slides video.
-- [140-video-ai-update.jpg](140-video-ai-update.jpg): Still for the AI assistant video.
 - [150-site.js](150-site.js): Progressive-enhancement script adding a light/dark theme toggle and copy buttons on code blocks, served at `/assets/site.js`.
 
 ## Icon Credit

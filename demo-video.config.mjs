@@ -192,6 +192,103 @@ export default {
       ],
     },
 
+    'pick-a-template': {
+      title: 'Start from a template',
+      outcome: 'Open any sample from the first page',
+      sources: diagrams(HUB, C4),
+      path: at(HUB, 'slide/1'),
+      ready: OPEN_ER,
+      steps: [
+        {
+          do: 'click',
+          target: '[data-pmd-node="hub-c4"] [data-pmd-diagram-link]',
+          say: 'Click “Open” on any template',
+          settle: 2200,
+          result: { target: BACK, say: '“Back to” returns you to the templates' },
+        },
+      ],
+    },
+
+    'find-a-card': {
+      title: 'Find any card',
+      outcome: 'Search by name and jump to it',
+      sources: diagrams(VPC),
+      path: at(VPC),
+      ready: card('app-az1'),
+      steps: [
+        { do: 'type', target: 'input[aria-label="Search cards"]', value: 'Standby Database', say: 'Type a card name in “Search cards”' },
+        { do: 'key', value: 'Enter', keys: ['Enter'], say: 'Press Enter to jump to the card', settle: 2500 },
+      ],
+    },
+
+    'zoom-to-area': {
+      title: 'Zoom in on one part',
+      outcome: 'Draw a box around what you want to see',
+      sources: diagrams(ER),
+      path: at(ER),
+      ready: card('orders'),
+      steps: [
+        {
+          do: 'box',
+          button: 'right',
+          target: [card('orders'), card('payments')],
+          say: 'Hold the right mouse button and drag a box',
+          settle: 2000,
+        },
+        { do: 'move', at: [120, 520] },
+        { do: 'key', value: '0', keys: ['0'], say: 'Press 0 to see the whole diagram again', settle: 1800 },
+      ],
+    },
+
+    'jump-to-slide': {
+      title: 'Jump to any slide',
+      outcome: 'Skip straight to the slide you need',
+      sources: diagrams(SLIDES),
+      path: at(SLIDES, 'slide/1'),
+      ready: TOGGLE,
+      steps: [
+        { do: 'click', target: '[data-pmd-slide-counter="true"]', say: 'Click the slide number at the bottom' },
+        {
+          do: 'click',
+          target: '[data-pmd-slide-picker="true"] [role="menuitem"] >> nth=2',
+          say: 'Click the slide that you want',
+          settle: 1800,
+          result: { target: '[data-pmd-slide-title-banner]', say: 'You are on that slide now' },
+        },
+      ],
+    },
+
+    'pin-positions': {
+      title: 'Keep a card where you put it',
+      outcome: 'Your AI agent can save the new position',
+      sources: diagrams(VPC),
+      path: at(VPC),
+      ready: card('db-standby'),
+      steps: [
+        { do: 'click', target: '[data-pmd-settings="true"]', say: 'Click the gear to open “Settings”' },
+        { do: 'click', target: '[data-pmd-devtools="true"]', say: 'Click “Edit Layout”' },
+        { do: 'drag', target: card('db-standby'), by: [0, -50], say: 'Drag a card to its new place' },
+        {
+          do: 'click',
+          target: 'button:has-text("Copy Positions")',
+          say: 'Click “Copy Positions” and paste it to your agent',
+          settle: 2000,
+        },
+      ],
+    },
+
+    'dark-theme': {
+      title: 'Switch to dark mode',
+      outcome: 'Choose light, dark, or your system setting',
+      sources: diagrams(VPC),
+      path: at(VPC),
+      ready: '[data-pmd-settings="true"]',
+      steps: [
+        { do: 'click', target: '[data-pmd-settings="true"]', say: 'Click the gear to open “Settings”' },
+        { do: 'click', target: '[data-pmd-theme="true"]', count: 2, say: 'Click “Theme” twice to choose dark' },
+      ],
+    },
+
     'hover-neighbors': {
       title: 'See what a card connects to',
       outcome: 'Unrelated cards fade while you point',

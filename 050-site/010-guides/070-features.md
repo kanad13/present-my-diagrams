@@ -30,6 +30,8 @@ lead: Your AI assistant draws the diagram. You explore it, present it, and share
 - **Details on click.** Select a box, a line, or a button on a line to read the explanation in a side panel.
 - **Linked diagrams.** Open a deeper diagram from a box, then go back to the same slide.
 
+@video(drill-and-zoom "Open a deeper diagram and come back to the same slide.")
+
 ![Multi-AZ VPC diagram with a side panel explaining the failover rule](../../010-docs/010-assets/030-interactive-drawer.png "The panel explains a rule without crowding the picture")
 
 ## Find your way around
@@ -42,6 +44,8 @@ lead: Your AI assistant draws the diagram. You explore it, present it, and share
 - **Moving lines** show live traffic, and you can pause them.
 
 ![A rectangle drawn around part of a large cloud diagram to zoom into it](../../010-docs/010-assets/120-zoom-to-area.png "Draw a box to zoom into that part")
+
+@video(find-a-card "Search moves the view to the card.")
 
 ## Share and keep
 
