@@ -42,15 +42,41 @@ jobs:
           path: dist-site
           include-hidden-files: true # Includes `_headers`.
 
-  publish-package:
+  check-publish:
     needs: verify
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      should_publish: ${{ steps.check.outputs.should_publish }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Check the registry before entering the protected environment so routine
+      # pushes without a version bump never pause for maintainer approval.
+      - id: check
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "${NAME}@${VERSION}" version --registry=https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "${NAME}@${VERSION} is already published to npmjs.org; skipping."
+            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "${NAME}@${VERSION} is not yet published; requesting approval."
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish-package:
+    needs: [verify, check-publish]
+    if: needs.check-publish.outputs.should_publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: kanad13
     permissions:
       contents: read
-      id-token: write # Enables npm Trusted Publishing (OIDC) with automatic provenance.
+      id-token: write # Enables npm Trusted Publishing (OIDC) with automatic SLSA provenance.
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -58,21 +84,8 @@ jobs:
           # Node 24 ships npm >= 11.5.1, required for Trusted Publishing OIDC.
           node-version: 24
           cache: npm
-      - name: Ensure npm supports staged OIDC publishing
-        run: |
-          if ! npm stage --help >/dev/null 2>&1; then
-            npm install -g npm@latest
-          fi
-          npm --version
-      - name: Stage new package version via OIDC
-        run: |
-          NAME=$(node -p "require('./package.json').name")
-          VERSION=$(node -p "require('./package.json').version")
-          if npm view "${NAME}@${VERSION}" version --registry=https://registry.npmjs.org >/dev/null 2>&1; then
-            echo "${NAME}@${VERSION} is already published to npmjs.org; skipping."
-          else
-            npm stage publish --access public
-          fi
+      - name: Publish new package version via OIDC
+        run: npm publish --access public
 
   deploy:
     needs: verify

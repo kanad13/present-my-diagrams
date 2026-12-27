@@ -76,6 +76,6 @@ Crawler support files: `/robots.txt` (`Allow: /` and `Content-Signal`), `/sitema
 - **GitHub metadata:**
   - Set repository description, homepage URL (`https://presentmydiagrams.com`), and topics (`architecture-diagrams`, `ai-agents`, `react-flow`, `offline-html`, `c4-model`, `slide-deck`, `elkjs`).
 - **Package publishing:**
-  - Approve staged `present-my-diagrams` releases on `npmjs.com` with 2FA after CI stages them via OIDC.
+  - Approve new package releases in GitHub Environment `kanad13` when a version bump triggers `publish-package` (direct OIDC `npm publish` with SLSA provenance).
 - **External links:**
   - Share launch posts and submit links to curated architecture-diagram and AI-coding lists.

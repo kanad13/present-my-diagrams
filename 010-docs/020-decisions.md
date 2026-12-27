@@ -375,12 +375,16 @@ This file holds the fixed project context and the active architectural decision 
 - Generate a standalone consumer `030-diagrams/AGENTS.md` on `pmd init` using `npx pmd` commands and zero links to internal repository folders.
 - Resolve optional Playwright lazily in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs) from the package tree or caller workspace, printing install guidance when absent.
 - Verify the real packed `.tgz` in an isolated temporary consumer directory on every run via [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`), covering `--dir`, standalone consumer `AGENTS.md` integrity, Playwright-missing `export-pdf` handling, and an offline Chromium load check of `dist/index.html`.
-- Build and upload the `npm-package` tarball artifact on every branch and `main` push in [verify.yml](../.github/workflows/verify.yml); stage new versions on `npmjs.org` from `main` using GitHub Environment `kanad13`, Node 24, `id-token: write`, and `npm stage publish --access public` via OIDC Trusted Publishing so a maintainer approves each release with 2FA.
+- Gate package releases in [verify.yml](../.github/workflows/verify.yml) with `check-publish` (skips already-published versions so routine pushes to `main` create zero approval prompts) followed by `publish-package` targeting GitHub Environment `kanad13` with [required reviewers](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) (`prevent_self_review: false` for solo-maintainer approval).
+- Publish new versions directly to `npmjs.org` via `npm publish --access public` using Node 24 and `id-token: write` for [npm Trusted Publishing (OIDC)](https://docs.npmjs.com/trusted-publishers/), producing automatic SLSA provenance with zero static tokens and populating the `npmjs.com` README page.
 - Verify live registry installs after publishing via [130-package-smoke.mjs](../090-tests/130-package-smoke.mjs) (`npm run smoke:package`).
 - Move runtime build dependencies (`vite`, `elkjs`, `tailwindcss`, `@tailwindcss/vite`, `@vitejs/plugin-react`, `vite-plugin-singlefile`) into `dependencies` while keeping Playwright optional for `export-pdf`.
 
 ### Rejected approaches
 
+- `Staged publishing (npm stage publish) in CI`: Triggers an npm registry frontend defect ([npm/cli#9405](https://github.com/npm/cli/issues/9405)) that hides the package README on `npmjs.com` even when `package/README.md` and `registry.npmjs.org/<pkg>.readme` are populated.
+- `Direct OIDC publishing without an environment reviewer gate`: Lets any version bump merged to `main` publish to `npmjs.org` without explicit maintainer approval.
+- `Static NPM_TOKEN secret in GitHub Actions`: Fails with `EOTP` under 2FA enforcement and creates a long-lived credential risk.
 - `Scoped GitHub Packages release`: Forces every consumer to configure `~/.npmrc` and a GitHub Personal Access Token (`read:packages`) even for public installs.
 - `Python package on PyPI`: Doubles dependency and support surface while still requiring Node.js to run the viewer, layout engine, and bundler.
 - `Container image as primary delivery`: Adds Docker overhead for local desktop users who already run Node.js 22 and want to open `dist/index.html` locally.
@@ -388,4 +392,4 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Revisit when
 
-- Users need a pre-baked headless Linux container image for CI PDF exports.
+- Users need a pre-baked headless Linux container image for CI PDF exports, or npm fixes the staged-publishing README rendering defect ([npm/cli#9405](https://github.com/npm/cli/issues/9405)) so `npm stage publish` renders package READMEs reliably.
