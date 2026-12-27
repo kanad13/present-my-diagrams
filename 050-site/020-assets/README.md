@@ -14,7 +14,6 @@ Holds the stylesheet, icons, home page pictures, and social preview image copied
 - [050-hero-light.png](050-hero-light.png): Home page picture for the light theme.
 - [060-hero-dark.png](060-hero-dark.png): Home page picture for the dark theme.
 - [070-favicon.ico](070-favicon.ico): Icon served at `/favicon.ico`, which also covers `/demo/`.
-- [080-flowchart.png](080-flowchart.png): Home page close-up of the Cross-Functional Swimlane diagram.
 - [090-cloud-architecture.png](090-cloud-architecture.png): Home page close-up of the Multi-AZ High-Availability VPC diagram.
 - [100-data-model.png](100-data-model.png): Home page close-up of the Orders Data Model ER diagram.
 - [110-slide-deck.png](110-slide-deck.png): Home page close-up of the stacked Presentation Slide Layouts deck.

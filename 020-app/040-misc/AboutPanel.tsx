@@ -79,7 +79,7 @@ export function AboutPanel({ onClose }: { onClose: () => void }) {
       </div>
 
       <p className="leading-relaxed text-slate-600 dark:text-slate-300">
-        Self-contained offline viewer for interactive diagrams and walkthrough decks built by AI coding agents. Runs locally with zero servers or tracking.
+        Open AI-built diagrams and slide decks in one offline file. Everything runs locally with no servers or tracking.
       </p>
 
       <div className="mt-3 space-y-1.5">
@@ -93,7 +93,7 @@ export function AboutPanel({ onClose }: { onClose: () => void }) {
           <span className="min-w-0 flex-1">
             <span className="block font-semibold text-slate-900 dark:text-slate-100">Website &amp; Docs</span>
             <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
-              {displayHost(website)} · Live demo, guides, and examples
+              {displayHost(website)} · Live demo and guides
             </span>
           </span>
         </a>
@@ -108,7 +108,7 @@ export function AboutPanel({ onClose }: { onClose: () => void }) {
           <span className="min-w-0 flex-1">
             <span className="block font-semibold text-slate-900 dark:text-slate-100">GitHub Repository</span>
             <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
-              {displayHost(repository)} · Source code, rules, and issues
+              {displayHost(repository)} · Source code and issues
             </span>
           </span>
         </a>
@@ -123,7 +123,7 @@ export function AboutPanel({ onClose }: { onClose: () => void }) {
           <span className="min-w-0 flex-1">
             <span className="block font-semibold text-slate-900 dark:text-slate-100">Created by {creator}</span>
             <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
-              {displayHost(authorUrl)} · Author&apos;s website
+              {displayHost(authorUrl)} · Creator&apos;s website
             </span>
           </span>
         </a>

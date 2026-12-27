@@ -55,9 +55,9 @@
       "tag": "START HERE",
       "tone": "blue",
       "items": [
-        "Showcases every diagram and slide template PresentMyDiagrams creates, ready to explore offline.",
-        "Select Open on any card to inspect a template, or press → for design drivers and boundaries.",
-        "Select i (bottom-left) for the website, GitHub repository, creator credit, and licenses."
+        "Explore every diagram and slide template built by this tool.",
+        "Select Open on any card, or press → for design rules.",
+        "Select i (bottom-left) for the site, GitHub, and licenses."
       ],
       "details": [
         "This single HTML file bundles the viewer, every template, and all license notices with zero servers or tracking.",
@@ -68,8 +68,8 @@
         "x": 40,
         "y": 40
       },
-      "width": 436,
-      "height": 257
+      "width": 396,
+      "height": 260
     },
     {
       "id": "hub-slides",
@@ -86,10 +86,10 @@
       "pinned": true,
       "position": {
         "x": 40,
-        "y": 320
+        "y": 336
       },
-      "width": 286,
-      "height": 102
+      "width": 396,
+      "height": 112
     },
     {
       "id": "hub-blocks",
@@ -106,10 +106,10 @@
       "pinned": true,
       "position": {
         "x": 40,
-        "y": 456
+        "y": 484
       },
-      "width": 276,
-      "height": 102
+      "width": 396,
+      "height": 112
     },
     {
       "id": "hub-c4",
@@ -125,10 +125,10 @@
       ],
       "pinned": true,
       "position": {
-        "x": 516,
+        "x": 472,
         "y": 40
       },
-      "width": 256,
+      "width": 296,
       "height": 112
     },
     {
@@ -145,10 +145,10 @@
       ],
       "pinned": true,
       "position": {
-        "x": 516,
-        "y": 176
+        "x": 472,
+        "y": 188
       },
-      "width": 261,
+      "width": 296,
       "height": 112
     },
     {
@@ -165,10 +165,10 @@
       ],
       "pinned": true,
       "position": {
-        "x": 516,
-        "y": 312
+        "x": 472,
+        "y": 336
       },
-      "width": 266,
+      "width": 296,
       "height": 112
     },
     {
@@ -185,11 +185,11 @@
       ],
       "pinned": true,
       "position": {
-        "x": 516,
-        "y": 448
+        "x": 472,
+        "y": 484
       },
-      "width": 281,
-      "height": 102
+      "width": 296,
+      "height": 112
     },
     {
       "id": "hub-multiaz",
@@ -205,10 +205,10 @@
       ],
       "pinned": true,
       "position": {
-        "x": 836,
+        "x": 804,
         "y": 40
       },
-      "width": 256,
+      "width": 296,
       "height": 112
     },
     {
@@ -225,11 +225,11 @@
       ],
       "pinned": true,
       "position": {
-        "x": 836,
-        "y": 176
+        "x": 804,
+        "y": 188
       },
-      "width": 286,
-      "height": 102
+      "width": 296,
+      "height": 112
     },
     {
       "id": "hub-er",
@@ -245,11 +245,11 @@
       ],
       "pinned": true,
       "position": {
-        "x": 836,
-        "y": 312
+        "x": 804,
+        "y": 336
       },
-      "width": 256,
-      "height": 102
+      "width": 296,
+      "height": 112
     },
     {
       "id": "hub-release",
@@ -265,11 +265,11 @@
       ],
       "pinned": true,
       "position": {
-        "x": 836,
-        "y": 448
+        "x": 804,
+        "y": 484
       },
-      "width": 276,
-      "height": 102
+      "width": 296,
+      "height": 112
     },
     {
       "id": "guide-drivers",
@@ -291,7 +291,7 @@
       ],
       "pinned": true,
       "position": {
-        "x": 1340,
+        "x": 1280,
         "y": 40
       },
       "width": 436,
@@ -316,7 +316,7 @@
       ],
       "pinned": true,
       "position": {
-        "x": 1900,
+        "x": 1840,
         "y": 40
       },
       "width": 436,

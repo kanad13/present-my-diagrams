@@ -104,6 +104,10 @@ section:not(.hero) { margin-top: 5rem; }
 figure { margin: 1.5rem 0; }
 .kinds figure { margin: 0; }
 .kinds img { aspect-ratio: 3 / 2; }
+.kinds-all-card { display: flex; flex-direction: column; justify-content: space-between; background: var(--soft); border: 1px solid var(--line); border-radius: 0.9rem; padding: 1.35rem 1.4rem; aspect-ratio: 3 / 2; box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.12); }
+.kinds-all-card h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+.kinds-all-card ul { margin: 0; padding-left: 1.15rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.kinds-all-card .button { align-self: flex-start; padding: 0.5rem 1.1rem; font-size: 0.9rem; margin-top: 0.75rem; }
 figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
 .band { background: var(--soft); border: 1px solid var(--line); border-radius: 0.9rem; padding: 2rem; }
 .band h2 { margin-bottom: 0.75rem; }
@@ -135,6 +139,8 @@ figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
 .guide-list span { display: block; color: var(--muted); font-size: 0.95rem; }
 
 pre { background: var(--soft); border: 1px solid var(--line); border-radius: 0.6rem; padding: 1rem; overflow-x: auto; font-size: 0.9rem; }
+.code-block pre { padding-right: 5rem; }
+.prompt-block { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin: 0; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
 
 .article { max-width: 44rem; margin: 3rem auto 0; }

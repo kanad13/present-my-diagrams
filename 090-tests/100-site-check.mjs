@@ -357,6 +357,7 @@ export async function runSiteCheck() {
       { name: 'site-dark-desktop.png', url: `${baseUrl}/`, width: 1280, height: 800, colorScheme: 'dark' },
       { name: 'site-light-mobile.png', url: `${baseUrl}/`, width: 390, height: 844, colorScheme: 'light' },
       { name: 'site-templates-desktop.png', url: `${baseUrl}/templates/`, width: 1280, height: 800, colorScheme: 'light' },
+      { name: 'site-template-detail.png', url: `${baseUrl}/templates/orders-data-model/`, width: 1280, height: 800, colorScheme: 'light', checkPromptWrap: true },
     ];
     for (const vp of viewports) {
       const ctx = await browser.newContext({
@@ -369,14 +370,18 @@ export async function runSiteCheck() {
       });
       page.on('pageerror', (err) => errors.push(`${vp.name}: page error: ${err.message}`));
       await page.goto(vp.url, { waitUntil: 'networkidle' });
-      const check = await page.evaluate(() => {
+      const check = await page.evaluate((checkWrap) => {
         const overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth;
         const brokenImgs = [...document.querySelectorAll('img')]
           .filter((img) => !img.complete || img.naturalWidth === 0)
           .map((img) => img.src);
-        return { overflow, brokenImgs };
-      });
+        const promptOverflow = checkWrap
+          ? [...document.querySelectorAll('.prompt-block')].some((el) => el.scrollWidth > el.clientWidth + 1)
+          : false;
+        return { overflow, brokenImgs, promptOverflow };
+      }, Boolean(vp.checkPromptWrap));
       assert.equal(check.overflow, false, `${vp.name}: horizontal overflow detected`);
+      assert.equal(check.promptOverflow, false, `${vp.name}: prompt block overflows horizontally`);
       assert.deepEqual(check.brokenImgs, [], `${vp.name}: broken images: ${check.brokenImgs.join(', ')}`);
       await page.screenshot({ path: path.join(ARTIFACTS_DIR, vp.name), fullPage: true });
       await ctx.close();

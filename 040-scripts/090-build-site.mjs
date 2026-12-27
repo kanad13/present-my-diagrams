@@ -34,6 +34,9 @@ const TEMPLATE_META = {
     slug: 'c4-container',
     category: 'Architecture',
     demoAddress: '030-c4-container/slide/1',
+    seoTitle: 'Draw C4 container architecture diagrams with AI',
+    h1: 'Draw C4 container diagrams with AI',
+    seoDescription: 'Use AI to draw interactive C4 Level 2 container architecture diagrams with system boundaries, actors, and protocol labels in one offline HTML file.',
     summary: 'Level 2 runtime boundary separating people, external systems, owned containers, and protocol labels.',
     prompt: 'Use 030-c4-container as a template. Replace Status Dashboard with our Analytics Platform: React web app, Go API, Redis cache, and Postgres DB.',
   },
@@ -41,6 +44,9 @@ const TEMPLATE_META = {
     slug: 'multi-az-vpc',
     category: 'Cloud',
     demoAddress: '040-multi-az-vpc/slide/1',
+    seoTitle: 'Draw Multi-AZ cloud VPC architecture diagrams with AI',
+    h1: 'Draw Multi-AZ VPC diagrams with AI',
+    seoDescription: 'Use AI to draw active-standby cloud VPC architecture diagrams across availability zones with subnet tiers, replication, and failover rules.',
     summary: 'Active-standby VPC spanning two availability zones with DMZ/private tiers, sync replication, and failover policy.',
     prompt: 'Adapt 040-multi-az-vpc for our production VPC (10.20.0.0/16) in eu-central-1a and eu-central-1b with RDS Postgres Multi-AZ.',
   },
@@ -48,6 +54,9 @@ const TEMPLATE_META = {
     slug: 'multi-plane-cloud-app',
     category: 'System Flow',
     demoAddress: '050-multi-plane-cloud-app/slide/1',
+    seoTitle: 'Draw multi-plane cloud system diagrams with AI',
+    h1: 'Draw multi-plane cloud system diagrams with AI',
+    seoDescription: 'Use AI to separate CI/CD build pipelines, live API requests, and async telemetry streams into clean horizontal planes.',
     summary: 'Separates CI/CD build pipelines, synchronous API traffic, and async telemetry enrichment into three horizontal bands.',
     prompt: 'Adapt 050-multi-plane-cloud-app for GitHub Actions deploys, Cloud Run API traffic, and Pub/Sub analytics streaming.',
   },
@@ -55,6 +64,9 @@ const TEMPLATE_META = {
     slug: 'microservices-event-driven',
     category: 'Microservices',
     demoAddress: '060-microservices-event-driven/slide/1',
+    seoTitle: 'Draw event-driven microservices diagrams with AI',
+    h1: 'Draw event-driven microservices diagrams with AI',
+    seoDescription: 'Use AI to draw event-driven microservices architectures with async queues, database-per-service ownership, and observability boundaries.',
     summary: 'Async queue ingress, workflow fan-out, database-per-service stores, and a side Platform & Observability group.',
     prompt: 'Use 060-microservices-event-driven to map our checkout service: SQS queue, OrderOrchestrator, Inventory, Billing, and Shipping services.',
   },
@@ -62,6 +74,9 @@ const TEMPLATE_META = {
     slug: 'dual-path-rag-pipeline',
     category: 'AI / RAG',
     demoAddress: '070-dual-path-rag-pipeline/slide/1',
+    seoTitle: 'Draw RAG and AI pipeline architecture diagrams with AI',
+    h1: 'Draw RAG pipeline architecture diagrams with AI',
+    seoDescription: 'Use AI to compare managed and custom RAG ingestion pipelines converging on multimodal retrieval in one interactive diagram.',
     summary: 'Compares managed ingestion (Path A) and custom indexing (Path B) converging on shared multimodal retrieval.',
     prompt: 'Adapt 070-dual-path-rag-pipeline to compare AWS Bedrock Knowledge Bases against a custom OpenSearch + Lambda ingestion pipeline.',
   },
@@ -69,6 +84,9 @@ const TEMPLATE_META = {
     slug: 'orders-data-model',
     category: 'Data Model',
     demoAddress: '080-orders-data-model/slide/1',
+    seoTitle: 'Draw entity-relationship (ER) diagrams with AI',
+    h1: 'Draw entity-relationship (ER) diagrams with AI',
+    seoDescription: 'Use AI to draw interactive entity-relationship (ER) database diagrams with field-to-field primary and foreign key links and cascade rules.',
     summary: 'Entity-relationship schema connecting primary and foreign key ports directly with cascade policy rules.',
     prompt: 'Adapt 080-orders-data-model for our billing schema: accounts, subscriptions, invoices, and payment_events. Mark unknown types to confirm.',
   },
@@ -76,6 +94,9 @@ const TEMPLATE_META = {
     slug: 'cross-functional-swimlane',
     category: 'Process',
     demoAddress: '090-cross-functional-swimlane/slide/1',
+    seoTitle: 'Draw cross-functional swimlane flowcharts with AI',
+    h1: 'Draw cross-functional swimlane flowcharts with AI',
+    seoDescription: 'Use AI to draw swimlane process flowcharts showing team ownership, approval gates, and rework loops without crossing lines.',
     summary: 'Four horizontal team lanes with decision gates, clear upward corridors, and a bottom rework loop.',
     prompt: 'Use 090-cross-functional-swimlane to map vendor onboarding across Requester, Procurement, Security, and Finance with a remediation loop.',
   },
@@ -83,6 +104,9 @@ const TEMPLATE_META = {
     slug: 'release-promotion-policy',
     category: 'Delivery',
     demoAddress: '100-release-promotion-policy/slide/1',
+    seoTitle: 'Draw Git branching and release workflow diagrams with AI',
+    h1: 'Draw Git branching and release workflow diagrams with AI',
+    seoDescription: 'Use AI to draw release promotion policy diagrams with merge gates, hotfix paths, and dashed backport return flows.',
     summary: 'Six-card Git promotion state flow with merge gate buttons, hotfix path, and dashed backport return.',
     prompt: 'Adapt 100-release-promotion-policy for our trunk-based repo: main, canary, prod, hotfix branch, and required CI/QA gates.',
   },
@@ -90,6 +114,9 @@ const TEMPLATE_META = {
     slug: 'presentation-slide-layouts',
     category: 'Slides',
     demoAddress: '110-presentation-slide-layouts/slide/3/step/3',
+    seoTitle: 'Build technical presentation slide decks with AI',
+    h1: 'Build technical presentation slide decks with AI',
+    seoDescription: 'Use AI to build interactive presentation slide decks featuring executive summaries, comparisons, split diagrams, reveals, and roadmaps.',
     summary: 'Five presentation slide layouts: summary, two-column comparison, stacked split flow, progressive reveal, and roadmap.',
     prompt: 'Copy Slides 1, 2, and 3 from 110-presentation-slide-layouts to build a 3-slide RFC deck comparing our caching options.',
   },
@@ -97,6 +124,9 @@ const TEMPLATE_META = {
     slug: 'building-block-reference',
     category: 'Reference',
     demoAddress: '990-smoke-fixture/overview',
+    seoTitle: 'Diagram building blocks: cards, tables, groups, and ports',
+    h1: 'Diagram building blocks: cards, tables, groups, and ports',
+    seoDescription: 'Explore every supported node kind, handle kind, edge kind, and semantic tone inside PresentMyDiagrams.',
     summary: 'Visual reference showing every supported node kind, handle kind, edge kind, and tone in one compact file.',
     prompt: 'Inspect 990-smoke-fixture before adding custom diagrams so every card, port, and animated edge follows the closed schema.',
   },
@@ -139,7 +169,6 @@ const ASSETS = {
   // Browsers ask for this path on `/demo/`, because the offline viewer declares no icon.
   '070-favicon.ico': 'favicon.ico',
   // Close-ups for the home page: a few boxes each, so their text stays readable when small.
-  '080-flowchart.png': 'assets/flowchart-example.png',
   '090-cloud-architecture.png': 'assets/cloud-architecture-example.png',
   '100-data-model.png': 'assets/data-model-example.png',
   '110-slide-deck.png': 'assets/slide-deck-example.png',
@@ -411,7 +440,7 @@ export function loadTemplates() {
 }
 
 function templateGrid(templates) {
-  return `<div class="template-grid">${templates
+  return `<div id="all-templates" class="template-grid">${templates
     .map(
       (t) => `<article class="template-card">
         <img class="template-thumb" src="/assets/templates/${escapeHtml(t.slug)}.png" alt="${escapeHtml(t.title)} diagram preview" width="1280" height="720" loading="lazy" />
@@ -443,15 +472,15 @@ function templateDetailBody(template, allTemplates) {
   return `
     <article class="article">
       <p class="template-tag">${escapeHtml(template.category)}</p>
-      <h1>${escapeHtml(template.title)}</h1>
-      <p class="lead">${escapeHtml(template.summary)}</p>
+      <h1>${escapeHtml(template.h1)}</h1>
+      <p class="lead">${escapeHtml(template.seoDescription)}</p>
       <p>${link(`/demo/#/${template.demoAddress}`, 'Open in live demo', 'button')}</p>
       <figure>
-        <img class="shot" src="/assets/templates/${escapeHtml(template.slug)}.png" alt="${escapeHtml(template.title)} preview in PresentMyDiagrams" width="1280" height="720" />
+        <img class="shot" src="/assets/templates/${escapeHtml(template.slug)}.png" alt="${escapeHtml(template.h1)} preview in PresentMyDiagrams" width="1280" height="720" />
         <figcaption>${escapeHtml(template.subtitle)}</figcaption>
       </figure>
       <h2>Prompt to adapt this template</h2>
-      <pre><code>${escapeHtml(template.prompt)}</code></pre>
+      <pre class="prompt-block"><code>${escapeHtml(template.prompt)}</code></pre>
       <h2>Design and layout rules</h2>
       <ul class="points">${template.rules.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
       <h2>Structure at a glance</h2>
@@ -470,7 +499,7 @@ function templateDetailBody(template, allTemplates) {
     <section class="narrow">
       <h2>More templates</h2>
       <ul class="guide-list">${related
-        .map((r) => `<li>${link(`/templates/${r.slug}/`, escapeHtml(r.title))}<span>${escapeHtml(r.summary)}</span></li>`)
+        .map((r) => `<li>${link(`/templates/${r.slug}/`, escapeHtml(r.h1))}<span>${escapeHtml(r.summary)}</span></li>`)
         .join('')}</ul>
     </section>`;
 }
@@ -493,9 +522,8 @@ const HOME_FEATURES = [
 ];
 
 const HOME_KINDS = [
-  ['flowchart-example.png', 'Cross-functional swimlanes', 'Cross-functional swimlane workflow with four team lanes and a rework loop', '/templates/cross-functional-swimlane/'],
   ['cloud-architecture-example.png', 'Cloud architecture (Multi-AZ VPC)', 'Multi-AZ High-Availability VPC with public DMZ and private tiers across two zones', '/templates/multi-az-vpc/'],
-  ['data-model-example.png', 'Data models (ER schema)', 'Entity-relationship diagram linking customers, orders, order items, and payments', '/templates/orders-data-model/'],
+  ['data-model-example.png', 'Entity-relationship (ER) diagrams', 'Entity-relationship diagram linking customers, orders, order items, and payments', '/templates/orders-data-model/'],
   ['slide-deck-example.png', 'Presentation slide decks', 'Stacked split slide pairing a live reveal diagram above summary takeaways', '/templates/presentation-slide-layouts/'],
 ];
 
@@ -531,10 +559,25 @@ function homeBody(guides) {
 
     <section>
       <h2>Diagrams you can make</h2>
-      <div class="kinds">${HOME_KINDS.map(
-        ([name, label, alt, href]) =>
-          `<figure><img class="shot" src="/assets/${name}" alt="${alt}" width="900" height="600" loading="lazy" /><figcaption>${link(href, label)}</figcaption></figure>`
-      ).join('')}</div>
+      <div class="kinds">
+        ${HOME_KINDS.map(
+          ([name, label, alt, href]) =>
+            `<figure><img class="shot" src="/assets/${name}" alt="${alt}" width="900" height="600" loading="lazy" /><figcaption>${link(href, label)}</figcaption></figure>`
+        ).join('')}
+        <div class="kinds-all-card">
+          <div>
+            <h3>All 10 diagram &amp; slide templates</h3>
+            <ul>
+              <li>C4 Container &amp; Multi-Plane Cloud App</li>
+              <li>Event-Driven Microservices</li>
+              <li>Dual-Path RAG Pipeline</li>
+              <li>Cross-Functional Swimlane</li>
+              <li>Git Release Policy &amp; Building Blocks</li>
+            </ul>
+          </div>
+          ${link('/templates/#all-templates', 'Browse all templates', 'button')}
+        </div>
+      </div>
     </section>
 
     <section class="narrow">
@@ -711,12 +754,12 @@ export function buildSite() {
     write(
       `templates/${t.slug}/index.html`,
       renderPage({
-        title: `${t.title} template | ${MADE_WITH.tool}`,
-        description: t.summary,
+        title: `${t.seoTitle} | ${MADE_WITH.tool}`,
+        description: t.seoDescription,
         route: `/templates/${t.slug}/`,
         ogType: 'article',
         graph: [
-          { '@type': 'TechArticle', headline: t.title, description: t.summary, url, author },
+          { '@type': 'TechArticle', headline: t.h1, description: t.seoDescription, url, author },
           {
             '@type': 'BreadcrumbList',
             itemListElement: [
@@ -822,7 +865,7 @@ ${pages
   // Plain-text copies for AI agents: a short index, and one file with the text of every page.
   const list = (entries) => entries.map((g) => `- [${g.h1}](${SITE_ORIGIN}/${g.slug}/): ${g.description}`).join('\n');
   const raw = `${MADE_WITH.repository.replace('github.com', 'raw.githubusercontent.com')}/main`;
-  const templateList = templates.map((t) => `- [${t.title}](${SITE_ORIGIN}/templates/${t.slug}/): ${t.summary}`).join('\n');
+  const templateList = templates.map((t) => `- [${t.h1}](${SITE_ORIGIN}/templates/${t.slug}/): ${t.seoDescription}`).join('\n');
   write(
     'llms.txt',
     `# ${MADE_WITH.tool}
@@ -860,7 +903,7 @@ ${list(guides.filter((g) => !g.nav))}
       `# ${MADE_WITH.tool}\n\n${homeDescription}`,
       `## Features\n\n${HOME_FEATURES.map(([h, t]) => `- ${h}: ${t}`).join('\n')}`,
       `## Common questions\n\n${HOME_QUESTIONS.map(([q, a]) => `${q}\n${a}`).join('\n\n')}`,
-      `# Diagram and slide templates\n\nURL: ${SITE_ORIGIN}/templates/\n\n${templates.map((t) => `## ${t.title}\nURL: ${SITE_ORIGIN}/templates/${t.slug}/\n${t.summary}\nPrompt: ${t.prompt}\n${t.rules.map((r) => `- ${r}`).join('\n')}`).join('\n\n')}`,
+      `# Diagram and slide templates\n\nURL: ${SITE_ORIGIN}/templates/\n\n${templates.map((t) => `## ${t.h1}\nURL: ${SITE_ORIGIN}/templates/${t.slug}/\n${t.seoDescription}\nPrompt: ${t.prompt}\n${t.rules.map((r) => `- ${r}`).join('\n')}`).join('\n\n')}`,
       ...guides.map((g) => `# ${g.h1}\n\nURL: ${SITE_ORIGIN}/${g.slug}/\n\n${g.lead}\n\n${plain(g.body)}`),
     ].join('\n\n') + '\n'
   );

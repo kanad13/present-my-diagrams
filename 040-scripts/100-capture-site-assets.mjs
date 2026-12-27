@@ -31,7 +31,6 @@ const ACCOUNT_TREE_PATH =
 const MARKETING_SHOTS = [
   { file: '050-hero-light.png', address: '020-start-here-hub/slide/1', width: 1530, height: 870, colorScheme: 'light' },
   { file: '060-hero-dark.png', address: '020-start-here-hub/slide/1', width: 1530, height: 870, colorScheme: 'dark' },
-  { file: '080-flowchart.png', address: '090-cross-functional-swimlane/slide/1', width: 1080, height: 720, colorScheme: 'light', slideCrop: true },
   { file: '090-cloud-architecture.png', address: '040-multi-az-vpc/slide/1', width: 1080, height: 720, colorScheme: 'light', slideCrop: true },
   { file: '100-data-model.png', address: '080-orders-data-model/slide/1', width: 1080, height: 720, colorScheme: 'light', slideCrop: true },
   { file: '110-slide-deck.png', address: '110-presentation-slide-layouts/slide/3/step/3', width: 1080, height: 720, colorScheme: 'light', slideCrop: true },
