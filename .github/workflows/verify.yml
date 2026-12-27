@@ -47,6 +47,7 @@ jobs:
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: kanad13
     permissions:
       contents: read
       id-token: write # Enables npm Trusted Publishing (OIDC) with automatic provenance.
@@ -57,22 +58,21 @@ jobs:
           # Node 24 ships npm >= 11.5.1, required for Trusted Publishing OIDC.
           node-version: 24
           cache: npm
-      - run: |
+      - name: Ensure npm supports staged OIDC publishing
+        run: |
+          if ! npm stage --help >/dev/null 2>&1; then
+            npm install -g npm@latest
+          fi
+          npm --version
+      - name: Stage new package version via OIDC
+        run: |
           NAME=$(node -p "require('./package.json').name")
           VERSION=$(node -p "require('./package.json').version")
           if npm view "${NAME}@${VERSION}" version --registry=https://registry.npmjs.org >/dev/null 2>&1; then
             echo "${NAME}@${VERSION} is already published to npmjs.org; skipping."
-          elif [ -n "${NPM_TOKEN:-}" ]; then
-            TMP_RC=$(mktemp)
-            trap 'rm -f "$TMP_RC"' EXIT
-            printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > "$TMP_RC"
-            chmod 600 "$TMP_RC"
-            npm publish --access public --userconfig="$TMP_RC"
           else
-            npm publish --access public
+            npm stage publish --access public
           fi
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   deploy:
     needs: verify

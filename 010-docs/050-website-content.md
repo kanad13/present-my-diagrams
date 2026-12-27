@@ -76,7 +76,6 @@ Crawler support files: `/robots.txt` (`Allow: /` and `Content-Signal`), `/sitema
 - **GitHub metadata:**
   - Set repository description, homepage URL (`https://presentmydiagrams.com`), and topics (`architecture-diagrams`, `ai-agents`, `react-flow`, `offline-html`, `c4-model`, `slide-deck`, `elkjs`).
 - **Package publishing:**
-  - Publish unscoped `present-my-diagrams` to public `npmjs.org` so installs require zero tokens.
-  - Migrate CI publishing to npm Trusted Publishing (OIDC) when ready to replace `NPM_TOKEN`.
+  - Approve staged `present-my-diagrams` releases on `npmjs.com` with 2FA after CI stages them via OIDC.
 - **External links:**
   - Share launch posts and submit links to curated architecture-diagram and AI-coding lists.
