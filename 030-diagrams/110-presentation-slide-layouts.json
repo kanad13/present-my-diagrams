@@ -191,11 +191,11 @@
       ],
       "pinned": true,
       "position": {
-        "x": 860,
+        "x": 830,
         "y": 324
       },
-      "width": 331,
-      "height": 112
+      "width": 416,
+      "height": 116
     },
     {
       "id": "split-group",
@@ -442,8 +442,8 @@
         "x": 4680,
         "y": 110
       },
-      "width": 236,
-      "height": 98
+      "width": 276,
+      "height": 102
     },
     {
       "id": "template-guide",
