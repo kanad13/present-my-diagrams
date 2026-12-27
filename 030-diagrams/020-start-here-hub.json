@@ -6,15 +6,15 @@
     "website": "https://presentmydiagrams.com",
     "repository": "https://github.com/kanad13/present-my-diagrams"
   },
-  "title": "Start Here: Diagram & Slide Hub",
-  "subtitle": "Interactive template gallery: open any pattern, inspect details, or step through slides",
+  "title": "Start Here: Examples",
+  "subtitle": "Each picture was drawn from one sentence",
   "direction": "LR",
   "initialView": "slides",
   "slides": [
     {
       "id": "gallery",
-      "title": "1. Template & Slide Gallery",
-      "caption": "Select Open on any card to explore, or select i (bottom-left) for videos, GitHub, and licenses.",
+      "title": "Examples, each drawn from one sentence",
+      "caption": "Press Open to look. Press Next to learn how to make your own.",
       "targetIds": [
         "hub-welcome",
         "hub-c4",
@@ -31,16 +31,16 @@
     },
     {
       "id": "quality-drivers",
-      "title": "2. What Makes a Good Diagram",
-      "caption": "Every template is self-contained on Slide 1 with zero side-panel text required.",
+      "title": "Make your own",
+      "caption": "For people who use an AI coding assistant.",
       "targetIds": [
         "guide-drivers"
       ]
     },
     {
       "id": "constraints-declines",
-      "title": "3. Constraints & Scope Boundaries",
-      "caption": "Match PresentMyDiagrams to graph structures, flows, and concise slide decks.",
+      "title": "Find your way around",
+      "caption": "Everything here is safe to click.",
       "targetIds": [
         "guide-constraints"
       ]
@@ -50,14 +50,15 @@
     {
       "id": "hub-welcome",
       "kind": "textCard",
-      "title": "PresentMyDiagrams",
-      "subtitle": "Offline diagrams & slide decks",
+      "title": "These are examples",
+      "subtitle": "Press Open to look around",
       "tag": "START HERE",
       "tone": "blue",
       "items": [
-        "Explore every diagram and slide template built by this tool.",
-        "Select Open on any card, or press → for design rules.",
-        "Select i for videos, docs, and licenses, or ? for shortcuts."
+        "To make your own, add this free tool to your project.",
+        "Then ask Claude Code, Codex, or Cursor in plain words.",
+        "You get one HTML file like this one.",
+        "Press Next for the steps."
       ],
       "details": [
         "This single HTML file bundles the viewer, every template, and all license notices with zero servers or tracking.",
@@ -69,14 +70,14 @@
         "y": 40
       },
       "width": 396,
-      "height": 260
+      "height": 280
     },
     {
       "id": "hub-slides",
       "kind": "baseCard",
-      "title": "Presentation Slide Layouts",
-      "subtitle": "5 Google-Slides-inspired deck templates",
-      "tag": "SLIDES",
+      "title": "A slide deck",
+      "subtitle": "Summary, compare, reveal, roadmap",
+      "tag": "EXAMPLE",
       "tone": "amber",
       "opensDiagram": "110-presentation-slide-layouts",
       "details": [
@@ -94,9 +95,9 @@
     {
       "id": "hub-blocks",
       "kind": "baseCard",
-      "title": "Building Block Reference",
-      "subtitle": "Every card, table, port & line kind",
-      "tag": "REFERENCE",
+      "title": "Every building block",
+      "subtitle": "All card and line types",
+      "tag": "EXAMPLE",
       "tone": "neutral",
       "opensDiagram": "990-building-blocks",
       "details": [
@@ -114,9 +115,9 @@
     {
       "id": "hub-c4",
       "kind": "baseCard",
-      "title": "C4 Container",
-      "subtitle": "System boundary, actors & runtime apps",
-      "tag": "ARCHITECTURE",
+      "title": "How an app is built",
+      "subtitle": "Parts of one app and who uses it",
+      "tag": "EXAMPLE",
       "tone": "blue",
       "opensDiagram": "030-c4-container",
       "details": [
@@ -134,9 +135,9 @@
     {
       "id": "hub-multiplane",
       "kind": "baseCard",
-      "title": "Multi-Plane Cloud App",
-      "subtitle": "CI/CD, sync API & async telemetry bands",
-      "tag": "SYSTEM FLOW",
+      "title": "Releases and requests",
+      "subtitle": "Deploys, live traffic, analytics",
+      "tag": "EXAMPLE",
       "tone": "amber",
       "opensDiagram": "050-multi-plane-cloud-app",
       "details": [
@@ -154,9 +155,9 @@
     {
       "id": "hub-rag",
       "kind": "baseCard",
-      "title": "Dual-Path RAG Pipeline",
-      "subtitle": "Managed vs. custom ingestion & serving",
-      "tag": "AI / RAG",
+      "title": "Two ways, compared",
+      "subtitle": "Two search pipelines side by side",
+      "tag": "EXAMPLE",
       "tone": "emerald",
       "opensDiagram": "070-dual-path-rag-pipeline",
       "details": [
@@ -174,9 +175,9 @@
     {
       "id": "hub-swimlane",
       "kind": "baseCard",
-      "title": "Cross-Functional Swimlane",
-      "subtitle": "Horizontal team lanes & rework loop",
-      "tag": "PROCESS",
+      "title": "Who does what",
+      "subtitle": "A process across teams",
+      "tag": "EXAMPLE",
       "tone": "emerald",
       "opensDiagram": "090-cross-functional-swimlane",
       "details": [
@@ -194,9 +195,9 @@
     {
       "id": "hub-multiaz",
       "kind": "baseCard",
-      "title": "Multi-AZ HA VPC",
-      "subtitle": "Active-standby zones, failover & DB sync",
-      "tag": "CLOUD",
+      "title": "Where it runs",
+      "subtitle": "A cloud setup with a backup zone",
+      "tag": "EXAMPLE",
       "tone": "violet",
       "opensDiagram": "040-multi-az-vpc",
       "details": [
@@ -214,9 +215,9 @@
     {
       "id": "hub-micro",
       "kind": "baseCard",
-      "title": "Event-Driven Microservices",
-      "subtitle": "Async queue, DB-per-service & platform",
-      "tag": "MICROSERVICES",
+      "title": "Services and messages",
+      "subtitle": "Checkout services and a queue",
+      "tag": "EXAMPLE",
       "tone": "blue",
       "opensDiagram": "060-microservices-event-driven",
       "details": [
@@ -234,9 +235,9 @@
     {
       "id": "hub-er",
       "kind": "baseCard",
-      "title": "Orders Data Model",
-      "subtitle": "Field-to-field ER schema & FK rules",
-      "tag": "DATA MODEL",
+      "title": "How data fits together",
+      "subtitle": "Tables and their links",
+      "tag": "EXAMPLE",
       "tone": "violet",
       "opensDiagram": "080-orders-data-model",
       "details": [
@@ -254,9 +255,9 @@
     {
       "id": "hub-release",
       "kind": "baseCard",
-      "title": "Release Promotion Policy",
-      "subtitle": "Branch gates, hotfixes & backport path",
-      "tag": "DELIVERY",
+      "title": "How changes ship",
+      "subtitle": "From branch to production",
+      "tag": "EXAMPLE",
       "tone": "rose",
       "opensDiagram": "100-release-promotion-policy",
       "details": [
@@ -274,53 +275,52 @@
     {
       "id": "guide-drivers",
       "kind": "textCard",
-      "title": "What Makes a Good Diagram",
-      "subtitle": "Four drivers for every template in this file",
-      "tag": "PRINCIPLES",
+      "title": "Make your own",
+      "subtitle": "Three steps",
+      "tag": "YOUR TURN",
       "tone": "blue",
       "items": [
-        "Self-contained at a glance: Slide 1 explains structure, flow, and failure paths without side-panel text.",
-        "Semantic compression: Every border, tone, dash, or port label encodes a real domain distinction.",
-        "Explicit operational paths: Draw live traffic, rework loops, and failure routes instead of static boxes.",
-        "Agent maintainability: Conform to 030-diagrams/010-schema.json and let elkjs compute unpinned geometry."
+        "1. Add PresentMyDiagrams to your project folder.",
+        "2. Open Claude Code, Codex, or Cursor there.",
+        "3. Ask: “Draw how our checkout works, with slides.”",
+        "Needs Node.js. The card drawer has the commands."
       ],
       "details": [
-        "Every template in this catalog reads clearly from Slide 1 alone without opening the detail drawer.",
-        "Keep details drawers for owners, SLAs, protocols, and step-by-step adaptation instructions.",
-        "Full schema caps and port-spreading rules live in 030-diagrams/AGENTS.md (one home per fact)."
+        "npm install -D present-my-diagrams",
+        "npx pmd init ./diagrams",
+        "Then ask your assistant: Read diagrams/AGENTS.md and draw how our checkout works, with slides."
       ],
       "pinned": true,
       "position": {
-        "x": 1280,
+        "x": 1700,
         "y": 40
       },
-      "width": 436,
-      "height": 301
+      "width": 520,
+      "height": 320
     },
     {
       "id": "guide-constraints",
       "kind": "textCard",
-      "title": "Constraints & Scope Boundaries",
-      "subtitle": "Match the tool to graph structures and skip ornament",
-      "tag": "BOUNDARIES",
+      "title": "Find your way around",
+      "subtitle": "The buttons you need",
+      "tag": "HELP",
       "tone": "neutral",
       "items": [
-        "Fixed vocabulary: 5 node kinds, 4 edge kinds, 3 handle kinds, and 6 semantic tones.",
-        "Max 2 nested labeledGroup levels; edges always join leaf cards, never groups.",
-        "Cards start at 256 px wide: long chains of tiny dots shrink overview zoom below readable size.",
-        "Avoid 20-dot commit graphs, decorative timelines, pill/chevron lists, icon walls, and photo/pie slides."
+        "Present: press Present Slides, then → for each step.",
+        "See everything at once: press Overview.",
+        "Go back: use the button at the top left.",
+        "Full screen: use your browser’s full-screen key."
       ],
       "details": [
-        "Use Markdown tables or textCard slide decks for flat checklists and dated linear milestones.",
-        "When adapting a template for your own system, rewrite or remove its Template Guide slide with real-system rationale."
+        "Press ? for every keyboard shortcut."
       ],
       "pinned": true,
       "position": {
-        "x": 1840,
+        "x": 2800,
         "y": 40
       },
-      "width": 436,
-      "height": 301
+      "width": 520,
+      "height": 320
     }
   ],
   "edges": []

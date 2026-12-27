@@ -207,3 +207,14 @@ main { overflow-x: clip; }
 @media (max-width: 46rem) {
   .hero-home, .flow li { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Prototype: plain-words */
+
+.hero-home { align-items: center; }
+.three { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; text-align: left; }
+.three li { display: flex; gap: 0.9rem; }
+.three li > b { flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+.three li > div { flex: 1; min-width: 0; }
+.three strong { display: block; font-size: 1.15rem; }
+.three code, .three q { display: block; margin-top: 0.35rem; background: var(--soft); border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.6rem 0.8rem; overflow-wrap: anywhere; }
+.three img { margin-top: 0.5rem; }

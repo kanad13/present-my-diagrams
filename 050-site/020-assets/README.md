@@ -18,6 +18,9 @@ Holds the stylesheet, icons, home page pictures, and social preview image copied
 - [100-data-model.png](100-data-model.png): Home page close-up of the Orders Data Model ER diagram.
 - [110-slide-deck.png](110-slide-deck.png): Home page close-up of the stacked Presentation Slide Layouts deck.
 - [150-site.js](150-site.js): Progressive-enhancement script adding a light/dark theme toggle and copy buttons on code blocks, served at `/assets/site.js`.
+- [160-hero-cut.jpg](160-hero-cut.jpg): Still shown before the tour video plays.
+- [170-hero-cut.mp4](170-hero-cut.mp4): Home page tour video, without its opening caption cards.
+- [180-step-slide.png](180-step-slide.png): Close-up of a slide for the third setup step.
 
 ## Icon Credit
 

@@ -169,13 +169,16 @@ const ASSETS = {
   '090-cloud-architecture.png': 'assets/cloud-architecture-example.png',
   '100-data-model.png': 'assets/data-model-example.png',
   '110-slide-deck.png': 'assets/slide-deck-example.png',
+  '180-step-slide.png': 'assets/step-slide.png',
+  '170-hero-cut.mp4': 'assets/hero-cut.mp4',
+  '160-hero-cut.jpg': 'assets/hero-cut.jpg',
 };
 
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   // A GitHub attachment redirects to a signed address on Amazon S3, so both hosts need access.
-  "media-src https://github.com https://*.s3.amazonaws.com",
+  "media-src 'self' https://github.com https://*.s3.amazonaws.com",
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
@@ -572,6 +575,11 @@ const HOME_QUESTIONS = [
   ['Can I use it inside an existing repository?', 'Yes. Run npm install -D present-my-diagrams, npx pmd init ./diagrams, then layout, check, and build with --dir ./diagrams. No token is required.'],
 ];
 
+/** A self-hosted prototype clip. */
+function localVideo(name, label, extra = 'controls preload="none"') {
+  return `<figure><video class="shot" ${extra} muted playsinline width="1280" height="720" poster="/assets/${name}.jpg" aria-label="${escapeHtml(label)}" src="/assets/${name}.mp4"></video></figure>`;
+}
+
 function homeBody(guides, templates) {
   const template = (id) => templates.find((t) => t.id === id);
   const card = ([id, job, closeUp]) => {
@@ -588,94 +596,51 @@ function homeBody(guides, templates) {
   return `
     <section class="hero hero-home">
       <div>
-        <p class="eyebrow">Free · MIT License · Offline HTML</p>
-        <h1>Say it. Your AI draws it. You present it.</h1>
-        <p class="lead">Describe a system or process in any language (English, German, French, Spanish, Japanese, and more) to Claude Code, Codex, or Cursor. Get clickable diagrams and live slides in one private HTML file.</p>
-        <p class="actions">${link('/demo/', 'Try the live demo', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
-        <p class="sub-note">Runs in your browser. Zero install, zero account, zero tracking.</p>
+        <p class="eyebrow">Free add-on for Claude Code, Codex, and Cursor</p>
+        <h1>Your AI coding assistant draws your diagrams and slides.</h1>
+        <p class="lead">Add PresentMyDiagrams to your project and ask in plain words. You get one file to open in your browser, click through, and present.</p>
+        <p class="actions">${link('/demo/', 'See 10 examples', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
+        <p class="sub-note">Examples open with no install. Making your own needs Node.js and one of those assistants.</p>
       </div>
-      <figure class="ask">
-        <p class="bubble"><span>You tell your AI assistant</span>“Make a slide that shows where checkout gets stuck.”</p>
-        <img class="shot" src="/assets/slide-deck-example.png" width="1280" height="853" alt="A live slide with a three-step checkout flow and its key takeaways" />
-      </figure>
-    </section>
-
-    <ul class="trust">
-      <li><strong>Free forever (MIT)</strong>Use it personally or at work with zero fees or accounts.</li>
-      <li><strong>Git-native and enterprise ready</strong>Plain-text JSON beside your code. Diff in PRs and host internally.</li>
-      <li><strong>Multilingual and offline</strong>Prompt in any language. Ships inside one offline <code>dist/index.html</code>.</li>
-    </ul>
-
-    <section class="narrow">
-      <h2>See the full loop in 60 seconds</h2>
-      ${video('hero', 'Say it. Your AI draws it. You present it: interactive diagram, step-by-step slides, 10 templates, and offline MIT viewer.')}
+      <ol class="three">
+        <li><b>1</b><div><strong>Add it to your project</strong><code>npm install -D present-my-diagrams</code></div></li>
+        <li><b>2</b><div><strong>Ask your assistant</strong><q>Show where checkout gets stuck, as a slide.</q></div></li>
+        <li><b>3</b><div><strong>Open the file and present</strong><img class="shot" src="/assets/step-slide.png" alt="A slide with a three-step checkout flow" /></div></li>
+      </ol>
     </section>
 
     <section class="narrow">
-      <h2>Why manual drawing and static AI images break down</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Approach</th><th>Where it breaks</th><th>PresentMyDiagrams</th></tr></thead>
-          <tbody>
-            <tr><td>Drag-and-drop tools (${link('/vs-drawio/', 'compare draw.io')})</td><td>You place every box and reconnect arrows whenever systems change.</td><td>Your AI edits JSON, runs offline layout, and checks zero overlaps.</td></tr>
-            <tr><td>Static AI images (${link('/vs-mermaid/', 'compare Mermaid')})</td><td>Flat pictures you cannot click, search, drill into, or present step by step.</td><td>Interactive canvas with detail drawers, search, box zoom, links, and live slides.</td></tr>
-            <tr><td>Full tool matrix</td><td>Different teams need whiteboards, vendor icons, or Markdown embeds.</td><td>Open Compare in the top bar for all five tools.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>Watch one being made</h2>
+      ${localVideo('hero-cut', 'A diagram made from one sentence, then presented')}
     </section>
 
     <section>
-      <h2>Ask, change, and present from one source</h2>
-      <ol class="flow">${HOME_STEPS.map(
-        ([name, text, say, clip, caption], i) => `<li>
-          <div><p class="flow-number">${i + 1}</p><h3>${name}</h3><p>${text}</p><p class="bubble"><span>You say</span>“${say}”</p></div>
-          ${video(clip, caption)}
-        </li>`
-      ).join('')}</ol>
-    </section>
-
-    <section>
-      <h2>Explore without cluttering the canvas</h2>
-      <ul class="uses">${HOME_USES.map(([clip, heading, text]) => `<li><h3>${heading}</h3><p>${text}</p>${video(clip, DEMO.clips[clip].outcome)}</li>`).join('')}</ul>
-    </section>
-
-    <section>
-      <h2>Pick a template by what you need to explain</h2>
-      <p class="sub">Every template opens in the live demo with a copyable AI prompt. Open Templates in the top bar to browse all 10.</p>
+      <h2>Start from what you need to explain</h2>
       <ul class="picks">${HOME_TEMPLATES.map(card).join('')}</ul>
     </section>
 
-    <section class="band">
-      <h2>Built for privacy, enterprise, and Git</h2>
-      <div class="private">
-        <div><h3>Privacy and enterprise ready</h3><p>Zero vendor servers, accounts, or uploads. Host ${link('/offline-html-diagrams/', 'offline HTML files')} on intranets, SharePoint, or air-gapped networks. Pair with local or approved AI models. ${link('/enterprise/', 'Check it for company use')}, or see ${link('/security/', 'its security tests')}.</p></div>
-        <div><h3>Git-native version control</h3><p>Each diagram is plain-text JSON. Keep it beside your code, diff changes in pull requests, and roll back cleanly.</p></div>
-        <div><h3>Multilingual and printable</h3><p>Create or translate decks in any language. Print one landscape page per slide with ${link('/diagram-to-pdf/', 'local PDF export')}.</p></div>
-      </div>
-    </section>
-
     <section class="narrow" id="quickstart">
-      <h2>Start in 60 seconds</h2>
-      <p>Install <strong>Node.js 22.12 or newer</strong> and open Claude Code, Codex, or Cursor.</p>
-      <h3>Inside any repository (recommended)</h3>
-      <p>Installs from public npm with zero account or access token. Open Get started in the top bar for the folder layout, prompts, upgrades, and PDF export.</p>
+      <h2>Make your own</h2>
+      <p>You need <strong>Node.js 22.12 or newer</strong> and Claude Code, Codex, or Cursor.</p>
       <pre><code>npm install -D present-my-diagrams
 npx pmd init ./diagrams
-npx pmd layout --dir ./diagrams
-npx pmd check --dir ./diagrams
 npx pmd build --dir ./diagrams</code></pre>
-      <h3>No terminal? Ask your AI assistant</h3>
-      <pre class="prompt-block"><code>Install present-my-diagrams as a dev dependency, run npx pmd init ./diagrams and npx pmd build --dir ./diagrams, and tell me when diagrams/dist/index.html is ready.</code></pre>
-      <h3>Clone the source repository</h3>
-      <pre><code>git clone ${MADE_WITH.repository}.git
-cd present-my-diagrams
-npm install
-npm run build</code></pre>
+      <p>Then ask your assistant:</p>
+      <pre class="prompt-block"><code>Read diagrams/AGENTS.md and draw how our checkout works, with slides.</code></pre>
     </section>
 
     <section class="narrow">
-      <h2>Scope, tool fit, and common questions</h2>
+      <h2>Changing it later</h2>
+      <p>Say what changed. The assistant updates the picture and re-arranges it.</p>
+      ${video('ai-update', 'A new card appears, connected and ready to inspect.')}
+    </section>
+
+    <section class="band">
+      <h2>Private by design</h2>
+      <p>No server, account, or upload. Diagrams are files beside your code. A cloud AI assistant still sends what it reads to its provider. ${link('/enterprise/', 'Check it for company use')}, or see ${link('/security/', 'its security tests')}.</p>
+    </section>
+    <section class="narrow">
+      <h2>Common questions</h2>
       <dl class="questions">${HOME_QUESTIONS.map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl>
       <p class="links">${link(`${MADE_WITH.repository}/blob/main/010-docs/030-user-guide.md`, 'Read the full user guide')}${link(ISSUES_URL, 'Open an issue on GitHub')}${link(`${MADE_WITH.repository}/blob/main/LICENSE`, 'MIT license')}</p>
     </section>

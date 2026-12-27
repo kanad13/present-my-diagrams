@@ -366,7 +366,7 @@ const SCENARIOS = {
     assert.equal(await back(page).count(), 0);
     await move(page, () => page.locator(`[data-pmd-diagram-link="${ORDERS}"]`).click());
     assert.equal(await selected(page), ORDERS);
-    assert.match(await back(page).innerText(), /Back to Start Here: Diagram & Slide Hub/);
+    assert.match(await back(page).innerText(), /Back to Start Here: Examples/);
     assert.equal(await page.locator('[data-pmd-detail-drawer="true"]').count(), 0);
     await move(page, () => back(page).click());
     assert.equal(await selected(page), HUB);
@@ -540,7 +540,7 @@ const SCENARIOS = {
     await open(page, `#/${HUB}/slide/1`);
     await move(page, () => page.locator(`[data-pmd-diagram-link="${ORDERS}"]`).click());
     await move(page, () => page.reload());
-    assert.match(await back(page).innerText(), /Back to Start Here: Diagram & Slide Hub/);
+    assert.match(await back(page).innerText(), /Back to Start Here: Examples/);
   },
 
   'landing hub lists every other bundled diagram on Slide 1': async (page) => {
