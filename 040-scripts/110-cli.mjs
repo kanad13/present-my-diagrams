@@ -188,14 +188,15 @@ function buildWorkspace(workdir) {
   const viteBin = path.join(hostNodeModules, 'vite', 'bin', 'vite.js');
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-cli-build-'));
   try {
-    fs.symlinkSync(hostNodeModules, path.join(tmpDir, 'node_modules'));
+    // A junction needs no administrator rights on Windows; other systems ignore the type.
+    fs.symlinkSync(hostNodeModules, path.join(tmpDir, 'node_modules'), 'junction');
     for (const name of ['020-app', '040-scripts']) {
       fs.cpSync(path.join(PACKAGE_ROOT, name), path.join(tmpDir, name), { recursive: true });
     }
     for (const name of ['index.html', 'LICENSE', 'package.json', 'tsconfig.json', 'vite.config.ts']) {
       fs.copyFileSync(path.join(PACKAGE_ROOT, name), path.join(tmpDir, name));
     }
-    fs.symlinkSync(callerDiagrams, path.join(tmpDir, '030-diagrams'));
+    fs.symlinkSync(callerDiagrams, path.join(tmpDir, '030-diagrams'), 'junction');
     execFileSync(process.execPath, [viteBin, 'build'], { cwd: tmpDir, stdio: 'inherit' });
     const outDir = path.join(workdir, 'dist');
     fs.mkdirSync(outDir, { recursive: true });

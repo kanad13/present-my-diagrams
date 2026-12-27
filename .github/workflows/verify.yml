@@ -1,6 +1,9 @@
 # Runs the documented verification command on a clean machine, packs the Node CLI
 # tarball on every branch and main push, deploys presentmydiagrams.com to
 # Cloudflare Workers on main, and publishes new package versions to npmjs.org.
+#
+# Every action is pinned to a commit, because a tag can move to different code.
+# Dependabot proposes the newer commit and keeps the version comment current.
 name: verify
 
 on:
@@ -17,30 +20,55 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # The sitemap dates each page from its last commit.
-      - uses: actions/setup-node@v7
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Stops a release or deploy that carries a known serious flaw, or a package
+      # whose registry signature does not match.
+      - run: npm audit --audit-level=high
+      - run: npm audit signatures
       # Linux runners also need the system libraries that --with-deps installs.
       - run: npx playwright install --with-deps chromium
       - run: npm run verify
       - run: npm run pack:package
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         with:
           name: npm-package
           path: dist-package/*.tgz
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         with:
           name: dist-site
           path: dist-site
           include-hidden-files: true # Includes `_headers`.
+
+  # Windows differs in file links and line endings, so the packed CLI runs there too.
+  package-windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npm run check:package
+        env:
+          # The workspace drive differs from the drive of the system temp folder,
+          # which is the harder case for a user's project.
+          PMD_CHECK_ROOT: ${{ runner.temp }}
 
   check-publish:
     needs: verify
@@ -50,8 +78,10 @@ jobs:
     outputs:
       should_publish: ${{ steps.check.outputs.should_publish }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       # Check the registry before entering the protected environment so routine
@@ -69,7 +99,7 @@ jobs:
           fi
 
   publish-package:
-    needs: [verify, check-publish]
+    needs: [verify, package-windows, check-publish]
     if: needs.check-publish.outputs.should_publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -78,12 +108,15 @@ jobs:
       contents: read
       id-token: write # Enables npm Trusted Publishing (OIDC) with automatic SLSA provenance.
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # Node 24 ships npm >= 11.5.1, required for Trusted Publishing OIDC.
           node-version: 24
-          cache: npm
+          # A release restores no shared cache, so another job cannot poison it.
+          package-manager-cache: false
       - name: Publish new package version via OIDC
         run: npm publish --access public
 
@@ -96,12 +129,16 @@ jobs:
       group: deploy-site
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dist-site
           path: dist-site
-      - uses: cloudflare/wrangler-action@v4
+      - uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
+          # Without a version, the action installs whatever is newest, beside the deploy token.
+          wranglerVersion: '4.177.0'
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

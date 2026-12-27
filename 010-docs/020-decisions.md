@@ -21,6 +21,7 @@ This file holds the fixed project context and the active architectural decision 
 - Bundle every diagram in `030-diagrams/` at build time with `import.meta.glob`, so the page never calls `fetch()`.
 - Set `base: './'` and `cssCodeSplit: false`, so `dist/index.html` opens over `file://`.
 - Show the React Flow attribution link. Its authors ask that only paying subscribers hide it.
+- Put a Content Security Policy in the built page, as [ADR-160](#adr-160---security-and-supply-chain-posture) describes.
 
 ### Rejected approaches
 
@@ -393,3 +394,33 @@ This file holds the fixed project context and the active architectural decision 
 ### Revisit when
 
 - Users need a pre-baked headless Linux container image for CI PDF exports, or npm fixes the staged-publishing README rendering defect ([npm/cli#9405](https://github.com/npm/cli/issues/9405)) so `npm stage publish` renders package READMEs reliably.
+
+---
+
+## ADR-160 - Security and supply-chain posture
+
+### Selected approach
+
+- Write a Content Security Policy into `dist/index.html` at build time. It starts from `default-src 'none'` and names each inline script by its SHA-256 hash, so the browser blocks background requests and injected scripts.
+- Prove the policy in [120-package-check.mjs](../090-tests/120-package-check.mjs), on the page that a consumer builds.
+- Stay on a Vite release that receives [regular patches](https://vite.dev/releases), and keep the npm package installable with `--ignore-scripts`.
+- Pin every GitHub action to a commit, and pin the `wrangler` version. Let [Dependabot](../.github/dependabot.yml) propose updates after seven days.
+- Stop a deployment or release when `npm audit` reports a high or critical finding, or a registry signature fails.
+- Pack, install, and build on Windows before a release.
+- Accept vulnerability reports through [private reporting](../.github/SECURITY.md), and name that address in `/.well-known/security.txt`.
+- State adoption facts for companies on [one website page](../050-site/010-guides/080-enterprise.md), including what the project does not offer.
+
+### Rejected approaches
+
+- `'unsafe-inline' for scripts in the built page`: Lets markup that reaches the page run code.
+- `Policy only in website headers`: Does not travel with a file that someone emails or copies.
+- `Exact dependency versions in package.json`: Pins only direct packages, and keeps consumers from taking fixes. Consumer lockfiles pin the whole tree.
+- `npm-shrinkwrap.json in the package`: Blocks consumers from patching a flaw without a new release here.
+- `Claims that SharePoint or Confluence show the file`: No vendor document confirms it.
+
+### Revisit when
+
+- The viewer needs a network request, an external asset, `eval`, or a web worker.
+- A company requires a certification, a formal accessibility report, or a support agreement.
+- A second maintainer joins, so releases can require a reviewer other than the author.
+

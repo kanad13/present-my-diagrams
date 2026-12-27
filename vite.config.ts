@@ -5,8 +5,10 @@
  * `removeViteModuleLoader` enabled so `dist/index.html` runs over
  * `file://` with zero external asset chunks or runtime fetch() calls. Embeds
  * the creator credit and the license text of every bundled package, because the
- * HTML file travels without the repository that holds them.
+ * HTML file travels without the repository that holds them. Adds a Content
+ * Security Policy last, so a reader's browser enforces the offline promise.
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -92,6 +94,64 @@ function provenance(): Plugin {
   };
 }
 
+// Matches each script element the way the HTML parser does: up to the first closing tag.
+const SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+
+/**
+ * Builds the policy that the built page carries.
+ *
+ * Nothing loads from the network. Only the scripts that this build inlined may run,
+ * each named by its SHA-256 hash, so markup injected later cannot run code.
+ * `'self'` for images lets the hosted demo show the website's icon.
+ *
+ * @param html - Final single-file page.
+ * @returns Value of the `Content-Security-Policy` meta element.
+ */
+function buildPolicy(html: string): string {
+  const hashes = [...html.matchAll(SCRIPT_RE)]
+    // A `text/plain` element holds data, such as the license list, and never runs.
+    .filter(([, attributes]) => !/type=["']text\/plain["']/i.test(attributes))
+    // Browsers turn Windows line endings into `\n` before they hash, so this does too.
+    .map(([, , code]) => `'sha256-${createHash('sha256').update(code.replace(/\r\n?/g, '\n'), 'utf8').digest('base64')}'`);
+  return [
+    "default-src 'none'",
+    `script-src ${hashes.join(' ')}`,
+    // React Flow positions cards and lines with style attributes.
+    "style-src 'unsafe-inline'",
+    "img-src 'self' data:",
+    "base-uri 'none'",
+    "form-action 'none'",
+  ].join('; ');
+}
+
+/**
+ * Writes the Content Security Policy into the finished HTML.
+ *
+ * @returns Vite plugin that must run after the single-file plugin has inlined every script.
+ */
+function contentSecurityPolicy(): Plugin {
+  return {
+    name: 'pmd-csp',
+    enforce: 'post',
+    generateBundle: {
+      // `order` places this after the single-file plugin's own `generateBundle` hook.
+      order: 'post',
+      handler(_options, bundle) {
+        const page = bundle['index.html'];
+        if (page?.type !== 'asset') throw new Error('The build produced no index.html.');
+        const html = String(page.source);
+        // The policy covers only what follows it, so it goes right after the character set.
+        const next = html.replace(
+          /<meta charset="UTF-8"\s*\/?>/i,
+          (charset) => `${charset}\n    <meta http-equiv="Content-Security-Policy" content="${buildPolicy(html)}" />`
+        );
+        if (next === html) throw new Error('index.html needs <meta charset="UTF-8" /> to place the security policy.');
+        page.source = next;
+      },
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
   define: {
@@ -103,6 +163,7 @@ export default defineConfig({
     provenance(),
     // Remove Vite's module preloader: it fetches chunks, and a single HTML file has none.
     viteSingleFile({ removeViteModuleLoader: true }),
+    contentSecurityPolicy(),
   ],
   build: {
     outDir: 'dist',

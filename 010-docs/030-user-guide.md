@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/612ab764-dd81-45da-b534-0efbfbfd4a75
 
 ## 1. Install and Open the Viewer
 
-Install [Node.js 22 or newer](https://nodejs.org) (which includes `npm`) and open an AI coding assistant such as Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
+Install [Node.js 22.12 or newer](https://nodejs.org) (which includes `npm`) and open an AI coding assistant such as Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
 
 ### Option A: Install the npm package in your repository (recommended)
 

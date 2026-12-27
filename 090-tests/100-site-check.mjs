@@ -38,6 +38,7 @@ const REQUIRED_FILES = [
   'demo/index.html',
   'privacy/index.html',
   'legal/index.html',
+  '.well-known/security.txt',
   'sitemap.xml',
   'robots.txt',
   'llms.txt',
@@ -251,6 +252,11 @@ export async function runSiteCheck() {
     'dist-site/_headers missing Strict-Transport-Security: max-age=31536000; includeSubDomains (update _headers in 040-scripts/090-build-site.mjs)'
   );
   const headerRules = parseHeadersFile(rawHeaders);
+
+  const securityTxt = fs.readFileSync(path.join(SITE_DIR, '.well-known', 'security.txt'), 'utf8');
+  assert.match(securityTxt, /^Contact: https:\/\//m, 'security.txt needs a Contact line (RFC 9116)');
+  const expires = Date.parse(/^Expires: (.+)$/m.exec(securityTxt)?.[1] ?? '');
+  assert.ok(expires > Date.now(), 'security.txt needs an Expires date in the future (RFC 9116)');
 
   // Verify robots.txt, sitemap.xml (including `<lastmod>` when `.git` exists), and llms.txt.
   const robots = fs.readFileSync(path.join(SITE_DIR, 'robots.txt'), 'utf8');

@@ -9,6 +9,12 @@
  *   bugs, leaked repo-internal links/commands in consumer templates, and unbundled runtime
  *   dependencies before publishing to npmjs.org.
  *
+ * Approach & Invariants:
+ *   Installs with `--ignore-scripts`, because company setups often forbid install
+ *   scripts. Runs on Windows too, where `npm` and `pmd` are batch files that Node.js
+ *   cannot start directly. `PMD_CHECK_ROOT` moves the consumer folder to another
+ *   drive. Also proves that the built page's security policy stops requests.
+ *
  * Usage: npm run check:package
  */
 import assert from 'node:assert/strict';
@@ -33,11 +39,38 @@ function assertLocalMarkdownLinks(filePath) {
   }
 }
 
+/** Runs npm through its JavaScript entry point, which works on every system. */
+function runNpm(args, options) {
+  const cli = process.env.npm_execpath;
+  return cli ? execFileSync(process.execPath, [cli, ...args], options) : execFileSync('npm', args, options);
+}
+
+/**
+ * Asks a loaded page to break its own security policy.
+ *
+ * @param {import('playwright').Page} page Built viewer.
+ * @returns {Promise<{ fetched: boolean, injected: boolean, violations: string[] }>} What got through.
+ */
+function probeSecurityPolicy(page) {
+  return page.evaluate(async () => {
+    const violations = [];
+    document.addEventListener('securitypolicyviolation', (event) => violations.push(event.effectiveDirective));
+    const fetched = await fetch('https://example.com/probe').then(() => true, () => false);
+    const script = document.createElement('script');
+    script.textContent = 'window.__pmdInjected = true';
+    document.body.append(script);
+    // Violation events arrive after the current task.
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    script.remove();
+    return { fetched, injected: Boolean(window.__pmdInjected), violations: violations.sort() };
+  });
+}
+
 /** Runs the end-to-end tarball packaging, install, CLI, and browser smoke check. */
 export async function runPackageCheck() {
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-pkg-check-'));
+  const tmpDir = fs.mkdtempSync(path.join(process.env.PMD_CHECK_ROOT || os.tmpdir(), 'pmd-pkg-check-'));
   try {
-    const packed = execFileSync('npm', ['pack', '--pack-destination', tmpDir, '--json'], {
+    const packed = runNpm(['pack', '--pack-destination', tmpDir, '--json'], {
       cwd: ROOT,
       encoding: 'utf8',
     });
@@ -49,7 +82,7 @@ export async function runPackageCheck() {
     fs.mkdirSync(consumerDir);
     fs.writeFileSync(path.join(consumerDir, 'package.json'), JSON.stringify({ name: 'pmd-smoke-consumer', private: true }));
 
-    execFileSync('npm', ['install', '--prefer-offline', '--no-audit', '--no-fund', tarball], {
+    runNpm(['install', '--prefer-offline', '--ignore-scripts', '--no-audit', '--no-fund', tarball], {
       cwd: consumerDir,
       stdio: 'pipe',
     });
@@ -57,17 +90,24 @@ export async function runPackageCheck() {
     const pmdBin = path.join(consumerDir, 'node_modules', '.bin', 'pmd');
     assert.ok(fs.existsSync(pmdBin), 'Installed package is missing the pmd binary.');
 
-    const version = execFileSync(pmdBin, ['--version'], { cwd: consumerDir, encoding: 'utf8' }).trim();
+    // Windows needs the batch shim to exist, but runs the script behind it here.
+    const isWindows = process.platform === 'win32';
+    if (isWindows) assert.ok(fs.existsSync(`${pmdBin}.cmd`), 'Installed package is missing pmd.cmd.');
+    const cli = path.join(consumerDir, 'node_modules', PKG.name, '040-scripts', '110-cli.mjs');
+    const [command, prefix] = isWindows ? [process.execPath, [cli]] : [pmdBin, []];
+    const pmd = (args, options) => execFileSync(command, [...prefix, ...args], { cwd: consumerDir, ...options });
+
+    const version = pmd(['--version'], { encoding: 'utf8' }).trim();
     assert.equal(version, PKG.version, `pmd --version returned ${version}, expected ${PKG.version}`);
 
-    const help = execFileSync(pmdBin, ['--help'], { cwd: consumerDir, encoding: 'utf8' });
+    const help = pmd(['--help'], { encoding: 'utf8' });
     for (const cmd of ['init', 'layout', 'check', 'build', 'export-pdf', '--dir']) {
       assert.ok(help.includes(cmd), `pmd --help missing "${cmd}"`);
     }
 
     // Exercise `--dir` directly from the consumer repo root without changing directories.
     const workspaceDir = path.join(consumerDir, 'my-diagrams');
-    execFileSync(pmdBin, ['init', './my-diagrams'], { cwd: consumerDir, stdio: 'pipe' });
+    pmd(['init', './my-diagrams'], { stdio: 'pipe' });
     assert.ok(fs.existsSync(path.join(workspaceDir, '030-diagrams', '020-start-here-hub.json')));
 
     const consumerAgentsPath = path.join(workspaceDir, '030-diagrams', 'AGENTS.md');
@@ -77,16 +117,16 @@ export async function runPackageCheck() {
       assert.ok(!consumerAgents.includes(forbidden), `Consumer AGENTS.md leaked repo-internal reference "${forbidden}"`);
     }
 
-    execFileSync(pmdBin, ['layout', '--dir', './my-diagrams'], { cwd: consumerDir, stdio: 'pipe' });
-    execFileSync(pmdBin, ['check', '--dir', './my-diagrams'], { cwd: consumerDir, stdio: 'pipe' });
-    execFileSync(pmdBin, ['build', '--dir', './my-diagrams'], { cwd: consumerDir, stdio: 'pipe' });
+    pmd(['layout', '--dir', './my-diagrams'], { stdio: 'pipe' });
+    pmd(['check', '--dir', './my-diagrams'], { stdio: 'pipe' });
+    pmd(['build', '--dir', './my-diagrams'], { stdio: 'pipe' });
 
     const builtHtml = path.join(workspaceDir, 'dist', 'index.html');
     assert.ok(fs.existsSync(builtHtml) && fs.statSync(builtHtml).size > 100000, 'pmd build did not produce dist/index.html');
 
     // Without Playwright installed in the consumer repo, export-pdf must fail cleanly with install guidance
     // rather than checking node_modules for dist/index.html or crashing with ERR_MODULE_NOT_FOUND.
-    const pdfAttempt = spawnSync(pmdBin, ['export-pdf', '020-start-here-hub', '--dir', './my-diagrams'], {
+    const pdfAttempt = spawnSync(command, [...prefix, 'export-pdf', '020-start-here-hub', '--dir', './my-diagrams'], {
       cwd: consumerDir,
       encoding: 'utf8',
     });
@@ -115,6 +155,15 @@ export async function runPackageCheck() {
       await page.locator('.react-flow__node').first().waitFor({ timeout: 10000 });
       assert.equal(await page.title(), 'PresentMyDiagrams');
       assert.ok((await page.locator('.react-flow__node').count()) >= 10, 'Hub Slide 1 rendered fewer than 10 cards');
+      assert.deepEqual(errors, [], errors.join('\n'));
+      // The probe runs last, because each blocked attempt writes a console error.
+      const probe = await probeSecurityPolicy(page);
+      assert.deepEqual(
+        probe,
+        { fetched: false, injected: false, violations: ['connect-src', 'script-src-elem'] },
+        'The security policy in dist/index.html let a request or an injected script through.'
+      );
+      errors.length = 0;
       await ctx.close();
     } finally {
       await browser.close();

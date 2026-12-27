@@ -51,6 +51,9 @@ export async function runSiteSmoke() {
   assert.ok(cssRes.headers.get('etag'), 'GET /assets/site.css must include an ETag');
   assert.ok(!(cssRes.headers.get('cache-control') || '').includes('immutable'), 'GET /assets/site.css must not use immutable cache');
 
+  const securityRes = await fetch(`${ORIGIN}/.well-known/security.txt`);
+  assert.equal(securityRes.status, 200, 'GET /.well-known/security.txt must return 200');
+
   const notFoundRes = await fetch(`${ORIGIN}/nonexistent`);
   assert.equal(notFoundRes.status, 404, 'GET /nonexistent must return 404');
   await checkSecurityHeaders(notFoundRes, 'GET /nonexistent');

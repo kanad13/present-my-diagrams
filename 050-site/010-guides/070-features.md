@@ -20,7 +20,8 @@ lead: Your AI assistant draws and maintains each diagram. You explore it, presen
 - **Manual pinning:**
   - Drag cards in **Edit Layout**, copy coordinates, and ask your assistant to lock them.
 - **Local checks:**
-  - Automated validation catches schema errors, broken links, overlaps, and cut-off text.
+  - Automated validation catches schema errors and broken links.
+  - The source code checkout also checks for overlaps and cut-off text in a real browser.
 
 ## Present live slides
 
@@ -71,7 +72,7 @@ lead: Your AI assistant draws and maintains each diagram. You explore it, presen
 - **One offline HTML file:**
   - Email or host `dist/index.html` with zero accounts, tracking, or servers.
 - **Enterprise and air-gapped hosting:**
-  - Save files on internal servers, intranets, SharePoint, or air-gapped networks.
+  - Save files on internal servers, intranets, file shares, or air-gapped networks.
 - **Git-native history:**
   - Diff structured JSON in pull requests and roll back changes alongside source code.
 - **Local PDF export:**

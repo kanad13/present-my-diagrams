@@ -565,7 +565,7 @@ const HOME_USES = [
 
 const HOME_QUESTIONS = [
   ['Is it really free?', 'Yes. PresentMyDiagrams uses the MIT license for personal and work use. Your AI assistant may charge its own fee.'],
-  ['What do I need?', 'Node.js 22 or newer and an AI coding assistant such as Claude Code, Codex, or Cursor.'],
+  ['What do I need?', 'Node.js 22.12 or newer and an AI coding assistant such as Claude Code, Codex, or Cursor.'],
   ['Where do my diagrams go?', 'Nowhere unless you move them. Diagrams stay on your computer or internal enterprise servers as Git-versioned JSON and one offline HTML file. A cloud AI assistant still sends what it reads to its provider.'],
   ['Can it generate diagrams in other languages?', 'Yes. Prompt in English, German, French, Spanish, Japanese, or any language, and ask your assistant to create or translate diagrams and slides into that language.'],
   ['What tools pair well alongside it?', 'Use Excalidraw for freehand sketching and sticky notes, draw.io for cloud vendor icon packs, and Mermaid for tiny inline charts inside GitHub READMEs. PresentMyDiagrams prints landscape PDFs locally.'],
@@ -583,7 +583,7 @@ function homeBody(guides, templates) {
       <p>${link(`/demo/#/${t.demoAddress}`, 'Try it now', 'pick-try')} ${link(`/templates/${t.slug}/`, 'Copy the prompt')}</p>
     </li>`;
   };
-  const alreadyLinkedSlugs = new Set(['vs-drawio', 'vs-mermaid', 'compare', 'offline-html-diagrams', 'diagram-to-pdf', 'get-started']);
+  const alreadyLinkedSlugs = new Set(['enterprise', 'vs-drawio', 'vs-mermaid', 'compare', 'offline-html-diagrams', 'diagram-to-pdf', 'get-started']);
   const remainingGuides = guides.filter((g) => !g.nav && !alreadyLinkedSlugs.has(g.slug));
   return `
     <section class="hero hero-home">
@@ -649,7 +649,7 @@ function homeBody(guides, templates) {
     <section class="band">
       <h2>Built for privacy, enterprise, and Git</h2>
       <div class="private">
-        <div><h3>Privacy and enterprise ready</h3><p>Zero vendor servers, accounts, or uploads. Host ${link('/offline-html-diagrams/', 'offline HTML files')} on intranets, SharePoint, or air-gapped networks. Pair with local or approved AI models.</p></div>
+        <div><h3>Privacy and enterprise ready</h3><p>Zero vendor servers, accounts, or uploads. Share ${link('/offline-html-diagrams/', 'offline HTML files')} inside your network, and pair with local or approved AI models. ${link('/enterprise/', 'Check it for company use')}.</p></div>
         <div><h3>Git-native version control</h3><p>Each diagram is plain-text JSON. Keep it beside your code, diff changes in pull requests, and roll back cleanly.</p></div>
         <div><h3>Multilingual and printable</h3><p>Create or translate decks in any language. Print one landscape page per slide with ${link('/diagram-to-pdf/', 'local PDF export')}.</p></div>
       </div>
@@ -657,7 +657,7 @@ function homeBody(guides, templates) {
 
     <section class="narrow" id="quickstart">
       <h2>Start in 60 seconds</h2>
-      <p>Install <strong>Node.js 22 or newer</strong> and open Claude Code, Codex, or Cursor.</p>
+      <p>Install <strong>Node.js 22.12 or newer</strong> and open Claude Code, Codex, or Cursor.</p>
       <h3>Inside any repository (recommended)</h3>
       <p>Installs from public npm with zero account or access token. Open Get started in the top bar for the folder layout, prompts, upgrades, and PDF export.</p>
       <pre><code>npm install -D present-my-diagrams
@@ -984,6 +984,13 @@ ${list(guides.filter((g) => !g.nav))}
       ...guides.map((g) => `# ${g.h1}\n\nURL: ${SITE_ORIGIN}/${g.slug}/\n\n${g.lead}\n\n${plain(g.body)}`),
     ].join('\n\n') + '\n'
   );
+  // RFC 9116 tells researchers where to report a flaw, and requires an expiry date.
+  // Each deployment moves the date a year ahead.
+  const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+  write(
+    '.well-known/security.txt',
+    `Contact: ${MADE_WITH.repository}/security/advisories/new\nExpires: ${expires}\nPolicy: ${MADE_WITH.repository}/blob/main/.github/SECURITY.md\nPreferred-Languages: en, de\nCanonical: ${SITE_ORIGIN}/.well-known/security.txt\n`
+  );
   // Cloudflare Workers Static Assets reads `_headers` from the asset directory.
   // The space after `!` is mandatory to detach the earlier rule on `/demo/*`.
   write(
@@ -996,6 +1003,7 @@ ${list(guides.filter((g) => !g.nav))}
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
+  Cross-Origin-Opener-Policy: same-origin
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Content-Security-Policy: ${CSP}; frame-ancestors 'none'

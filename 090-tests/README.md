@@ -12,9 +12,9 @@ Run the full suite from the repository root:
 npm run verify
 ```
 
-It needs Node.js 22 or newer, `npm install`, and one run of `npm run setup:browser`. On Linux, run `npx playwright install --with-deps chromium` instead. Without the matching browsers, the checks print a warning and use older downloads, or an installed Chrome in place of Chromium.
+It needs Node.js 22.12 or newer, `npm install`, and one run of `npm run setup:browser`. On Linux, run `npx playwright install --with-deps chromium` instead. Without the matching browsers, the checks print a warning and use older downloads, or an installed Chrome or Edge in place of Chromium.
 
-The [verify workflow](../.github/workflows/verify.yml) runs the same command on GitHub for every pull request and every push to `main`.
+The [verify workflow](../.github/workflows/verify.yml) runs the same command on GitHub for every pull request and every push. It also runs `npm audit`, and runs the package check on Windows.
 
 ## What Each Check Proves
 
@@ -28,8 +28,8 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 | `npm run check:visual` | Changing a diagram or the viewer | In every diagram, slide, and step, everything in the file appears, no text is hidden or cut off, and nothing overlaps. |
 | `npm run check:navigation` | Changing the viewer | The controls, `Settings` and `About` popups, bottom-right `Map` dock, elevated minimap, tooltips, mouse gestures, shortcuts, hub completeness, and page addresses work without overlapping bars. The user guide names only controls that exist, and lists every shortcut. On a Mac, it runs in Chromium and WebKit. |
 | `npm run check:export` | Changing the viewer or the export | Each diagram prints to a PDF with the right pages, cards, lines, and text. A failed export writes no file. |
-| `npm run check:site` | Changing `050-site/`, `090-build-site.mjs`, or `wrangler.jsonc` | The user guide plays every video in `demo-video.config.mjs`. The built `dist-site/` has every required page including `404.html`, valid SEO metadata, JSON-LD, sitemap with `<lastmod>`, `robots.txt`, `llms.txt`, `llms-full.txt`, `_headers`, valid `wrangler.jsonc`, Cloudflare hosting in the Privacy Notice, valid local links, links that open in a new tab without a referrer, no destination linked twice on a page, enforced HTTP headers and CSP on `/` and `/demo/`, and a byte-identical `/demo/index.html` that opens cleanly over HTTP and `file://`. |
-| `npm run check:package` | Changing `package.json`, `110-cli.mjs`, or build/layout scripts | Packs the real `.tgz` tarball, installs it in a temporary consumer folder, runs `pmd init`, `layout`, `check`, and `build`, and opens the output HTML offline in Chromium. |
+| `npm run check:site` | Changing `050-site/`, `090-build-site.mjs`, or `wrangler.jsonc` | The user guide plays every video in `demo-video.config.mjs`. The built `dist-site/` has every required page including `404.html`, valid SEO metadata, JSON-LD, sitemap with `<lastmod>`, `robots.txt`, `llms.txt`, `llms-full.txt`, `_headers`, `security.txt`, valid `wrangler.jsonc`, Cloudflare hosting in the Privacy Notice, valid local links, links that open in a new tab without a referrer, no destination linked twice on a page, enforced HTTP headers and CSP on `/` and `/demo/`, and a byte-identical `/demo/index.html` that opens cleanly over HTTP and `file://`. |
+| `npm run check:package` | Changing `package.json`, `110-cli.mjs`, `vite.config.ts`, or build/layout scripts | Packs the real `.tgz` tarball, installs it without install scripts in a temporary consumer folder, runs `pmd init`, `layout`, `check`, and `build`, and opens the output HTML offline in Chromium. The page's security policy blocks a test request and an injected script. |
 | `npm run smoke:site` | After deploying `presentmydiagrams.com` | Live Cloudflare edge returns `200` with `_headers` security/CSP rules on `/` and `/demo/`, `ETag` without `immutable` on `/assets/site.css`, `404` on `/nonexistent`, `301` from `www` (HTTP and HTTPS) to apex, and renders `/demo/` in Chromium with zero errors. Excluded from offline `npm run verify`. |
 | `npm run smoke:package` | After publishing to `npmjs.org` | Installs live `present-my-diagrams` with zero auth tokens in an isolated temp folder, runs `init`, `layout`, `check`, and `build` with `--dir ./diagrams`, and opens `diagrams/dist/index.html` offline in Chromium. Excluded from offline `npm run verify`. |
 

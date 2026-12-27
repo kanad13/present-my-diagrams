@@ -11,7 +11,8 @@ lead: Every diagram, slide deck, and license notice ships inside one HTML file (
 
 - **Privacy and enterprise hosting:**
   - The viewer runs with zero vendor servers, SaaS accounts, analytics, or tracking cookies.
-  - Host `dist/index.html` on internal intranets, SharePoint, Confluence attachments, or air-gapped networks.
+  - Host `dist/index.html` on internal intranets, file shares, or air-gapped networks.
+  - SharePoint and Confluence can download HTML files instead of showing them, so test your platform first.
 - **Git-native source files:**
   - Each diagram is structured plain-text JSON.
   - Version diagrams beside code, diff changes in pull requests, and roll back cleanly.
@@ -19,6 +20,7 @@ lead: Every diagram, slide deck, and license notice ships inside one HTML file (
   - Write diagrams in any language with zero external fonts, icon CDNs, or network requests.
   - Send `dist/index.html` by email, chat, or shared drive.
   - Recipients need only Chrome or Safari.
+  - The file tells the browser to block background network requests.
 
 ## Viewing versus creating
 

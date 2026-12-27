@@ -16,7 +16,7 @@ https://github.com/user-attachments/assets/612ab764-dd81-45da-b534-0efbfbfd4a75
 
 ## Start in three ways
 
-Install [Node.js 22 or newer](https://nodejs.org) and open Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
+Install [Node.js 22.12 or newer](https://nodejs.org) and open Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
 
 ### 1. Install the npm package in your repository (recommended)
 
@@ -96,10 +96,14 @@ PresentMyDiagrams makes explicit engineering trade-offs for ownership and contro
 
 - **Privacy-first design:**
   - The viewer runs with zero vendor servers, SaaS accounts, cloud uploads, or tracking cookies.
+  - A Content Security Policy inside `dist/index.html` makes the browser block background network requests.
   - A cloud AI assistant still sends what it reads to its provider.
 - **Enterprise and air-gapped hosting:**
-  - Host `dist/index.html` on internal servers, intranets, SharePoint, Confluence attachments, or air-gapped networks.
+  - Host `dist/index.html` on internal web servers, intranets, file shares, or air-gapped networks.
+  - SharePoint and Confluence can download HTML files instead of showing them, so test your platform first.
   - Pair with a local or approved AI model to keep every diagram inside your organization.
+  - See [Using PresentMyDiagrams at work](https://presentmydiagrams.com/enterprise/) for network use, releases, licenses, and limits.
+  - Report a vulnerability through the [security policy](.github/SECURITY.md).
 - **Git-native version control:**
   - Every diagram lives as structured plain-text JSON beside your source code.
   - Diff changes in pull requests, branch alongside features, and roll back cleanly.

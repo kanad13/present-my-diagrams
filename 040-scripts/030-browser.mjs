@@ -7,8 +7,8 @@
  *
  * Approach & Invariants:
  *   Tries the Chromium build that the installed Playwright version expects. Falls
- *   back to the newest older build, then to installed Chrome, and prints a warning,
- *   because a different engine can render or fail differently. WebKit, the engine of
+ *   back to the newest older build, then to installed Chrome or Edge, and prints a
+ *   warning, because a different engine can render or fail differently. WebKit, the engine of
  *   Safari, serves the navigation check only.
  */
 import fs from 'node:fs';
@@ -90,7 +90,7 @@ export function listCachedChromium(cacheDir = getCacheDir()) {
  *
  * @param {import('playwright').LaunchOptions} [options] Extra launch options.
  * @returns {Promise<import('playwright').Browser>} Running browser; the caller closes it.
- * @throws {Error} When no Chromium or Chrome starts.
+ * @throws {Error} When no Chromium, Chrome, or Edge starts.
  */
 export async function launchChromium(options = {}) {
   const { chromium } = await loadPlaywright();
@@ -108,13 +108,17 @@ export async function launchChromium(options = {}) {
       // A partial download cannot start, so try the next one.
     }
   }
-  try {
-    const browser = await chromium.launch({ ...options, channel: 'chrome' });
-    console.warn(`Warning: using installed Google Chrome. ${SETUP_HINT}`);
-    return browser;
-  } catch {
-    throw new Error(`No Chromium found. ${SETUP_HINT}`);
+  // Company computers often block browser downloads but ship Chrome or Edge.
+  for (const [channel, label] of [['chrome', 'Google Chrome'], ['msedge', 'Microsoft Edge']]) {
+    try {
+      const browser = await chromium.launch({ ...options, channel });
+      console.warn(`Warning: using installed ${label}. ${SETUP_HINT}`);
+      return browser;
+    } catch {
+      // Not installed, so try the next one.
+    }
   }
+  throw new Error(`No Chromium found. ${SETUP_HINT}`);
 }
 
 /**

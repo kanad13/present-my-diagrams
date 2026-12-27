@@ -5,7 +5,7 @@ nav: Get started
 title: Install present-my-diagrams CLI or clone | PresentMyDiagrams
 description: Install present-my-diagrams from public npm with zero tokens, scaffold a diagrams folder, prompt your AI assistant, upgrade safely, and export PDFs.
 h1: Make your first diagram
-lead: Install Node.js 22 or newer and open Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
+lead: Install Node.js 22.12 or newer and open Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
 ---
 
 ## Option 1: Install in any repository (recommended)
