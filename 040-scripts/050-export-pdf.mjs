@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { blockNetwork, launchChromium } from './030-browser.mjs';
-import { DIST_HTML, WORKDIR, assertFreshBuild, isCommand, listDiagramIds, readDiagram } from './060-project-files.mjs';
+import { DIST_HTML, ROOT, WORKDIR, assertFreshBuildForWorkdir, isCommand, listDiagramIds, readDiagram } from './060-project-files.mjs';
 
 const SCREEN = { width: 1440, height: 900 };
 
@@ -124,7 +124,8 @@ export async function exportPdf(browser, diagramId, outFile, htmlFile = DIST_HTM
       await viewer.waitForTimeout(500);
       const shown = await viewer.evaluate(() => window.location.hash);
       if (shown !== address) {
-        throw new Error(`The viewer opened "${shown}" instead of "${address}". Run "npm run build" again.`);
+        const rebuild = path.resolve(WORKDIR) === path.resolve(ROOT) ? 'npm run build' : 'pmd build';
+        throw new Error(`The viewer opened "${shown}" instead of "${address}". Run "${rebuild}" again.`);
       }
       canvases.push(await copyCanvas(viewer));
     }
@@ -165,7 +166,7 @@ async function main() {
   if (!name || extra.length > 0) {
     throw new Error('Name exactly one diagram: npm run export:pdf -- 110-presentation-slide-layouts');
   }
-  assertFreshBuild();
+  assertFreshBuildForWorkdir(WORKDIR);
   const diagramId = name.replace(/\.json$/, '');
   const outFile = path.join(WORKDIR, 'exports', `${diagramId}.pdf`);
   const browser = await launchChromium();

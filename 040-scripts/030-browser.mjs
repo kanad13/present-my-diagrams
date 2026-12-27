@@ -12,11 +12,42 @@
  *   Safari, serves the navigation check only.
  */
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
-import { chromium, webkit } from 'playwright';
+import { WORKDIR } from './060-project-files.mjs';
 
 const SETUP_HINT = 'Run "npm run setup:browser" to install the matching browsers.';
+const PLAYWRIGHT_MISSING =
+  'PDF export requires Playwright. Install it in your repo with: npm install -D playwright && npx playwright install chromium';
+
+/**
+ * Loads Playwright lazily from the package tree or the caller's workspace.
+ *
+ * Consumer repos install Playwright as an optional peer/dev dependency, so a
+ * top-level static import would crash with a stack trace before the CLI can
+ * print actionable install instructions.
+ *
+ * @returns {Promise<{ chromium: import('playwright').BrowserType, webkit: import('playwright').BrowserType }>}
+ * @throws {Error} When Playwright cannot be resolved from either location.
+ */
+async function loadPlaywright() {
+  try {
+    return await import('playwright');
+  } catch (err) {
+    if (err?.code !== 'ERR_MODULE_NOT_FOUND' && err?.code !== 'MODULE_NOT_FOUND') throw err;
+  }
+  const pkgJson = path.join(WORKDIR, 'package.json');
+  if (fs.existsSync(pkgJson)) {
+    try {
+      const req = createRequire(pkgJson);
+      return req('playwright');
+    } catch (err) {
+      if (err?.code !== 'ERR_MODULE_NOT_FOUND' && err?.code !== 'MODULE_NOT_FOUND') throw err;
+    }
+  }
+  throw new Error(PLAYWRIGHT_MISSING);
+}
 const EXECUTABLE_NAMES = new Set(['chrome-headless-shell', 'chrome-headless-shell.exe', 'chrome', 'chrome.exe', 'Google Chrome for Testing']);
 const LOCAL_URL_RE = /^(file|data|blob|about):/;
 
@@ -62,6 +93,7 @@ export function listCachedChromium(cacheDir = getCacheDir()) {
  * @throws {Error} When no Chromium or Chrome starts.
  */
 export async function launchChromium(options = {}) {
+  const { chromium } = await loadPlaywright();
   try {
     return await chromium.launch(options);
   } catch (err) {
@@ -92,6 +124,7 @@ export async function launchChromium(options = {}) {
  * @throws {Error} When no WebKit starts.
  */
 export async function launchWebKit() {
+  const { webkit } = await loadPlaywright();
   try {
     return await webkit.launch();
   } catch (err) {

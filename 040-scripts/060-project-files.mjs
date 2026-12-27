@@ -79,7 +79,7 @@ function newestTime(target) {
 }
 
 /**
- * Stops a script that would read a missing or outdated viewer.
+ * Stops a script that would read a missing or outdated viewer in a repository checkout.
  *
  * @param {string} [root] Repository root.
  * @throws {Error} When `dist/index.html` is missing or older than a file it is built from.
@@ -91,6 +91,31 @@ export function assertFreshBuild(root = ROOT) {
   const newer = BUILD_INPUTS.filter((name) => newestTime(path.join(root, name)) > built);
   if (newer.length > 0) {
     throw new Error(`dist/index.html is older than ${newer.join(', ')}. Run "npm run build" first.`);
+  }
+}
+
+/**
+ * Checks freshness for either this repository or an external CLI workspace.
+ *
+ * Consumer workspaces hold only `030-diagrams/` and `dist/index.html` (the viewer
+ * lives inside `node_modules`), so checking `BUILD_INPUTS` against `WORKDIR` would
+ * fail with ENOENT.
+ *
+ * @param {string} [workdir] Active workspace directory.
+ * @param {string} [packageRoot] Installed package or repository root.
+ * @throws {Error} When `dist/index.html` is missing or older than its inputs.
+ */
+export function assertFreshBuildForWorkdir(workdir = WORKDIR, packageRoot = ROOT) {
+  if (path.resolve(workdir) === path.resolve(packageRoot)) {
+    assertFreshBuild(packageRoot);
+    return;
+  }
+  const html = path.join(workdir, 'dist', 'index.html');
+  if (!fs.existsSync(html)) throw new Error('No dist/index.html. Run "pmd build" first.');
+  const built = fs.statSync(html).mtimeMs;
+  const diagramsDir = path.join(workdir, '030-diagrams');
+  if (fs.existsSync(diagramsDir) && newestTime(diagramsDir) > built) {
+    throw new Error('dist/index.html is older than 030-diagrams. Run "pmd build" first.');
   }
 }
 

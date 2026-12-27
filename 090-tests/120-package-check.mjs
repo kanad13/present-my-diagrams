@@ -1,15 +1,18 @@
 /**
  * Packs `@kanad13/present-my-diagrams` into a real `.tgz`, installs it in an isolated
- * temporary folder, executes the full CLI workflow, and opens the built HTML offline.
+ * temporary folder, executes the full CLI workflow (including `--dir` from the repo
+ * root, standalone consumer `AGENTS.md` integrity, and Playwright-missing `export-pdf`),
+ * and opens the built HTML offline.
  *
  * Architectural Purpose:
  *   Catches missing `files` whitelist entries, broken `bin` wiring, hoisted `node_modules`
- *   bugs, and unbundled runtime dependencies before publishing to GitHub Packages.
+ *   bugs, leaked repo-internal links/commands in consumer templates, and unbundled runtime
+ *   dependencies before publishing to GitHub Packages.
  *
  * Usage: npm run check:package
  */
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -18,6 +21,17 @@ import { blockNetwork, launchChromium } from '../040-scripts/030-browser.mjs';
 import { ROOT, isCommand } from '../040-scripts/060-project-files.mjs';
 
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+
+/** Verifies every relative Markdown link inside a consumer AGENTS.md resolves inside its workspace. */
+function assertLocalMarkdownLinks(filePath) {
+  const dir = path.dirname(filePath);
+  const content = fs.readFileSync(filePath, 'utf8');
+  for (const match of content.matchAll(/\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)/g)) {
+    const target = match[1];
+    if (/^[a-z][a-z0-9+.-]*:/i.test(target)) continue;
+    assert.ok(fs.existsSync(path.resolve(dir, target)), `${filePath}: broken consumer link ${target}`);
+  }
+}
 
 /** Runs the end-to-end tarball packaging, install, CLI, and browser smoke check. */
 export async function runPackageCheck() {
@@ -47,20 +61,45 @@ export async function runPackageCheck() {
     assert.equal(version, PKG.version, `pmd --version returned ${version}, expected ${PKG.version}`);
 
     const help = execFileSync(pmdBin, ['--help'], { cwd: consumerDir, encoding: 'utf8' });
-    for (const cmd of ['init', 'layout', 'check', 'build', 'export-pdf']) {
-      assert.ok(help.includes(cmd), `pmd --help missing command "${cmd}"`);
+    for (const cmd of ['init', 'layout', 'check', 'build', 'export-pdf', '--dir']) {
+      assert.ok(help.includes(cmd), `pmd --help missing "${cmd}"`);
     }
 
+    // Exercise `--dir` directly from the consumer repo root without changing directories.
     const workspaceDir = path.join(consumerDir, 'my-diagrams');
-    execFileSync(pmdBin, ['init', workspaceDir], { cwd: consumerDir, stdio: 'pipe' });
+    execFileSync(pmdBin, ['init', './my-diagrams'], { cwd: consumerDir, stdio: 'pipe' });
     assert.ok(fs.existsSync(path.join(workspaceDir, '030-diagrams', '020-start-here-hub.json')));
 
-    execFileSync(pmdBin, ['layout'], { cwd: workspaceDir, stdio: 'pipe' });
-    execFileSync(pmdBin, ['check'], { cwd: workspaceDir, stdio: 'pipe' });
-    execFileSync(pmdBin, ['build'], { cwd: workspaceDir, stdio: 'pipe' });
+    const consumerAgentsPath = path.join(workspaceDir, '030-diagrams', 'AGENTS.md');
+    const consumerAgents = fs.readFileSync(consumerAgentsPath, 'utf8');
+    assertLocalMarkdownLinks(consumerAgentsPath);
+    for (const forbidden of ['npm run layout', 'npm run verify', 'npm run export:pdf', '../010-docs', '../020-app']) {
+      assert.ok(!consumerAgents.includes(forbidden), `Consumer AGENTS.md leaked repo-internal reference "${forbidden}"`);
+    }
+
+    execFileSync(pmdBin, ['layout', '--dir', './my-diagrams'], { cwd: consumerDir, stdio: 'pipe' });
+    execFileSync(pmdBin, ['check', '--dir', './my-diagrams'], { cwd: consumerDir, stdio: 'pipe' });
+    execFileSync(pmdBin, ['build', '--dir', './my-diagrams'], { cwd: consumerDir, stdio: 'pipe' });
 
     const builtHtml = path.join(workspaceDir, 'dist', 'index.html');
     assert.ok(fs.existsSync(builtHtml) && fs.statSync(builtHtml).size > 100000, 'pmd build did not produce dist/index.html');
+
+    // Without Playwright installed in the consumer repo, export-pdf must fail cleanly with install guidance
+    // rather than checking node_modules for dist/index.html or crashing with ERR_MODULE_NOT_FOUND.
+    const pdfAttempt = spawnSync(pmdBin, ['export-pdf', '020-start-here-hub', '--dir', './my-diagrams'], {
+      cwd: consumerDir,
+      encoding: 'utf8',
+    });
+    assert.notEqual(pdfAttempt.status, 0, 'export-pdf should fail cleanly when Playwright is missing');
+    const pdfOutput = `${pdfAttempt.stdout}\n${pdfAttempt.stderr}`;
+    assert.ok(
+      pdfOutput.includes('npm install -D playwright'),
+      `export-pdf did not print Playwright install guidance:\n${pdfOutput}`
+    );
+    assert.ok(
+      !pdfOutput.includes('ERR_MODULE_NOT_FOUND'),
+      `export-pdf leaked raw ERR_MODULE_NOT_FOUND stack trace:\n${pdfOutput}`
+    );
 
     const browser = await launchChromium();
     const errors = [];
