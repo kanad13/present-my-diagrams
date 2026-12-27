@@ -1139,46 +1139,54 @@ const SCENARIOS = {
   },
 
   'zooms glide gently instead of jumping': async (page) => {
-    // Shared CI runners introduce frame-scheduling jitter on 40ms rAF samples, causing false peak-speed spikes.
-    if (process.env.CI) return;
+    // The test moves the page's clock itself, so a busy machine cannot change the result.
+    await page.clock.install();
     await open(page, `#/${VPC}/overview`);
-    const watch = async (action) => {
-      await page.evaluate(() => {
-        window.track = [];
-        const sample = () => {
-          const { a } = new DOMMatrix(document.querySelector('.react-flow__viewport').style.transform);
-          window.track.push([performance.now(), Math.log(a)]);
-          window.sampling = requestAnimationFrame(sample);
-        };
-        sample();
-      });
-      await move(page, action);
-      const track = await page.evaluate(() => {
-        cancelAnimationFrame(window.sampling);
-        return window.track;
-      });
-      const total = Math.abs(track.at(-1)[1] - track[0][1]);
-      const starts = track.findLast(([, zoom]) => Math.abs(zoom - track[0][1]) < 0.001)[0];
-      const ends = track.find(([, zoom]) => Math.abs(zoom - track.at(-1)[1]) < 0.001)[0];
-      // Compares samples at least 40ms apart, because one late frame says nothing about the speed.
-      let peak = 0;
-      for (const [index, [time, zoom]] of track.entries()) {
-        const later = track.slice(index).find(([next]) => next - time >= 40);
-        if (later) peak = Math.max(peak, Math.abs(later[1] - zoom) / (later[0] - time));
+    const readZoom = () => page.evaluate(() => Math.log(new DOMMatrix(document.querySelector('.react-flow__viewport').style.transform).a));
+    // Speed counts over this span, so a move cannot pass by jumping between two samples.
+    const SAMPLE_MS = 40;
+    const watch = async (trigger, expected) => {
+      // The clock only moves forward, so stop it a moment from now.
+      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+      await trigger();
+      const track = [await readZoom()];
+      for (let elapsed = 0; elapsed < expected * 2; elapsed += SAMPLE_MS) {
+        await page.clock.runFor(SAMPLE_MS);
+        track.push(await readZoom());
       }
+      await page.clock.resume();
+      await settle(page);
+      const [first, last] = [track[0], track.at(-1)];
+      const total = Math.abs(last - first);
+      const starts = track.findLastIndex((zoom) => Math.abs(zoom - first) < 0.001);
+      const ends = track.findIndex((zoom) => Math.abs(zoom - last) < 0.001);
+      const step = Math.max(...track.slice(1).map((zoom, index) => Math.abs(zoom - track[index])));
       // 1 means constant speed. React Flow's own curve reaches 3.
-      return { ms: ends - starts, peak: (peak * (ends - starts)) / total };
+      return { total, ms: (ends - starts) * SAMPLE_MS, peak: (step * (ends - starts)) / total };
     };
     const zooms = {
-      box: [() => drawBox(page, [300, 200], [620, 420]), 800],
-      'double right-click': [() => doubleRightClick(page, 600, 400), 800],
+      box: [
+        async () => {
+          await dragTo(page, [300, 200], [620, 420], 'right');
+          await page.mouse.up({ button: 'right' });
+        },
+        800,
+      ],
+      'double right-click': [
+        async () => {
+          await page.mouse.click(600, 400, { button: 'right' });
+          await page.mouse.click(600, 400, { button: 'right' });
+        },
+        800,
+      ],
       'percentage list': [() => presets(page).selectOption('2'), 800],
       'Fit View': [() => page.evaluate(() => document.activeElement.blur()).then(() => page.keyboard.press('0')), 800],
       'double-click': [async () => page.mouse.dblclick(...(await emptySpot(page))), 800],
       'minus key': [() => page.keyboard.press('-'), 400],
     };
-    for (const [name, [action, expected]] of Object.entries(zooms)) {
-      const { ms, peak } = await watch(action);
+    for (const [name, [trigger, expected]] of Object.entries(zooms)) {
+      const { total, ms, peak } = await watch(trigger, expected);
+      assert.ok(total > 0.1, `${name} did not zoom`);
       assert.ok(ms > expected * 0.75 && ms < expected * 1.5, `${name} takes ${Math.round(ms)}ms instead of about ${expected}ms`);
       assert.ok(peak < 2.1, `${name} moves ${peak.toFixed(1)} times as fast as its average`);
     }

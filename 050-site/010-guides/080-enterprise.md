@@ -21,7 +21,7 @@ PresentMyDiagrams collects no usage data.
 
 ## The offline file blocks outside requests
 
-Each built `dist/index.html` carries a rule that the reader's browser enforces. The page cannot contact other servers in the background, and only its own code can run. The [security and testing page](https://presentmydiagrams.com/security/) explains the rule, the tests, and their limits.
+Each built `dist/index.html` carries a rule that the reader's browser enforces. The page cannot contact other servers in the background, and only its own code can run. The guide **How PresentMyDiagrams is secured and tested**, listed under More guides, explains the rule, the tests, and their limits.
 
 ## What a shared file contains
 

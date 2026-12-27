@@ -79,4 +79,4 @@ npm audit signatures
 
 ## Report a security problem
 
-Follow the [security policy](https://github.com/kanad13/present-my-diagrams/blob/main/.github/SECURITY.md), which explains how to report a problem privately. Company teams can also read [Using PresentMyDiagrams at work](https://presentmydiagrams.com/enterprise/).
+Follow the [security policy](https://github.com/kanad13/present-my-diagrams/blob/main/.github/SECURITY.md), which explains how to report a problem privately. Company teams can also read **Using PresentMyDiagrams at work**, listed under More guides.

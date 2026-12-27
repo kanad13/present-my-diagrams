@@ -69,7 +69,6 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 - **Pictures:** The docs check proves that a picture is current, not that it looks right. Open each changed picture.
 - **Safari itself:** The navigation check uses WebKit, the engine inside Safari, with simulated input. On Linux, it runs in Chromium only.
 - **Videos:** No check watches a video. Open each contact sheet in `exports/videos/` before you publish.
-- **Glide speed:** The scenario `zooms glide gently instead of jumping` fails on some runs, mostly in WebKit, because it times real frames. Run `npm run check:navigation` again, and never loosen its limit to get a pass.
 - **Deleted samples:** `check:navigation` uses the bundled samples. It skips a scenario whose sample is missing, and prints how many it skipped. `check:docs` skips the screenshots when any of their samples is missing.
 - **Live edge routing:** `npm run verify` runs offline and does not check Cloudflare DNS, TLS, `www` redirects, or edge `_headers` execution. Run `npm run smoke:site` after deploying to `presentmydiagrams.com`.
 - **Company platforms:** The security check imitates the inner frames that document libraries use. It does not run SharePoint or Confluence.
