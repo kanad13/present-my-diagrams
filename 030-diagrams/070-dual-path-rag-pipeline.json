@@ -425,7 +425,7 @@
       "tag": "TEMPLATE GUIDE",
       "tone": "neutral",
       "items": [
-        "Combines Option A vs. Option B trade-off comparison with multimodal retrieval in one layout.",
+        "Compare managed ingestion (Path A) and custom indexing (Path B) alongside shared multimodal retrieval.",
         "Keep both ingestion paths inside separate labeledGroups (emerald managed vs. blue custom).",
         "Route extracted images cleanly through Asset Blob Store rather than overlapping group borders.",
         "Use edgeWithButton on path convergence edges to document exact selection criteria."

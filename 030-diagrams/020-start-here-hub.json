@@ -39,8 +39,8 @@
     },
     {
       "id": "constraints-declines",
-      "title": "3. Constraints & Declined Patterns",
-      "caption": "Play to PresentMyDiagrams strengths. Decline ornaments without graph structure.",
+      "title": "3. Constraints & Scope Boundaries",
+      "caption": "Match PresentMyDiagrams to graph structures, flows, and concise slide decks.",
       "targetIds": [
         "guide-constraints"
       ]
@@ -300,15 +300,15 @@
     {
       "id": "guide-constraints",
       "kind": "textCard",
-      "title": "Constraints & Declined Patterns",
-      "subtitle": "Play to PresentMyDiagrams strengths and skip ornament",
+      "title": "Constraints & Scope Boundaries",
+      "subtitle": "Match the tool to graph structures and skip ornament",
       "tag": "BOUNDARIES",
       "tone": "neutral",
       "items": [
         "Fixed vocabulary: 5 node kinds, 4 edge kinds, 3 handle kinds, and 6 semantic tones.",
         "Max 2 nested labeledGroup levels; edges always join leaf cards, never groups.",
         "Cards start at 256 px wide: long chains of tiny dots shrink overview zoom below readable size.",
-        "Declined: 20-dot commit graphs, decorative timelines, pill/chevron lists, icon walls, and photo/pie slides."
+        "Avoid 20-dot commit graphs, decorative timelines, pill/chevron lists, icon walls, and photo/pie slides."
       ],
       "details": [
         "Use Markdown tables or textCard slide decks for flat checklists and dated linear milestones.",

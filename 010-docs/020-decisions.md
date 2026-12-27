@@ -348,7 +348,7 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Ship reusable diagram and presentation templates directly in [030-diagrams/](../030-diagrams/README.md) (`020`–`110`), with [990-smoke-fixture.json](../030-diagrams/990-smoke-fixture.json) last as the agent building-block reference.
-- Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), whose Slide 1 shows an orientation card plus all 10 templates and reference diagrams (`030`–`990`) via `opensDiagram` links, with Slides 2 and 3 holding universal quality drivers and declined patterns.
+- Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), whose Slide 1 shows an orientation card plus all 10 templates and reference diagrams (`030`–`990`) via `opensDiagram` links, with Slides 2 and 3 holding universal quality drivers and scope boundaries.
 - Give each pattern template (`030`–`110`) a dedicated `Template Guide` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained and blind-reader ready.
 - Keep raw schema limits and port-spreading rules centralized in [030-diagrams/AGENTS.md](../030-diagrams/AGENTS.md) so template notes never drift from the contract.
 - Show a high-contrast `Back to` pill (`window.history.back()`) after following any diagram link; keep the top bar free of a separate `Home` button because the `Diagrams` selector already jumps to any file.

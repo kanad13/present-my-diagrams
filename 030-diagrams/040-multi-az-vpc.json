@@ -318,7 +318,7 @@
       "tag": "TEMPLATE GUIDE",
       "tone": "neutral",
       "items": [
-        "A/B winner (89% zoom, 1.43 aspect): VPC outer group enclosing AZ 1 and AZ 2 inner groups.",
+        "Place AZ 1 and AZ 2 inner groups inside one VPC outer group so nesting stays within two levels.",
         "Respect the 2-level group cap: move Org/Account to subtitle and subnet tiers to card tags.",
         "Never leave topology static: show animated live traffic, sync replication, and failover policy.",
         "Keep pulsing statuses (active) on primary runtime nodes only, under half of all cards."

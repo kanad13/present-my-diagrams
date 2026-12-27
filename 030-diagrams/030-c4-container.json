@@ -287,7 +287,7 @@
       ],
       "details": [
         "Drivers: Keep Slide 1 blind-reader ready with explicit actor entry arrows and directional protocol labels (HTTPS, JSON, REST API, HTML).",
-        "Design decisions: Fixes common C4 reference defects by adding Support Staff -> Web Application directly, keeping Visualization -> Web Application clean inside the boundary, and dropping the 25% legend box.",
+        "Layout rationale: Draw Support Staff -> Web Application directly, keep Visualization -> Web Application inside the boundary, and use tags plus protocol labels instead of a separate legend box.",
         "Constraints: Follow 030-diagrams/AGENTS.md for schema caps, aspect ratio, and handle spacing.",
         "How to adapt: Replace every Status Dashboard node and InfluxDB label with the target system's real actors, containers, technologies, and protocols. Remove or rewrite this Template Guide card and slide with target-system rationale."
       ],

@@ -457,7 +457,7 @@
       "tag": "TEMPLATE GUIDE",
       "tone": "neutral",
       "items": [
-        "A/B winner for ownership & aspect ratio: 4 pinned horizontal labeledGroup lanes (1.8x vs 3.3x).",
+        "Pin four horizontal labeledGroup lanes so team ownership reads top-to-bottom in a compact aspect ratio.",
         "Reserve an empty vertical corridor above rising rejection and report lines so zero arrows cross cards.",
         "Fold passive artifacts (Order Form, signed terms) onto edge labels to keep overview zoom >= 60%.",
         "Route rework loops (like high AR balance) along the bottom edge back into the target decision card."

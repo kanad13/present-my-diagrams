@@ -409,7 +409,7 @@
       "tag": "TEMPLATE GUIDE",
       "tone": "neutral",
       "items": [
-        "A/B winner (single canvas + side Platform group): prevents readers guessing secrets are hidden inside compute.",
+        "Place observability, secrets, and the container registry in a side Platform group outside compute.",
         "Keep database-per-service ownership explicit by placing each store directly under its owning container.",
         "Never attach telemetry arrows to a labeledGroup border; route one dashed edge from the orchestrator.",
         "Put queue retry and dead-letter rules on a button handle (retry / DLQ) beside the broker."

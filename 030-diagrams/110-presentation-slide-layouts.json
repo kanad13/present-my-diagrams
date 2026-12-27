@@ -32,7 +32,7 @@
     {
       "id": "layout-split-diagram",
       "title": "3. Split Layout: Diagram + Key Takeaways",
-      "caption": "Stacked A/B winner (135% zoom): step forward to reveal the bottleneck beside summary bullets.",
+      "caption": "Stack the live flow above summary takeaways; step forward to reveal the bottleneck.",
       "targetIds": [
         "split-notes",
         "split-group"
@@ -102,8 +102,8 @@
     },
     {
       "id": "template-guide-slide",
-      "title": "6. Template Guide & Declined Slides",
-      "caption": "Open the card details for which slide layouts fit this viewer.",
+      "title": "6. Template Guide & Adaptation",
+      "caption": "Open the card details for layout rules and how to copy slides into a deck.",
       "targetIds": [
         "template-guide"
       ]
@@ -454,9 +454,9 @@
       "tone": "neutral",
       "items": [
         "5 reusable slide patterns: summary, comparison, stacked split, progressive reveal, and roadmap.",
-        "Stacked split (flow above, takeaways below) beat horizontal split in A/B testing (135% vs 90% zoom).",
+        "Stack the live flow above summary takeaways on split slides so both stay legible at high zoom.",
         "Keep steps[0].show at 2+ connected cards and reserve final showEdges steps for delayed replies.",
-        "Declined Google Slides patterns: photo heroes, pie/bar charts, wide data tables, and chevron lists."
+        "Avoid photo heroes, pie/bar charts, wide data tables, and chevron lists; use cards and textCard bullets."
       ],
       "details": [
         "Drivers: Every slide fits inside one camera frame with crisp >= 75% readability and zero overlapping bars.",
