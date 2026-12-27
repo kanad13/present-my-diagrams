@@ -65,6 +65,8 @@ Rank 1 decides whether a visitor stays. Rank 2 decides whether they try the tool
 | Page            | Question it answers                                     |
 | :-------------- | :------------------------------------------------------ |
 | `/`             | What is this, what does it cost, and where do I try it? |
+| `/templates/`   | Which reusable diagram and slide templates are ready?   |
+| `/templates/<slug>/` | Preview, AI prompt, and design rules for one template |
 | `/features/`    | What can it do?                                         |
 | `/examples/`    | What kinds of diagram can I make?                       |
 | `/get-started/` | How do I make my first one?                             |

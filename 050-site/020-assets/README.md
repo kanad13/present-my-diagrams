@@ -14,10 +14,10 @@ Holds the stylesheet, icons, home page pictures, and social preview image copied
 - [050-hero-light.png](050-hero-light.png): Home page picture for the light theme.
 - [060-hero-dark.png](060-hero-dark.png): Home page picture for the dark theme.
 - [070-favicon.ico](070-favicon.ico): Icon served at `/favicon.ico`, which also covers `/demo/`.
-- [080-flowchart.png](080-flowchart.png): Home page close-up of a flowchart.
-- [090-cloud-architecture.png](090-cloud-architecture.png): Home page close-up of a cloud architecture diagram.
-- [100-data-model.png](100-data-model.png): Home page close-up of a data model.
-- [110-incident-timeline.png](110-incident-timeline.png): Home page close-up of an incident timeline.
+- [080-flowchart.png](080-flowchart.png): Home page close-up of the Cross-Functional Swimlane diagram.
+- [090-cloud-architecture.png](090-cloud-architecture.png): Home page close-up of the Multi-AZ High-Availability VPC diagram.
+- [100-data-model.png](100-data-model.png): Home page close-up of the Orders Data Model ER diagram.
+- [110-slide-deck.png](110-slide-deck.png): Home page close-up of the stacked Presentation Slide Layouts deck.
 - [120-video-hero.jpg](120-video-hero.jpg): Still shown before the tour video plays.
 - [130-video-present-and-reveal.jpg](130-video-present-and-reveal.jpg): Still for the slides video.
 - [140-video-ai-update.jpg](140-video-ai-update.jpg): Still for the AI assistant video.

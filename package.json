@@ -22,6 +22,7 @@
     "setup:browser": "playwright install chromium webkit",
     "layout": "node 040-scripts/010-layout.mjs",
     "capture:docs": "node 040-scripts/020-capture-doc-assets.mjs",
+    "capture:site": "npm run build && node 040-scripts/100-capture-site-assets.mjs",
     "videos:record": "npm run build && node 040-scripts/070-record-videos.mjs",
     "videos:publish": "node 040-scripts/080-publish-videos.mjs",
     "export:pdf": "npm run build && node 040-scripts/050-export-pdf.mjs",

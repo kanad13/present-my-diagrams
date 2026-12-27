@@ -14,7 +14,8 @@ To review the site before publishing, run `npm run build:site`, then `npm run pr
 
 - [AGENTS.md](AGENTS.md): Scope guard and rules for website content and assets.
 - [010-guides/README.md](010-guides/README.md): Static SEO guide pages compiled to `/<slug>/index.html`.
-- [020-assets/README.md](020-assets/README.md): Stylesheet, favicons, and social preview image.
+- [020-assets/README.md](020-assets/README.md): Stylesheet, favicons, marketing screenshots, and social preview image.
+- [030-template-previews/README.md](030-template-previews/README.md): `1280x720` preview PNGs for `/templates/` and per-template pages.
 
 ## Hosting and Deployment
 

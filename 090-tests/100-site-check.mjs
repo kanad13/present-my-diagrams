@@ -28,7 +28,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { blockNetwork, launchChromium } from '../040-scripts/030-browser.mjs';
 import { DIST_HTML, ROOT, assertFreshBuild, isCommand } from '../040-scripts/060-project-files.mjs';
-import { SITE_DIR, SITE_ORIGIN, loadGuides } from '../040-scripts/090-build-site.mjs';
+import { SITE_DIR, SITE_ORIGIN, loadGuides, loadTemplates } from '../040-scripts/090-build-site.mjs';
 
 const ARTIFACTS_DIR = path.join(ROOT, '.verify-artifacts');
 const WRANGLER_FILE = path.join(ROOT, 'wrangler.jsonc');
@@ -211,7 +211,14 @@ export async function runSiteCheck() {
   assert.ok(fs.existsSync(SITE_DIR), 'Missing dist-site/. Run "npm run build:site" first.');
 
   const guides = loadGuides();
-  const expectedRequired = [...REQUIRED_FILES, ...guides.map((g) => `${g.slug}/index.html`)];
+  const templates = loadTemplates();
+  const expectedRequired = [
+    ...REQUIRED_FILES,
+    'templates/index.html',
+    ...templates.map((t) => `templates/${t.slug}/index.html`),
+    ...templates.map((t) => `assets/templates/${t.slug}.png`),
+    ...guides.map((g) => `${g.slug}/index.html`),
+  ];
   for (const rel of expectedRequired) {
     assert.ok(fs.existsSync(path.join(SITE_DIR, rel)), `Missing dist-site/${rel}`);
   }
@@ -256,6 +263,8 @@ export async function runSiteCheck() {
   const expectedRoutes = [
     `${SITE_ORIGIN}/`,
     `${SITE_ORIGIN}/demo/`,
+    `${SITE_ORIGIN}/templates/`,
+    ...templates.map((t) => `${SITE_ORIGIN}/templates/${t.slug}/`),
     ...guides.map((g) => `${SITE_ORIGIN}/${g.slug}/`),
     `${SITE_ORIGIN}/privacy/`,
     `${SITE_ORIGIN}/legal/`,
@@ -275,9 +284,21 @@ export async function runSiteCheck() {
     assert.ok(fullText.includes(`${SITE_ORIGIN}/${g.slug}/`), `llms-full.txt missing ${g.slug}`);
     assert.ok(llms.includes(`${SITE_ORIGIN}/${g.slug}/`), `llms.txt missing ${g.slug}`);
   }
+  assert.ok(llms.includes(`${SITE_ORIGIN}/templates/`), 'llms.txt missing /templates/');
+  for (const t of templates) {
+    assert.ok(llms.includes(`${SITE_ORIGIN}/templates/${t.slug}/`), `llms.txt missing ${t.slug}`);
+    assert.ok(fullText.includes(`${SITE_ORIGIN}/templates/${t.slug}/`), `llms-full.txt missing ${t.slug}`);
+  }
 
-  // Validate HTML pages (landing + guides + privacy + legal + 404).
-  const htmlPages = ['index.html', 'privacy/index.html', 'legal/index.html', ...guides.map((g) => `${g.slug}/index.html`)];
+  // Validate HTML pages (landing + templates + guides + privacy + legal + 404).
+  const htmlPages = [
+    'index.html',
+    'templates/index.html',
+    ...templates.map((t) => `templates/${t.slug}/index.html`),
+    'privacy/index.html',
+    'legal/index.html',
+    ...guides.map((g) => `${g.slug}/index.html`),
+  ];
   for (const rel of htmlPages) {
     const html = validateHtmlPage(rel);
     if (rel === 'privacy/index.html') {
@@ -332,9 +353,10 @@ export async function runSiteCheck() {
     assert.equal(notFoundRes.headers.get('x-content-type-options'), 'nosniff', 'GET /nonexistent missing security headers');
 
     const viewports = [
-      { name: 'site-light-desktop.png', width: 1280, height: 800, colorScheme: 'light' },
-      { name: 'site-dark-desktop.png', width: 1280, height: 800, colorScheme: 'dark' },
-      { name: 'site-light-mobile.png', width: 390, height: 844, colorScheme: 'light' },
+      { name: 'site-light-desktop.png', url: `${baseUrl}/`, width: 1280, height: 800, colorScheme: 'light' },
+      { name: 'site-dark-desktop.png', url: `${baseUrl}/`, width: 1280, height: 800, colorScheme: 'dark' },
+      { name: 'site-light-mobile.png', url: `${baseUrl}/`, width: 390, height: 844, colorScheme: 'light' },
+      { name: 'site-templates-desktop.png', url: `${baseUrl}/templates/`, width: 1280, height: 800, colorScheme: 'light' },
     ];
     for (const vp of viewports) {
       const ctx = await browser.newContext({
@@ -346,7 +368,7 @@ export async function runSiteCheck() {
         if (msg.type() === 'error') errors.push(`${vp.name}: console error: ${msg.text()}`);
       });
       page.on('pageerror', (err) => errors.push(`${vp.name}: page error: ${err.message}`));
-      await page.goto(`${baseUrl}/`, { waitUntil: 'networkidle' });
+      await page.goto(vp.url, { waitUntil: 'networkidle' });
       const check = await page.evaluate(() => {
         const overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth;
         const brokenImgs = [...document.querySelectorAll('img')]

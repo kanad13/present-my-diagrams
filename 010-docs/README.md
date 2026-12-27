@@ -47,6 +47,7 @@ flowchart LR
 | `npm run videos:record` | Records the MP4 demo videos into `exports/videos/`. Needs `ffmpeg` and uploads nothing. |
 | `npm run videos:publish` | Uploads videos to the GitHub storage issue and writes addresses into `README.md`. Needs signed-in `gh`. |
 | `npm run capture:docs` | Refreshes screenshots in `010-docs/010-assets/` from `dist/index.html`. |
+| `npm run capture:site` | Refreshes website PNGs, `030-og-image.png`, and template previews in `050-site/`. |
 
 ## Repository Layout
 
