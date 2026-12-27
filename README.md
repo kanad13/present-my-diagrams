@@ -136,6 +136,11 @@ You need [Node.js 22 or newer](https://nodejs.org), which includes `npm`. Clone 
 1. Run `npm install && npm run build`.
 2. Double-click `dist/index.html`. It opens **Start Here: Diagram & Slide Hub** with zero servers, accounts, or network requests.
 3. Slide 1 displays an overview card and all 10 templates (C4 Container, Multi-AZ VPC, Multi-Plane Cloud App, Event-Driven Microservices, Dual-Path RAG Pipeline, Orders Data Model, Cross-Functional Swimlane, Release Promotion Policy, Presentation Slide Layouts, and Building Block Reference). Click **Open** on any card and return with the **Back to** pill.
+4. Or install the Node CLI package from GitHub Packages (`@kanad13/present-my-diagrams`) in any existing repository:
+   ```bash
+   npx @kanad13/present-my-diagrams init ./diagrams
+   cd diagrams && npx pmd layout && npx pmd check && npx pmd build
+   ```
 4. Open the folder with your AI coding agent (Claude Code, Codex, or Cursor) and describe your system in plain English:
    - *"Draw our checkout flow: API, payment retry queue, orders table, and the fraud scoring we plan to add."*
    - *"Make slides that walk new hires through our checkout flow."*

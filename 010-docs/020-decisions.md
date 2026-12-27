@@ -362,3 +362,25 @@ This file holds the fixed project context and the active architectural decision 
 ### Revisit when
 
 - `dist/index.html` approaches 5 MB or template authoring needs metadata fields that `textCard` and `details` cannot express.
+
+---
+
+## ADR-150 - Scoped Node CLI package published to GitHub Packages
+
+### Selected approach
+
+- Publish `@kanad13/present-my-diagrams` (binary names `present-my-diagrams` and `pmd`) to `https://npm.pkg.github.com` from [040-scripts/110-cli.mjs](../040-scripts/110-cli.mjs).
+- Run `layout`, `check`, `build`, and `export-pdf` against the caller's working directory via `PMD_WORKDIR` in [040-scripts/060-project-files.mjs](../040-scripts/060-project-files.mjs).
+- Verify the real packed `.tgz` in an isolated temporary consumer directory on every run via [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`), including an offline Chromium load check of the built `dist/index.html`.
+- Build and upload the `npm-package` tarball artifact on every branch and `main` push in [verify.yml](../.github/workflows/verify.yml); publish new versions to GitHub Packages on `main` only when that version does not already exist.
+- Move runtime build dependencies (`vite`, `elkjs`, `tailwindcss`, `@tailwindcss/vite`, `@vitejs/plugin-react`, `vite-plugin-singlefile`) into `dependencies` while keeping Playwright optional for `export-pdf`.
+
+### Rejected approaches
+
+- `Python package on PyPI`: Doubles dependency and support surface while still requiring Node.js to run the viewer, layout engine, and bundler.
+- `Container image as primary delivery`: Adds Docker overhead for local desktop users who already run Node.js 22 and want to open `dist/index.html` locally.
+- `Testing source files instead of a packed tarball`: Misses broken `files` allowlist entries, missing runtime dependencies, and `bin` path errors.
+
+### Revisit when
+
+- Users need a public npmjs.org release or a pre-baked headless Linux container image for CI PDF exports.

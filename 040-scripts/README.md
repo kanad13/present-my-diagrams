@@ -21,6 +21,7 @@ Read [AGENTS.md](AGENTS.md) before you change a script. [Documentation & Contrib
 - [080-publish-videos.mjs](080-publish-videos.mjs): Uploads the videos to GitHub and writes their addresses into the documents.
 - [090-build-site.mjs](090-build-site.mjs): Builds the static SEO website, `/templates/` directory, per-template pages, and `/demo/` bundle into `dist-site/`.
 - [100-capture-site-assets.mjs](100-capture-site-assets.mjs): Captures marketing PNGs, `030-og-image.png`, and 10 template previews from `dist/index.html`.
+- [110-cli.mjs](110-cli.mjs): Package CLI (`pmd` / `present-my-diagrams`) for `init`, `layout`, `check`, `build`, and `export-pdf`.
 
 ## Navigation
 

@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { blockNetwork, launchChromium } from './030-browser.mjs';
-import { DIST_HTML, ROOT, assertFreshBuild, isCommand, listDiagramIds, readDiagram } from './060-project-files.mjs';
+import { DIST_HTML, WORKDIR, assertFreshBuild, isCommand, listDiagramIds, readDiagram } from './060-project-files.mjs';
 
 const SCREEN = { width: 1440, height: 900 };
 
@@ -167,11 +167,11 @@ async function main() {
   }
   assertFreshBuild();
   const diagramId = name.replace(/\.json$/, '');
-  const outFile = path.join(ROOT, 'exports', `${diagramId}.pdf`);
+  const outFile = path.join(WORKDIR, 'exports', `${diagramId}.pdf`);
   const browser = await launchChromium();
   try {
     const pages = await exportPdf(browser, diagramId, outFile);
-    console.log(`Wrote ${path.relative(ROOT, outFile)} (${pages.length} page${pages.length === 1 ? '' : 's'}).`);
+    console.log(`Wrote ${path.relative(WORKDIR, outFile)} (${pages.length} page${pages.length === 1 ? '' : 's'}).`);
   } finally {
     await browser.close();
   }

@@ -14,9 +14,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
-import { DIAGRAMS_DIR, SCHEMA_FILE, isCommand, listDiagramIds } from '../040-scripts/060-project-files.mjs';
+import { DIAGRAMS_DIR, ROOT, SCHEMA_FILE, isCommand, listDiagramIds } from '../040-scripts/060-project-files.mjs';
 
-const schema = JSON.parse(fs.readFileSync(path.join(DIAGRAMS_DIR, SCHEMA_FILE), 'utf8'));
+const localSchema = path.join(DIAGRAMS_DIR, SCHEMA_FILE);
+const schemaPath = fs.existsSync(localSchema) ? localSchema : path.join(ROOT, '030-diagrams', SCHEMA_FILE);
+const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
 
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 const TYPE_TESTS = {

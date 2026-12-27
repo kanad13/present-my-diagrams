@@ -14,8 +14,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const DIAGRAMS_DIR = path.join(ROOT, '030-diagrams');
-export const DIST_HTML = path.join(ROOT, 'dist', 'index.html');
+// CLI runs pass PMD_WORKDIR so layout, schema checks, and PDF exports operate on the caller's folder.
+export const WORKDIR = process.env.PMD_WORKDIR ? path.resolve(process.env.PMD_WORKDIR) : ROOT;
+export const DIAGRAMS_DIR = path.join(WORKDIR, '030-diagrams');
+export const DIST_HTML = path.join(WORKDIR, 'dist', 'index.html');
 export const SCHEMA_FILE = '010-schema.json';
 
 const BUILD_INPUTS = [

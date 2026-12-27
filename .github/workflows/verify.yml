@@ -1,12 +1,11 @@
-# Runs the documented verification command on a clean machine, so a pass never
-# depends on one contributor's cached browser or local files, then deploys
-# presentmydiagrams.com to Cloudflare Workers when main passes.
+# Runs the documented verification command on a clean machine, packs the Node CLI
+# tarball on every branch and main push, deploys presentmydiagrams.com to
+# Cloudflare Workers on main, and publishes new package versions to GitHub Packages.
 name: verify
 
 on:
-  # Branch work is covered by its pull request, so a plain push runs only on main.
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 
@@ -29,12 +28,45 @@ jobs:
       # Linux runners also need the system libraries that --with-deps installs.
       - run: npx playwright install --with-deps chromium
       - run: npm run verify
+      - run: npm run pack:package
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        with:
+          name: npm-package
+          path: dist-package/*.tgz
       - uses: actions/upload-artifact@v4
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         with:
           name: dist-site
           path: dist-site
           include-hidden-files: true # Includes `_headers`.
+
+  publish-package:
+    needs: verify
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          cache: npm
+      - run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "${NAME}@${VERSION}" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "${NAME}@${VERSION} is already published to GitHub Packages; skipping."
+          else
+            npm publish
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
     needs: verify

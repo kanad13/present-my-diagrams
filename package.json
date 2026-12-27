@@ -1,6 +1,5 @@
 {
-  "name": "present-my-diagrams",
-  "private": true,
+  "name": "@kanad13/present-my-diagrams",
   "version": "0.1.0",
   "description": "Interactive architecture diagrams and walkthrough decks maintained by AI coding agents and shipped as one offline HTML file.",
   "license": "MIT",
@@ -13,6 +12,29 @@
     "type": "git",
     "url": "git+https://github.com/kanad13/present-my-diagrams.git"
   },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "bin": {
+    "present-my-diagrams": "./040-scripts/110-cli.mjs",
+    "pmd": "./040-scripts/110-cli.mjs"
+  },
+  "files": [
+    "020-app/",
+    "030-diagrams/",
+    "040-scripts/010-layout.mjs",
+    "040-scripts/030-browser.mjs",
+    "040-scripts/040-credits.mjs",
+    "040-scripts/050-export-pdf.mjs",
+    "040-scripts/060-project-files.mjs",
+    "040-scripts/110-cli.mjs",
+    "090-tests/020-schema-check.mjs",
+    "index.html",
+    "tsconfig.json",
+    "vite.config.ts",
+    "LICENSE",
+    "README.md"
+  ],
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -29,6 +51,7 @@
     "build": "tsc --noEmit && vite build",
     "build:site": "npm run build && node 040-scripts/090-build-site.mjs",
     "preview:site": "vite preview --outDir dist-site",
+    "pack:package": "mkdir -p dist-package && rm -f dist-package/*.tgz && npm pack --pack-destination dist-package",
     "check:structure": "node 090-tests/010-structure-check.mjs",
     "check:docs": "node 090-tests/080-docs-check.mjs",
     "check:schema": "node 090-tests/020-schema-check.mjs",
@@ -37,24 +60,25 @@
     "check:navigation": "node 090-tests/050-navigation-verify.mjs",
     "check:export": "node 090-tests/060-export-verify.mjs",
     "check:site": "node 090-tests/100-site-check.mjs",
+    "check:package": "node 090-tests/120-package-check.mjs",
     "smoke:site": "node 090-tests/110-site-smoke.mjs",
-    "verify": "npm run check:structure && npm run check:docs && npm run check:schema && npm run check:unit && npm run build && npm run check:visual && npm run check:navigation && npm run check:export && npm run build:site && npm run check:site"
+    "verify": "npm run check:structure && npm run check:docs && npm run check:schema && npm run check:unit && npm run build && npm run check:visual && npm run check:navigation && npm run check:export && npm run build:site && npm run check:site && npm run check:package"
   },
   "dependencies": {
-    "@xyflow/react": "^12.6.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.4.0",
+    "@xyflow/react": "^12.6.0",
     "elkjs": "^0.10.0",
-    "playwright": "^1.52.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "^5.8.0",
     "vite": "^6.2.0",
     "vite-plugin-singlefile": "^2.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright": "^1.52.0",
+    "typescript": "^5.8.0"
   }
 }
