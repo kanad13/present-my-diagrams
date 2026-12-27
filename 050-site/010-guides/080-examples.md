@@ -22,7 +22,7 @@ Group services by provider, region, or network, and mark what runs and what stan
 
 *Ask: "Draw our two cloud regions and how traffic fails over."*
 
-![Cloud architecture diagram with grouped AWS and Azure regions in dark mode](../../010-docs/010-assets/060-dark-mode-multi-cloud.png "A deployment across two clouds, in the dark theme")
+![Multi-AZ High-Availability VPC cloud architecture diagram in dark mode](../../010-docs/010-assets/060-dark-mode-vpc.png "Active-standby VPC across two availability zones, in the dark theme")
 
 ## Entity-relationship (ER) diagram
 
@@ -32,13 +32,13 @@ Show database tables, their fields, and how they connect.
 
 ![Entity-relationship diagram of order tables with a button to go back](../../010-docs/010-assets/090-linked-diagram.png "Opened from a box in the order flow, with a button to go back")
 
-## Incident walkthrough
+## Presentation slide deck
 
-Tell what happened, in order, one step at a time.
+Combine concise takeaways with a progressive diagram reveal on the same canvas.
 
-*Ask: "Make slides that walk the team through last week's outage."*
+*Ask: "Make slides that walk the team through our proposal."*
 
-![Incident timeline presented as a slide with a summary card](../../010-docs/010-assets/050-slide-walkthrough.png "A timeline beside a short summary")
+![Stacked split slide showing a progressive diagram beside summary bullets](../../010-docs/010-assets/050-slide-walkthrough.png "A live diagram stacked above summary bullets")
 
 ## Building blocks
 

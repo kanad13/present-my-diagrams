@@ -9,7 +9,7 @@
  * Approach & Invariants:
  *   Uses only the `#` part of the address, because `file://` pages cannot change
  *   the path. Addresses use one-based numbers, such as
- *   `#/050-incident-walkthrough/slide/2/step/3`. An unknown diagram returns
+ *   `#/110-presentation-slide-layouts/slide/3/step/2`. An unknown diagram returns
  *   `null`. An unreadable ending opens the named diagram, and out-of-range numbers
  *   clamp, so an old link still opens something. The history entry also stores the
  *   deck position, because an Overview address does not contain it.

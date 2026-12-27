@@ -155,7 +155,7 @@ test('a clip goes out of date only when its own sources change', (t) => {
   const before = Object.fromEntries(Object.keys(CLIPS).map((name) => [name, clipFingerprint(name, root)]));
   write('030-diagrams/110-presentation-slide-layouts.json', 'edited');
   const changed = Object.keys(CLIPS).filter((name) => clipFingerprint(name, root) !== before[name]);
-  assert.deepEqual(changed, ['present-and-reveal']);
+  assert.deepEqual(changed, ['hero', 'present-and-reveal']);
   fs.rmSync(path.join(root, '030-diagrams/110-presentation-slide-layouts.json'));
   assert.equal(clipFingerprint('present-and-reveal', root), null);
 });

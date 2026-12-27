@@ -145,7 +145,7 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Drive both themes from one `.dark` class on `<html>`, React Flow's `colorMode`, and the `--pmd-*` CSS properties in [styles.css](../020-app/styles.css).
-- Follow the system theme by default. Save a reader's choice in `localStorage`, and ignore the error when `file://` blocks storage.
+- Follow the system theme by default. Group **Theme**, **Pause Motion**, and **Edit Layout** inside the bottom-right **Settings** popover so the top bar holds only brand, diagram selector, subtitle, and search. Save a reader's theme choice in `localStorage`, and ignore the error when `file://` blocks storage.
 - Allow only the six named tones in diagram JSON.
 - In dark mode, use opaque cards on a darker canvas, so grid dots and group fills never show through text.
 - Follow the system's reduced-motion setting until the reader chooses. Paused motion also makes camera moves instant.
@@ -175,8 +175,8 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Store the creator, website, repository, version, and license in [package.json](../package.json). Read them through [040-credits.mjs](../040-scripts/040-credits.mjs).
-- Write the credit into the built HTML and the info popup.
+- Store the creator, personal website (`author.url`), project website, repository, version, and license in [package.json](../package.json). Read them through [040-credits.mjs](../040-scripts/040-credits.mjs), exposing `TOOL_AUTHOR_URL` separately so `MADE_WITH` and existing diagram JSONs stay unchanged.
+- Write the credit into the built HTML and the rebuilt info popup (`AboutPanel`), with clickable links to the website, GitHub repository, and creator website.
 - Embed the license text of every bundled package. Fail the build when a package has none.
 - Let `npm run layout` write the credit into the `madeWith` field of each diagram. The field names the tool's creator, never the author of a diagram.
 - Open links in the info popup only on click.
@@ -198,7 +198,7 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Let any node open another diagram through the optional `opensDiagram` field. The schema check rejects a link to a missing file.
-- Record the diagram, view, slide, and step in the `#` part of the page address, such as `#/050-incident-walkthrough/slide/2/step/3`.
+- Record the diagram, view, slide, and step in the `#` part of the page address, such as `#/110-presentation-slide-layouts/slide/3/step/2`.
 - Add a browser history entry when a diagram opens, and replace the entry for moves inside a diagram. The browser's Back button then returns to the exact slide and step.
 - Store the slide position in the history entry too, because an Overview address does not contain it.
 - Show a `Back to` button after a reader follows a link.
@@ -255,7 +255,7 @@ This file holds the fixed project context and the active architectural decision 
 - `Button or key that lets the left button draw one box`: Zooms in without a matching way out, and repeats what the zoom buttons do.
 - `Glides of 500 ms or less`: Feel abrupt when a small box fills the canvas.
 - `Key that returns to the previous view`: Repeats what the double right-click and `0` already do well enough.
-- `Minimap removed to free the corner`: Loses navigation at high zoom when a reader wants it. Instead, hide it by default and let **Map** show it.
+- `Minimap removed to free the corner`: Loses navigation at high zoom when a reader wants it. Instead, hide it by default and let **Map** in the bottom-right dock open it above the dock.
 
 ### Revisit when
 
@@ -348,16 +348,16 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Ship reusable diagram and presentation templates directly in [030-diagrams/](../030-diagrams/README.md) (`020`–`110`), with [990-smoke-fixture.json](../030-diagrams/990-smoke-fixture.json) last as the agent building-block reference.
-- Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), which presents architecture, cloud, data, workflow, and slide templates via `opensDiagram` links plus universal quality drivers and declined patterns.
+- Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), whose Slide 1 shows an orientation card plus all 10 templates and reference diagrams (`030`–`990`) via `opensDiagram` links, with Slides 2 and 3 holding universal quality drivers and declined patterns.
 - Give each pattern template (`030`–`110`) a dedicated `Template Guide` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained and blind-reader ready.
 - Keep raw schema limits and port-spreading rules centralized in [030-diagrams/AGENTS.md](../030-diagrams/AGENTS.md) so template notes never drift from the contract.
-- Pair a high-contrast `Back to` pill (`window.history.back()`) with a persistent header `Home` button whenever the reader leaves the landing diagram.
+- Show a high-contrast `Back to` pill (`window.history.back()`) after following any diagram link; keep the top bar free of a separate `Home` button because the `Diagrams` selector already jumps to any file.
 
 ### Rejected approaches
 
 - `Separate 060-templates/ folder and dist-templates/ bundle`: Duplicates build scripts, checks, and HTML outputs while splitting the interactive gallery from the main viewer.
 - `Custom metadata keys in 010-schema.json`: Adds viewer and schema churn when `textCard` and `details` already carry structured guidance.
-- `Back button only on link navigation`: Leaves dropdown and deep-link visitors with no one-click path back to the landing hub.
+- `Persistent Home button in the top bar`: Crowds the diagram selector and subtitle while duplicating the `Diagrams` dropdown and `Back to` pill.
 
 ### Revisit when
 

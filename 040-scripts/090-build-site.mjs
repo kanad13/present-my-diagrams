@@ -32,8 +32,8 @@ const SHOTS = {
   '020-start-here-overview.png': 'process-flowchart.png',
   '030-interactive-drawer.png': 'diagram-details-on-click.png',
   '040-edit-layout-and-search.png': 'search-and-move-boxes.png',
-  '050-slide-walkthrough.png': 'incident-walkthrough-slide.png',
-  '060-dark-mode-multi-cloud.png': 'cloud-architecture-diagram.png',
+  '050-slide-walkthrough.png': 'slide-walkthrough-reveal.png',
+  '060-dark-mode-vpc.png': 'cloud-architecture-diagram.png',
   '080-reveal-steps.png': 'step-by-step-reveal.png',
   '090-linked-diagram.png': 'entity-relationship-diagram.png',
   '110-building-blocks.png': 'diagram-building-blocks.png',
@@ -340,7 +340,7 @@ function homeBody(guides) {
     </section>
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="/assets/ai-diagram-presentation-dark.png" />
-      <img class="shot" src="/assets/ai-diagram-presentation.png" width="1530" height="870" alt="A pizza order drawn as connected boxes and shown as the first slide of a presentation" />
+      <img class="shot" src="/assets/ai-diagram-presentation.png" width="1530" height="870" alt="Interactive system diagram presented as the first slide in PresentMyDiagrams" />
     </picture>
 
     <section class="narrow">

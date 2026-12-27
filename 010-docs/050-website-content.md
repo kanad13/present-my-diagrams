@@ -45,7 +45,7 @@ Rank 1 decides whether a visitor stays. Rank 2 decides whether they try the tool
 | 1    | Free and open source (MIT), code on GitHub                                        | Home button and section      |
 | 1    | One file that opens offline, with no account                                      | Home, offline guide          |
 | 1    | A live demo                                                                       | Home button                  |
-| 2    | Kinds of diagram: flowchart, cloud architecture, data model, incident walkthrough | Home, Examples               |
+| 2    | Kinds of diagram: C4 container, cloud VPC, microservices, AI/RAG, data models, workflows, slide decks | Home, Examples               |
 | 2    | Step-by-step reveal                                                               | Home, Features, slides guide |
 | 2    | Click a box, line, or port for details                                            | Home, Features               |
 | 2    | Linked diagrams with a way back                                                   | Home, Features               |

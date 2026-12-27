@@ -194,6 +194,7 @@ const NEEDS = {
   'bottom bars never overlap while the detail drawer narrows the canvas': [DECK_ID],
   'returning from a linked diagram restores the slide behind Overview': [DECK_ID, TICKETS],
   'a linked diagram keeps its Back button after a reload': [TOUR, TICKETS],
+  'landing hub lists every other bundled diagram on Slide 1': [TOUR],
   'search finds every text of a card and centers the match': [CLOUD],
   'keyboard shortcuts work, and form fields and the browser keep their own keys': [DECK_ID],
   'Escape closes one layer at a time': [DECK_ID],
@@ -361,7 +362,7 @@ const SCENARIOS = {
   },
 
   'drill-down returns to the same slide and step': async (page) => {
-    await open(page, `#/${TOUR}/slide/2`);
+    await open(page, `#/${TOUR}/slide/1`);
     assert.equal(await back(page).count(), 0);
     await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
     assert.equal(await selected(page), TICKETS);
@@ -370,7 +371,7 @@ const SCENARIOS = {
     await move(page, () => back(page).click());
     assert.equal(await selected(page), TOUR);
     assert.equal(await back(page).count(), 0);
-    assert.equal((await readDeck(page)).counter, 'Slide 2 / 4');
+    assert.equal((await readDeck(page)).counter, 'Slide 1 / 3');
 
     // Enter through the drawer, from a deck position, and return with the browser's Back button.
     await page.goto(`${VIEWER_URL}${DECK}/slide/3/step/3`);
@@ -439,16 +440,16 @@ const SCENARIOS = {
     const seen = new Set();
     for (let press = 0; press < 20 && (await button(page, 'Next step or slide').getAttribute('aria-disabled')) !== 'true'; press += 1) {
       const { counter: place } = await readDeck(page);
-      if (place === 'Slide 2 / 4' && !seen.has(place)) {
+      if (place === 'Slide 1 / 3' && !seen.has(place)) {
         await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
         assert.equal(await selected(page), TICKETS);
         await move(page, () => back(page).click());
-        assert.equal((await readDeck(page)).counter, 'Slide 2 / 4', 'the tour lost its place');
+        assert.equal((await readDeck(page)).counter, 'Slide 1 / 3', 'the tour lost its place');
       }
       seen.add(place);
       await next(page);
     }
-    assert.deepEqual([...seen, (await readDeck(page)).counter], ['Slide 1 / 4', 'Slide 2 / 4', 'Slide 3 / 4', 'Slide 4 / 4']);
+    assert.deepEqual([...seen, (await readDeck(page)).counter], ['Slide 1 / 3', 'Slide 2 / 3', 'Slide 3 / 3']);
   },
 
   'info popup shows safe links and licenses, and closes by layer': async (page) => {
@@ -536,10 +537,24 @@ const SCENARIOS = {
   },
 
   'a linked diagram keeps its Back button after a reload': async (page) => {
-    await open(page, `#/${TOUR}/slide/2`);
+    await open(page, `#/${TOUR}/slide/1`);
     await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
     await move(page, () => page.reload());
     assert.match(await back(page).innerText(), /Back to Start Here: Diagram & Slide Hub/);
+  },
+
+  'landing hub lists every other bundled diagram on Slide 1': async (page) => {
+    await open(page, `#/${TOUR}/slide/1`);
+    const hub = DOCS.find((doc) => doc.id === TOUR);
+    const slide1Targets = new Set(hub.slides[0].targetIds);
+    const linked = new Set(
+      hub.nodes.filter((node) => slide1Targets.has(node.id) && node.opensDiagram).map((node) => node.opensDiagram)
+    );
+    const expected = DOCS.filter((doc) => doc.id !== TOUR).map((doc) => doc.id).sort();
+    assert.deepEqual([...linked].sort(), expected, 'Hub Slide 1 must link to every other bundled diagram');
+    for (const id of expected) {
+      assert.equal(await page.locator(`[data-pmd-diagram-link="${id}"]`).count(), 1, `missing Open button for ${id}`);
+    }
   },
 
   'search finds every text of a card and centers the match': async (page) => {

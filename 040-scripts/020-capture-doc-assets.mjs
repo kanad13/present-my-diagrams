@@ -47,6 +47,7 @@ export const SHOTS = [
     file: '040-edit-layout-and-search.png',
     address: '040-multi-az-vpc/overview',
     prepare: async (page) => {
+      await page.locator('[data-pmd-settings="true"]').click();
       await page.locator('[data-pmd-devtools]').click();
       await page.locator('aside[aria-label="Edit Layout panel"]').waitFor();
       await page.waitForTimeout(300);
@@ -57,14 +58,14 @@ export const SHOTS = [
   },
   { file: '050-slide-walkthrough.png', address: '110-presentation-slide-layouts/slide/3/step/3' },
   {
-    file: '060-dark-mode-multi-cloud.png',
+    file: '060-dark-mode-vpc.png',
     address: '040-multi-az-vpc/overview',
     colorScheme: 'dark',
   },
   { file: '080-reveal-steps.png', address: '110-presentation-slide-layouts/slide/3/step/2' },
   {
     file: '090-linked-diagram.png',
-    address: '020-start-here-hub/slide/2',
+    address: '020-start-here-hub/slide/1',
     prepare: async (page) => {
       await page.locator('[data-pmd-node="hub-er"] [data-pmd-diagram-link]').click();
       await page.locator('[data-pmd-back="true"]').waitFor();

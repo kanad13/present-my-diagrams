@@ -360,8 +360,8 @@ async function openAddress(page, address, waitMs = 1200) {
 }
 
 /**
- * Builds a clean temporary `dist/index.html` in `os.tmpdir()` where `020-start-here-pizza-order`
- * includes one added `Loyalty Program` card and edge, so `ai-update` and `hero` show a real
+ * Builds a clean temporary `dist/index.html` in `os.tmpdir()` where `030-c4-container`
+ * includes one added `Redis Cache` card and edge, so `ai-update` and `hero` show a real
  * before/after build without ever mutating `030-diagrams/` in the repository.
  */
 function buildAfterHtml() {
@@ -376,38 +376,39 @@ function buildAfterHtml() {
   const diagDir = path.join(tmpDir, '030-diagrams');
   fs.mkdirSync(diagDir);
   for (const entry of fs.readdirSync(path.join(ROOT, '030-diagrams'))) {
-    if (entry === '020-start-here-pizza-order.json') continue;
+    if (entry === '030-c4-container.json') continue;
     fs.symlinkSync(path.join(ROOT, '030-diagrams', entry), path.join(diagDir, entry));
   }
-  const doc = JSON.parse(fs.readFileSync(path.join(ROOT, '030-diagrams', '020-start-here-pizza-order.json'), 'utf8'));
-  const orderApp = doc.nodes.find((n) => n.id === 'order-app');
-  orderApp.handles.push({ id: 'loyalty-out', type: 'source', position: 'top' });
+  const doc = JSON.parse(fs.readFileSync(path.join(ROOT, '030-diagrams', '030-c4-container.json'), 'utf8'));
+  const apiService = doc.nodes.find((n) => n.id === 'api-service');
+  apiService.handles.push({ id: 'cache-out', type: 'source', position: 'top' });
   doc.nodes.push({
-    id: 'loyalty',
+    id: 'redis-cache',
     kind: 'baseCard',
-    title: 'Loyalty Program',
-    subtitle: '10th pizza free reward tracker',
-    tag: 'NEW',
+    parentId: 'dashboard-boundary',
+    title: 'Redis Cache',
+    subtitle: 'Hot query response cache',
+    tag: 'CACHE',
     tone: 'emerald',
     status: 'active',
-    metric: '12k pts',
+    metric: '94% hit',
     details: 'Added by an AI agent from one plain-English prompt, then laid out and verified.',
     handles: [{ id: 'in', type: 'target', position: 'bottom' }],
   });
   doc.edges.push({
-    id: 'e-app-loyalty',
-    source: 'order-app',
-    target: 'loyalty',
-    sourceHandle: 'loyalty-out',
+    id: 'e-api-cache',
+    source: 'api-service',
+    target: 'redis-cache',
+    sourceHandle: 'cache-out',
     targetHandle: 'in',
     kind: 'animatedSvg',
-    label: 'add points',
+    label: 'cache lookup',
     tone: 'emerald',
     durationSec: 1.8,
   });
-  const afterPath = path.join(diagDir, '020-start-here-pizza-order.json');
+  const afterPath = path.join(diagDir, '030-c4-container.json');
   fs.writeFileSync(afterPath, `${JSON.stringify(doc, null, 2)}\n`);
-  execFileSync('node', [path.join(tmpDir, '040-scripts', '010-layout.mjs'), '020-start-here-pizza-order'], {
+  execFileSync('node', [path.join(tmpDir, '040-scripts', '010-layout.mjs'), '030-c4-container'], {
     cwd: tmpDir,
     stdio: 'pipe',
   });
@@ -429,7 +430,7 @@ function buildAfterHtml() {
 export const CLIPS = {
   hero: {
     address: '020-start-here-hub/overview',
-    diagrams: ['020-start-here-hub', '080-orders-data-model', '040-multi-az-vpc'],
+    diagrams: ['020-start-here-hub', '030-c4-container', '110-presentation-slide-layouts', '080-orders-data-model', '040-multi-az-vpc'],
     needsAfterBuild: true,
     intro: {
       tag: 'PresentMyDiagrams · Full Walkthrough · No Sound',
@@ -462,45 +463,45 @@ export const CLIPS = {
       await page.waitForTimeout(1600);
       await showPromptCard(
         page,
-        '"Add a Loyalty Program card connected to Order App."',
+        '"Add a Redis Cache card connected to API Service."',
         'The agent edits JSON, runs npm run layout, and verifies no overlaps.',
         2800
       );
-      await page.goto(`${pathToFileURL(ctx.afterHtml)}#/020-start-here-pizza-order/overview`);
-      await page.locator('.react-flow__node[data-id="loyalty"]').waitFor();
+      await page.goto(`${pathToFileURL(ctx.afterHtml)}#/030-c4-container/overview`);
+      await page.locator('.react-flow__node[data-id="redis-cache"]').waitFor();
       await waitCamera(page, 1000);
-      await zoomToNodes(page, at, ['order-app', 'loyalty'], 40);
+      await zoomToNodes(page, at, ['api-service', 'redis-cache'], 40);
       await parkPointer(page, at);
       await page.waitForTimeout(2000);
 
       // Beat 2: Step-by-step revealing slides.
-      await openAddress(page, '020-start-here-pizza-order/slide/1', 1000);
+      await openAddress(page, '110-presentation-slide-layouts/slide/3', 1000);
       await showDivider(page, '2 of 5', 'Step-by-step slides on the same canvas');
       await parkPointer(page, at);
-      for (let i = 0; i < 4; i += 1) {
+      for (let i = 0; i < 3; i += 1) {
         await page.keyboard.press('ArrowRight');
         await page.waitForTimeout(1600);
       }
       await page.waitForTimeout(1000);
 
-      // Beat 3: Inspect card, line rule, and port details (no competing chapter pill while drawer is open).
-      await openAddress(page, '020-start-here-pizza-order/slide/2', 1000);
+      // Beat 3: Inspect card and line rule details (no competing chapter pill while drawer is open).
+      await openAddress(page, '040-multi-az-vpc/overview', 1000);
       await showDivider(page, '3 of 5', 'Click lines and ports for hidden details');
-      await click(page, at, '[data-pmd-edge-button="e-app-db"]');
+      await click(page, at, '[data-pmd-edge-button="e-alb-az2"]');
       await page.waitForTimeout(2200);
       await page.keyboard.press('Escape');
       await page.waitForTimeout(600);
       await parkPointer(page, at);
 
       // Beat 4: Drill into Orders Data Model ER schema & return to exact slide.
-      await openAddress(page, '020-start-here-pizza-order/slide/3', 1000);
+      await openAddress(page, '020-start-here-hub/slide/1', 1000);
       await showDivider(page, '4 of 5', 'Open an ER data model & return');
-      await click(page, at, '[data-pmd-node="orders-db"] [data-pmd-diagram-link]');
+      await click(page, at, '[data-pmd-node="hub-er"] [data-pmd-diagram-link]');
       await waitCamera(page, 2200);
       await click(page, at, '[data-pmd-back="true"]');
       await waitCamera(page, 1600);
 
-      // Beat 5: Switch diagrams top-left, search, dark mode, Edit Layout.
+      // Beat 5: Switch diagrams top-left, search, and toggle dark mode from Settings.
       await openAddress(page, '040-multi-az-vpc/overview', 1000);
       await showDivider(page, '5 of 5', 'Switch diagrams, search & dark mode');
       await setChapter(page, 'Search any card with /');
@@ -512,21 +513,23 @@ export const CLIPS = {
       await waitCamera(page, 1800);
       await page.keyboard.press('Escape');
       await page.waitForTimeout(500);
+      await click(page, at, '[data-pmd-settings="true"]');
       await click(page, at, '[data-pmd-theme="true"]');
       await page.waitForTimeout(450);
       await click(page, at, '[data-pmd-theme="true"]');
+      await page.keyboard.press('Escape');
       await parkPointer(page, at);
       await page.waitForTimeout(1800);
     },
   },
   'ai-update': {
-    address: '020-start-here-pizza-order/overview',
-    diagrams: ['020-start-here-pizza-order'],
+    address: '030-c4-container/overview',
+    diagrams: ['030-c4-container'],
     needsAfterBuild: true,
     intro: {
       tag: 'AI Workflow · Before & After',
       headline: 'Ask your AI agent to update the diagram.',
-      subline: 'Prompt: "Add a Loyalty Program card connected to Order App."',
+      subline: 'Prompt: "Add a Redis Cache card connected to API Service."',
       bullets: [
         'Recorded before/after of a real layout & build',
         'No manual box dragging required',
@@ -545,14 +548,14 @@ export const CLIPS = {
       await page.waitForTimeout(1800);
       await showPromptCard(
         page,
-        '"Add a Loyalty Program card connected to Order App."',
+        '"Add a Redis Cache card connected to API Service."',
         'Before/after of an agent run: edits JSON → runs layout → verifies build.',
         2800
       );
-      await page.goto(`${pathToFileURL(ctx.afterHtml)}#/020-start-here-pizza-order/overview`);
-      await page.locator('.react-flow__node[data-id="loyalty"]').waitFor();
+      await page.goto(`${pathToFileURL(ctx.afterHtml)}#/030-c4-container/overview`);
+      await page.locator('.react-flow__node[data-id="redis-cache"]').waitFor();
       await waitCamera(page, 1000);
-      await zoomToNodes(page, at, ['order-app', 'loyalty'], 40);
+      await zoomToNodes(page, at, ['api-service', 'redis-cache'], 40);
       await parkPointer(page, at);
       await page.waitForTimeout(2400);
     },
@@ -585,13 +588,13 @@ export const CLIPS = {
       await waitCamera(page, 1600);
       await setChapter(page, 'Search any card with /');
       await page.keyboard.press('/');
-      await page.locator('input[aria-label="Search cards"]').fill('workers');
+      await page.locator('input[aria-label="Search cards"]').fill('app');
       await page.waitForTimeout(1200);
       await page.keyboard.press('Enter');
       await setChapter(page, '');
       await waitCamera(page, 1800);
       await page.keyboard.press('Escape');
-      await click(page, at, '[data-pmd-edge-button="e-aws-gw-workers"]');
+      await click(page, at, '[data-pmd-edge-button="e-alb-az2"]');
       await parkPointer(page, at);
       await page.waitForTimeout(2200);
     },
@@ -633,14 +636,14 @@ export const CLIPS = {
     },
   },
   'drill-and-zoom': {
-    address: '020-start-here-hub/slide/2',
+    address: '020-start-here-hub/slide/1',
     diagrams: ['020-start-here-hub', '080-orders-data-model'],
     intro: {
       tag: 'Navigate · Depth & Zoom',
       headline: 'Drill into an ER data model and zoom to any area.',
       subline: 'Keep the top diagram readable and link complex schemas into their own file.',
       bullets: [
-        'Click Open on orders to inspect the ER data model',
+        'Click Open on Orders Data Model to inspect the ER schema',
         'Right-drag a box to zoom; double right-click to reset',
         'Click Back to return to the exact slide and step',
       ],
@@ -656,7 +659,7 @@ export const CLIPS = {
       await parkPointer(page, at);
       await page.waitForTimeout(900);
       await setChapter(page, 'Click Open to inspect Orders Data Model');
-      await click(page, at, '[data-pmd-node="orders-db"] [data-pmd-diagram-link]');
+      await click(page, at, '[data-pmd-node="hub-er"] [data-pmd-diagram-link]');
       await setChapter(page, '');
       await waitCamera(page, 2200);
       await setChapter(page, 'Right-drag a box to zoom smoothly');
@@ -693,9 +696,11 @@ export const CLIPS = {
     play: async (page, at) => {
       await parkPointer(page, at);
       await page.waitForTimeout(1000);
+      await click(page, at, '[data-pmd-settings="true"]');
       await click(page, at, '[data-pmd-theme="true"]');
       await page.waitForTimeout(550);
       await click(page, at, '[data-pmd-theme="true"]');
+      await page.keyboard.press('Escape');
       await parkPointer(page, at);
       await page.waitForTimeout(1600);
       await setChapter(page, 'Drag a card to fine-tune its spot');
@@ -708,6 +713,7 @@ export const CLIPS = {
         await page.waitForTimeout(1000);
       }
       await setChapter(page, '');
+      await click(page, at, '[data-pmd-settings="true"]');
       await click(page, at, '[data-pmd-devtools="true"]');
       await page.waitForTimeout(900);
       await click(page, at, 'button:has-text("Copy Positions")');

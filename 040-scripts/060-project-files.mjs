@@ -33,7 +33,7 @@ const BUILD_INPUTS = [
  * Lists the diagrams in file order, which is also the order in the viewer.
  *
  * @param {string} [dir] Folder that holds the diagram JSON files.
- * @returns {string[]} Diagram IDs, such as `050-incident-walkthrough`.
+ * @returns {string[]} Diagram IDs, such as `110-presentation-slide-layouts`.
  */
 export function listDiagramIds(dir = DIAGRAMS_DIR) {
   return fs
@@ -46,7 +46,7 @@ export function listDiagramIds(dir = DIAGRAMS_DIR) {
 /**
  * Reads one diagram.
  *
- * @param {string} id Diagram ID, such as `050-incident-walkthrough`.
+ * @param {string} id Diagram ID, such as `110-presentation-slide-layouts`.
  * @param {string} [dir] Folder that holds the diagram JSON files.
  * @returns {object} Parsed diagram.
  * @throws {Error} When the file is not valid JSON; the message names the file.

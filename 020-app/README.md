@@ -14,7 +14,7 @@ Read [AGENTS.md](AGENTS.md) and [types.ts](types.ts) before you change a compone
 - [010-nodes/README.md](010-nodes/README.md): Cards, groups, ports, and their shared parts.
 - [020-edges/README.md](020-edges/README.md): Lines with moving dots, buttons, or values from both cards.
 - [030-controls/README.md](030-controls/README.md): Search, zoom, and slide controls.
-- [040-misc/README.md](040-misc/README.md): Detail drawer, DevTools, and the two popups.
+- [040-misc/README.md](040-misc/README.md): Detail drawer, DevTools, and popups (`AboutPanel`, `ShortcutsPanel`, `SettingsPanel`).
 - [App.tsx](App.tsx): The page: header, canvas, camera moves, keyboard shortcuts, and panels.
 - [main.tsx](main.tsx): Entry point.
 - [types.ts](types.ts): TypeScript types that match the diagram schema.

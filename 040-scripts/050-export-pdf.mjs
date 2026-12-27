@@ -83,7 +83,7 @@ function copyCanvas(viewer) {
  * Writes one diagram to a PDF file.
  *
  * @param {import('playwright').Browser} browser Running browser.
- * @param {string} diagramId Diagram ID, such as `050-incident-walkthrough`.
+ * @param {string} diagramId Diagram ID, such as `110-presentation-slide-layouts`.
  * @param {string} outFile Path of the PDF to write.
  * @param {string} [htmlFile] Built viewer to print.
  * @returns {Promise<{ text: string, cards: string[], lines: number, controls: number, dark: boolean }[]>} Content of each page.

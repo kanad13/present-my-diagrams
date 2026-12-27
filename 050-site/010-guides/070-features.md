@@ -21,7 +21,7 @@ lead: Your AI assistant draws the diagram. You explore it, present it, and share
 - **Step-by-step reveal.** Show one box at a time, and hold a reply line back until the request is shown.
 - **Jump anywhere.** Pick any slide, or switch to the whole picture and back.
 
-![Slide showing two incident steps while the third is still hidden](../../010-docs/010-assets/080-reveal-steps.png "Step 2 of 3: the third box appears on the next key press")
+![Stacked split slide at step 2 of 3 while the delayed receipt line stays hidden](../../010-docs/010-assets/080-reveal-steps.png "Step 2 of 3: the final line appears on the next key press")
 
 @video(present-and-reveal "Slides move around one diagram. The arrow keys reveal cards and reply lines one at a time.")
 
@@ -30,7 +30,7 @@ lead: Your AI assistant draws the diagram. You explore it, present it, and share
 - **Details on click.** Select a box, a line, or a button on a line to read the explanation in a side panel.
 - **Linked diagrams.** Open a deeper diagram from a box, then go back to the same slide.
 
-![Diagram with a side panel explaining the idempotency rule](../../010-docs/010-assets/030-interactive-drawer.png "The panel explains a rule without crowding the picture")
+![Multi-AZ VPC diagram with a side panel explaining the failover rule](../../010-docs/010-assets/030-interactive-drawer.png "The panel explains a rule without crowding the picture")
 
 ## Find your way around
 

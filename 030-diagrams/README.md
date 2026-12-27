@@ -12,7 +12,7 @@ Read [AGENTS.md](AGENTS.md) and [010-schema.json](010-schema.json) before creati
 
 - [AGENTS.md](AGENTS.md): How to choose an outcome, write each field, maintain `Template Guide` slides, and check the result.
 - [010-schema.json](010-schema.json): Closed JSON Schema validating every diagram file.
-- [020-start-here-hub.json](020-start-here-hub.json): Bundled sample: interactive landing hub and handbook linking every template (`030`–`110`), universal quality drivers, and declined anti-patterns. The viewer opens it first.
+- [020-start-here-hub.json](020-start-here-hub.json): Bundled sample: interactive landing hub whose Slide 1 shows an orientation card and links all 10 template and reference files (`030`–`990`), with Slides 2 and 3 covering quality drivers and declined patterns. The viewer opens it first.
 - [030-c4-container.json](030-c4-container.json): Bundled sample: C4 Level 2 Container template (`labeledGroup` system boundary, external actors/systems, internal containers, protocol labels, and `Template Guide` slide).
 - [040-multi-az-vpc.json](040-multi-az-vpc.json): Bundled sample: Multi-AZ High-Availability VPC topology (`VPC -> AZ 1/2`, subnet tiers via card tags, `edgeWithButton` failover rule, sync DB replication, and `Template Guide` slide).
 - [050-multi-plane-cloud-app.json](050-multi-plane-cloud-app.json): Bundled sample: multi-plane cloud web app separating CI/CD, synchronous API traffic, and async telemetry enrichment into 3 horizontal bands with per-plane slides.

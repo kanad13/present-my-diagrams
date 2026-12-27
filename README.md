@@ -105,29 +105,29 @@ https://github.com/user-attachments/assets/c9e094f2-5140-4046-9da9-8a3816be3eb6
 2. Drag any card to adjust spacing, then open **Edit Layout** in the top bar and click **Copy Positions**.
 3. Paste that JSON to your AI agent so future runs of `npm run layout` keep those cards pinned in place.
 
-![Dark mode view of the Multi-AZ High-Availability VPC diagram](010-docs/010-assets/060-dark-mode-multi-cloud.png)
+![Dark mode view of the Multi-AZ High-Availability VPC diagram](010-docs/010-assets/060-dark-mode-vpc.png)
 
 ## Inside `dist/index.html`: Screen Map
 
-When you open the [live demo](https://presentmydiagrams.com/demo/) or double-click `dist/index.html`, four control zones appear:
+When you open the [live demo](https://presentmydiagrams.com/demo/) or double-click `dist/index.html`, five control zones appear:
 
 - **Top bar:**
-  - **Diagrams** dropdown (top left): Switch between all bundled diagrams and decks inside the single HTML file.
+  - **Brand & Diagrams** dropdown (top left): Switch between all bundled diagrams and decks inside the single HTML file.
   - **Search** (`/` or `Cmd/Ctrl+K`): Find any card by title, tag, subtitle, or ID and center the camera on it.
-  - **Theme** (`System`, `Light`, or `Dark`): Switch between light and dark mode.
-  - **Pause Motion**: Stop animated traffic dots, status pulses, and camera glides.
-  - **Edit Layout**: Drag cards, inspect coordinates, and click **Copy Positions** so your AI agent can pin them permanently.
 - **Canvas:**
   - **Hover** a card in Overview for its quick note and neighbor highlighting.
   - **Click** a card, line button, or port button to open the **Detail Drawer** on the right.
-  - **Click Open** on a linked card to jump to a deeper diagram; click **Back to** (top left) or **Home** (header) to return.
+  - **Click Open** on a linked card to jump to a deeper diagram; click **Back to** (top left) to return to the exact slide and step.
   - **Right-drag** a box to zoom in; **double right-click** to reset the zoom.
 - **Bottom-center bar (on diagrams with slides):**
   - **Prev / Next** (`←` / `→`) step through reveal steps and slides.
   - **Slide X / Y** counter opens a slide picker to jump directly to any slide.
   - **Overview / Present Slides** (`Esc` or `0`) toggles between full-canvas exploration and slide presentation over the same diagram.
 - **Bottom-left bar:**
-  - Zoom slider, zoom presets, **Map** (toggle minimap), **`?`** (all keyboard and mouse shortcuts), and **`i`** (creator credit and licenses).
+  - Zoom slider, zoom presets, **`?`** (all keyboard and mouse shortcuts), and **`i`** (overview, website, GitHub, creator website, and licenses).
+- **Bottom-right dock (above React Flow attribution):**
+  - **Map**: Show or hide the minimap directly above the dock.
+  - **Settings** (gear icon): Cycle **Theme** (`System`, `Light`, `Dark`), toggle **Pause Motion**, or open **Edit Layout** (drag cards and **Copy Positions**).
 
 ## Try It Locally in 30 Seconds
 
@@ -135,7 +135,7 @@ You need [Node.js 22 or newer](https://nodejs.org), which includes `npm`. Clone 
 
 1. Run `npm install && npm run build`.
 2. Double-click `dist/index.html`. It opens **Start Here: Diagram & Slide Hub** with zero servers, accounts, or network requests.
-3. Browse the two catalog slides (`Architecture & Cloud` and `Data, Workflows & Slides`) and click **Open** on any template (C4 Container, Multi-AZ VPC, Multi-Plane Cloud App, Event-Driven Microservices, Dual-Path RAG Pipeline, Orders Data Model, Cross-Functional Swimlane, Release Promotion Policy, or Presentation Slide Layouts). Return with the **Back to** pill or **Home** button.
+3. Slide 1 displays an overview card and all 10 templates (C4 Container, Multi-AZ VPC, Multi-Plane Cloud App, Event-Driven Microservices, Dual-Path RAG Pipeline, Orders Data Model, Cross-Functional Swimlane, Release Promotion Policy, Presentation Slide Layouts, and Building Block Reference). Click **Open** on any card and return with the **Back to** pill.
 4. Open the folder with your AI coding agent (Claude Code, Codex, or Cursor) and describe your system in plain English:
    - *"Draw our checkout flow: API, payment retry queue, orders table, and the fraud scoring we plan to add."*
    - *"Make slides that walk new hires through our checkout flow."*
