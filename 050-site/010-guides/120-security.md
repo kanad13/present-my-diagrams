@@ -61,7 +61,7 @@ npm audit signatures
 
 1. Open a built `dist/index.html` in your browser.
 2. Open the developer tools, and watch the network list while you use the diagrams.
-3. To run the attacks, clone the [source code](https://github.com/kanad13/present-my-diagrams) and follow its README to run `npm run verify`.
+3. To run the attacks, clone the source code from GitHub and follow its README to run `npm run verify`.
 
 ## What this testing does not cover
 
