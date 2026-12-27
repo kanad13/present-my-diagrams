@@ -375,7 +375,8 @@ This file holds the fixed project context and the active architectural decision 
 - Generate a standalone consumer `030-diagrams/AGENTS.md` on `pmd init` using `npx pmd` commands and zero links to internal repository folders.
 - Resolve optional Playwright lazily in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs) from the package tree or caller workspace, printing install guidance when absent.
 - Verify the real packed `.tgz` in an isolated temporary consumer directory on every run via [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`), covering `--dir`, standalone consumer `AGENTS.md` integrity, Playwright-missing `export-pdf` handling, and an offline Chromium load check of `dist/index.html`.
-- Build and upload the `npm-package` tarball artifact on every branch and `main` push in [verify.yml](../.github/workflows/verify.yml); publish new versions to `npmjs.org` on `main` using `NPM_TOKEN` only when that version does not already exist.
+- Build and upload the `npm-package` tarball artifact on every branch and `main` push in [verify.yml](../.github/workflows/verify.yml); publish new versions to `npmjs.org` on `main` using Node 24 and `id-token: write` for OIDC Trusted Publishing (falling back to `NPM_TOKEN` when present) only when that version does not already exist.
+- Verify live registry installs after publishing via [130-package-smoke.mjs](../090-tests/130-package-smoke.mjs) (`npm run smoke:package`).
 - Move runtime build dependencies (`vite`, `elkjs`, `tailwindcss`, `@tailwindcss/vite`, `@vitejs/plugin-react`, `vite-plugin-singlefile`) into `dependencies` while keeping Playwright optional for `export-pdf`.
 
 ### Rejected approaches
@@ -387,4 +388,4 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Revisit when
 
-- Maintainers switch CI publishing to npm Trusted Publishing (OIDC) without `NPM_TOKEN`, or users need a pre-baked headless Linux container image for CI PDF exports.
+- Users need a pre-baked headless Linux container image for CI PDF exports.

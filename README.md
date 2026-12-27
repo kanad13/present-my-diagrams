@@ -10,7 +10,7 @@ Describe a system, workflow, or plan in any language (English, German, French, S
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/0a58ab41-73ab-4841-b3ad-8deb7578d163
+https://github.com/user-attachments/assets/612ab764-dd81-45da-b534-0efbfbfd4a75
 
 <!-- /video:hero -->
 
@@ -59,7 +59,7 @@ Double-click `dist/index.html` to view the templates. Open this folder in your A
 
 <!-- video:ai-update -->
 
-https://github.com/user-attachments/assets/58129894-293b-45e3-b4f3-1d0d59e1f6b9
+https://github.com/user-attachments/assets/4f500f40-d07b-413e-85e2-502905e1cbcd
 
 <!-- /video:ai-update -->
 
@@ -69,7 +69,7 @@ Your assistant edits structured JSON, runs offline layout without moving pinned 
 
 <!-- video:present-and-reveal -->
 
-https://github.com/user-attachments/assets/df0dd738-d3dc-4c97-bbfd-c78dd03fdace
+https://github.com/user-attachments/assets/e90e3491-563b-4927-97fb-f043f6c20f23
 
 <!-- /video:present-and-reveal -->
 

@@ -4,7 +4,7 @@ Describe a system or process in any language (English, German, French, Spanish, 
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/0a58ab41-73ab-4841-b3ad-8deb7578d163
+https://github.com/user-attachments/assets/612ab764-dd81-45da-b534-0efbfbfd4a75
 
 <!-- /video:hero -->
 
@@ -41,7 +41,7 @@ Open `diagrams/dist/index.html` in Chrome or Safari. The viewer opens on **Start
 
 <!-- video:pick-a-template -->
 
-https://github.com/user-attachments/assets/2bbdb900-42f3-4463-94b1-3c32464d628f
+https://github.com/user-attachments/assets/b0b373f8-3a91-4af7-8ad1-0e06b1375315
 
 <!-- /video:pick-a-template -->
 
@@ -51,7 +51,7 @@ https://github.com/user-attachments/assets/2bbdb900-42f3-4463-94b1-3c32464d628f
   - `diagrams/AGENTS.md` and `diagrams/README.md` tell Claude Code, Codex, and Cursor how to run `pmd`.
   - `diagrams/030-diagrams/AGENTS.md` holds standalone authoring rules with zero external repository links.
   - `diagrams/030-diagrams/010-schema.json` and the bundled templates (or pass `--minimal` for only the schema, hub, and building-block reference).
-  - Run `npx pmd init .` to place the workspace at the repository root instead of `./diagrams`.
+  - Run `npx pmd init .` to place the workspace at the repository root.
 - **CLI command reference:**
 
 | Command | Purpose |
@@ -96,8 +96,11 @@ Clone this repository when you want to customize viewer components or run the fu
 3. Double-click `dist/index.html`. It opens offline with zero server or account.
 
 - **Browser checks and PDF setup:**
-  - Run `npm run setup:browser` once before checks or PDF export.
-  - On Linux, run `npx playwright install --with-deps chromium` instead.
+
+| Platform | Command |
+| :--- | :--- |
+| macOS or Windows | `npm run setup:browser` |
+| Linux | `npx playwright install --with-deps chromium` |
 
 ## 2. Choose Your Outcome
 
@@ -124,7 +127,7 @@ Open your workspace folder in Claude Code, Codex, or Cursor and describe your sy
 
 <!-- video:ai-update -->
 
-https://github.com/user-attachments/assets/58129894-293b-45e3-b4f3-1d0d59e1f6b9
+https://github.com/user-attachments/assets/4f500f40-d07b-413e-85e2-502905e1cbcd
 
 <!-- /video:ai-update -->
 
@@ -149,7 +152,7 @@ A diagram with slides displays a slide bar at the bottom center. Slide View fram
 
 <!-- video:present-and-reveal -->
 
-https://github.com/user-attachments/assets/df0dd738-d3dc-4c97-bbfd-c78dd03fdace
+https://github.com/user-attachments/assets/e90e3491-563b-4927-97fb-f043f6c20f23
 
 <!-- /video:present-and-reveal -->
 
@@ -187,7 +190,7 @@ Rest the pointer on any control to read its tooltip and shortcut key.
 
 <!-- video:find-a-card -->
 
-https://github.com/user-attachments/assets/e57b5472-93d9-4d61-9793-fec6fe86214d
+https://github.com/user-attachments/assets/bec5d5f2-b979-4f43-9284-4cf87017e3e4
 
 <!-- /video:find-a-card -->
 
@@ -213,7 +216,7 @@ https://github.com/user-attachments/assets/e57b5472-93d9-4d61-9793-fec6fe86214d
 
 <!-- video:line-details -->
 
-https://github.com/user-attachments/assets/9e93b530-8532-4f42-b087-7d0baca145ff
+https://github.com/user-attachments/assets/6239a54a-092b-4742-92a6-f7e46721256a
 
 <!-- /video:line-details -->
 
@@ -229,7 +232,7 @@ https://github.com/user-attachments/assets/9e93b530-8532-4f42-b087-7d0baca145ff
 
 <!-- video:drill-and-zoom -->
 
-https://github.com/user-attachments/assets/29a2c1af-794f-4988-aafe-50b97a95de5a
+https://github.com/user-attachments/assets/8bf84710-c059-49dd-8499-945af364c3f7
 
 <!-- /video:drill-and-zoom -->
 
@@ -243,7 +246,7 @@ https://github.com/user-attachments/assets/29a2c1af-794f-4988-aafe-50b97a95de5a
 
 <!-- video:dark-theme -->
 
-https://github.com/user-attachments/assets/9af14546-5e27-47df-950f-7ab4cf7d40b5
+https://github.com/user-attachments/assets/e069032f-ecb9-4645-ba26-410ef689610e
 
 <!-- /video:dark-theme -->
 
@@ -258,7 +261,7 @@ https://github.com/user-attachments/assets/9af14546-5e27-47df-950f-7ab4cf7d40b5
 
 <!-- video:shortcuts-help -->
 
-https://github.com/user-attachments/assets/01c870c3-bb5a-4410-9f13-f31cf1703238
+https://github.com/user-attachments/assets/28bcde23-df69-4317-b1f0-eb29c71ac636
 
 <!-- /video:shortcuts-help -->
 
@@ -285,7 +288,7 @@ Dragging a card in the browser leaves the JSON file unchanged. Copy moved coordi
 
 <!-- video:pin-positions -->
 
-https://github.com/user-attachments/assets/36e68749-259d-44b6-9f25-76d93fb7c2b8
+https://github.com/user-attachments/assets/c36f4368-09ff-4594-98eb-42f4accc8faf
 
 <!-- /video:pin-positions -->
 

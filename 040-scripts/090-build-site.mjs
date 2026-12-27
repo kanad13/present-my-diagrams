@@ -568,7 +568,7 @@ const HOME_QUESTIONS = [
   ['What do I need?', 'Node.js 22 or newer and an AI coding assistant such as Claude Code, Codex, or Cursor.'],
   ['Where do my diagrams go?', 'Nowhere unless you move them. Diagrams stay on your computer or internal enterprise servers as Git-versioned JSON and one offline HTML file. A cloud AI assistant still sends what it reads to its provider.'],
   ['Can it generate diagrams in other languages?', 'Yes. Prompt in English, German, French, Spanish, Japanese, or any language, and ask your assistant to create or translate diagrams and slides into that language.'],
-  ['What tools pair well alongside it?', 'Use Excalidraw for freehand sketching and sticky notes, draw.io for cloud vendor icon packs, and Mermaid for tiny inline charts inside GitHub READMEs. PresentMyDiagrams prints landscape PDFs locally instead of PowerPoint files.'],
+  ['What tools pair well alongside it?', 'Use Excalidraw for freehand sketching and sticky notes, draw.io for cloud vendor icon packs, and Mermaid for tiny inline charts inside GitHub READMEs. PresentMyDiagrams prints landscape PDFs locally.'],
   ['Can I use it inside an existing repository?', 'Yes. Run npm install -D present-my-diagrams, npx pmd init ./diagrams, then layout, check, and build with --dir ./diagrams. No token is required.'],
 ];
 

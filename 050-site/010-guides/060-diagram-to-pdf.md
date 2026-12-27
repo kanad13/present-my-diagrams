@@ -30,11 +30,17 @@ Find the output at `diagrams/exports/020-start-here-hub.pdf`.
 
 ## From a source clone
 
-Install Playwright Chromium once, then export any diagram ID:
+Install Playwright Chromium once for your platform:
+
+| Platform | Command |
+| :--- | :--- |
+| macOS or Windows | `npm run setup:browser` |
+| Linux | `npx playwright install --with-deps chromium` |
+
+Export any diagram by ID:
 
 ```bash
-npm run setup:browser
 npm run export:pdf -- 020-start-here-hub
 ```
 
-On Linux, run `npx playwright install --with-deps chromium` instead of `npm run setup:browser`. Find the output at `exports/020-start-here-hub.pdf`.
+Find the output at `exports/020-start-here-hub.pdf`.

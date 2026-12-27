@@ -31,6 +31,7 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 | `npm run check:site` | Changing `050-site/`, `090-build-site.mjs`, or `wrangler.jsonc` | The user guide plays every video in `demo-video.config.mjs`. The built `dist-site/` has every required page including `404.html`, valid SEO metadata, JSON-LD, sitemap with `<lastmod>`, `robots.txt`, `llms.txt`, `llms-full.txt`, `_headers`, valid `wrangler.jsonc`, Cloudflare hosting in the Privacy Notice, valid local links, links that open in a new tab without a referrer, no destination linked twice on a page, enforced HTTP headers and CSP on `/` and `/demo/`, and a byte-identical `/demo/index.html` that opens cleanly over HTTP and `file://`. |
 | `npm run check:package` | Changing `package.json`, `110-cli.mjs`, or build/layout scripts | Packs the real `.tgz` tarball, installs it in a temporary consumer folder, runs `pmd init`, `layout`, `check`, and `build`, and opens the output HTML offline in Chromium. |
 | `npm run smoke:site` | After deploying `presentmydiagrams.com` | Live Cloudflare edge returns `200` with `_headers` security/CSP rules on `/` and `/demo/`, `ETag` without `immutable` on `/assets/site.css`, `404` on `/nonexistent`, `301` from `www` (HTTP and HTTPS) to apex, and renders `/demo/` in Chromium with zero errors. Excluded from offline `npm run verify`. |
+| `npm run smoke:package` | After publishing to `npmjs.org` | Installs live `present-my-diagrams` with zero auth tokens in an isolated temp folder, runs `init`, `layout`, `check`, and `build` with `--dir ./diagrams`, and opens `diagrams/dist/index.html` offline in Chromium. Excluded from offline `npm run verify`. |
 
 - The last three commands need a current build, and stop when the build is older than its sources.
 - They open the built file over `file://` and fail on any network request.
@@ -68,6 +69,7 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 - [100-site-check.mjs](100-site-check.mjs): Static SEO site, metadata, structured data, `_headers`, `wrangler.jsonc`, links, and HTTP/offline `/demo/` viewer check.
 - [110-site-smoke.mjs](110-site-smoke.mjs): Post-deploy live smoke check for `https://presentmydiagrams.com`.
 - [120-package-check.mjs](120-package-check.mjs): End-to-end tarball pack, isolated install, CLI workflow, and offline Chromium smoke check.
+- [130-package-smoke.mjs](130-package-smoke.mjs): Post-publish live smoke check installing `present-my-diagrams` directly from `npmjs.org`.
 
 ## Navigation
 

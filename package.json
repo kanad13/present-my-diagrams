@@ -76,6 +76,7 @@
     "check:site": "node 090-tests/100-site-check.mjs",
     "check:package": "node 090-tests/120-package-check.mjs",
     "smoke:site": "node 090-tests/110-site-smoke.mjs",
+    "smoke:package": "node 090-tests/130-package-smoke.mjs",
     "verify": "npm run check:structure && npm run check:docs && npm run check:schema && npm run check:unit && npm run build && npm run check:visual && npm run check:navigation && npm run check:export && npm run build:site && npm run check:site && npm run check:package"
   },
   "dependencies": {
