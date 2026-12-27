@@ -9,7 +9,7 @@ lead: With draw.io you place and reconnect every shape by hand. With PresentMyDi
 
 ## Choose by who maintains the layout
 
-Pick draw.io when you need official cloud vendor icon packs or freehand placement across complex shapes. Pick PresentMyDiagrams when systems change frequently and you want an AI assistant to update structured JSON, run automatic layout, and check for overlaps.
+Pick draw.io when you need official cloud vendor icon packs or freehand placement across complex shapes. Pick PresentMyDiagrams when systems change frequently and you want an AI assistant to update structured JSON, run automatic layout, and check the file.
 
 ## Side by side
 

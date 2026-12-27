@@ -30,7 +30,8 @@ Use PresentMyDiagrams to draw how a pizza order gets to my door, as slides. Then
   - Double-click `dist/index.html` if the page does not open by itself.
   - Commit the `030-diagrams/*.json` files to Git to keep diagram versions beside your work.
 - **If something goes wrong:**
-  - Keep the name PresentMyDiagrams in your sentence. Without the name, the assistant draws something else.
+  - Keep the name PresentMyDiagrams in your sentence.
+  - Without the name, the assistant draws something else.
   - Keep folder paths free of `#`.
   - If `npm install -g` reports `EACCES`, follow [npm's guide to permission errors](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally).
 
@@ -89,27 +90,28 @@ The tool runs on your own computer.
 - **Version control:**
   - Every diagram is a plain-text JSON file beside your source code.
   - You can compare changes in pull requests, branch with your features, and roll back.
-- **Before your organization adopts it:**
+- **Before your organization adopts the tool:**
   - [Using PresentMyDiagrams at work](https://presentmydiagrams.com/enterprise/) lists network use, releases, licenses, and limits.
   - [Protections and their tests](https://presentmydiagrams.com/security/) shows what the checks prove.
   - [Security policy](.github/SECURITY.md) explains how to report a vulnerability.
 
-## Is it the right tool?
+## Is PresentMyDiagrams the right tool?
 
 The [tool comparison](010-docs/040-tool-comparison.md) covers draw.io, Excalidraw, Mermaid, D2, and tldraw.
 
 - **Choose PresentMyDiagrams when:**
-  - Your systems change often. Your assistant updates the diagram, so you do not drag boxes or fix arrows.
+  - Your systems change often, and you do not want to drag boxes or fix arrows.
   - Readers need to click, search, open linked diagrams, or step through slides.
 - **Choose another tool when:**
   - Use Excalidraw for freehand sketches and sticky notes.
-  - Use draw.io for cloud vendor icon packs.
+  - Use draw.io for icon packs from cloud vendors.
   - Use Mermaid for charts that show inside a GitHub README.
 
 ## Other ways to set up
 
-- **Set up a folder by hand, without a global install:**
-  - Run both commands. They add only a `diagrams/` folder.
+- **Manual folder setup, without a global install:**
+  - Run both commands.
+  - The commands add only a `diagrams/` folder.
 
 ```bash
 npx -y present-my-diagrams init ./diagrams
@@ -119,7 +121,7 @@ npx -y present-my-diagrams build --dir ./diagrams
 - **Look at the samples:**
   - Open `diagrams/dist/index.html` to browse nine templates and a building-block reference.
   - The [user guide](010-docs/030-user-guide.md#1-install-and-open-the-viewer) lists every command, the `package.json` shortcut, PDF export, and upgrades.
-- **Change the viewer's code:**
+- **Changes to the viewer code:**
   - Clone this repository and build it.
 
 ```bash

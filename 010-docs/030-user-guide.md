@@ -34,7 +34,7 @@ Keep the name PresentMyDiagrams in your sentence. Without the name, the assistan
 
 ### Option A: Set up the folder by hand
 
-Run `present-my-diagrams` from public npm with zero tokens or account setup. This adds only a `diagrams/` folder. In a JavaScript project, `npm install -D present-my-diagrams` also pins the version.
+Run `present-my-diagrams` from public npm with zero tokens or account setup. The commands add only a `diagrams/` folder. In a JavaScript project, `npm install -D present-my-diagrams` also pins the version.
 
 ```bash
 npx -y present-my-diagrams init ./diagrams
@@ -69,7 +69,7 @@ https://github.com/user-attachments/assets/b0b373f8-3a91-4af7-8ad1-0e06b1375315
 | `npx -y present-my-diagrams export-pdf <id> [--dir <path>]` | Print one diagram or deck to `exports/<id>.pdf` (requires Playwright). |
 | `npx -y present-my-diagrams --version` / `--help` | Print the installed version or command usage. |
 
-- **Add a shortcut in `package.json`:**
+- **Shortcut in `package.json`:**
 
 ```json
 {
@@ -79,10 +79,11 @@ https://github.com/user-attachments/assets/b0b373f8-3a91-4af7-8ad1-0e06b1375315
 }
 ```
 
-- **Generate diagrams from your existing repo:**
+- **Diagrams from your existing repo:**
   - *"Read diagrams/AGENTS.md. Map our authentication flow from src/auth/ with slides and build diagrams/dist/index.html."*
   - *"Adapt 040-multi-az-vpc to our production setup, and rebuild."*
-  - Commit `diagrams/030-diagrams/*.json` to Git; optionally rebuild or ignore `diagrams/dist/index.html`.
+  - Commit `diagrams/030-diagrams/*.json` to Git.
+  - Rebuild `diagrams/dist/index.html` when you need it, or ignore the file in Git.
 - **Upgrade the viewer later:**
   - Run `npx -y present-my-diagrams@latest build --dir ./diagrams`.
   - Upgrading updates the viewer and CLI without modifying your diagram JSON files.
@@ -122,7 +123,7 @@ Describe what you want in plain words. Your assistant picks the matching format 
 
 - **Adjusting the choice:**
   - Combine goals, such as presenting step by step with linked payment details.
-  - Reply with a plain correction, such as *"no slides, just the diagram."*
+  - Reply with a plain correction, such as *"no slides, only the diagram."*
   - Change the default format in [the authoring rules](../030-diagrams/AGENTS.md#choose-the-outcome).
 
 ![Start Here as one canvas: the pizza order, the examples, and the two setup steps](010-assets/020-start-here-overview.png)

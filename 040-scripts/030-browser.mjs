@@ -9,7 +9,7 @@
  *   Tries the Chromium build that the installed Playwright version expects. Falls
  *   back to the newest older build, then to installed Chrome or Edge, and prints a
  *   warning, because a different engine can render or fail differently. WebKit, the engine of
- *   Safari, serves the navigation check only.
+ *   Safari, serves the navigation and security checks only.
  */
 import fs from 'node:fs';
 import { createRequire } from 'node:module';

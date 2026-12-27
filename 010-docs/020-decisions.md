@@ -122,7 +122,7 @@ This file holds the fixed project context and the active architectural decision 
 - Refuse a build that is older than its source files.
 - Derive the expected result of each visual check from the diagram JSON, so the check also covers diagrams that users add.
 - Export PDF files with `npm run export:pdf -- <id>`, which prints the viewer's own canvas.
-- Support Chrome and Safari on a Mac. Run the navigation check in Chromium and, on a Mac, in WebKit, the engine of Safari. Every other script uses Chromium.
+- Support Chrome and Safari on a Mac. Run the navigation and security checks in Chromium and, on a Mac, in WebKit, the engine of Safari. Every other script uses Chromium.
 - Launch browsers only through [030-browser.mjs](../040-scripts/030-browser.mjs), so every script picks them by the same rules. The copied demo video scripts in ADR-120 are the exception.
 - See [090-tests/README.md](../090-tests/README.md) for the list of checks and the CI (continuous integration) triggers.
 

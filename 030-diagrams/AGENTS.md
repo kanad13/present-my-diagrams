@@ -18,7 +18,7 @@ Extends [../AGENTS.md](../AGENTS.md) for files inside `030-diagrams/`. This file
   - *Entity-relationship or data model:* `databaseSchema` tables connected field-to-field (`"handle": "source"`, `"target"`, or `"both"`).
   - *Walkthrough presentation:* `slides` with `textCard` summaries and `steps` reveal.
 - **Restrain status indicators:** Leave `status` off non-runtime, prose, and planned cards, and keep pulsing statuses (`active`, `warning`, `error`) below half of all cards.
-- **Template Guide slide convention:** For reusable templates (`030`–`110`), keep Slide 1 free of authoring notes and put drivers, constraints, color/layout rationale, and adaptation instructions on a final `Template Guide` slide (`textCard` with `id: "template-guide"` and `tag: "TEMPLATE GUIDE"`). When adapting a template into a real diagram, rewrite or remove that slide so zero template boilerplate remains.
+- **Template Guide slide convention:** For reusable templates (`030`–`110`), keep Slide 1 free of authoring notes and put drivers, constraints, color/layout rationale, and adaptation instructions on a final `Template Guide` slide. Its `textCard` has `id: "template-guide"`, `tag: "NEXT STEP"`, and a title that names the diagram type, such as `Draw your own cloud diagram`. When adapting a template into a real diagram, rewrite or remove that slide so zero template boilerplate remains.
 
 ## Landing Hub and Help Links
 
