@@ -569,7 +569,7 @@ function homeBody(guides, templates) {
     const t = template(id);
     const image = closeUp ? `/assets/${closeUp}` : `/assets/templates/${t.slug}.png`;
     return `<li class="pick${closeUp ? ' pick-lead' : ''}">
-      <div class="pick-shot"><img src="${image}" alt="${escapeHtml(t.title)} template" width="1280" height="${closeUp ? 853 : 720}" loading="lazy" /></div>
+      <div class="pick-shot"><img src="${image}" alt="${escapeHtml(t.title)} template" width="1280" height="${closeUp ? 853 : 720}" /></div>
       <h3>${escapeHtml(job)}</h3>
       <p>${link(`/demo/#/${t.demoAddress}`, 'Try it now', 'pick-try')} ${link(`/templates/${t.slug}/`, 'Copy the prompt')}</p>
     </li>`;
