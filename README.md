@@ -8,7 +8,7 @@ Architecture, processes, and workflows change fast in an agentic world. Open thi
 
 ## Full Walkthrough
 
-Press play for a two-minute silent tour covering the AI workflow, step-by-step slides, drill-down navigation, zoom, search, dark mode, and layout pinning.
+Press play for a silent tour of the AI workflow, step-by-step slides, drill-down navigation, and line details.
 
 <!-- video:hero -->
 
@@ -20,7 +20,6 @@ https://github.com/user-attachments/assets/924d3bcb-6d8f-42f3-90dd-06bd90c2b30a
 - Describe a change in plain English and the AI agent updates the JSON, computes the layout, and verifies the build.
 - Present step-by-step revealing slides over the exact same interactive canvas, then switch to **Overview** at any time.
 - Click cards, line buttons, and port buttons to open the **Detail Drawer**, or click **Open** on a card to drill into a deeper diagram and return to the exact slide.
-- Use the top-left **Diagrams** dropdown to switch between multiple diagrams and decks inside one offline `dist/index.html` file.
 
 ## Why This Exists
 
@@ -45,7 +44,7 @@ Each silent MP4 opens with a summary card and pairs with a text walkthrough so b
 
 ### 1. Ask for a change and let the agent update it
 
-**Prompt:** *"Add a Loyalty Program card connected to Order App."*
+**Prompt:** *"Add a Loyalty Program card connected to API Service."*
 
 <!-- video:ai-update -->
 

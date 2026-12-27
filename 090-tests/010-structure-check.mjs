@@ -21,6 +21,7 @@ const FOLDER_FILES = ['README.md', 'AGENTS.md'];
 const ROOT_FILES = new Set([
   ...FOLDER_FILES,
   '.gitignore',
+  'demo-video.config.mjs',
   'LICENSE',
   'index.html',
   'package-lock.json',
@@ -30,8 +31,9 @@ const ROOT_FILES = new Set([
   'wrangler.jsonc',
 ]);
 const ROOT_DOT_FOLDERS = new Set(['.github']);
-// Viewer source files keep their component names instead of numbers.
-const UNNUMBERED_FOLDER = '020-app';
+// Viewer source files keep their component names instead of numbers. The demo video
+// scripts are copies that import each other by name.
+const UNNUMBERED_FOLDERS = ['020-app', '040-scripts/120-demo-video'];
 
 // Rule files may quote these labels, so AGENTS.md is exempt.
 const BANNER_RES = [
@@ -156,7 +158,7 @@ export function runStructureCheck(rootDir = ROOT) {
     const name = path.posix.basename(file);
     if (folder === '.' && !ROOT_FILES.has(name)) errors.push(`${file}: unexpected file at the root; move it or ignore it in Git`);
     if (folder.startsWith('.') && folder !== '.') continue;
-    if (folder !== '.' && !FOLDER_FILES.includes(name) && (/\.mdx?$/i.test(name) || /^\d/.test(name) || folder.split('/')[0] !== UNNUMBERED_FOLDER)) {
+    if (folder !== '.' && !FOLDER_FILES.includes(name) && (/\.mdx?$/i.test(name) || /^\d/.test(name) || !UNNUMBERED_FOLDERS.some((own) => `${folder}/`.startsWith(`${own}/`)))) {
       checkName(name.replace(/\.[^.]+$/, ''), file);
     }
     if (!/\.mdx?$/i.test(name)) continue;

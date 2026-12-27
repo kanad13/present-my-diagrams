@@ -44,8 +44,6 @@ flowchart LR
 | `npm run setup:browser` | Downloads Chromium (and WebKit on macOS) for PDF export and browser checks. Run once. |
 | `npm run verify` | Runs [every check](../090-tests/README.md), including a fresh build. |
 | `npm run export:pdf -- <id>` | Builds the viewer and writes `exports/<id>.pdf`. |
-| `npm run videos:record` | Records the MP4 demo videos into `exports/videos/`. Needs `ffmpeg` and uploads nothing. |
-| `npm run videos:publish` | Uploads videos to the GitHub storage issue and writes addresses into `README.md`. Needs signed-in `gh`. |
 | `npm run capture:docs` | Refreshes screenshots in `010-docs/010-assets/` from `dist/index.html`. |
 | `npm run capture:site` | Refreshes website PNGs, `030-og-image.png`, and template previews in `050-site/`. |
 

@@ -17,11 +17,11 @@ Read [AGENTS.md](AGENTS.md) before you change a script. [Documentation & Contrib
 - [040-credits.mjs](040-credits.mjs): Reads the creator credit from `package.json`.
 - [050-export-pdf.mjs](050-export-pdf.mjs): Prints one diagram or deck to `exports/<id>.pdf`.
 - [060-project-files.mjs](060-project-files.mjs): Shared paths, diagram list, and the check for an outdated build.
-- [070-record-videos.mjs](070-record-videos.mjs): Records the demo videos into `exports/videos/`, and defines each clip.
-- [080-publish-videos.mjs](080-publish-videos.mjs): Uploads the videos to GitHub and writes their addresses into the documents.
 - [090-build-site.mjs](090-build-site.mjs): Builds the static SEO website, `/templates/` directory, per-template pages, and `/demo/` bundle into `dist-site/`.
 - [100-capture-site-assets.mjs](100-capture-site-assets.mjs): Captures marketing PNGs, `030-og-image.png`, and 10 template previews from `dist/index.html`.
 - [110-cli.mjs](110-cli.mjs): Package CLI (`pmd` / `present-my-diagrams`) for `init`, `layout`, `check`, `build`, and `export-pdf`.
+- [120-demo-video/](120-demo-video/README.md): Records and publishes the demo videos.
+- [130-build-video-variant.mjs](130-build-video-variant.mjs): Builds the changed viewer that the AI agent videos show.
 
 ## Navigation
 

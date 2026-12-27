@@ -287,27 +287,24 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Show motion and end-to-end workflows with MP4 videos only (no GIFs) in the README: one full ~90–110 second Hero walkthrough up front, plus five focused clips interleaved with text mirrors.
-- Open every MP4 with an Intro Slate (visible at frame 0 on GitHub's paused player), label each beat with a chapter pill and input badge, park the pointer on bare canvas before pauses so tooltips never collide with badges, and close with an Outro Slate.
-- Record from `dist/index.html` with Playwright's screencast at twice the window size. Encode H.264 (`libx264`, `yuv420p`, `+faststart`) and step down CRF or resolution automatically when a clip exceeds 9.5 MB, staying under GitHub's 10 MB attachment limit.
-- Generate full-duration 4x6 contact sheets with `ffprobe` so reviewers inspect frame 0 through the final frame.
-- Upload with `gh issue comment --attach` to the storage issue that [140-videos.json](010-assets/140-videos.json) names. That issue stays closed and locked.
-- Keep each video address in its own paragraph between two markers. GitHub shows a player only for such an address.
-- Pair every video with a short text walkthrough immediately underneath so text-only readers and AI agents grasp what the clip shows.
-- Publish from a signed-in machine, after a person approves the upload.
-- Fingerprint each clip separately. `check:docs` warns about an old video and never fails.
+- Record and publish with the scripts of the `demo-video` skill, copied unchanged into [040-scripts/120-demo-video/](../040-scripts/120-demo-video/README.md). The skill owns every rule about how a video looks, moves, and is encoded.
+- Keep only repository facts in [demo-video.config.mjs](../demo-video.config.mjs): what each video shows, its sources, and where addresses go.
+- Record from `dist/index.html`. Show a requested change with a second build from [130-build-video-variant.mjs](../040-scripts/130-build-video-variant.mjs), which never edits `030-diagrams/`.
+- Upload to issue 4, which stays closed and locked. Keep the addresses in [140-videos.json](010-assets/140-videos.json).
+- Publish from a signed-in machine, after the owner approves the upload.
+- `check:docs` warns about an old video and never fails.
 
 ### Rejected approaches
 
-- `GIF`: Files are larger, colors degrade, and readers cannot pause or scrub.
+- `A recorder of our own`: Duplicates the skill, and its video rules drift from it.
 - `Video files in Git`: GitHub shows a broken image instead of a player, and every new recording grows the history.
 - `Publishing from GitHub Actions`: GitHub refuses the built-in token.
 - `A personal access token as a CI secret`: Gives a workflow in a public repository the right to write as its owner.
 - `A failing check for old videos`: Blocks a contributor who cannot upload.
-- `Playwright's own MP4 output`: Uses AV1, which many Apple devices cannot decode.
 
 ### Revisit when
 
+- The skill cannot record a behavior that the videos must show.
 - The GitHub Actions token can upload, `gh` can delete attachments, or GitHub stops showing a player for attachment addresses.
 
 ---

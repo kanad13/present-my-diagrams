@@ -9,6 +9,6 @@ Extends [../AGENTS.md](../AGENTS.md) for files inside `010-docs/010-assets/`.
 ## Local Rules
 
 - **Generated only:** Never edit or add a picture by hand. Add an entry to `SHOTS` in the capture script instead. Never edit [130-captured-from.json](130-captured-from.json) to silence a check.
-- **Video record:** [080-publish-videos.mjs](../../040-scripts/080-publish-videos.mjs) writes the addresses. Edit only `storageIssue` by hand.
+- **Video record:** [publish.mjs](../../040-scripts/120-demo-video/publish.mjs) writes [140-videos.json](140-videos.json). Never edit it by hand.
 - **Look at every change:** Open each new picture before you commit it.
 - **Articulation:** Write one factual line per picture in [README.md](README.md) for readers who cannot see it.

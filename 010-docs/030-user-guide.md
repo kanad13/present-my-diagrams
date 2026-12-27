@@ -117,6 +117,12 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
   - Drag the empty canvas to move it.
   - Press `0` or choose **Fit View** to see the whole diagram. Both leave Slide View.
   - Select **Map** at the bottom right to show or hide the small map. It starts hidden by default and opens above the bottom-right dock. Drag inside it to move around.
+The **Map** button shows a small map of the whole diagram.
+
+<!-- video:show-map -->
+
+<!-- /video:show-map -->
+
 - **Zoom in and out:**
   - Scroll or pinch to zoom.
   - Press `+` or `-` to zoom on the center of the canvas.
@@ -141,6 +147,12 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
   - Press `/` and type a title, tag, subtitle, or ID.
   - Press `ArrowDown` to choose a match and `Enter` to open it. The camera centers the card.
   - Point at a card in Overview to highlight it and its direct neighbors.
+Pointing at a card fades the cards that are not its neighbors.
+
+<!-- video:hover-neighbors -->
+
+<!-- /video:hover-neighbors -->
+
 - **Read the details:**
   - Point at a card to read a short note, if it has one.
   - Select a card or a line to open the detail drawer.
@@ -149,6 +161,12 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
   - Select a button on a card edge, such as `retry / DLQ` on `Azure Service Bus` in **Event-Driven Microservices**, to read what that port does.
 
 ![Detail drawer opened from the failover rule button on a line](010-assets/030-interactive-drawer.png)
+
+A line button opens the details of that line.
+
+<!-- video:line-details -->
+
+<!-- /video:line-details -->
 
 - **Open a linked diagram:**
   - Select **Open** on a card, or **Open diagram** in the detail drawer.
@@ -184,6 +202,12 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
 | `Enter` | Open the details of the focused card or line |
 | `?` | Show the shortcut list |
 | `Escape` | Close the top layer, in this order: zoom box, slide list, popup, detail drawer, Edit Layout, Slide View |
+
+The **?** button lists every shortcut.
+
+<!-- video:shortcuts-help -->
+
+<!-- /video:shortcuts-help -->
 
 - **Find the creator, source, and licenses:**
   - Select **i** in the bottom-left bar.

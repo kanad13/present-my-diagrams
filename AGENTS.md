@@ -24,14 +24,24 @@ When a user asks for a diagram, slides, or a presentation, start with [Choose th
 
 - **Start of turn:** Read [010-docs/010-plan.md](010-docs/010-plan.md), [010-docs/020-decisions.md](010-docs/020-decisions.md) (checking every `Revisit when` trigger against current state), recent `git log`, and every `AGENTS.md` along the target path. Fix stale state before adding new content.
 - **Stay in this repository:** Read files outside this folder only when the user names them. When a request lacks facts, ask the user or mark the detail "to confirm".
-- **Numbering and layout:** Number directories, Markdown files, diagrams, scripts, tests, and images in increments of ten (`010-`, `020-`, `030-`) with lowercase kebab-case names. Viewer source files keep their component names. `README.md`, `AGENTS.md`, and root configuration files stay unnumbered. Keep other files out of the root.
+- **Numbering and layout:** Number directories, Markdown files, diagrams, scripts, tests, and images in increments of ten (`010-`, `020-`, `030-`) with lowercase kebab-case names. Viewer source files keep their component names, and the [demo video scripts](040-scripts/120-demo-video/README.md) keep their upstream names. `README.md`, `AGENTS.md`, and root configuration files stay unnumbered. Keep other files out of the root.
 - **Living present-tense prose (zero changelogs):** Write all docs, plans, and decisions in active present tense describing the current state only. Never write past-tense origin stories, manual `Last verified:` headers, or superseded-decision logs inside living files. For example, write "the viewer uses X", never "previously X, now Y". Git history holds change rationale and verification dates.
 - **One home per fact:** Store each boundary, rule, contract, or specification in one canonical file and link to it with portable relative Markdown links.
 - **Consequential choices:** Record or update enduring scope, architectural, or policy decisions in [010-docs/020-decisions.md](010-docs/020-decisions.md) before implementing dependent changes.
 - **After an increment:** Keep [010-docs/010-plan.md](010-docs/010-plan.md) strictly forward-looking, update affected `README.md` indexes, and pass every check in [090-tests/README.md](090-tests/README.md).
-- **Demo videos:** After a change to what a video shows, run `npm run videos:record` and look at each `exports/videos/*.png`. Ask the user before `npm run videos:publish`, because an upload is public and permanent. To add a video, add a clip to [070-record-videos.mjs](040-scripts/070-record-videos.mjs) and a `<!-- video:name -->` … `<!-- /video:name -->` block to the README or the user guide. Never edit a video address by hand. Publishing needs a signed-in `gh`, because the GitHub Actions token cannot upload.
 - **Website:** A push to `main` publishes [presentmydiagrams.com](https://presentmydiagrams.com). Show the owner a [local preview](050-site/README.md#start-here), and push only after their yes.
 - **End of turn:** Leave `Next action` in [010-docs/010-plan.md](010-docs/010-plan.md) concrete and runnable with zero prior context. Then commit verified changes locally, unless the active request explicitly defers commits or forbids pushing.
+
+## Demo videos
+
+After a visible change:
+
+1. Run `node 040-scripts/120-demo-video/record.mjs`.
+2. Open every `exports/videos/*-sheet-*.png`.
+3. Run `node 040-scripts/120-demo-video/publish.mjs`. It previews and uploads nothing.
+4. After the owner approves the upload, run `node 040-scripts/120-demo-video/publish.mjs --yes`.
+
+What each video shows is in `demo-video.config.mjs`. Never edit a video address by hand.
 
 ## Writing & Articulation Standard
 
