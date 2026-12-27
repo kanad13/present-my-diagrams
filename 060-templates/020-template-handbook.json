@@ -1,0 +1,197 @@
+{
+  "id": "020-template-handbook",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Diagram Template Handbook",
+  "subtitle": "Universal quality drivers, constraints, and links to every reusable template",
+  "direction": "LR",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "template-catalog",
+      "title": "1. Template Catalog",
+      "caption": "Select Open on any archetype card to inspect the template and its Template Guide slide.",
+      "targetIds": [
+        "tpl-c4",
+        "tpl-swimlane",
+        "tpl-multiaz",
+        "tpl-multiplane",
+        "tpl-release"
+      ]
+    },
+    {
+      "id": "quality-drivers",
+      "title": "2. What Makes a Good Diagram",
+      "caption": "Every template must pass a blind-reader comprehension check on Slide 1 alone.",
+      "targetIds": [
+        "guide-drivers"
+      ]
+    },
+    {
+      "id": "constraints-and-declines",
+      "title": "3. Constraints & Declined Patterns",
+      "caption": "Pick the simplest artifact that fits the subject. Decline ornaments without graph structure.",
+      "targetIds": [
+        "guide-constraints"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tpl-c4",
+      "kind": "baseCard",
+      "title": "C4 Container",
+      "subtitle": "System boundary, external actors & internal apps",
+      "tag": "ARCHITECTURE",
+      "tone": "blue",
+      "opensDiagram": "030-c4-container",
+      "details": [
+        "Use when showing runtime containers inside one software system and how external systems talk to it.",
+        "Do not use for class diagrams, deployment subnets, or step-by-step approval workflows."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "width": 256,
+      "height": 112
+    },
+    {
+      "id": "tpl-swimlane",
+      "kind": "baseCard",
+      "title": "Cross-Functional Swimlane",
+      "subtitle": "Horizontal team lanes, decisions & rework loops",
+      "tag": "PROCESS",
+      "tone": "emerald",
+      "opensDiagram": "040-cross-functional-swimlane",
+      "details": [
+        "Use when multiple teams hand off artifacts, run decision gates, and loop back on exceptions.",
+        "Do not use for flat numbered checklists or pure microservice request topologies."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 360,
+        "y": 40
+      },
+      "width": 281,
+      "height": 112
+    },
+    {
+      "id": "tpl-multiaz",
+      "kind": "baseCard",
+      "title": "Multi-AZ HA VPC",
+      "subtitle": "Primary/standby zones, failover & DB replication",
+      "tag": "INFRASTRUCTURE",
+      "tone": "violet",
+      "opensDiagram": "050-multi-az-vpc",
+      "details": [
+        "Use when modeling isolated network zones, public vs. private tiers, and synchronous DB failover inside one VPC.",
+        "Do not stack 4 or 5 nested boxes; encode subnet tiers via card tags inside AZ groups."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 680,
+        "y": 40
+      },
+      "width": 256,
+      "height": 112
+    },
+    {
+      "id": "tpl-multiplane",
+      "kind": "baseCard",
+      "title": "Multi-Plane Cloud App",
+      "subtitle": "CI/CD, sync requests & async telemetry bands",
+      "tag": "SYSTEM FLOW",
+      "tone": "amber",
+      "opensDiagram": "060-multi-plane-cloud-app",
+      "details": [
+        "Use when one cloud app spans build pipelines, live request handling, and background event enrichment.",
+        "Pair the full overview with one slide per plane so readers never untangle crossing arrows."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 200,
+        "y": 210
+      },
+      "width": 261,
+      "height": 112
+    },
+    {
+      "id": "tpl-release",
+      "kind": "baseCard",
+      "title": "Release Promotion Policy",
+      "subtitle": "Branch gates, hotfixes & backport return path",
+      "tag": "DELIVERY",
+      "tone": "rose",
+      "opensDiagram": "070-release-promotion-policy",
+      "details": [
+        "Use to explain branch promotion rules, sign-off gates, and how hotfixes return to ongoing development.",
+        "Do not imitate a 20-dot commit graph; use Mermaid gitGraph for literal commit history."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 520,
+        "y": 210
+      },
+      "width": 276,
+      "height": 112
+    },
+    {
+      "id": "guide-drivers",
+      "kind": "textCard",
+      "title": "What Makes a Good Diagram",
+      "subtitle": "Four drivers for every template in this library",
+      "tag": "PRINCIPLES",
+      "tone": "blue",
+      "items": [
+        "Blind-reader legibility: Slide 1 answers structure, flow, and failure paths with zero drawer text.",
+        "Semantic compression: Every border, tone, dash, or port label encodes a real domain distinction.",
+        "Explicit operational paths: Draw live traffic, rework loops, and failure routes instead of static boxes.",
+        "Agent maintainability: Conform to 030-diagrams/010-schema.json and let elkjs compute unpinned geometry."
+      ],
+      "details": [
+        "Test every template by handing Slide 1 PNG alone to a small model with zero extra context and asking 3 intricate questions.",
+        "Keep details drawers for owners, SLA targets, protocols, and step-by-step adaptation instructions.",
+        "Full schema caps and port-spreading rules live in 030-diagrams/AGENTS.md (one home per fact)."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1060,
+        "y": 40
+      },
+      "width": 436,
+      "height": 301
+    },
+    {
+      "id": "guide-constraints",
+      "kind": "textCard",
+      "title": "Constraints & Declined Patterns",
+      "subtitle": "Play to PresentMyDiagrams strengths and skip ornament",
+      "tag": "BOUNDARIES",
+      "tone": "neutral",
+      "items": [
+        "Fixed vocabulary: 5 node kinds, 4 edge kinds, 3 handle kinds, and 6 semantic tones.",
+        "Max 2 nested labeledGroup levels; edges always join leaf cards, never groups.",
+        "Cards start at 256 px wide: long chains of tiny dots collapse overview zoom below readable size.",
+        "Declined: 20-dot commit graphs, decorative vertical timelines, and numbered pill or chevron lists."
+      ],
+      "details": [
+        "Use Markdown tables or textCard slide decks for flat checklists and dated linear milestones.",
+        "When copying a template into 030-diagrams/, rewrite or remove the Template Guide slide for the real system."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1060,
+        "y": 380
+      },
+      "width": 436,
+      "height": 301
+    }
+  ],
+  "edges": []
+}

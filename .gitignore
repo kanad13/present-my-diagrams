@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-site/
+dist-templates/
 exports/
 .verify-artifacts/
 .DS_Store

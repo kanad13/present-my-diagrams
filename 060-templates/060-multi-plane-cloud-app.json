@@ -1,0 +1,639 @@
+{
+  "id": "060-multi-plane-cloud-app",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Multi-Plane Cloud Web App",
+  "subtitle": "Separates CI/CD build, synchronous API traffic, and async telemetry enrichment",
+  "direction": "LR",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "all-planes",
+      "title": "1. All Three Planes",
+      "caption": "Three horizontal bands isolate build/deploy, live user requests, and async telemetry.",
+      "targetIds": [
+        "plane-cicd",
+        "plane-sync",
+        "plane-async"
+      ]
+    },
+    {
+      "id": "sync-plane-slide",
+      "title": "2. Synchronous Web & API Plane",
+      "caption": "Client authenticates with Cognito, loads static UI from S3, and calls API Gateway -> Fargate -> DynamoDB.",
+      "targetIds": [
+        "plane-sync"
+      ]
+    },
+    {
+      "id": "async-plane-slide",
+      "title": "3. Async Telemetry & Enrichment Plane",
+      "caption": "API Gateway streams raw events to Kinesis; Lambda enriches attributes via API Gateway and saves to S3.",
+      "targetIds": [
+        "plane-async"
+      ]
+    },
+    {
+      "id": "cicd-plane-slide",
+      "title": "4. CI/CD Build & Deploy Plane",
+      "caption": "Code flows left to right from Cloud9 -> CodeCommit -> CodePipeline -> CodeBuild -> Fargate deploy.",
+      "targetIds": [
+        "plane-cicd"
+      ]
+    },
+    {
+      "id": "template-guide-slide",
+      "title": "5. Template Guide & Adaptation",
+      "caption": "Open the card details for plane-separation rationale and adaptation steps.",
+      "targetIds": [
+        "template-guide"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "plane-cicd",
+      "kind": "labeledGroup",
+      "title": "CI/CD Build & Deploy Plane",
+      "tone": "amber",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "width": 1520,
+      "height": 186
+    },
+    {
+      "id": "plane-sync",
+      "kind": "labeledGroup",
+      "title": "Synchronous Web & API Plane",
+      "tone": "blue",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 262
+      },
+      "width": 1520,
+      "height": 420
+    },
+    {
+      "id": "plane-async",
+      "kind": "labeledGroup",
+      "title": "Async Telemetry & Enrichment Plane",
+      "tone": "violet",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 718
+      },
+      "width": 1520,
+      "height": 186
+    },
+    {
+      "id": "cloud9",
+      "kind": "baseCard",
+      "parentId": "plane-cicd",
+      "title": "Developer IDE",
+      "subtitle": "AWS Cloud9 workspace",
+      "tag": "AUTHOR",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 60
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "codecommit",
+      "kind": "baseCard",
+      "parentId": "plane-cicd",
+      "title": "CodeCommit",
+      "subtitle": "Git source repository",
+      "tag": "SOURCE",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 424,
+        "y": 60
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "codepipeline",
+      "kind": "baseCard",
+      "parentId": "plane-cicd",
+      "title": "CodePipeline",
+      "subtitle": "Orchestrates build & release",
+      "tag": "CI/CD",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "build-out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "deploy-out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 816,
+        "y": 60
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "codebuild",
+      "kind": "baseCard",
+      "parentId": "plane-cicd",
+      "title": "CodeBuild",
+      "subtitle": "Tests & builds container image",
+      "tag": "BUILD",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1200,
+        "y": 60
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "cognito",
+      "kind": "baseCard",
+      "parentId": "plane-sync",
+      "title": "Amazon Cognito",
+      "subtitle": "User auth & JWT tokens",
+      "tag": "IDENTITY",
+      "tone": "rose",
+      "handles": [
+        {
+          "id": "client-in",
+          "type": "target",
+          "position": "bottom"
+        },
+        {
+          "id": "api-in",
+          "type": "target",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 48
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "client",
+      "kind": "baseCard",
+      "parentId": "plane-sync",
+      "title": "Web Client",
+      "subtitle": "User browser / SPA",
+      "tag": "CLIENT",
+      "tone": "neutral",
+      "handles": [
+        {
+          "id": "auth-out",
+          "type": "source",
+          "position": "top"
+        },
+        {
+          "id": "api-out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "s3-out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 176
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "static-s3",
+      "kind": "baseCard",
+      "parentId": "plane-sync",
+      "title": "Static Web Bucket",
+      "subtitle": "Amazon S3 frontend assets",
+      "tag": "S3 STATIC",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 298
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "api-gateway",
+      "kind": "baseCard",
+      "parentId": "plane-sync",
+      "title": "API Gateway",
+      "subtitle": "Routes REST & auth checks",
+      "tag": "GATEWAY",
+      "tone": "blue",
+      "status": "active",
+      "handles": [
+        {
+          "id": "client-in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "auth-out",
+          "type": "source",
+          "position": "top"
+        },
+        {
+          "id": "svc-out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "kinesis-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "lambda-in",
+          "type": "target",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 424,
+        "y": 170
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "fargate",
+      "kind": "baseCard",
+      "parentId": "plane-sync",
+      "title": "AWS Fargate",
+      "subtitle": "Containerized app microservice",
+      "tag": "COMPUTE",
+      "tone": "blue",
+      "status": "active",
+      "handles": [
+        {
+          "id": "api-in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "deploy-in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "db-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 816,
+        "y": 170
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "dynamodb",
+      "kind": "baseCard",
+      "parentId": "plane-sync",
+      "title": "Amazon DynamoDB",
+      "subtitle": "Low-latency app state",
+      "tag": "DATABASE",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1200,
+        "y": 170
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "kinesis",
+      "kind": "baseCard",
+      "parentId": "plane-async",
+      "title": "Kinesis Data Streams",
+      "subtitle": "Ingests raw user events",
+      "tag": "STREAM",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "lambda-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 424,
+        "y": 60
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "lambda",
+      "kind": "baseCard",
+      "parentId": "plane-async",
+      "title": "AWS Lambda",
+      "subtitle": "Enriches streamed records",
+      "tag": "WORKER",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "attr-out",
+          "type": "source",
+          "position": "top"
+        },
+        {
+          "id": "s3-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 816,
+        "y": 60
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "enriched-s3",
+      "kind": "baseCard",
+      "parentId": "plane-async",
+      "title": "Enriched Data Bucket",
+      "subtitle": "Amazon S3 analytics archive",
+      "tag": "S3 DATA",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1200,
+        "y": 60
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "template-guide",
+      "kind": "textCard",
+      "title": "Template Guide: Multi-Plane App",
+      "subtitle": "Replace or remove this card when adapting for a real architecture",
+      "tag": "TEMPLATE GUIDE",
+      "tone": "neutral",
+      "items": [
+        "Split control/build, sync requests, and async pipelines into 3 horizontal labeledGroup bands.",
+        "Stack Client between Cognito and Static S3 so live API calls run straight right with zero crossings.",
+        "Use solid animatedSvg for live user requests and dashed edges for deploys and async streams.",
+        "Add one slide per plane so presenters isolate one workflow without losing overall context."
+      ],
+      "details": [
+        "Drivers: Mixing CI/CD, auth, static hosting, API traffic, and async enrichment without planes causes crossing wires and unclear execution order.",
+        "Layout rationale: Dedicated bands eliminate crossing edges across planes, while placing Cognito above and S3 below Client clears the horizontal API Gateway -> Fargate -> DynamoDB path and vertical API Gateway -> Kinesis path.",
+        "How to adapt: Rename AWS services to your stack (e.g., GitHub Actions, Cloud Run, Kafka, GCS). For larger systems, move CI/CD to its own file via opensDiagram. Replace or remove this Template Guide slide."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1640,
+        "y": 40
+      },
+      "width": 436,
+      "height": 317
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-c9-cc",
+      "source": "cloud9",
+      "sourceHandle": "out",
+      "target": "codecommit",
+      "targetHandle": "in",
+      "tone": "amber",
+      "label": "push code"
+    },
+    {
+      "id": "e-cc-cp",
+      "source": "codecommit",
+      "sourceHandle": "out",
+      "target": "codepipeline",
+      "targetHandle": "in",
+      "tone": "amber",
+      "label": "trigger"
+    },
+    {
+      "id": "e-cp-cb",
+      "source": "codepipeline",
+      "sourceHandle": "build-out",
+      "target": "codebuild",
+      "targetHandle": "in",
+      "tone": "amber",
+      "label": "build"
+    },
+    {
+      "id": "e-cp-fg",
+      "source": "codepipeline",
+      "sourceHandle": "deploy-out",
+      "target": "fargate",
+      "targetHandle": "deploy-in",
+      "tone": "amber",
+      "dashed": true,
+      "label": "deploy"
+    },
+    {
+      "id": "e-client-cog",
+      "source": "client",
+      "sourceHandle": "auth-out",
+      "target": "cognito",
+      "targetHandle": "client-in",
+      "tone": "rose",
+      "label": "authenticate"
+    },
+    {
+      "id": "e-client-s3",
+      "source": "client",
+      "sourceHandle": "s3-out",
+      "target": "static-s3",
+      "targetHandle": "in",
+      "tone": "emerald",
+      "label": "static web"
+    },
+    {
+      "id": "e-client-api",
+      "source": "client",
+      "sourceHandle": "api-out",
+      "target": "api-gateway",
+      "targetHandle": "client-in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "app API"
+    },
+    {
+      "id": "e-api-cog",
+      "source": "api-gateway",
+      "sourceHandle": "auth-out",
+      "target": "cognito",
+      "targetHandle": "api-in",
+      "tone": "rose",
+      "label": "authorize"
+    },
+    {
+      "id": "e-api-fg",
+      "source": "api-gateway",
+      "sourceHandle": "svc-out",
+      "target": "fargate",
+      "targetHandle": "api-in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "microservice"
+    },
+    {
+      "id": "e-fg-db",
+      "source": "fargate",
+      "sourceHandle": "db-out",
+      "target": "dynamodb",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "violet",
+      "label": "get / update"
+    },
+    {
+      "id": "e-api-kin",
+      "source": "api-gateway",
+      "sourceHandle": "kinesis-out",
+      "target": "kinesis",
+      "targetHandle": "in",
+      "tone": "violet",
+      "dashed": true,
+      "label": "raw user data"
+    },
+    {
+      "id": "e-kin-lam",
+      "source": "kinesis",
+      "sourceHandle": "lambda-out",
+      "target": "lambda",
+      "targetHandle": "in",
+      "tone": "violet",
+      "dashed": true,
+      "label": "process records"
+    },
+    {
+      "id": "e-lam-api",
+      "source": "lambda",
+      "sourceHandle": "attr-out",
+      "target": "api-gateway",
+      "targetHandle": "lambda-in",
+      "tone": "blue",
+      "dashed": true,
+      "label": "get attributes"
+    },
+    {
+      "id": "e-lam-s3",
+      "source": "lambda",
+      "sourceHandle": "s3-out",
+      "target": "enriched-s3",
+      "targetHandle": "in",
+      "tone": "emerald",
+      "dashed": true,
+      "label": "enriched data"
+    }
+  ]
+}

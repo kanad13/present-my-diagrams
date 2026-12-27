@@ -312,16 +312,17 @@ export function validateDiagramObject(doc, fileName) {
  * Checks that every node link names a diagram that ships in the same viewer.
  *
  * @param {object[]} docs All parsed diagrams.
+ * @param {string} [folderLabel] Folder name used in error messages.
  * @returns {string[]} One message per broken link.
  */
-export function validateDiagramLinks(docs) {
+export function validateDiagramLinks(docs, folderLabel = '030-diagrams') {
   const ids = new Set(docs.map((doc) => doc?.id));
   return docs.flatMap((doc) =>
     (Array.isArray(doc?.nodes) ? doc.nodes : [])
       .filter((node) => node?.opensDiagram !== undefined && !ids.has(node.opensDiagram))
       .map(
         (node) =>
-          `${doc.id}.json node "${node.id}": opensDiagram "${node.opensDiagram}" has no file in 030-diagrams/; create it or remove the link`
+          `${doc.id}.json node "${node.id}": opensDiagram "${node.opensDiagram}" has no file in ${folderLabel}/; create it or remove the link`
       )
   );
 }
@@ -345,7 +346,7 @@ export function checkDiagramFolder(dir) {
       errors.push(`${id}.json: invalid JSON (${err.message})`);
     }
   }
-  return { count: ids.length, errors: [...errors, ...validateDiagramLinks(docs)] };
+  return { count: ids.length, errors: [...errors, ...validateDiagramLinks(docs, path.basename(dir))] };
 }
 
 if (isCommand(import.meta.url)) {

@@ -1,0 +1,361 @@
+{
+  "id": "070-release-promotion-policy",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Release & Hotfix Promotion Policy",
+  "subtitle": "Branch promotion gates, release stabilization, and hotfix backport return path",
+  "direction": "LR",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "full-policy",
+      "title": "1. Full Branching & Promotion Policy",
+      "caption": "Features promote right through CI and QA gates. Hotfixes branch from Production and backport to Nightly.",
+      "targetIds": [
+        "feature",
+        "ci-gate",
+        "nightly",
+        "release-cand",
+        "production",
+        "hotfix"
+      ]
+    },
+    {
+      "id": "normal-vs-hotfix",
+      "title": "2. Normal Release vs. Emergency Hotfix",
+      "caption": "Step forward to compare the standard promotion path against an urgent production patch.",
+      "targetIds": [
+        "feature",
+        "ci-gate",
+        "nightly",
+        "release-cand",
+        "production",
+        "hotfix"
+      ],
+      "steps": [
+        {
+          "show": [
+            "feature",
+            "ci-gate",
+            "nightly"
+          ],
+          "caption": "Engineers merge Feature Branches into Nightly only after CI Quality Gate passes."
+        },
+        {
+          "show": [
+            "release-cand",
+            "production"
+          ],
+          "caption": "Nightly cuts a Release Candidate (RC) branch for stabilization before promoting to Production."
+        },
+        {
+          "show": [
+            "hotfix"
+          ],
+          "showEdges": [
+            "e-prod-hotfix",
+            "e-hotfix-prod"
+          ],
+          "caption": "Production incidents cut an Emergency Hotfix directly from Main / Production and merge back after approval."
+        },
+        {
+          "showEdges": [
+            "e-hotfix-backport"
+          ],
+          "caption": "A dashed cherry-pick backport copies the hotfix into Nightly so the next release never regresses."
+        }
+      ]
+    },
+    {
+      "id": "template-guide-slide",
+      "title": "3. Template Guide & Adaptation",
+      "caption": "Open the card details for why this replaces literal commit-dot graphs.",
+      "targetIds": [
+        "template-guide"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "feature",
+      "kind": "baseCard",
+      "title": "Feature Branch",
+      "subtitle": "Team work & PR drafts",
+      "tag": "SHORT-LIVED",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 60
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "ci-gate",
+      "kind": "baseCard",
+      "title": "CI Quality Gate",
+      "subtitle": "Unit tests, lint & security scan",
+      "tag": "GATE",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 400,
+        "y": 60
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "nightly",
+      "kind": "baseCard",
+      "title": "Nightly Integration",
+      "subtitle": "Shared trunk for next release",
+      "tag": "BRANCH",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "backport-in",
+          "type": "target",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 760,
+        "y": 60
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "release-cand",
+      "kind": "baseCard",
+      "title": "Release Candidate",
+      "subtitle": "Stabilizes RC1/RC2 bug fixes",
+      "tag": "RELEASE",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 400,
+        "y": 290
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "production",
+      "kind": "baseCard",
+      "title": "Main / Production",
+      "subtitle": "Tagged releases (1.0, 2.0, 2.1)",
+      "tag": "PROTECTED",
+      "tone": "blue",
+      "status": "active",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "hotfix-out",
+          "type": "source",
+          "position": "right"
+        },
+        {
+          "id": "hotfix-in",
+          "type": "target",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 760,
+        "y": 290
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "hotfix",
+      "kind": "baseCard",
+      "title": "Emergency Hotfix",
+      "subtitle": "Urgent production patch",
+      "tag": "INCIDENT",
+      "tone": "rose",
+      "handles": [
+        {
+          "id": "prod-in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "prod-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "backport-out",
+          "type": "source",
+          "position": "top"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1160,
+        "y": 290
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "template-guide",
+      "kind": "textCard",
+      "title": "Template Guide: Release Policy",
+      "subtitle": "Replace or remove this card when adapting for your repo",
+      "tag": "TEMPLATE GUIDE",
+      "tone": "neutral",
+      "items": [
+        "Replaces 20-dot commit graphs (which shrink unreadable) with a 6-card policy state flow.",
+        "Use edgeWithButton for mandatory promotion gates so reviewers read exact exit criteria.",
+        "Keep the Emergency Hotfix -> Nightly backport as a dashed bottom return path.",
+        "Use steps reveal (Slide 2) to separate normal promotion from incident patching."
+      ],
+      "details": [
+        "Drivers: A literal Git commit graph shows unnamed dots without explaining merge rules. PresentMyDiagrams excels at policy gates, approvals, and return paths.",
+        "When NOT to use: If you need exact commit SHA history or branch timelines, use Mermaid gitGraph instead.",
+        "How to adapt: Rename branches to match your repo (e.g., develop, main, staging), edit gate button details with real CI checks and reviewers, and replace or remove this Template Guide slide."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1520,
+        "y": 60
+      },
+      "width": 436,
+      "height": 301
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-feat-ci",
+      "source": "feature",
+      "sourceHandle": "out",
+      "target": "ci-gate",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "pull request"
+    },
+    {
+      "id": "e-ci-nightly",
+      "source": "ci-gate",
+      "sourceHandle": "out",
+      "target": "nightly",
+      "targetHandle": "in",
+      "kind": "edgeWithButton",
+      "tone": "emerald",
+      "label": "merge",
+      "buttonLabel": "PR + CI green",
+      "details": "Requires 1 peer approval, passing unit/integration tests, and zero critical security findings."
+    },
+    {
+      "id": "e-nightly-rc",
+      "source": "nightly",
+      "sourceHandle": "out",
+      "target": "release-cand",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "violet",
+      "label": "cut RC branch"
+    },
+    {
+      "id": "e-rc-prod",
+      "source": "release-cand",
+      "sourceHandle": "out",
+      "target": "production",
+      "targetHandle": "in",
+      "kind": "edgeWithButton",
+      "tone": "blue",
+      "label": "release tag",
+      "buttonLabel": "QA sign-off",
+      "details": "Requires regression pass on RC, release notes approval, and rollback tag confirmation."
+    },
+    {
+      "id": "e-prod-hotfix",
+      "source": "production",
+      "sourceHandle": "hotfix-out",
+      "target": "hotfix",
+      "targetHandle": "prod-in",
+      "tone": "rose",
+      "dashed": true,
+      "label": "cut on P1"
+    },
+    {
+      "id": "e-hotfix-prod",
+      "source": "hotfix",
+      "sourceHandle": "prod-out",
+      "target": "production",
+      "targetHandle": "hotfix-in",
+      "kind": "edgeWithButton",
+      "tone": "rose",
+      "label": "tag patch",
+      "buttonLabel": "hotfix approval",
+      "details": "Requires incident commander approval, targeted regression test, and fast-track deploy sign-off."
+    },
+    {
+      "id": "e-hotfix-backport",
+      "source": "hotfix",
+      "sourceHandle": "backport-out",
+      "target": "nightly",
+      "targetHandle": "backport-in",
+      "tone": "amber",
+      "dashed": true,
+      "label": "cherry-pick backport"
+    }
+  ]
+}

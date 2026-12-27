@@ -1,0 +1,382 @@
+{
+  "id": "030-c4-container",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "C4 Container: Status Dashboard",
+  "subtitle": "System boundary, external actors, runtime containers, and protocol labels",
+  "direction": "LR",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "architecture-overview",
+      "title": "1. Status Dashboard Containers",
+      "caption": "Actors and external systems sit outside the solid boundary; containers and protocols sit inside.",
+      "targetIds": [
+        "support-staff",
+        "alert-system",
+        "dashboard-boundary",
+        "data-collector",
+        "timeseries-db"
+      ]
+    },
+    {
+      "id": "template-guide-slide",
+      "title": "2. Template Guide & Adaptation",
+      "caption": "Open the card details for drivers, layout rationale, and exact adaptation steps.",
+      "targetIds": [
+        "template-guide"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "support-staff",
+      "kind": "baseCard",
+      "title": "Support Staff",
+      "subtitle": "Monitors production health and alerts",
+      "tag": "PERSON",
+      "tone": "neutral",
+      "handles": [
+        {
+          "id": "web-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "sms-in",
+          "type": "target",
+          "position": "left"
+        }
+      ],
+      "details": [
+        "Views the Status Dashboard in a browser to track sensor and line health.",
+        "Receives SMS alerts from the Alert System when thresholds breach."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 460,
+        "y": 36
+      },
+      "width": 256,
+      "height": 112
+    },
+    {
+      "id": "alert-system",
+      "kind": "baseCard",
+      "title": "Alert System",
+      "subtitle": "Sends SMS notifications on faults",
+      "tag": "EXTERNAL",
+      "tone": "neutral",
+      "handles": [
+        {
+          "id": "api-in",
+          "type": "target",
+          "position": "right"
+        },
+        {
+          "id": "sms-out",
+          "type": "source",
+          "position": "top"
+        }
+      ],
+      "details": [
+        "External notification platform invoked over REST API by the Web Application."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 290
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "dashboard-boundary",
+      "kind": "labeledGroup",
+      "title": "Status Dashboard",
+      "subtitle": "System Boundary",
+      "tone": "blue",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 420,
+        "y": 210
+      },
+      "width": 700,
+      "height": 340
+    },
+    {
+      "id": "web-app",
+      "kind": "baseCard",
+      "parentId": "dashboard-boundary",
+      "title": "Web Application",
+      "subtitle": "HTML5 / JavaScript browser UI",
+      "tag": "CONTAINER",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "staff-in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "alert-out",
+          "type": "source",
+          "position": "left"
+        },
+        {
+          "id": "viz-in",
+          "type": "target",
+          "position": "bottom"
+        },
+        {
+          "id": "api-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "details": [
+        "Delivers the dashboard UI to Support Staff and triggers alert calls over REST API."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 72
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "api-service",
+      "kind": "baseCard",
+      "parentId": "dashboard-boundary",
+      "title": "API Service",
+      "subtitle": "Java / Python backend service",
+      "tag": "CONTAINER",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "web-in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "viz-out",
+          "type": "source",
+          "position": "bottom"
+        },
+        {
+          "id": "db-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "details": [
+        "Queries historical and live metrics from the Time-Series Database and serves JSON."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 404,
+        "y": 72
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "viz-module",
+      "kind": "baseCard",
+      "parentId": "dashboard-boundary",
+      "title": "Visualization Module",
+      "subtitle": "Charting & rendering libraries",
+      "tag": "CONTAINER",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "api-in",
+          "type": "target",
+          "position": "right"
+        },
+        {
+          "id": "web-out",
+          "type": "source",
+          "position": "left"
+        }
+      ],
+      "details": [
+        "Converts JSON series from API Service into HTML charts embedded by Web Application."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 220,
+        "y": 212
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "data-collector",
+      "kind": "baseCard",
+      "title": "Data Collection System",
+      "subtitle": "Collects readings from sensors & PLCs",
+      "tag": "EXTERNAL",
+      "tone": "neutral",
+      "handles": [
+        {
+          "id": "db-out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "details": [
+        "External telemetry ingestion system writing raw measurements into InfluxDB."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1240,
+        "y": 36
+      },
+      "width": 266,
+      "height": 112
+    },
+    {
+      "id": "timeseries-db",
+      "kind": "baseCard",
+      "title": "Time-Series Database",
+      "subtitle": "InfluxDB metric store",
+      "tag": "DATA STORE",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "ingest-in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "api-in",
+          "type": "target",
+          "position": "left"
+        }
+      ],
+      "details": [
+        "Stores sensor and PLC readings written by Data Collection System and queried by API Service."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1240,
+        "y": 290
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "template-guide",
+      "kind": "textCard",
+      "title": "Template Guide: C4 Container",
+      "subtitle": "Replace or remove this card when adapting for a real system",
+      "tag": "TEMPLATE GUIDE",
+      "tone": "neutral",
+      "items": [
+        "Use for Level 2 runtime boundaries: people and external systems outside, containers inside.",
+        "Colors: neutral for actors/external systems, blue for owned containers, violet for data stores.",
+        "No bulky legend box: tags and protocol edge labels self-describe every relationship.",
+        "Drill deeper into any complex container with opensDiagram instead of crowding this canvas."
+      ],
+      "details": [
+        "Drivers: Keep Slide 1 blind-reader ready with explicit actor entry arrows and directional protocol labels (HTTPS, JSON, REST API, HTML).",
+        "Design decisions: Fixes common C4 reference defects by adding Support Staff -> Web Application directly, keeping Visualization -> Web Application clean inside the boundary, and dropping the 25% legend box.",
+        "Constraints: Follow 030-diagrams/AGENTS.md for schema caps, aspect ratio, and handle spacing.",
+        "How to adapt: Replace every Status Dashboard node and InfluxDB label with the target system's real actors, containers, technologies, and protocols. Remove or rewrite this Template Guide card and slide with target-system rationale."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1620,
+        "y": 36
+      },
+      "width": 436,
+      "height": 301
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-staff-web",
+      "source": "support-staff",
+      "sourceHandle": "web-out",
+      "target": "web-app",
+      "targetHandle": "staff-in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "uses [HTTPS]"
+    },
+    {
+      "id": "e-alert-staff",
+      "source": "alert-system",
+      "sourceHandle": "sms-out",
+      "target": "support-staff",
+      "targetHandle": "sms-in",
+      "dashed": true,
+      "tone": "neutral",
+      "label": "notifies [SMS]"
+    },
+    {
+      "id": "e-web-alert",
+      "source": "web-app",
+      "sourceHandle": "alert-out",
+      "target": "alert-system",
+      "targetHandle": "api-in",
+      "dashed": true,
+      "label": "REST API"
+    },
+    {
+      "id": "e-web-api",
+      "source": "web-app",
+      "sourceHandle": "api-out",
+      "target": "api-service",
+      "targetHandle": "web-in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "requests [JSON]"
+    },
+    {
+      "id": "e-api-viz",
+      "source": "api-service",
+      "sourceHandle": "viz-out",
+      "target": "viz-module",
+      "targetHandle": "api-in",
+      "tone": "blue",
+      "label": "series [JSON]"
+    },
+    {
+      "id": "e-viz-web",
+      "source": "viz-module",
+      "sourceHandle": "web-out",
+      "target": "web-app",
+      "targetHandle": "viz-in",
+      "tone": "blue",
+      "label": "charts [HTML]"
+    },
+    {
+      "id": "e-api-db",
+      "source": "api-service",
+      "sourceHandle": "db-out",
+      "target": "timeseries-db",
+      "targetHandle": "api-in",
+      "kind": "animatedSvg",
+      "tone": "violet",
+      "label": "queries [REST]"
+    },
+    {
+      "id": "e-collector-db",
+      "source": "data-collector",
+      "sourceHandle": "db-out",
+      "target": "timeseries-db",
+      "targetHandle": "ingest-in",
+      "kind": "animatedSvg",
+      "tone": "violet",
+      "label": "writes [Influx REST]"
+    }
+  ]
+}

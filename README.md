@@ -152,7 +152,7 @@ You need [Node.js 22 or newer](https://nodejs.org), which includes `npm`. Clone 
 - **Use every control and workflow:** [User guide](010-docs/030-user-guide.md)
 - **Commands, pipeline diagram, and folder layout:** [Documentation & contributor reference](010-docs/README.md)
 - **Compare with draw.io, Excalidraw, Mermaid, D2, and tldraw:** [Tool comparison](010-docs/040-tool-comparison.md)
-- **Read the diagram format and samples:** [Diagrams index](030-diagrams/README.md), [authoring rules](030-diagrams/AGENTS.md), and [schema](030-diagrams/010-schema.json)
+- **Read the diagram format and samples:** [Diagrams index](030-diagrams/README.md), [authoring rules](030-diagrams/AGENTS.md), [schema](030-diagrams/010-schema.json), and [template library](060-templates/README.md)
 - **Change the viewer or scripts:** [Repository rules](AGENTS.md), [viewer architecture](020-app/README.md#architecture-and-how-to-extend), [scripts](040-scripts/README.md), [website source](050-site/README.md), and [checks](090-tests/README.md)
 - **Plan and design decisions:** [Plan](010-docs/010-plan.md) and [decisions](010-docs/020-decisions.md)
 

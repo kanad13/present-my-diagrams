@@ -1,0 +1,591 @@
+{
+  "id": "040-cross-functional-swimlane",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Swimlane: Sales & Credit Approval",
+  "subtitle": "Horizontal department lanes with decision gates, clear rejection corridor, and rework loop",
+  "direction": "LR",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "workflow-overview",
+      "title": "1. Sales & Credit Approval Flow",
+      "caption": "Four horizontal lanes isolate ownership. Red rejection and purple report paths rise through empty vertical corridors.",
+      "targetIds": [
+        "lane-customer",
+        "lane-sales",
+        "lane-management",
+        "lane-credit"
+      ]
+    },
+    {
+      "id": "credit-decisions",
+      "title": "2. Credit Decisions & Rework Loop",
+      "caption": "High AR balance loops back to Credit Check; bad credit exits straight up to Sale Not Approved.",
+      "targetIds": [
+        "credit-criteria",
+        "approval",
+        "credit-check",
+        "ar-check",
+        "sale-rejected",
+        "calc-terms"
+      ]
+    },
+    {
+      "id": "template-guide-slide",
+      "title": "3. Template Guide & Adaptation",
+      "caption": "Open the card details for swimlane layout rationale and adaptation steps.",
+      "targetIds": [
+        "template-guide"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lane-customer",
+      "kind": "labeledGroup",
+      "title": "Customer",
+      "tone": "blue",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "width": 1980,
+      "height": 192
+    },
+    {
+      "id": "lane-sales",
+      "kind": "labeledGroup",
+      "title": "Sales",
+      "tone": "emerald",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 256
+      },
+      "width": 1980,
+      "height": 192
+    },
+    {
+      "id": "lane-management",
+      "kind": "labeledGroup",
+      "title": "Management",
+      "tone": "violet",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 472
+      },
+      "width": 1980,
+      "height": 192
+    },
+    {
+      "id": "lane-credit",
+      "kind": "labeledGroup",
+      "title": "Credit Department",
+      "tone": "amber",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 688
+      },
+      "width": 1980,
+      "height": 236
+    },
+    {
+      "id": "customer-buys",
+      "kind": "baseCard",
+      "parentId": "lane-customer",
+      "title": "Customer Buys Product",
+      "subtitle": "Confirms purchase intent",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 28,
+        "y": 62
+      },
+      "width": 261,
+      "height": 102
+    },
+    {
+      "id": "credit-form",
+      "kind": "baseCard",
+      "parentId": "lane-customer",
+      "title": "Credit Form",
+      "subtitle": "Submitted by customer",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 344,
+        "y": 62
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "sales-call",
+      "kind": "baseCard",
+      "parentId": "lane-sales",
+      "title": "Sales Call",
+      "subtitle": "Opens order request",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "to-buy",
+          "type": "source",
+          "position": "top"
+        },
+        {
+          "id": "to-order",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 28,
+        "y": 62
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "order-entry",
+      "kind": "baseCard",
+      "parentId": "lane-sales",
+      "title": "Order Entry",
+      "subtitle": "Records items & emits Order Form",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "call-in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "form-in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 344,
+        "y": 62
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "sale-rejected",
+      "kind": "baseCard",
+      "parentId": "lane-sales",
+      "title": "Sale Not Approved",
+      "subtitle": "Declined for bad credit",
+      "tone": "rose",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 968,
+        "y": 62
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "sale-approved",
+      "kind": "baseCard",
+      "parentId": "lane-sales",
+      "title": "Sale Approved",
+      "subtitle": "Terms approved; order released",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1620,
+        "y": 62
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "credit-criteria",
+      "kind": "baseCard",
+      "parentId": "lane-management",
+      "title": "Credit Criteria",
+      "subtitle": "Policy thresholds & limits",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 28,
+        "y": 62
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "approval",
+      "kind": "baseCard",
+      "parentId": "lane-management",
+      "title": "Approval",
+      "subtitle": "Authorizes credit review",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 656,
+        "y": 62
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "credit-report",
+      "kind": "baseCard",
+      "parentId": "lane-management",
+      "title": "Credit Issued Report",
+      "subtitle": "Audit summary for leadership",
+      "tone": "violet",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1620,
+        "y": 62
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "credit-check",
+      "kind": "baseCard",
+      "parentId": "lane-credit",
+      "title": "Credit Check",
+      "subtitle": "Scores order vs. criteria",
+      "tag": "DECISION",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "criteria-in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "approval-in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "loop-in",
+          "type": "target",
+          "position": "bottom"
+        },
+        {
+          "id": "bad",
+          "type": "source",
+          "position": "top",
+          "kind": "labeled",
+          "label": "fail"
+        },
+        {
+          "id": "ok",
+          "type": "source",
+          "position": "right",
+          "kind": "labeled",
+          "label": "pass"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 968,
+        "y": 64
+      },
+      "width": 315,
+      "height": 116
+    },
+    {
+      "id": "ar-check",
+      "kind": "baseCard",
+      "parentId": "lane-credit",
+      "title": "AR Balance Check",
+      "subtitle": "Checks receivable balance",
+      "tag": "DECISION",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "high",
+          "type": "source",
+          "position": "bottom",
+          "kind": "labeled",
+          "label": "high"
+        },
+        {
+          "id": "ok",
+          "type": "source",
+          "position": "right",
+          "kind": "labeled",
+          "label": "pass"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1296,
+        "y": 64
+      },
+      "width": 315,
+      "height": 122
+    },
+    {
+      "id": "calc-terms",
+      "kind": "baseCard",
+      "parentId": "lane-credit",
+      "title": "Calculate Credit Terms",
+      "subtitle": "Sets limit & payment window",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "report-out",
+          "type": "source",
+          "position": "top",
+          "kind": "labeled",
+          "label": "audit"
+        },
+        {
+          "id": "terms-out",
+          "type": "source",
+          "position": "right",
+          "kind": "labeled",
+          "label": "terms"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1620,
+        "y": 64
+      },
+      "width": 332,
+      "height": 116
+    },
+    {
+      "id": "template-guide",
+      "kind": "textCard",
+      "title": "Template Guide: Swimlane Flow",
+      "subtitle": "Replace or remove this card when adapting for a real process",
+      "tag": "TEMPLATE GUIDE",
+      "tone": "neutral",
+      "items": [
+        "A/B winner for ownership & aspect ratio: 4 pinned horizontal labeledGroup lanes (1.8x vs 3.3x).",
+        "Reserve an empty vertical corridor above rising rejection and report lines so zero arrows cross cards.",
+        "Fold passive artifacts (Order Form, signed terms) onto edge labels to keep overview zoom >= 60%.",
+        "Route rework loops (like high AR balance) along the bottom edge back into the target decision card."
+      ],
+      "details": [
+        "Drivers: A blind reader must identify the owning department, every input to a decision gate, and where rework loops land without opening the drawer.",
+        "Layout rationale: Horizontal swimlanes group ownership visually; keeping Approval left of Credit Check gives the red bad-credit edge an unobstructed straight-up corridor to Sale Not Approved. Folding passive documents onto labeled edges keeps the diagram compact enough to read comfortably at overview zoom.",
+        "How to adapt: Rename lanes for real teams, preserve empty vertical corridors for upward handoffs, and replace or remove this Template Guide slide with process-specific rationale."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 2100,
+        "y": 40
+      },
+      "width": 436,
+      "height": 301
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-call-buy",
+      "source": "sales-call",
+      "sourceHandle": "to-buy",
+      "target": "customer-buys",
+      "targetHandle": "in"
+    },
+    {
+      "id": "e-buy-form",
+      "source": "customer-buys",
+      "sourceHandle": "out",
+      "target": "credit-form",
+      "targetHandle": "in"
+    },
+    {
+      "id": "e-form-entry",
+      "source": "credit-form",
+      "sourceHandle": "out",
+      "target": "order-entry",
+      "targetHandle": "form-in"
+    },
+    {
+      "id": "e-call-entry",
+      "source": "sales-call",
+      "sourceHandle": "to-order",
+      "target": "order-entry",
+      "targetHandle": "call-in"
+    },
+    {
+      "id": "e-entry-approval",
+      "source": "order-entry",
+      "sourceHandle": "out",
+      "target": "approval",
+      "targetHandle": "in",
+      "label": "order form"
+    },
+    {
+      "id": "e-approval-check",
+      "source": "approval",
+      "sourceHandle": "out",
+      "target": "credit-check",
+      "targetHandle": "approval-in",
+      "tone": "violet",
+      "label": "approved review"
+    },
+    {
+      "id": "e-criteria-check",
+      "source": "credit-criteria",
+      "sourceHandle": "out",
+      "target": "credit-check",
+      "targetHandle": "criteria-in",
+      "tone": "violet",
+      "label": "criteria"
+    },
+    {
+      "id": "e-check-reject",
+      "source": "credit-check",
+      "sourceHandle": "bad",
+      "target": "sale-rejected",
+      "targetHandle": "in",
+      "tone": "rose",
+      "dashed": true,
+      "label": "bad credit"
+    },
+    {
+      "id": "e-check-ar",
+      "source": "credit-check",
+      "sourceHandle": "ok",
+      "target": "ar-check",
+      "targetHandle": "in",
+      "tone": "emerald",
+      "label": "OK"
+    },
+    {
+      "id": "e-ar-loop",
+      "source": "ar-check",
+      "sourceHandle": "high",
+      "target": "credit-check",
+      "targetHandle": "loop-in",
+      "tone": "amber",
+      "dashed": true,
+      "label": "high balance (re-check)"
+    },
+    {
+      "id": "e-ar-calc",
+      "source": "ar-check",
+      "sourceHandle": "ok",
+      "target": "calc-terms",
+      "targetHandle": "in",
+      "tone": "emerald",
+      "label": "OK"
+    },
+    {
+      "id": "e-calc-report",
+      "source": "calc-terms",
+      "sourceHandle": "report-out",
+      "target": "credit-report",
+      "targetHandle": "in",
+      "tone": "violet",
+      "label": "issued report"
+    },
+    {
+      "id": "e-calc-sale",
+      "source": "calc-terms",
+      "sourceHandle": "terms-out",
+      "target": "sale-approved",
+      "targetHandle": "in",
+      "tone": "emerald",
+      "label": "terms approved"
+    }
+  ]
+}

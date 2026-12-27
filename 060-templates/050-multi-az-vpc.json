@@ -1,0 +1,418 @@
+{
+  "id": "050-multi-az-vpc",
+  "madeWith": {
+    "tool": "PresentMyDiagrams",
+    "creator": "Kunal Pathak",
+    "website": "https://presentmydiagrams.com",
+    "repository": "https://github.com/kanad13/present-my-diagrams"
+  },
+  "title": "Multi-AZ High-Availability VPC",
+  "subtitle": "Active-standby AWS zones, public DMZ vs. private tiers, and sync DB replication",
+  "direction": "TB",
+  "initialView": "slides",
+  "slides": [
+    {
+      "id": "vpc-topology",
+      "title": "1. Multi-AZ VPC Topology",
+      "caption": "VPC outer boundary encloses both Availability Zones; card tags identify Public DMZ vs. Private tiers.",
+      "targetIds": [
+        "users",
+        "alb",
+        "vpc"
+      ]
+    },
+    {
+      "id": "template-guide-slide",
+      "title": "2. Template Guide & Adaptation",
+      "caption": "Open the card details for nesting rules, color encoding, and adaptation steps.",
+      "targetIds": [
+        "template-guide"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "baseCard",
+      "title": "Users",
+      "subtitle": "HTTPS browser traffic",
+      "tag": "EXTERNAL",
+      "tone": "neutral",
+      "handles": [
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 140,
+        "y": 40
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "alb",
+      "kind": "baseCard",
+      "title": "Elastic Load Balancer",
+      "subtitle": "Multi-AZ ingress & health checks",
+      "tag": "INGRESS",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "az1-out",
+          "type": "source",
+          "position": "bottom",
+          "kind": "labeled",
+          "label": "primary"
+        },
+        {
+          "id": "az2-out",
+          "type": "source",
+          "position": "right",
+          "kind": "labeled",
+          "label": "failover"
+        }
+      ],
+      "details": [
+        "Routes live HTTPS requests to Availability Zone 1 under healthy probes.",
+        "Shifts traffic to Availability Zone 2 after 3 consecutive failed 10-second health checks."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 490,
+        "y": 40
+      },
+      "width": 349,
+      "height": 122
+    },
+    {
+      "id": "vpc",
+      "kind": "labeledGroup",
+      "title": "AWS VPC (10.0.0.0/16)",
+      "subtitle": "Private isolated network",
+      "tone": "neutral",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 216
+      },
+      "width": 1160,
+      "height": 640
+    },
+    {
+      "id": "az1",
+      "kind": "labeledGroup",
+      "parentId": "vpc",
+      "title": "Availability Zone 1 (Primary)",
+      "tone": "blue",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 36,
+        "y": 64
+      },
+      "width": 520,
+      "height": 540
+    },
+    {
+      "id": "az2",
+      "kind": "labeledGroup",
+      "parentId": "vpc",
+      "title": "Availability Zone 2 (Standby)",
+      "tone": "emerald",
+      "labelPosition": "top-left",
+      "pinned": true,
+      "position": {
+        "x": 604,
+        "y": 64
+      },
+      "width": 520,
+      "height": 540
+    },
+    {
+      "id": "proxy-az1",
+      "kind": "baseCard",
+      "parentId": "az1",
+      "title": "Reverse Proxy",
+      "subtitle": "TLS termination & Elastic IP",
+      "tag": "PUBLIC DMZ",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 124,
+        "y": 68
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "app-az1",
+      "kind": "baseCard",
+      "parentId": "az1",
+      "title": "App Cluster 1",
+      "subtitle": "Auto Scaling Group (private)",
+      "tag": "PRIVATE APP",
+      "tone": "blue",
+      "status": "active",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 124,
+        "y": 230
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "db-primary",
+      "kind": "baseCard",
+      "parentId": "az1",
+      "title": "Primary Database",
+      "subtitle": "Read/write leader",
+      "tag": "PRIVATE DB",
+      "tone": "violet",
+      "status": "active",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "repl-out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 124,
+        "y": 400
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "proxy-az2",
+      "kind": "baseCard",
+      "parentId": "az2",
+      "title": "Reverse Proxy",
+      "subtitle": "TLS termination & Elastic IP",
+      "tag": "PUBLIC DMZ",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 124,
+        "y": 68
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "app-az2",
+      "kind": "baseCard",
+      "parentId": "az2",
+      "title": "App Cluster 2",
+      "subtitle": "Auto Scaling Group (private)",
+      "tag": "PRIVATE APP",
+      "tone": "emerald",
+      "status": "idle",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 124,
+        "y": 230
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "db-standby",
+      "kind": "baseCard",
+      "parentId": "az2",
+      "title": "Standby Database",
+      "subtitle": "Synchronous replica",
+      "tag": "PRIVATE DB",
+      "tone": "violet",
+      "status": "idle",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "repl-in",
+          "type": "target",
+          "position": "left"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 124,
+        "y": 400
+      },
+      "width": 256,
+      "height": 102
+    },
+    {
+      "id": "template-guide",
+      "kind": "textCard",
+      "title": "Template Guide: Multi-AZ VPC",
+      "subtitle": "Replace or remove this card when adapting for a real cluster",
+      "tag": "TEMPLATE GUIDE",
+      "tone": "neutral",
+      "items": [
+        "A/B winner (89% zoom, 1.43 aspect): VPC outer group enclosing AZ 1 and AZ 2 inner groups.",
+        "Respect the 2-level group cap: move Org/Account to subtitle and subnet tiers to card tags.",
+        "Never leave topology static: show animated live traffic, sync replication, and failover policy.",
+        "Keep pulsing statuses (active) on primary runtime nodes only, under half of all cards."
+      ],
+      "details": [
+        "Drivers: Readers must distinguish public DMZ ingress from private compute/DB tiers, trace synchronous replication, and read the failover trigger directly from Slide 1.",
+        "Layout rationale: Collapsing Org -> Account -> VPC -> AZ -> Subnet -> ASG into 2 labeledGroup levels avoids cramped boxes while keeping the VPC CIDR boundary explicit.",
+        "How to adapt: Rename VPC CIDR, AZ names, proxy/app clusters, and DB engines. Update the failover rule edge details with real health-check thresholds. Replace or remove this Template Guide slide with cluster-specific rationale."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1280,
+        "y": 216
+      },
+      "width": 436,
+      "height": 301
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-users-alb",
+      "source": "users",
+      "sourceHandle": "out",
+      "target": "alb",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "label": "HTTPS"
+    },
+    {
+      "id": "e-alb-az1",
+      "source": "alb",
+      "sourceHandle": "az1-out",
+      "target": "proxy-az1",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "active traffic"
+    },
+    {
+      "id": "e-alb-az2",
+      "source": "alb",
+      "sourceHandle": "az2-out",
+      "target": "proxy-az2",
+      "targetHandle": "in",
+      "kind": "edgeWithButton",
+      "dashed": true,
+      "tone": "amber",
+      "label": "on failed check",
+      "buttonLabel": "failover rule",
+      "details": "ELB probes AZ 1 every 10 seconds and shifts traffic to AZ 2 after 3 consecutive failed health checks."
+    },
+    {
+      "id": "e-proxy-app-1",
+      "source": "proxy-az1",
+      "sourceHandle": "out",
+      "target": "app-az1",
+      "targetHandle": "in",
+      "kind": "animatedSvg"
+    },
+    {
+      "id": "e-app-db-1",
+      "source": "app-az1",
+      "sourceHandle": "out",
+      "target": "db-primary",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "label": "read / write"
+    },
+    {
+      "id": "e-proxy-app-2",
+      "source": "proxy-az2",
+      "sourceHandle": "out",
+      "target": "app-az2",
+      "targetHandle": "in",
+      "dashed": true
+    },
+    {
+      "id": "e-app-db-2",
+      "source": "app-az2",
+      "sourceHandle": "out",
+      "target": "db-standby",
+      "targetHandle": "in",
+      "dashed": true,
+      "label": "standby path"
+    },
+    {
+      "id": "e-repl",
+      "source": "db-primary",
+      "sourceHandle": "repl-out",
+      "target": "db-standby",
+      "targetHandle": "repl-in",
+      "kind": "animatedSvg",
+      "tone": "violet",
+      "label": "sync replication"
+    }
+  ]
+}

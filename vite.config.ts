@@ -92,12 +92,34 @@ function provenance(): Plugin {
   };
 }
 
+const isTemplates = process.env.PMD_BUNDLE === 'templates';
+
+/**
+ * Redirects `diagramRegistry.ts` to `060-templates/` during template builds so
+ * `020-app/` stays unchanged and `check:docs` fingerprints stay valid.
+ *
+ * @returns Vite plugin active only when `PMD_BUNDLE=templates`.
+ */
+function templateSourcePlugin(): Plugin {
+  return {
+    name: 'pmd-template-source',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!id.replace(/\\/g, '/').endsWith('/020-app/diagramRegistry.ts')) return null;
+      return code
+        .replace("'../030-diagrams/*.json'", "'../060-templates/*.json'")
+        .replace("'!../030-diagrams/010-schema.json'", "'!../060-templates/010-schema.json'");
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
   define: {
     __PMD_ABOUT__: JSON.stringify({ ...MADE_WITH, version: TOOL_VERSION, license: TOOL_LICENSE }),
   },
   plugins: [
+    ...(isTemplates ? [templateSourcePlugin()] : []),
     react(),
     tailwindcss(),
     provenance(),
@@ -105,7 +127,7 @@ export default defineConfig({
     viteSingleFile({ removeViteModuleLoader: true }),
   ],
   build: {
-    outDir: 'dist',
+    outDir: isTemplates ? 'dist-templates' : 'dist',
     assetsInlineLimit: 100000000,
     cssCodeSplit: false,
     emptyOutDir: true,

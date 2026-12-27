@@ -16,19 +16,30 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { blockNetwork, launchChromium } from '../040-scripts/030-browser.mjs';
-import { DIST_HTML, ROOT, assertFreshBuild, readDiagrams } from '../040-scripts/060-project-files.mjs';
+import {
+  DIST_HTML,
+  DIST_TEMPLATES_HTML,
+  ROOT,
+  TEMPLATES_DIR,
+  assertFreshBuild,
+  assertFreshTemplatesBuild,
+  readDiagrams,
+} from '../040-scripts/060-project-files.mjs';
 
-const ARTIFACTS_DIR = path.join(ROOT, '.verify-artifacts');
-const VIEWER_URL = pathToFileURL(DIST_HTML).toString();
+const isTemplates = process.argv.includes('--templates');
+const TARGET_HTML = isTemplates ? DIST_TEMPLATES_HTML : DIST_HTML;
+const ARTIFACTS_DIR = isTemplates ? path.join(ROOT, '.verify-artifacts', 'templates') : path.join(ROOT, '.verify-artifacts');
+const VIEWER_URL = pathToFileURL(TARGET_HTML).toString();
 // Below this zoom, card text is smaller than about 7 pixels.
 const MIN_SLIDE_ZOOM = 0.6;
 const PARALLEL_PAGES = 4;
 
 function assertSingleFileBundle() {
-  const entries = fs.readdirSync(path.dirname(DIST_HTML));
-  if (entries.length !== 1) throw new Error(`Expected only index.html in dist/, found: ${entries.join(', ')}`);
-  if (/<(script|link|img|iframe)\b[^>]*\b(src|href)=["'](?!data:|#)/i.test(fs.readFileSync(DIST_HTML, 'utf8'))) {
-    throw new Error('dist/index.html loads a separate file.');
+  const dir = path.dirname(TARGET_HTML);
+  const entries = fs.readdirSync(dir);
+  if (entries.length !== 1) throw new Error(`Expected only index.html in ${path.basename(dir)}/, found: ${entries.join(', ')}`);
+  if (/<(script|link|img|iframe)\b[^>]*\b(src|href)=["'](?!data:|#)/i.test(fs.readFileSync(TARGET_HTML, 'utf8'))) {
+    throw new Error(`${path.basename(dir)}/index.html loads a separate file.`);
   }
 }
 
@@ -362,13 +373,14 @@ async function verifyDiagram(browser, doc) {
 }
 
 async function main() {
-  assertFreshBuild();
+  if (isTemplates) assertFreshTemplatesBuild();
+  else assertFreshBuild();
   assertSingleFileBundle();
   // Old pictures of deleted diagrams would mislead a reviewer.
   fs.rmSync(ARTIFACTS_DIR, { recursive: true, force: true });
   fs.mkdirSync(ARTIFACTS_DIR, { recursive: true });
 
-  const docs = readDiagrams();
+  const docs = isTemplates ? readDiagrams(TEMPLATES_DIR) : readDiagrams();
   const queue = [...docs];
   const problems = [];
   const browser = await launchChromium();
@@ -381,10 +393,11 @@ async function main() {
   } finally {
     await browser.close();
   }
+  const relArtifacts = path.relative(ROOT, ARTIFACTS_DIR).split(path.sep).join('/');
   if (problems.length > 0) {
-    throw new Error(`\n${problems.map((problem) => `  - ${problem}`).join('\n')}\n  Pictures: .verify-artifacts/`);
+    throw new Error(`\n${problems.map((problem) => `  - ${problem}`).join('\n')}\n  Pictures: ${relArtifacts}/`);
   }
-  console.log(`Visual verification passed (${docs.length} diagrams, pictures in .verify-artifacts/).`);
+  console.log(`Visual verification passed (${docs.length} diagrams, pictures in ${relArtifacts}/).`);
 }
 
 main().catch((err) => {

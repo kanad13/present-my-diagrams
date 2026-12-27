@@ -340,3 +340,26 @@ This file holds the fixed project context and the active architectural decision 
 ### Revisit when
 
 - Public hosting needs server-side features, accounts, or private diagram storage.
+
+---
+
+## ADR-140 - Separate offline template library bundle in `dist-templates/`
+
+### Selected approach
+
+- Store reusable diagram templates in [060-templates/](../060-templates/README.md) (`NNN-kebab-case.json` + `README.md` + `AGENTS.md`).
+- Open the template viewer on `020-template-handbook.json`, which presents universal design principles and an `opensDiagram` template atlas.
+- Embed per-template drivers, constraints, and adaptation notes inside each template JSON via a dedicated `Template Guide` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained in `dist-templates/index.html` and adapt cleanly without boilerplate leaks.
+- Keep raw schema limits and port-spreading rules centralized in [030-diagrams/AGENTS.md](../030-diagrams/AGENTS.md) so template notes never drift from the contract.
+- Validate templates with the shared [030-diagrams/010-schema.json](../030-diagrams/010-schema.json), [040-scripts/010-layout.mjs](../040-scripts/010-layout.mjs), and [090-tests/030-visual-verify.mjs](../090-tests/030-visual-verify.mjs).
+- Build a standalone offline HTML bundle at `dist-templates/index.html` with `PMD_BUNDLE=templates` in [vite.config.ts](../vite.config.ts) (`npm run build:templates`), leaving `020-app/` and `dist/index.html` unchanged so doc screenshot fingerprints stay valid.
+
+### Rejected approaches
+
+- `Bundling templates in 030-diagrams/`: Bloats `dist/index.html` and the public `/demo/`, and complicates clean-workspace deletion.
+- `Writing dist/templates.html`: Breaks the single-file check (`dist/` must contain only `index.html`) in [090-tests/030-visual-verify.mjs](../090-tests/030-visual-verify.mjs).
+- `Custom metadata keys in 010-schema.json`: Adds viewer and schema churn when `textCard` and `details` already carry structured guidance.
+
+### Revisit when
+
+- Template authoring needs a dedicated metadata drawer outside `textCard` and `details`, or users want templates merged into the main viewer.

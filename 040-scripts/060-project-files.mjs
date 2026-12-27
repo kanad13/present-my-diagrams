@@ -15,12 +15,25 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const DIAGRAMS_DIR = path.join(ROOT, '030-diagrams');
+export const TEMPLATES_DIR = path.join(ROOT, '060-templates');
 export const DIST_HTML = path.join(ROOT, 'dist', 'index.html');
+export const DIST_TEMPLATES_HTML = path.join(ROOT, 'dist-templates', 'index.html');
 export const SCHEMA_FILE = '010-schema.json';
 
 const BUILD_INPUTS = [
   '020-app',
   '030-diagrams',
+  '040-scripts/040-credits.mjs',
+  'index.html',
+  'LICENSE',
+  'package.json',
+  'tsconfig.json',
+  'vite.config.ts',
+];
+
+const TEMPLATE_BUILD_INPUTS = [
+  '020-app',
+  '060-templates',
   '040-scripts/040-credits.mjs',
   'index.html',
   'LICENSE',
@@ -47,24 +60,26 @@ export function listDiagramIds(dir = DIAGRAMS_DIR) {
  * Reads one diagram.
  *
  * @param {string} id Diagram ID, such as `050-incident-walkthrough`.
+ * @param {string} [dir] Folder that holds the diagram JSON files.
  * @returns {object} Parsed diagram.
  * @throws {Error} When the file is not valid JSON; the message names the file.
  */
-export function readDiagram(id) {
+export function readDiagram(id, dir = DIAGRAMS_DIR) {
   try {
-    return JSON.parse(fs.readFileSync(path.join(DIAGRAMS_DIR, `${id}.json`), 'utf8'));
+    return JSON.parse(fs.readFileSync(path.join(dir, `${id}.json`), 'utf8'));
   } catch (err) {
-    throw new Error(`030-diagrams/${id}.json: ${err.message}`);
+    throw new Error(`${path.basename(dir)}/${id}.json: ${err.message}`);
   }
 }
 
 /**
  * Reads every diagram.
  *
+ * @param {string} [dir] Folder that holds the diagram JSON files.
  * @returns {object[]} Parsed diagrams in file order.
  */
-export function readDiagrams() {
-  return listDiagramIds().map(readDiagram);
+export function readDiagrams(dir = DIAGRAMS_DIR) {
+  return listDiagramIds(dir).map((id) => readDiagram(id, dir));
 }
 
 /** Includes the time of each folder, which changes when a file is added or deleted. */
@@ -87,6 +102,22 @@ export function assertFreshBuild(root = ROOT) {
   const newer = BUILD_INPUTS.filter((name) => newestTime(path.join(root, name)) > built);
   if (newer.length > 0) {
     throw new Error(`dist/index.html is older than ${newer.join(', ')}. Run "npm run build" first.`);
+  }
+}
+
+/**
+ * Stops a script that would read a missing or outdated template viewer.
+ *
+ * @param {string} [root] Repository root.
+ * @throws {Error} When `dist-templates/index.html` is missing or older than a file it is built from.
+ */
+export function assertFreshTemplatesBuild(root = ROOT) {
+  const html = path.join(root, 'dist-templates', 'index.html');
+  if (!fs.existsSync(html)) throw new Error('No dist-templates/index.html. Run "npm run build:templates" first.');
+  const built = fs.statSync(html).mtimeMs;
+  const newer = TEMPLATE_BUILD_INPUTS.filter((name) => newestTime(path.join(root, name)) > built);
+  if (newer.length > 0) {
+    throw new Error(`dist-templates/index.html is older than ${newer.join(', ')}. Run "npm run build:templates" first.`);
   }
 }
 
