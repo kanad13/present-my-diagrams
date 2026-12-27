@@ -606,7 +606,7 @@ function homeBody(templates) {
 
     <section class="col">
       <h2>Your diagrams stay with you</h2>
-      <p>The tool has no server and no account, and uploads nothing. A cloud AI assistant still sends what it reads to its provider.</p>
+      <p>The tool has no server and no account, and uploads nothing.</p>
       <p class="links">${link('/enterprise/', 'Check it for company use')}${link('/security/', 'Security tests')}${link('/diagram-to-slides/', 'Diagrams as slides')}${link('/ai-agent-diagrams/', 'How the AI draws')}${link(`${MADE_WITH.repository}/blob/main/010-docs/030-user-guide.md`, 'User guide')}${link(`${MADE_WITH.repository}/blob/main/LICENSE`, 'MIT license')}</p>
     </section>`;
 }
