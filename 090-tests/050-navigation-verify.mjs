@@ -1142,28 +1142,50 @@ const SCENARIOS = {
     // The test moves the page's clock itself, so a busy machine cannot change the result.
     await page.clock.install();
     await open(page, `#/${VPC}/overview`);
-    const readZoom = () => page.evaluate(() => Math.log(new DOMMatrix(document.querySelector('.react-flow__viewport').style.transform).a));
-    // Speed counts over this span, so a move cannot pass by jumping between two samples.
-    const SAMPLE_MS = 40;
+    // Zoom as a logarithm, and the diagram point at the middle of the canvas.
+    const readCamera = () =>
+      page.evaluate(() => {
+        const { a, e, f } = new DOMMatrix(document.querySelector('.react-flow__viewport').style.transform);
+        const { clientWidth, clientHeight } = document.querySelector('.react-flow');
+        return { zoom: Math.log(a), x: (clientWidth / 2 - e) / a, y: (clientHeight / 2 - f) / a };
+      });
+    // The page's clock draws a frame each 16ms. Three frames a sample give every step the same count.
+    const SAMPLE_MS = 48;
     const watch = async (trigger, expected) => {
       // The clock only moves forward, so stop it a moment from now.
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+      // The first sample comes before the trigger, so a move that happens at once still counts.
+      const track = [await readCamera()];
       await trigger();
-      const track = [await readZoom()];
       for (let elapsed = 0; elapsed < expected * 2; elapsed += SAMPLE_MS) {
         await page.clock.runFor(SAMPLE_MS);
-        track.push(await readZoom());
+        track.push(await readCamera());
       }
       await page.clock.resume();
       await settle(page);
       const [first, last] = [track[0], track.at(-1)];
-      const total = Math.abs(last - first);
-      const starts = track.findLastIndex((zoom) => Math.abs(zoom - first) < 0.001);
-      const ends = track.findIndex((zoom) => Math.abs(zoom - last) < 0.001);
-      const step = Math.max(...track.slice(1).map((zoom, index) => Math.abs(zoom - track[index])));
-      // 1 means constant speed. React Flow's own curve reaches 3.
-      return { total, ms: (ends - starts) * SAMPLE_MS, peak: (step * (ends - starts)) / total };
+      const still = (a, b) => Math.abs(a.zoom - b.zoom) < 0.001 && Math.hypot(a.x - b.x, a.y - b.y) < 1;
+      const starts = track.findLastIndex((camera) => still(camera, first));
+      const ends = track.findIndex((camera) => still(camera, last));
+      const steps = track.slice(1).map((camera, index) => ({
+        zoom: Math.abs(camera.zoom - track[index].zoom),
+        pan: Math.hypot(camera.x - track[index].x, camera.y - track[index].y),
+      }));
+      const travel = steps.reduce((sum, step) => sum + step.pan, 0);
+      // A move between two slides zooms out and back in, so count the whole way.
+      const total = steps.reduce((sum, step) => sum + step.zoom, 0);
+      return {
+        total,
+        travel,
+        wait: starts * SAMPLE_MS,
+        ms: (ends - starts) * SAMPLE_MS,
+        // 1 means constant speed. React Flow's own curve reaches 3.
+        peak: (Math.max(...steps.map((step) => step.zoom)) * (ends - starts)) / total,
+        // The largest part of the whole pan that one sample covers.
+        leap: Math.max(...steps.map((step) => step.pan)) / travel,
+      };
     };
+    const openSlides = () => move(page, () => page.evaluate((hash) => (window.location.hash = hash), `#/${VPC}/slide/1`));
     const zooms = {
       box: [
         async () => {
@@ -1183,12 +1205,25 @@ const SCENARIOS = {
       'Fit View': [() => page.evaluate(() => document.activeElement.blur()).then(() => page.keyboard.press('0')), 800],
       'double-click': [async () => page.mouse.dblclick(...(await emptySpot(page))), 800],
       'minus key': [() => page.keyboard.press('-'), 400],
+      'plus key': [() => page.keyboard.press('+'), 400],
+      'Zoom out button': [() => button(page, 'Zoom out').click(), 400],
+      'Zoom in button': [() => button(page, 'Zoom in').click(), 400],
+      'lower percentage': [() => presets(page).selectOption('0.5'), 800],
+      'next slide': [() => page.keyboard.press('ArrowRight'), 800, openSlides],
+      'previous slide': [() => page.keyboard.press('ArrowLeft'), 800],
+      'back to the whole diagram': [() => page.evaluate(() => document.activeElement.blur()).then(() => page.keyboard.press('0')), 800],
     };
-    for (const [name, [trigger, expected]] of Object.entries(zooms)) {
-      const { total, ms, peak } = await watch(trigger, expected);
-      assert.ok(total > 0.1, `${name} did not zoom`);
+    for (const [name, [trigger, expected, prepare]] of Object.entries(zooms)) {
+      if (prepare) await prepare();
+      const { total, travel, wait, ms, peak, leap } = await watch(trigger, expected);
+      assert.ok(total > 0.1 || travel > 100, `${name} did not move the view`);
+      // A move may start a moment late, because the app batches view changes.
+      assert.ok(wait <= 200, `${name} waits ${wait}ms before it starts`);
       assert.ok(ms > expected * 0.75 && ms < expected * 1.5, `${name} takes ${Math.round(ms)}ms instead of about ${expected}ms`);
-      assert.ok(peak < 2.1, `${name} moves ${peak.toFixed(1)} times as fast as its average`);
+      // Between two places, React Flow bends the zoom along its path, so the peak is higher.
+      const limit = name.endsWith('slide') ? 2.5 : 2.1;
+      if (total > 0.1) assert.ok(peak < limit, `${name} zooms ${peak.toFixed(1)} times as fast as its average`);
+      if (travel > 100) assert.ok(leap < 0.35, `${name} pans ${Math.round(leap * 100)}% of the way in one step`);
     }
   },
 
