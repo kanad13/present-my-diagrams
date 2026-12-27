@@ -2,15 +2,25 @@
 slug: get-started
 order: 9
 nav: Get started
-title: Get started: make your first AI-drawn diagram | PresentMyDiagrams
-description: Requirements, install commands, and example requests for making your first diagram with Claude Code, Codex, or Cursor.
+title: Install PresentMyDiagrams standalone or CLI | PresentMyDiagrams
+description: Set up PresentMyDiagrams with a zero-terminal AI prompt, a standalone clone, or the Node CLI using --dir and Playwright PDF export.
 h1: Make your first diagram
-lead: You need a computer, Node.js 22 or newer, and an AI coding assistant such as Claude Code, Codex, or Cursor.
+lead: Install Node.js 22 or newer and open Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
 ---
 
-## 1. Get the project
+## Option 1: No terminal (AI-assisted setup)
 
-Install [Node.js](https://nodejs.org), then run these commands in a terminal. The folder path must not contain a `#` character.
+Paste this prompt into Claude Code, Codex, or Cursor:
+
+```
+Clone https://github.com/kanad13/present-my-diagrams.git into a folder without # in the path, run npm install and npm run build, and tell me when dist/index.html is ready to open.
+```
+
+Double-click `dist/index.html` to browse the 10 bundled templates. Then describe your system in any language (English, German, French, Spanish, Japanese, and more).
+
+## Option 2: Standalone clone (recommended first run)
+
+Run these commands once to install the viewer, templates, and checks with zero registry tokens:
 
 ```
 git clone https://github.com/kanad13/present-my-diagrams.git
@@ -19,29 +29,56 @@ npm install
 npm run build
 ```
 
-Open `dist/index.html` in your browser to see the sample diagrams.
-
-@video(pick-a-template "The first page links to every sample.")
-
-## 2. Ask your assistant
-
-Open the project folder in your AI coding assistant and describe what you want.
+Open `dist/index.html` in Chrome or Safari. Open the `present-my-diagrams` folder in your AI assistant and ask for a diagram:
 
 | You say | You get |
 | :--- | :--- |
-| *"Draw how our checkout works."* | A diagram to explore |
-| *"Make slides to walk new staff through it."* | A presentation |
-| *"Explain it one piece at a time."* | Slides that build up step by step |
-| *"Let people click into payments for detail."* | A second diagram linked to the first |
+| *"Draw how our checkout works."* | An interactive diagram to search and zoom |
+| *"Make slides that walk new hires through it."* | A presentation opening on Slide 1 |
+| *"Reveal the flow one piece at a time."* | Step-by-step animated slide reveals |
+| *"Let people click into payments for detail."* | A linked second diagram with a **Back to** button |
 
-Name the parts you know. The assistant marks missing details as "to confirm".
+@video(ai-update "Ask in any language; your assistant updates the diagram, lays it out, and opens the new card.")
 
-@video(ai-update "A request in plain words adds a loyalty program card. The assistant rebuilds and checks the diagram.")
+## Option 3: Existing repository (Node CLI)
 
-## 3. Check it and share it
+`@kanad13/present-my-diagrams` provides the `pmd` CLI so diagrams live beside your code without copying viewer files.
 
-Reload the page and read the diagram. Then send `dist/index.html` to your audience, or ask for a PDF.
+- **Registry token requirement:**
+  - GitHub Packages (`https://npm.pkg.github.com`) hosts this package.
+  - GitHub requires a Personal Access Token with `read:packages` scope, even for public packages.
+  - Add these lines to your user `~/.npmrc` and never commit tokens:
 
-## Before you describe a private system
+```
+@kanad13:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+```
 
-The project uploads nothing. A cloud AI assistant does send what you tell it to its provider, so check that provider's terms.
+Install the package and initialize a workspace (pass `--minimal` for only the schema, hub, and building-block reference):
+
+```
+npm install -D @kanad13/present-my-diagrams
+npx pmd init ./diagrams
+```
+
+Run `layout`, `check`, and `build` from your repository root with `--dir` (or omit `--dir` inside `./diagrams`):
+
+```
+npx pmd layout --dir ./diagrams
+npx pmd check --dir ./diagrams
+npx pmd build --dir ./diagrams
+```
+
+Open `diagrams/dist/index.html` in Chrome or Safari. Install Playwright and Chromium once for local PDF export:
+
+```
+npm install -D playwright
+npx playwright install chromium
+npx pmd export-pdf 020-start-here-hub --dir ./diagrams
+```
+
+On Linux, add `--with-deps` to `npx playwright install`.
+
+## Privacy and enterprise note
+
+PresentMyDiagrams sends zero data anywhere and needs no account. Host `dist/index.html` on internal servers or air-gapped networks. Pair with a local or approved AI model to keep every file inside your organization. A cloud AI assistant still sends what it reads to its provider.

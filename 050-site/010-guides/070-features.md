@@ -2,54 +2,79 @@
 slug: features
 order: 7
 nav: Features
-title: Features: diagrams you can present, search, and share | PresentMyDiagrams
-description: Everything PresentMyDiagrams does: AI authoring, slides, step-by-step reveals, details on click, linked diagrams, offline sharing, and PDF.
-h1: What PresentMyDiagrams can do
-lead: Your AI assistant draws the diagram. You explore it, present it, and share it as one file.
+title: Features of the interactive diagram viewer | PresentMyDiagrams
+description: AI authoring in any language, live slides, step reveals, detail drawers, linked diagrams, search, box zoom, dark mode, and local PDF export.
+h1: Interactive diagram features
+lead: Your AI assistant draws and maintains each diagram. You explore it, present it, and share one offline file.
 ---
 
-## Create and update
+## Create and update with AI
 
-- **Ask in everyday words.** Claude Code, Codex, or Cursor writes the diagram for you.
-- **Boxes are arranged for you.** You do not drag anything to get a tidy first picture.
-- **Keep your own placement.** Drag a box, copy its position, and ask the assistant to pin it there.
-- **Change it by asking.** *"Add a loyalty program connected to the order app."*
+- **Multilingual authoring:**
+  - Prompt in English, German, French, Spanish, Japanese, or any language.
+  - Create or translate diagrams and slides on demand.
+- **Natural-language edits:**
+  - Ask Claude Code, Codex, or Cursor to draw or revise diagrams without dragging shapes.
+- **Automatic offline layout:**
+  - The layout engine sizes cards from text and prevents overlapping boxes.
+- **Manual pinning:**
+  - Drag cards in **Edit Layout**, copy coordinates, and ask your assistant to lock them.
+- **Local checks:**
+  - Automated validation catches schema errors, broken links, overlaps, and cut-off text.
 
-## Present
+## Present live slides
 
-- **Slides from the same diagram.** Each slide moves to one part and fades the rest.
-- **Step-by-step reveal.** Show one box at a time, and hold a reply line back until the request is shown.
-- **Jump anywhere.** Pick any slide, or switch to the whole picture and back.
+- **One canvas, two views:**
+  - Switch between Overview and Slide View without exporting screenshots.
+- **Step-by-step reveal:**
+  - Build complex flows gradually and hold reply lines back until the request appears.
+- **Slide navigation:**
+  - Jump to any slide from the counter, check Overview during Q&A, and return to the same step.
 
-![Stacked split slide at step 2 of 3 while the delayed receipt line stays hidden](../../010-docs/010-assets/080-reveal-steps.png "Step 2 of 3: the final line appears on the next key press")
+![Stacked split slide at step 2 of 3 with the delayed receipt line still hidden](../../010-docs/010-assets/080-reveal-steps.png "Step 2 of 3: the final line waits for the next key press")
 
-@video(present-and-reveal "Slides move around one diagram. The arrow keys reveal cards and reply lines one at a time.")
+@video(present-and-reveal "Reveal a slide step by step, jump slides, check Overview, and resume.")
 
 ## Explain without clutter
 
-- **Details on click.** Select a box, a line, or a button on a line to read the explanation in a side panel.
-- **Linked diagrams.** Open a deeper diagram from a box, then go back to the same slide.
+- **Detail drawer:**
+  - Keep card labels short and place rules, SLAs, and runbooks behind clicks.
+- **Linked diagrams:**
+  - Open deeper architectures or schemas with one click and return via **Back to**.
 
-@video(drill-and-zoom "Open a deeper diagram and come back to the same slide.")
+@video(drill-and-zoom "Open a linked data model, zoom in with a right-drag box, and return to your slide.")
 
-![Multi-AZ VPC diagram with a side panel explaining the failover rule](../../010-docs/010-assets/030-interactive-drawer.png "The panel explains a rule without crowding the picture")
+![Multi-AZ VPC diagram with the detail drawer explaining the failover rule](../../010-docs/010-assets/030-interactive-drawer.png "Policy details open beside the diagram without crowding the canvas")
 
-## Find your way around
+## Navigate large diagrams
 
-- **Search** for any box by name.
-- **Zoom to an area** by dragging a box with the right mouse button.
-- **Small map** for large diagrams.
-- **Keyboard shortcuts** for every slide and zoom action.
-- **Light and dark themes**, following your system.
-- **Moving lines** show live traffic, and you can pause them.
+- **Card search (`/` or `Cmd/Ctrl+K`):**
+  - Jump directly to any box by title, tag, subtitle, or ID.
+- **Box zoom (`Right-drag`):**
+  - Drag around any region to fill the screen.
+  - Double right-click or press `0` to reset.
+- **Neighbor focus:**
+  - Point at a card in Overview to fade unrelated boxes.
+- **Overview map (`Map`):**
+  - Toggle a small interactive map on dense topologies.
+- **Theme and motion:**
+  - Select System, Light, or Dark theme and pause animations inside **Settings**.
+- **Built-in help (`?` and `i`):**
+  - Reach shortcuts, how-to videos, website links, and bundled license texts offline.
 
-![A rectangle drawn around part of a large cloud diagram to zoom into it](../../010-docs/010-assets/120-zoom-to-area.png "Draw a box to zoom into that part")
+![Right-dragging a box around part of a cloud diagram to zoom into it](../../010-docs/010-assets/120-zoom-to-area.png "Right-drag a box to zoom smoothly into any region")
 
-@video(find-a-card "Search moves the view to the card.")
+@video(find-a-card "Search by name, jump to the card, and toggle the small map.")
 
 ## Share and keep
 
-- **One file.** It opens in your browser without internet or an account.
-- **PDF export**, with one page per slide.
-- **A link to the exact spot.** The page address records the diagram, slide, and step.
-- **History of changes.** Diagrams are small text files that you can keep in Git.
+- **One offline HTML file:**
+  - Email or host `dist/index.html` with zero accounts, tracking, or servers.
+- **Enterprise and air-gapped hosting:**
+  - Save files on internal servers, intranets, SharePoint, or air-gapped networks.
+- **Git-native history:**
+  - Diff structured JSON in pull requests and roll back changes alongside source code.
+- **Local PDF export:**
+  - Print one landscape page per slide directly on your machine.
+- **Shareable URL hash:**
+  - The page address records the active diagram, slide, and step.

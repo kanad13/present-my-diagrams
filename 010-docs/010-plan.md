@@ -1,6 +1,6 @@
 # Active Plan
 
-Goal: Keep diagrams, templates, CLI packaging, docs, videos, and website synchronized around plain-English AI authoring and offline HTML delivery.
+Goal: Keep diagrams, templates, CLI packaging, docs, videos, and website synchronized around multilingual AI authoring, privacy/enterprise readiness, Git-native versioning, and offline HTML delivery.
 Acceptance:
 
 - Every new or changed diagram completes the [authoring workflow](../030-diagrams/AGENTS.md#deterministic-authoring-workflow), including its picture review.

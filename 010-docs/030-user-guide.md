@@ -1,8 +1,6 @@
 # PresentMyDiagrams User Guide
 
-You tell an AI coding assistant what to draw. The assistant edits a diagram file, and one command turns every diagram into a single HTML file that opens offline. Most tasks below have a short silent video and a few steps.
-
-Start with the one-minute tour, or jump to your task.
+Describe a system or process in any language (English, German, French, Spanish, Japanese, and more) to an AI coding assistant. The assistant edits one diagram JSON file, and a local command bundles every diagram into `dist/index.html`. Each section below pairs short silent videos with executable steps.
 
 <!-- video:hero -->
 
@@ -12,28 +10,28 @@ https://github.com/user-attachments/assets/0a58ab41-73ab-4841-b3ad-8deb7578d163
 
 ## What do you want to do?
 
-| I want to | Go to |
+| Goal | Section |
 | :--- | :--- |
-| Open the viewer for the first time | [Install and open](#1-install-and-open-the-viewer) |
-| Decide what to ask for | [Choose your outcome](#2-choose-your-outcome) |
-| Have the assistant draw or change a diagram | [Create with your AI assistant](#3-create-and-update-diagrams-with-an-ai-agent) |
-| Show a diagram to an audience, or make a PDF | [Present](#4-present-walkthroughs-with-slide-view) |
-| Find, zoom, read details, or change the theme | [Explore](#5-explore-and-inspect-diagrams) |
-| Move cards and keep them there | [Arrange cards](#6-adjust-and-pin-layouts-with-edit-layout) |
-| Know what the boxes and lines mean | [Building blocks](#7-visual-building-blocks) |
-| Fix a problem | [Troubleshooting](#8-troubleshooting) |
+| Install standalone or inside an existing repo | [1. Install and Open the Viewer](#1-install-and-open-the-viewer) |
+| Pick between diagram, deck, reveal, or linked files | [2. Choose Your Outcome](#2-choose-your-outcome) |
+| Create or edit a diagram with an AI assistant | [3. Create and Update Diagrams with an AI Agent](#3-create-and-update-diagrams-with-an-ai-agent) |
+| Present slides or export a PDF | [4. Present Walkthroughs with Slide View](#4-present-walkthroughs-with-slide-view) |
+| Search, zoom, read details, change theme, or use shortcuts | [5. Explore and Inspect Diagrams](#5-explore-and-inspect-diagrams) |
+| Drag cards and lock their positions | [6. Adjust and Pin Layouts with Edit Layout](#6-adjust-and-pin-layouts-with-edit-layout) |
+| Learn every card, table, group, port, and line kind | [7. Visual Building Blocks](#7-visual-building-blocks) |
+| Solve common problems | [8. Troubleshooting](#8-troubleshooting) |
 
 ## 1. Install and Open the Viewer
 
-You need [Node.js](https://nodejs.org) 22 or newer. It includes `npm`. Clone into a folder whose path has no `#` character.
+Install [Node.js 22 or newer](https://nodejs.org) (which includes `npm`) and open an AI coding assistant such as Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
+
+### Option A: Standalone clone (recommended first run)
 
 1. Run `npm install`.
 2. Run `npm run build`.
-3. Double-click `dist/index.html`. It needs no server or account, and your diagrams stay on your computer.
+3. Double-click `dist/index.html`. It opens offline with zero server or account.
 
-The viewer opens on **Start Here**, a page that links to every sample. Use the **Diagrams** dropdown at the top left to switch at any time.
-
-Open a sample from the first page, then return with **Back to**.
+The viewer opens on **Start Here**, which links all 10 templates and the building-block reference. Use **Diagrams** at the top left to switch files anytime.
 
 <!-- video:pick-a-template -->
 
@@ -43,33 +41,62 @@ https://github.com/user-attachments/assets/2bbdb900-42f3-4463-94b1-3c32464d628f
 
 ![Start Here: Diagram & Slide Hub slide 1 template catalog](010-assets/010-start-here-slide.png)
 
-To see your own changes, run `npm run verify` and reload the page. Or run `npm run dev` to see each edit at once.
+- **Browser checks and PDF setup:**
+  - Run `npm run setup:browser` once before checks or PDF export.
+  - On Linux, run `npx playwright install --with-deps chromium` instead.
 
-Run `npm run setup:browser` once before you use the checks or the PDF export. On Linux, run `npx playwright install --with-deps chromium` instead.
+### Option B: Existing repository (Node CLI)
+
+`@kanad13/present-my-diagrams` currently publishes to GitHub Packages (`https://npm.pkg.github.com`). GitHub Packages requires a Personal Access Token with `read:packages` scope in `~/.npmrc`, even for public packages.
+
+```ini
+@kanad13:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+```
+
+Install the package, initialize a workspace, and build from your repository root using `--dir`:
+
+```bash
+npm install -D @kanad13/present-my-diagrams
+npx pmd init ./diagrams
+npx pmd layout --dir ./diagrams
+npx pmd check --dir ./diagrams
+npx pmd build --dir ./diagrams
+```
+
+- **CLI options:**
+  - Pass `--minimal` to `npx pmd init ./diagrams` to copy only the schema, hub, and building-block reference.
+  - Omit `--dir` when running commands directly inside `./diagrams`.
+  - Open `diagrams/dist/index.html` in Chrome or Safari.
+
+### Option C: No terminal
+
+Paste this prompt into Claude Code, Codex, or Cursor:
+
+> *"Clone `https://github.com/kanad13/present-my-diagrams.git` into a folder without `#` in its path, run `npm install` and `npm run build`, and tell me when `dist/index.html` is ready."*
 
 ## 2. Choose Your Outcome
 
-Say what you want in your own words. The assistant picks an outcome and states its choice in one line before it builds.
+Describe what you want in any language (for example, English, German, French, Spanish, Japanese, Chinese, or Korean). Your assistant picks the matching format and confirms the choice in one line before editing.
 
-| What to say | What you get | Sample to try |
+| You say | Result | Sample to inspect |
 | :--- | :--- | :--- |
-| *"Draw how our order system fits together."* | A **diagram** to pan, zoom, and search | Multi-AZ High-Availability VPC |
-| *"Draw our order system. I also want to present it."* | A diagram **plus slides** | Any template, after you select **Overview** |
-| *"Make slides that walk the team through our plan."* | A **deck** that opens on slide 1 | Presentation Slide Layouts |
-| *"Explain the flow one piece at a time."* | A **revealing deck** | Presentation Slide Layouts, slide 3 |
-| *"Let people click into payments for detail."* | **Linked diagrams** | Orders Data Model, from Start Here |
+| *"Draw how our order system fits together."* | Interactive diagram | Multi-AZ High-Availability VPC |
+| *"Draw our order system. I also want to present it."* | Diagram plus slides | Any template after selecting **Overview** |
+| *"Make slides that walk the team through our plan."* | Deck opening on Slide 1 | Presentation Slide Layouts |
+| *"Explain the flow one piece at a time."* | Revealing deck | Presentation Slide Layouts, slide 3 |
+| *"Let people click into payments for detail."* | Linked diagrams | Orders Data Model from Start Here |
 
-- **Combine them:** *"Present checkout step by step, and let people click into payments."*
-- **Correct the choice:** reply in plain words, such as *"no slides, just the diagram"*.
-- **Change the default:** without a hint, the assistant builds a diagram and offers a deck. Edit the **Default** line in [the authoring rules](../030-diagrams/AGENTS.md#choose-the-outcome).
+- **Adjusting the choice:**
+  - Combine goals, such as presenting step by step with linked payment details.
+  - Reply with a plain correction, such as *"no slides, just the diagram."*
+  - Change the default format in [the authoring rules](../030-diagrams/AGENTS.md#choose-the-outcome).
 
 ![Start Here: Diagram & Slide Hub full overview canvas](010-assets/020-start-here-overview.png)
 
 ## 3. Create and Update Diagrams with an AI Agent
 
-Open this folder in Claude Code, Codex, Cursor, or a similar assistant, and describe your system.
-
-Ask for a change in one sentence. The assistant edits the diagram, arranges it, and checks it.
+Open your workspace folder in Claude Code, Codex, or Cursor and describe your system or edit. Your assistant edits one JSON file in `030-diagrams/`, runs layout, validates overlaps, and rebuilds. It marks missing facts as `to confirm`.
 
 <!-- video:ai-update -->
 
@@ -77,25 +104,24 @@ https://github.com/user-attachments/assets/58129894-293b-45e3-b4f3-1d0d59e1f6b9
 
 <!-- /video:ai-update -->
 
-- **Create:** *"Draw our incident process: alert, triage, root cause, a table of action items, and a timeline we plan to add later."*
-- **Change:** *"Add a Cache card connected to API Service."*
-- **Add slides:** *"Let me present the Multi-AZ VPC diagram in four slides."*
-- **Add a reveal:** *"On the AWS slide, show one card at a time."*
-- **Add a link:** *"Let people click the database card to see its replication setup."*
-
-The assistant edits one JSON file in `030-diagrams/`, runs the layout script, and runs every check. It marks details that you did not give as "to confirm".
-
-- **Before your first diagram:** create a Git branch, so `main` stays ready for updates.
-- **After your first diagram:** ask the assistant to delete the samples. It follows [the cleanup steps](../030-diagrams/AGENTS.md#starting-a-clean-user-workspace).
-- **Private systems:** PresentMyDiagrams uploads nothing. A cloud AI assistant still sends its provider what you tell it, so check that provider's terms first.
+- **Example prompts:**
+  - Create: *"Draw our checkout process: cart, payment API, orders database, and a planned fraud service."*
+  - Update: *"Add a Loyalty Program card connected to API Service."*
+  - Slides: *"Let me present Multi-AZ VPC in four slides."*
+  - Links: *"Let readers click the database card to open its schema."*
+  - Translate: *"Translate this diagram and its slide notes into German."*
+- **Workspace hygiene:**
+  - Follow [Starting a Clean User Workspace](../030-diagrams/AGENTS.md#starting-a-clean-user-workspace) when removing bundled samples.
+- **Privacy and enterprise hosting:**
+  - Diagrams stay as plain-text JSON on your computer or internal server with zero uploads or tracking.
+  - Pair with a local or approved AI model to keep every file inside your organization.
+  - A cloud AI assistant still sends what it reads to its provider.
 
 ## 4. Present Walkthroughs with Slide View
 
-A diagram with slides shows a bar at the bottom center. Slide View frames one part of the diagram and fades the rest.
+A diagram with slides displays a slide bar at the bottom center. Slide View frames one part of the diagram and fades the rest.
 
-### Move through a deck
-
-Reveal a slide step by step, look around, and return to the same step.
+### Step through and jump slides
 
 <!-- video:present-and-reveal -->
 
@@ -103,39 +129,37 @@ https://github.com/user-attachments/assets/df0dd738-d3dc-4c97-bbfd-c78dd03fdace
 
 <!-- /video:present-and-reveal -->
 
-- Select **Next** and **Prev**, or press `ArrowRight` and `ArrowLeft`. `Home` and `End` go to the first and last slide.
-- Select **Overview** or press `Escape` to see the whole canvas. **Present Slides** or an arrow key returns to the same slide.
-- Some slides build up in steps. The banner shows **Step 1 of 3**, and the camera stays still between steps.
+- **Moving through slides:**
+  - Select **Next** or **Prev**, or press `ArrowRight` and `ArrowLeft`.
+  - Press `Home` for the first slide and `End` for the last slide.
+  - Select the slide counter to jump directly to any slide.
+- **Checking the full canvas:**
+  - Select **Overview** or press `Escape` to inspect all cards.
+  - Select **Present Slides** or press an arrow key to resume on the same step.
+- **Progressive reveals:**
+  - Each step reveals new cards while keeping the camera steady.
 
 ![Stacked split slide at step 2 of 3, with the delayed receipt line still hidden](010-assets/080-reveal-steps.png)
 
 ![Presentation Slide Layouts Slide 3 fully revealed in Slide View](010-assets/050-slide-walkthrough.png)
 
-### Jump to any slide
-
-Select the slide counter, then choose a slide.
-
-<!-- video:jump-to-slide -->
-
-https://github.com/user-attachments/assets/b89534ab-9266-479b-9315-5652f291466f
-
-<!-- /video:jump-to-slide -->
-
 ### Export a PDF
 
-Ask your assistant for a PDF, or run `npm run export:pdf -- <id>`. The ID is the diagram file name without `.json`, such as `040-multi-az-vpc`. The PDF appears in the `exports/` folder of the project. The export needs `npm run setup:browser` once.
-
-- Each slide becomes one page with every step revealed.
-- A diagram without slides becomes one page.
-- Export each linked diagram on its own.
+- **Standalone clone:**
+  - Run `npm run export:pdf -- <id>`, such as `040-multi-az-vpc`.
+  - Find the output file at `exports/<id>.pdf`.
+- **Existing repository CLI:**
+  - Install Playwright and Chromium once with `npm install -D playwright && npx playwright install chromium`.
+  - Run `npx pmd export-pdf <id> --dir ./diagrams`.
+- **PDF contents:**
+  - Each slide prints as one landscape page with every reveal step visible.
+  - Export each linked diagram separately.
 
 ## 5. Explore and Inspect Diagrams
 
-Rest the pointer on any button to read what it does and its key.
+Rest the pointer on any control to read its tooltip and shortcut key.
 
-### Find a card
-
-Search by name, then jump to the card.
+### Find a card and show the map
 
 <!-- video:find-a-card -->
 
@@ -143,48 +167,25 @@ https://github.com/user-attachments/assets/e57b5472-93d9-4d61-9793-fec6fe86214d
 
 <!-- /video:find-a-card -->
 
-- Press `/` and type a title, tag, subtitle, or ID.
-- Press `ArrowDown` to choose a match and `Enter` to open it.
+- **Searching:**
+  - Press `/` or `Cmd/Ctrl+K` and type a title, tag, subtitle, or ID.
+  - Press `ArrowDown` and `Enter` to jump to the match.
+- **Overview map:**
+  - Select **Map** to toggle the small map, and drag inside it to pan.
 
 ### Zoom to an area
 
-Draw a box around the part that you want to read.
-
-<!-- video:zoom-to-area -->
-
-https://github.com/user-attachments/assets/0591dc2f-a564-4d16-9aae-4c7cfec1d883
-
-<!-- /video:zoom-to-area -->
-
-- Hold the right mouse button, drag a box, and release. `Escape` cancels a box.
-- Press `0` or choose **Fit View** to see the whole diagram. Both leave Slide View.
-- Double-click the right mouse button on the canvas to frame the current slide or diagram again. The two clicks can be almost a second apart.
-- Without a right mouse button, scroll, pinch, press `+` or `-`, or use the zoom controls at the bottom left. The buttons and the slider hide on a narrow canvas.
-- Double-click the empty canvas to zoom in on that spot. Hold `Shift` as well to zoom out.
+- **Box zoom:**
+  - Hold the right mouse button, drag a box, and release.
+  - Press `Escape` to cancel the box.
+- **Reset and alternate controls:**
+  - Press `0` or select **Fit View** to display the entire diagram.
+  - Double right-click empty canvas to reframe the current slide or diagram.
+  - Use scroll, pinch, `+`, `-`, or the bottom-left zoom controls without a right button.
 
 ![Drawing a box around part of the Multi-AZ High-Availability VPC diagram to zoom into it](010-assets/120-zoom-to-area.png)
 
-### See what connects to what
-
-Point at a card in Overview. Cards that are not its neighbors fade.
-
-<!-- video:hover-neighbors -->
-
-https://github.com/user-attachments/assets/84253626-8f39-4ded-a484-3a7cf3c56307
-
-<!-- /video:hover-neighbors -->
-
-Select **Map** to show a small map of the whole diagram. Drag inside it to move around.
-
-<!-- video:show-map -->
-
-https://github.com/user-attachments/assets/06f2c44d-41f3-42e2-9eac-fc5cad32536a
-
-<!-- /video:show-map -->
-
-### Read the details
-
-Select a button on a line to read the rule behind it.
+### Inspect details and neighbors
 
 <!-- video:line-details -->
 
@@ -192,15 +193,15 @@ https://github.com/user-attachments/assets/9e93b530-8532-4f42-b087-7d0baca145ff
 
 <!-- /video:line-details -->
 
-- Select a card, a line, or a button on a card edge to open the detail drawer. Try `retry / DLQ` in **Event-Driven Microservices**.
-- Point at a card to read a short note, if it has one.
-- Click outside the drawer or press `Escape` to close it.
+- **Detail drawer:**
+  - Select any card, line, or port button to open details.
+  - Click outside the drawer or press `Escape` to close it.
+- **Neighbor focus:**
+  - Point at a card in Overview to fade unrelated cards.
 
 ![Detail drawer opened from the failover rule button on a line](010-assets/030-interactive-drawer.png)
 
 ### Open a deeper diagram
-
-Open a linked diagram, zoom in, and return to your slide.
 
 <!-- video:drill-and-zoom -->
 
@@ -208,26 +209,13 @@ https://github.com/user-attachments/assets/29a2c1af-794f-4988-aafe-50b97a95de5a
 
 <!-- /video:drill-and-zoom -->
 
-- Select **Open** on a card, or **Open diagram** in the detail drawer.
-- Select **Back to** at the top left, or use your browser's Back button. Both return you to the same slide and step.
+- **Drill down and return:**
+  - Select **Open** on a linked card, or **Open diagram** in the detail drawer.
+  - Select **Back to** at the top left (or use browser Back) to restore your exact slide and step.
 
 ![Linked diagram with the high-contrast Back to pill](010-assets/090-linked-diagram.png)
 
-One tour of the above: switch diagrams, read a line, and search.
-
-<!-- video:switch-and-explore -->
-
-https://github.com/user-attachments/assets/7c8ada76-5f73-468c-a30c-726c318af973
-
-<!-- /video:switch-and-explore -->
-
-### Share your place
-
-The page address names the diagram, slide, and step. Another person needs their own copy of the file.
-
-### Change the theme and the motion
-
-Open **Settings** and select **Theme** to choose `System`, `Light`, or `Dark`.
+### Change theme and motion
 
 <!-- video:dark-theme -->
 
@@ -235,15 +223,14 @@ https://github.com/user-attachments/assets/9af14546-5e27-47df-950f-7ab4cf7d40b5
 
 <!-- /video:dark-theme -->
 
-- The gear button (`Toggle viewer settings`) at the bottom right opens **Settings**.
-- Select **Pause Motion** to stop the moving dots and pulsing status dots, and to make the camera jump instead of glide. Motion starts paused when your system asks for reduced motion.
-- The viewer remembers your theme if your browser allows storage for local files.
+- **Display settings:**
+  - Select **Settings** at the bottom right, then select **Theme** (`System`, `Light`, or `Dark`).
+  - Select **Pause Motion** to stop animated dots, pulsing statuses, and camera glides.
+  - Motion starts paused when your system requests reduced motion.
 
 ![Dark mode view of the Multi-AZ High-Availability VPC diagram](010-assets/060-dark-mode-vpc.png)
 
-### Use the keyboard
-
-The **?** button lists every shortcut.
+### Shortcuts, video links, and licenses
 
 <!-- video:shortcuts-help -->
 
@@ -251,7 +238,9 @@ https://github.com/user-attachments/assets/01c870c3-bb5a-4410-9f13-f31cf1703238
 
 <!-- /video:shortcuts-help -->
 
-Press `Tab` to move between cards and lines, and `Enter` to open one. Letter and number keys do nothing special while you type in a text box.
+- **Built-in help:**
+  - Select **?** for keyboard shortcuts and a link to how-to videos.
+  - Select **i** for the website, how-to videos, GitHub repository, creator credit, and **Show licenses**.
 
 | Key | Action |
 | :--- | :--- |
@@ -266,13 +255,9 @@ Press `Tab` to move between cards and lines, and `Enter` to open one. Letter and
 | `?` | Show the shortcut list |
 | `Escape` | Close the top layer, in this order: zoom box, slide list, popup, detail drawer, Edit Layout, Slide View |
 
-To see the creator and licenses, select **i** at the bottom left, then **Show licenses**.
-
 ## 6. Adjust and Pin Layouts with Edit Layout
 
-Dragging a card in the browser does not change the file. Copy the new positions to your assistant to keep them.
-
-Watch a card move, and its position go to the assistant.
+Dragging a card in the browser leaves the JSON file unchanged. Copy moved coordinates to your assistant to lock them permanently.
 
 <!-- video:pin-positions -->
 
@@ -280,51 +265,45 @@ https://github.com/user-attachments/assets/36e68749-259d-44b6-9f25-76d93fb7c2b8
 
 <!-- /video:pin-positions -->
 
-1. Drag the cards, with or without the Edit Layout panel open. To move several at once, hold `Shift`, drag a box around them, then drag the box.
-2. Open **Settings**, select **Edit Layout**, then **Copy Positions**. It copies only the cards that you moved.
-3. If the browser blocks the clipboard, copy the text from the box that appears.
-4. Paste it to your assistant and say *"Apply these positions and verify."*
+1. Drag the cards. Hold `Shift` and drag a box to move several together.
+2. Open **Settings**, select **Edit Layout**, and select **Copy Positions**.
+3. Copy the text from the fallback box if your browser blocks clipboard access.
+4. Paste the coordinates to your assistant and ask: *"Apply these positions and verify."*
 
-A card with a saved position is pinned: later layout runs never move it. Ask your assistant to unpin it.
+- **Pinning behavior:**
+  - Saved cards stay pinned on future layout runs until you ask your assistant to unpin them.
 
 ![Search results and Edit Layout panel with Copy Positions](010-assets/040-edit-layout-and-search.png)
 
-One tour of both: switch to dark mode, then pin a layout.
-
-<!-- video:theme-and-pin -->
-
-https://github.com/user-attachments/assets/f2d7991a-4f16-4f5c-a527-9081a507780a
-
-<!-- /video:theme-and-pin -->
-
 ## 7. Visual Building Blocks
 
-Diagrams use text, borders, and six colors with fixed meanings. The **Building Block Reference** diagram, last in the dropdown, shows one of every kind.
+Diagrams use text, borders, and six semantic tones. Select Building Block Reference at the bottom of the dropdown to view all elements together.
 
 ![One of every card, port, and line kind in the Building Block Reference diagram](010-assets/110-building-blocks.png)
 
-| Building block | Role in a diagram |
+| Element | Role |
 | :--- | :--- |
-| **Card** | A service, queue, decision, or team step. It can show a tag, a status, one value, and a small label outside its edge. |
-| **Table** | A database table or record with one row per field. Lines can attach to a single field. |
-| **Planned item** | A dashed card for something that does not exist yet. |
-| **Group** | A dashed frame around related cards, such as a cloud region. A group can hold one more level of groups. |
-| **Text card** | One to six short bullet points, for slides and notes. |
-| **Port** | The point where a line meets a card. A port can show a name, such as `resolved`, or a button that opens a note. |
-| **Line** | A connection. It can be plain, show moving dots for live traffic, carry a button with a rule, or show a value from each of its two cards. |
+| **Card** | Service, queue, decision, or team step. |
+| **Table** | Database table with field-level ports. |
+| **Planned item** | Dashed card for future capabilities. |
+| **Group** | Dashed frame around related cards (max 2 nested levels). |
+| **Text card** | 1–6 short bullets for slides or notes. |
+| **Port** | Connection point, plain, labeled, or clickable button. |
+| **Line** | Static, animated traffic, policy button, or endpoint-metric handoff. |
 
 ## 8. Troubleshooting
 
-- **A diagram is missing from the dropdown:**
-  - Run `npm run build` and reload the page.
-  - Confirm that the file sits directly in `030-diagrams/` and ends in `.json`.
-- **A check reports a diagram error:**
-  - Run `npm run check:schema`. Each message names the file, the card or line, and the problem.
-- **A line runs through a card or a label:**
-  - Ask your agent to route the line from the top or bottom of the card.
-  - Or move the cards apart as [section 6](#6-adjust-and-pin-layouts-with-edit-layout) describes.
-- **The page stays blank:**
-  - Open the file in a current version of Chrome or Safari. The checks cover Chrome and Safari on a Mac.
-  - If a company policy blocks scripts in local files, run `npx vite preview` and open the address that it prints.
-- **You want to change the viewer itself:**
+- **Diagram missing from the dropdown:**
+  - Run `npm run build` (or `npx pmd build --dir ./diagrams`) and reload.
+  - Confirm the file sits directly inside `030-diagrams/` and ends in `.json`.
+- **Schema error reported:**
+  - Run `npm run check:schema` (or `npx pmd check --dir ./diagrams`).
+  - Read the message for the exact file, ID, and rule.
+- **Line crosses a card or label:**
+  - Ask your assistant to move the port to `top` or `bottom`.
+  - Pin cards farther apart using [section 6](#6-adjust-and-pin-layouts-with-edit-layout).
+- **Blank page:**
+  - Open the file in Chrome or Safari.
+  - Run `npx vite preview` if company policy blocks local scripts.
+- **Viewer customization:**
   - Follow [the extension steps](../020-app/README.md#architecture-and-how-to-extend).

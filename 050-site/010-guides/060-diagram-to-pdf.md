@@ -1,23 +1,40 @@
 ---
 slug: diagram-to-pdf
 order: 6
-title: Save diagrams and slides as PDF | PresentMyDiagrams
-description: Turn a diagram or slide deck into a PDF on your own computer.
+title: Export diagrams to PDF locally | PresentMyDiagrams
+description: Turn interactive diagrams and slide decks into landscape PDF files on your own computer.
 h1: Save a diagram as PDF
-lead: Make a PDF for people who want an attachment. It is created on your computer.
+lead: Generate printable PDF handouts on your computer without uploading diagrams to any converter service.
 ---
 
-## What you get
+## What each PDF contains
 
-A diagram with slides becomes one landscape page per slide, with every step shown. A diagram without slides becomes one page.
+- **Decks with slides:**
+  - Prints one landscape page per slide with every reveal step visible.
+- **Diagrams without slides:**
+  - Prints one landscape page.
+- **Linked diagrams:**
+  - Export each linked diagram separately by its file name without `.json`.
 
-## How to do it
+## From a standalone clone
 
-Ask your AI assistant to export the diagram as a PDF. To do it yourself, run these once and then for each diagram:
+Install Playwright Chromium once, then export any diagram ID:
 
-```
+```bash
 npm run setup:browser
 npm run export:pdf -- 020-start-here-hub
 ```
 
-The PDF appears in the `exports` folder.
+On Linux, run `npx playwright install --with-deps chromium` instead of `npm run setup:browser`. Find the output at `exports/020-start-here-hub.pdf`.
+
+## From an existing repo using the CLI
+
+Playwright stays optional so routine CLI installs stay fast. Install Playwright and Chromium once, then run `pmd export-pdf`:
+
+```bash
+npm install -D playwright
+npx playwright install chromium
+npx pmd export-pdf 020-start-here-hub --dir ./diagrams
+```
+
+Find the output at `diagrams/exports/020-start-here-hub.pdf`.

@@ -2,35 +2,48 @@
 slug: compare
 order: 10
 nav: Compare
-title: Compare with Mermaid, draw.io, Excalidraw, D2, and tldraw | PresentMyDiagrams
-description: An honest comparison of PresentMyDiagrams with Mermaid, D2, draw.io, Excalidraw, and tldraw, including what it cannot do.
+title: AI diagram tool comparison | PresentMyDiagrams
+description: Compare PresentMyDiagrams with draw.io, Excalidraw, Mermaid, D2, and tldraw by workflow, privacy, slides, and tool fit.
 h1: Compare diagram tools
-lead: Pick the tool by what you need to do with the diagram after it is drawn.
+lead: Choose each tool for how your diagrams are authored, maintained, and presented after the first draft.
 ---
 
 ## Which one to pick
 
-- **An AI keeps your diagrams current, and people explore or present them:** PresentMyDiagrams.
-- **You need cloud vendor icons and exact placement by hand:** draw.io.
-- **You sketch together in a meeting:** Excalidraw.
-- **You want a small diagram inside a GitHub page:** Mermaid.
-- **You are building your own whiteboard app:** tldraw.
+- **AI-maintained diagrams and interactive slides:**
+  - Pick PresentMyDiagrams.
+- **Official cloud icons and manual placement:**
+  - Pick draw.io.
+- **Live team sketching:**
+  - Pick Excalidraw.
+- **Tiny charts inside GitHub Markdown:**
+  - Pick Mermaid.
+- **Building your own whiteboard product:**
+  - Pick tldraw.
 
 ## Side by side
 
 | Need | PresentMyDiagrams | draw.io | Excalidraw | Mermaid / D2 | tldraw |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Free for work | Yes | Yes, icon sets have limits | Yes | Yes | Production use needs a license key |
-| Slides | Built in | Several pages | Frames | Step animations in D2 | Custom code |
-| Details on click | Side panel | Links and tooltips | Links | Links and tooltips | Custom code |
-| Drag and drop by hand | Move and pin boxes | Yes | Yes | No | Yes |
-| Shows inside GitHub pages | No | As an image | As an image | Mermaid yes, D2 as an image | No |
-| Cloud vendor icons | No | Built in | Community libraries | Icon links in D2 | Custom code |
+| Free for work | Yes (MIT) | Yes (icon sets have limits) | Yes (MIT) | Yes (MIT / MPL-2.0) | License key needed in production |
+| AI agent maintains it | Primary workflow with automated checks | Possible via XML | Possible via JSON | Yes, via short text | Yes, via SDK |
+| Built-in slides | Yes, camera over live diagram | Separate pages | Frames | Step animations (D2) | Custom code |
+| Details on click | Side drawer | Links and tooltips | Links | Links and tooltips | Custom code |
+| Drag and pin boxes | Yes, via Edit Layout | Yes | Yes | No | Yes |
+| Renders inside GitHub pages | No (link HTML file) | As image | As image | Mermaid yes; D2 as image | No |
+| Cloud vendor icons | No | Built in | Community libraries | Icon links (D2) | Custom code |
 
-## What PresentMyDiagrams does not do
+## Scope and tool fit
 
-- No freehand drawing or sticky notes.
-- No editing together at the same time.
-- No cloud vendor icon packs.
-- No PowerPoint export.
-- Every change needs Node.js on your computer and a rebuild.
+PresentMyDiagrams optimizes for structured, Git-versioned, privacy-first diagrams.
+
+- **Freehand sketching or sticky notes:**
+  - Pair with Excalidraw.
+- **Cloud vendor icon packs:**
+  - Pair with draw.io.
+- **Inline charts inside GitHub Markdown:**
+  - Pair with Mermaid.
+- **Printable handouts:**
+  - Export local landscape PDFs instead of PowerPoint `.pptx` files.
+- **Self-hosted control:**
+  - Store plain-text JSON in your repo and build one offline HTML file with zero vendor cloud.

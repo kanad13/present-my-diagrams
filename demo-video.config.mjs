@@ -1,6 +1,8 @@
 /**
  * What each demo video shows. The demo-video scripts in 040-scripts/120-demo-video/
  * own the look, the pointer, the timing, and the file size.
+ *
+ * Catalog: 4 end-to-end tours + 6 focused single-feature clips (10 total).
  */
 const VIEWER = ['020-app', 'index.html', 'vite.config.ts', '040-scripts/040-credits.mjs'];
 const diagrams = (...ids) => [...VIEWER, ...ids.map((id) => `030-diagrams/${id}.json`)];
@@ -20,15 +22,33 @@ const AFTER = `../exports/video-after.html${at(C4)}`;
 const DRAWER = '[data-pmd-detail-drawer]';
 const TOGGLE = '[data-pmd-slide-toggle="true"]';
 const FAILOVER = '[data-pmd-edge-button="e-alb-az2"]';
+const OPEN_C4 = '[data-pmd-node="hub-c4"] [data-pmd-diagram-link]';
 const OPEN_ER = '[data-pmd-node="hub-er"] [data-pmd-diagram-link]';
 const BACK = '[data-pmd-back="true"]';
+const SETTINGS = '[data-pmd-settings="true"]';
+const THEME = '[data-pmd-theme="true"]';
+const MOTION = '[data-pmd-motion="true"]';
+const EDIT_LAYOUT = '[data-pmd-edit-layout="true"]';
+const MAP = '[data-pmd-map="true"]';
+const SHORTCUTS_BTN = 'button[aria-label="Toggle keyboard shortcuts"]';
+const ABOUT_BTN = 'button[aria-label="Toggle about panel"]';
+const ABOUT_PANEL = '[data-pmd-about="true"]';
 
+const FREE_NOTE = {
+  do: 'note',
+  label: 'FREE · OPEN SOURCE · OFFLINE',
+  say: 'Free, offline, multilingual. Describe your system; AI draws it.',
+};
 const REQUEST = {
   do: 'note',
-  label: 'YOU TELL YOUR AI AGENT',
+  label: 'YOU TELL YOUR AI ASSISTANT',
   say: '“Add a Loyalty Program card connected to API Service.”',
 };
-const AGENT_WORK = { do: 'note', label: 'YOUR AI AGENT', say: 'Edits the diagram, runs the layout, and checks the result.' };
+const AGENT_WORK = {
+  do: 'note',
+  label: 'YOUR AI ASSISTANT',
+  say: 'Updates the diagram JSON, runs layout, and checks zero overlaps.',
+};
 const ZOOM_TO_NEW = {
   do: 'box',
   button: 'right',
@@ -48,39 +68,60 @@ export default {
 
   clips: {
     hero: {
-      title: 'Tour of PresentMyDiagrams',
-      outcome: 'Ask for a change, present it step by step, and open the details',
+      title: 'PresentMyDiagrams in 60 seconds',
+      outcome: 'Free, MIT, private, multilingual HTML: AI draws it, you present it',
       sources: [...diagrams(HUB, C4, VPC, ER, SLIDES), ...VARIANT],
-      path: at(C4),
-      ready: '.react-flow__node',
+      path: at(HUB, 'slide/1'),
+      ready: OPEN_ER,
       steps: [
+        FREE_NOTE,
+        { do: 'click', target: OPEN_C4, say: 'Click “Open” on a template to explore', settle: 1800 },
         REQUEST,
         AGENT_WORK,
         { do: 'open', value: AFTER },
         ZOOM_TO_NEW,
+        { do: 'click', target: card('loyalty-program'), say: 'Click the new card to read its details', settle: 1600 },
         { do: 'open', value: viewer(SLIDES, 'slide/3') },
-        reveal('Press the right arrow to reveal the next step'),
+        reveal('Press the right arrow to reveal step by step'),
         { do: 'open', value: viewer(HUB, 'slide/1') },
-        { do: 'click', target: OPEN_ER, say: 'Click “Open” on Orders Data Model', settle: 2200 },
+        { do: 'click', target: OPEN_ER, say: 'Click “Open” to drill into Orders Data Model', settle: 2000 },
         { do: 'click', target: BACK, say: 'Click “Back to” to return to your slide', settle: 1800 },
-        { do: 'open', value: viewer(VPC) },
         {
           do: 'click',
-          target: FAILOVER,
-          say: 'Click “failover rule” to read its details',
-          result: { target: DRAWER, say: 'The panel explains when traffic fails over' },
+          target: ABOUT_BTN,
+          say: 'Click “i” for videos, docs, GitHub, and licenses',
+          result: { target: ABOUT_PANEL, say: 'Everything is offline with zero tracking' },
+        },
+      ],
+    },
+
+    'pick-a-template': {
+      title: 'Browse 10 ready-to-adapt templates',
+      outcome: 'Explore architecture, cloud, data, workflow, and slide templates in one file',
+      sources: diagrams(HUB, C4, ER),
+      path: at(HUB, 'slide/1'),
+      ready: OPEN_C4,
+      steps: [
+        { do: 'click', target: OPEN_C4, say: 'Click “Open” on C4 Container', settle: 2000 },
+        { do: 'click', target: BACK, say: 'Click “Back to” to return to the hub', settle: 1800 },
+        { do: 'click', target: OPEN_ER, say: 'Click “Open” on Orders Data Model', settle: 2000 },
+        {
+          do: 'click',
+          target: BACK,
+          say: 'Click “Back to” when done',
+          result: { target: card('hub-welcome'), say: 'Tell your AI to adapt any template' },
         },
       ],
     },
 
     'ai-update': {
-      title: 'Ask your AI agent for a change',
-      outcome: 'A new card appears, connected and laid out',
+      title: 'Describe a change in any language',
+      outcome: 'Your AI assistant edits, lays out, and verifies the diagram automatically',
       sources: [...diagrams(C4), ...VARIANT],
       path: at(C4),
       ready: '.react-flow__node',
       steps: [
-        { do: 'wait', value: 1500 },
+        { do: 'wait', value: 1200 },
         REQUEST,
         AGENT_WORK,
         { do: 'open', value: AFTER },
@@ -90,74 +131,50 @@ export default {
           do: 'click',
           target: card('loyalty-program'),
           say: 'Click the new “Loyalty Program” card',
-          result: { target: DRAWER, say: 'Its details open in this panel' },
+          result: { target: DRAWER, say: 'Extra context lives in this side panel' },
         },
-      ],
-    },
-
-    'switch-and-explore': {
-      title: 'Switch diagrams and find a card',
-      outcome: 'Read the details of a line and jump to any card',
-      sources: diagrams(HUB, VPC),
-      path: at(HUB),
-      ready: '.react-flow__node',
-      steps: [
-        {
-          do: 'select',
-          target: '#pmd-diagram-select',
-          value: VPC,
-          say: 'Choose “Multi-AZ High-Availability VPC” under “Diagrams”',
-          settle: 1800,
-        },
-        {
-          do: 'click',
-          target: FAILOVER,
-          say: 'Click “failover rule” on the dashed line',
-          result: { target: DRAWER, say: 'The panel explains the failover rule' },
-        },
-        { do: 'key', value: 'Escape', keys: ['Esc'], say: 'Press Esc to close the panel', settle: 1200 },
-        { do: 'type', target: 'input[aria-label="Search cards"]', value: 'Standby Database', say: 'Type “Standby Database” in “Search cards”' },
-        { do: 'key', value: 'Enter', keys: ['Enter'], say: 'Press Enter to jump to the card', settle: 2500 },
       ],
     },
 
     'present-and-reveal': {
-      title: 'Present a diagram as slides',
-      outcome: 'Reveal it step by step, explore, and resume',
+      title: 'Present any diagram as step-by-step slides',
+      outcome: 'Reveal ideas gradually, jump slides, inspect the whole map, and resume',
       sources: diagrams(SLIDES),
       path: at(SLIDES, 'slide/3'),
       ready: TOGGLE,
       steps: [
-        reveal('Press the right arrow to reveal the next step'),
-        reveal('Press the right arrow again', {
+        reveal('Press the right arrow to reveal step 2'),
+        reveal('Press the right arrow again for step 3', {
           target: '[data-pmd-slide-title-banner]',
-          say: 'The banner shows the step that you reached',
+          say: 'The banner tracks your exact reveal step',
         }),
-        { do: 'click', target: TOGGLE, say: 'Click “Overview” to see the whole diagram', settle: 2000 },
+        { do: 'click', target: '[data-pmd-slide-counter="true"]', say: 'Click the slide counter to jump' },
+        { do: 'click', target: '[data-pmd-slide-picker="true"] [role="menuitem"] >> nth=0', say: 'Pick any slide from the list', settle: 1600 },
+        { do: 'click', target: TOGGLE, say: 'Click “Overview” to explore the whole canvas', settle: 1800 },
         {
           do: 'click',
           target: TOGGLE,
           say: 'Click “Present Slides” to resume',
-          settle: 1800,
-          result: { target: '[data-pmd-slide-title-banner]', say: 'You are back on the same step' },
+          settle: 1600,
+          result: { target: '[data-pmd-slide-title-banner]', say: 'You return straight to your slide' },
         },
       ],
     },
 
     'drill-and-zoom': {
-      title: 'Open a deeper diagram and zoom',
-      outcome: 'Inspect a data model, then return to your slide',
+      title: 'Drill into linked diagrams and box-zoom',
+      outcome: 'Go deeper without crowding one canvas, then return to your exact slide',
       sources: diagrams(HUB, ER),
       path: at(HUB, 'slide/1'),
       ready: OPEN_ER,
       steps: [
-        { do: 'click', target: OPEN_ER, say: 'Click “Open” on Orders Data Model', settle: 2200 },
+        { do: 'click', target: OPEN_ER, say: 'Click “Open” on Orders Data Model', settle: 2000 },
         {
           do: 'box',
           button: 'right',
           target: [card('orders'), card('payments')],
           say: 'Right-drag a box to zoom in',
-          settle: 2000,
+          settle: 1800,
         },
         { do: 'move', at: [120, 520] },
         {
@@ -165,142 +182,16 @@ export default {
           button: 'right',
           count: 2,
           at: [120, 520],
-          say: 'Double right-click empty space to reset the zoom',
-          settle: 2000,
-        },
-        { do: 'click', target: BACK, say: 'Click “Back to” to return to your slide', settle: 2000 },
-      ],
-    },
-
-    'theme-and-pin': {
-      title: 'Use dark mode and pin a layout',
-      outcome: 'Copy card positions for your AI agent to keep',
-      sources: diagrams(VPC),
-      path: at(VPC),
-      ready: '[data-pmd-settings="true"]',
-      steps: [
-        { do: 'click', target: '[data-pmd-settings="true"]', say: 'Click the gear to open “Settings”' },
-        { do: 'click', target: '[data-pmd-theme="true"]', count: 2, say: 'Click “Theme” twice to choose dark' },
-        { do: 'click', target: '[data-pmd-edit-layout="true"]', say: 'Click “Edit Layout”' },
-        { do: 'drag', target: card('db-standby'), by: [0, -50], say: 'Drag a card to where you want it' },
-        {
-          do: 'click',
-          target: 'button:has-text("Copy Positions")',
-          say: 'Click “Copy Positions”, then paste to your agent',
-          settle: 2000,
-        },
-      ],
-    },
-
-    'pick-a-template': {
-      title: 'Start from a template',
-      outcome: 'Open any sample from the first page',
-      sources: diagrams(HUB, C4),
-      path: at(HUB, 'slide/1'),
-      ready: OPEN_ER,
-      steps: [
-        {
-          do: 'click',
-          target: '[data-pmd-node="hub-c4"] [data-pmd-diagram-link]',
-          say: 'Click “Open” on any template',
-          settle: 2200,
-          result: { target: BACK, say: '“Back to” returns you to the templates' },
-        },
-      ],
-    },
-
-    'find-a-card': {
-      title: 'Find any card',
-      outcome: 'Search by name and jump to it',
-      sources: diagrams(VPC),
-      path: at(VPC),
-      ready: card('app-az1'),
-      steps: [
-        { do: 'type', target: 'input[aria-label="Search cards"]', value: 'Standby Database', say: 'Type a card name in “Search cards”' },
-        { do: 'key', value: 'Enter', keys: ['Enter'], say: 'Press Enter to jump to the card', settle: 2500 },
-      ],
-    },
-
-    'zoom-to-area': {
-      title: 'Zoom in on one part',
-      outcome: 'Draw a box around what you want to see',
-      sources: diagrams(ER),
-      path: at(ER),
-      ready: card('orders'),
-      steps: [
-        {
-          do: 'box',
-          button: 'right',
-          target: [card('orders'), card('payments')],
-          say: 'Hold the right mouse button and drag a box',
-          settle: 2000,
-        },
-        { do: 'move', at: [120, 520] },
-        { do: 'key', value: '0', keys: ['0'], say: 'Press 0 to see the whole diagram again', settle: 1800 },
-      ],
-    },
-
-    'jump-to-slide': {
-      title: 'Jump to any slide',
-      outcome: 'Skip straight to the slide you need',
-      sources: diagrams(SLIDES),
-      path: at(SLIDES, 'slide/1'),
-      ready: TOGGLE,
-      steps: [
-        { do: 'click', target: '[data-pmd-slide-counter="true"]', say: 'Click the slide number at the bottom' },
-        {
-          do: 'click',
-          target: '[data-pmd-slide-picker="true"] [role="menuitem"] >> nth=2',
-          say: 'Click the slide that you want',
+          say: 'Double right-click empty space to reset zoom',
           settle: 1800,
-          result: { target: '[data-pmd-slide-title-banner]', say: 'You are on that slide now' },
         },
+        { do: 'click', target: BACK, say: 'Click “Back to” to return to your slide', settle: 1800 },
       ],
-    },
-
-    'pin-positions': {
-      title: 'Keep a card where you put it',
-      outcome: 'Your AI agent can save the new position',
-      sources: diagrams(VPC),
-      path: at(VPC),
-      ready: card('db-standby'),
-      steps: [
-        { do: 'click', target: '[data-pmd-settings="true"]', say: 'Click the gear to open “Settings”' },
-        { do: 'click', target: '[data-pmd-edit-layout="true"]', say: 'Click “Edit Layout”' },
-        { do: 'drag', target: card('db-standby'), by: [0, -50], say: 'Drag a card to its new place' },
-        {
-          do: 'click',
-          target: 'button:has-text("Copy Positions")',
-          say: 'Click “Copy Positions” and paste it to your agent',
-          settle: 2000,
-        },
-      ],
-    },
-
-    'dark-theme': {
-      title: 'Switch to dark mode',
-      outcome: 'Choose light, dark, or your system setting',
-      sources: diagrams(VPC),
-      path: at(VPC),
-      ready: '[data-pmd-settings="true"]',
-      steps: [
-        { do: 'click', target: '[data-pmd-settings="true"]', say: 'Click the gear to open “Settings”' },
-        { do: 'click', target: '[data-pmd-theme="true"]', count: 2, say: 'Click “Theme” twice to choose dark' },
-      ],
-    },
-
-    'hover-neighbors': {
-      title: 'See what a card connects to',
-      outcome: 'Unrelated cards fade while you point',
-      sources: diagrams(VPC),
-      path: at(VPC),
-      ready: card('app-az1'),
-      steps: [{ do: 'hover', target: card('app-az1'), say: 'Point at a card, such as “App Cluster 1”', settle: 3500 }],
     },
 
     'line-details': {
-      title: 'Read the details of a line',
-      outcome: 'A panel explains what the line means',
+      title: 'Inspect line rules and neighbor connections',
+      outcome: 'Keep pictures clean by moving rules behind clicks and fading unrelated cards',
       sources: diagrams(VPC),
       path: at(VPC),
       ready: FAILOVER,
@@ -308,40 +199,82 @@ export default {
         {
           do: 'click',
           target: FAILOVER,
-          say: 'Click “failover rule”',
-          result: { target: DRAWER, say: 'The panel explains when traffic fails over' },
+          say: 'Click “failover rule” on the dashed line',
+          result: { target: DRAWER, say: 'Policy details open in the side panel' },
+        },
+        { do: 'key', value: 'Escape', keys: ['Esc'], say: 'Press Esc to close the panel', settle: 1000 },
+        { do: 'hover', target: card('app-az1'), say: 'Hover a card to highlight its neighbors', settle: 2800 },
+      ],
+    },
+
+    'find-a-card': {
+      title: 'Search and map large diagrams',
+      outcome: 'Jump straight to any card by name and open the overview map',
+      sources: diagrams(VPC),
+      path: at(VPC),
+      ready: card('app-az1'),
+      steps: [
+        { do: 'type', target: 'input[aria-label="Search cards"]', value: 'Standby Database', say: 'Type a name in “Search cards”' },
+        { do: 'key', value: 'Enter', keys: ['Enter'], say: 'Press Enter to jump to the card', settle: 2000 },
+        {
+          do: 'click',
+          target: MAP,
+          say: 'Click “Map” to see where you are',
+          result: { target: '.react-flow__minimap', say: 'The small map shows the whole diagram' },
         },
       ],
     },
 
-    'show-map': {
-      title: 'Show a map of the diagram',
-      outcome: 'A small map shows where you are',
+    'pin-positions': {
+      title: 'Drag any card and pin it permanently',
+      outcome: 'Hand exact positions to your AI assistant so layouts never move them',
       sources: diagrams(VPC),
       path: at(VPC),
-      ready: '[data-pmd-map="true"]',
+      ready: card('db-standby'),
       steps: [
+        { do: 'click', target: SETTINGS, say: 'Click the gear to open “Settings”' },
+        { do: 'click', target: EDIT_LAYOUT, say: 'Click “Edit Layout”' },
+        { do: 'drag', target: card('db-standby'), by: [0, -50], say: 'Drag a card to where you want it' },
         {
           do: 'click',
-          target: '[data-pmd-map="true"]',
-          say: 'Click “Map”',
-          result: { target: '.react-flow__minimap', say: 'The map shows the whole diagram' },
+          target: 'button:has-text("Copy Positions")',
+          say: 'Click “Copy Positions”, then paste to your AI',
+          settle: 1800,
         },
+      ],
+    },
+
+    'dark-theme': {
+      title: 'Switch to dark mode and pause motion',
+      outcome: 'Adjust theme and animations from Settings for comfortable presenting',
+      sources: diagrams(VPC),
+      path: at(VPC),
+      ready: SETTINGS,
+      steps: [
+        { do: 'click', target: SETTINGS, say: 'Click the gear to open “Settings”' },
+        { do: 'click', target: THEME, count: 2, say: 'Click “Theme” twice to select dark', settle: 1200 },
+        { do: 'click', target: MOTION, say: 'Click “Pause Motion” to stop animations', settle: 1400 },
       ],
     },
 
     'shortcuts-help': {
-      title: 'Find every shortcut',
-      outcome: 'One panel lists the keys and mouse gestures',
+      title: 'Shortcuts, video links, and offline licenses',
+      outcome: 'Reach shortcuts, how-to videos, source code, and license notices in one click',
       sources: diagrams(VPC),
       path: at(VPC),
-      ready: 'button[aria-label="Toggle keyboard shortcuts"]',
+      ready: SHORTCUTS_BTN,
       steps: [
         {
           do: 'click',
-          target: 'button[aria-label="Toggle keyboard shortcuts"]',
-          say: 'Click “?”',
-          result: { target: '[data-pmd-shortcuts-popover]', say: 'Every shortcut is listed here' },
+          target: SHORTCUTS_BTN,
+          say: 'Click “?” to see every shortcut',
+          result: { target: '[data-pmd-shortcuts-popover]', say: 'Keys, mouse gestures, and video link' },
+        },
+        {
+          do: 'click',
+          target: ABOUT_BTN,
+          say: 'Click “i” for videos, website, and licenses',
+          result: { target: ABOUT_PANEL, say: 'Credits, GitHub link, and MIT licenses' },
         },
       ],
     },

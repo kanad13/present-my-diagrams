@@ -1,22 +1,29 @@
 ---
 slug: offline-html-diagrams
 order: 5
-title: Interactive diagrams that work offline | PresentMyDiagrams
-description: Keep every diagram in one file that opens in your browser without internet.
+title: Offline HTML architecture diagrams | PresentMyDiagrams
+description: Keep interactive diagrams, slides, search, and detail panels in one HTML file that opens without servers, accounts, or internet.
 h1: Diagrams that work offline
-lead: Everything ends up in one file that you can email or carry on a USB stick. It opens in a browser without internet.
+lead: Every diagram, slide deck, and license notice ships inside one HTML file (`dist/index.html`) that opens in your browser.
 ---
 
-## What this means for you
+## Core architecture strengths
 
-- No account and no upload.
-- Nothing to install for the people you send it to.
-- All your diagrams sit in the same file, with a menu to switch between them.
+- **Privacy and enterprise hosting:**
+  - The viewer runs with zero vendor servers, SaaS accounts, analytics, or tracking cookies.
+  - Host `dist/index.html` on internal intranets, SharePoint, Confluence attachments, or air-gapped networks.
+- **Git-native source files:**
+  - Each diagram is structured plain-text JSON.
+  - Version diagrams beside code, diff changes in pull requests, and roll back cleanly.
+- **Multilingual and self-contained:**
+  - Write diagrams in any language with zero external fonts, icon CDNs, or network requests.
+  - Send `dist/index.html` by email, chat, or shared drive.
+  - Recipients need only Chrome or Safari.
 
-## One thing to know
+## Viewing versus creating
 
-Anyone who has the file can read everything in it. Treat it like any other document with internal information.
+Viewing requires only `dist/index.html` and works offline. Creating requires Node.js 22+ and an AI assistant on your machine. Pair with a local or approved AI model to keep every file inside your organization. A cloud AI assistant still sends what it reads to its provider.
 
-## Creating versus viewing
+## Sharing sensitivity
 
-Viewing needs only a browser. Creating needs the project on your computer and an AI coding assistant, which may work over the internet.
+Anyone holding `dist/index.html` can read every diagram, detail panel, and slide note inside it. Handle the file like any internal document.

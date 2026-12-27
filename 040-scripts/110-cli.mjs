@@ -87,6 +87,7 @@ npx pmd export-pdf <diagram-id>${suffix}
 - Keep overview aspect ratios compact (\`1.4:1\` to \`1.9:1\`) and avoid stretching more than 3–4 cards in one row.
 - Leave \`status\` off prose, planned, and non-runtime cards.
 - Mark missing details that the user did not supply as \`to confirm\` instead of inventing facts.
+- **Multilingual output:** Write titles, labels, slides, and details in whichever language the user requests (English, German, French, Spanish, Japanese, Chinese, Korean, and more). Keep machine \`id\`s lowercase ASCII kebab-case.
 - Reference [990-building-blocks.json](990-building-blocks.json) for one valid example of every node, port, and edge kind.
 `;
 }

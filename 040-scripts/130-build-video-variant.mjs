@@ -32,7 +32,7 @@ try {
     subtitle: 'Points and member tiers',
     tag: 'CONTAINER',
     tone: 'emerald',
-    details: 'Added by an AI agent from one plain-English request.',
+    details: 'Added by an AI assistant from a single natural-language request.',
     handles: [{ id: 'in', type: 'target', position: 'bottom' }],
   });
   doc.edges.push({

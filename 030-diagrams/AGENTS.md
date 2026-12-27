@@ -303,3 +303,4 @@ All edges accept `tone`, `dashed`, `label`, and `details`. Selecting any line op
 ## Articulation
 
 - Write titles, labels, and details in plain words for the people who will read the diagram. Use the past tense only for events that happened, such as an incident.
+- **Multilingual support:** Users may prompt and request diagram titles, labels, slides, and details in any language (English, German, French, Spanish, Japanese, Chinese, Korean, and more), or ask to translate an existing diagram. Keep machine identifiers (`id`, `sourceHandle`, `targetHandle`, slide `id`, filename) lowercase ASCII kebab-case; write all reader-facing text in the requested language.

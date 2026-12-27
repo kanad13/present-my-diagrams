@@ -1,35 +1,32 @@
 ---
 slug: diagram-to-slides
 order: 3
-title: Turn a diagram into slides | PresentMyDiagrams
-description: Present one diagram as slides and reveal it step by step, without screenshots.
+title: Diagram presentation slides without screenshots | PresentMyDiagrams
+description: Present a live diagram as slides and reveal boxes and reply lines step by step without pasting static images into decks.
 h1: Turn a diagram into slides
-lead: Present the diagram itself instead of pasting pictures of it into a slide deck.
+lead: Present the live diagram itself. Stop pasting static screenshots into PowerPoint or Google Slides.
 ---
 
-## Why it helps
+## One source for overview and slides
 
-Each slide moves the view to one part of the diagram and fades the rest. Your audience always sees where that part fits. When a box changes, every slide that shows it changes too.
+Each slide moves the camera smoothly to one part of the diagram and fades the rest. Your audience keeps the full context in view. When you update a service, every slide showing that service updates automatically.
 
+![Start Here template hub rendered as Slide 1](../../010-docs/010-assets/010-start-here-slide.png "Slide 1 frames the active cards and fades surrounding context")
 
-![Start Here: Diagram & Slide Hub showing architecture and cloud template cards](../../010-docs/010-assets/010-start-here-slide.png "A slide is a view of the diagram itself")
+@video(present-and-reveal "Step through reveals, jump slides, switch to Overview, and resume on the same step.")
 
-@video(present-and-reveal "Slides move around one diagram. The arrow keys reveal cards and reply lines one at a time.")
+## Example prompts
 
-@video(jump-to-slide "Skip to any slide when a question comes up.")
+- *"Make slides that walk new hires through our checkout."*
+- *"Reveal the payment path one card at a time, and hold back the reply line."*
+- *"Keep Overview as the default view, and add slides for the design review."*
 
-## What to ask for
+## Presenting controls
 
-- *"Make slides that walk new staff through our checkout."*
-- *"Show one box at a time on the first slide."*
-- *"Let me click Orders to see what it stores."*
-
-## While presenting
-
-| To | Press |
+| Action | Key or button |
 | :--- | :--- |
-| Go forward or back | Right or left arrow |
-| See the whole diagram | Esc |
-| Find a box | / |
-
-You can leave the slides at any question, look around, and return to the same step.
+| Next or previous step or slide | Right or left arrow |
+| Jump to any slide | Select the slide counter |
+| Explore the full diagram | Press Esc or select Overview |
+| Return to your exact step | Select Present Slides |
+| Find a card during Q&A | Press `/` |

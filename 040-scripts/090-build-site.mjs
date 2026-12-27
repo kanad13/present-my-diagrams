@@ -319,8 +319,15 @@ function renderMarkdown(markdown) {
     if (/^-\s+/.test(line)) {
       const items = [];
       while (i < lines.length && /^-\s+/.test(lines[i])) {
-        items.push(`<li>${renderInline(lines[i].replace(/^-\s+/, ''))}</li>`);
+        const parentText = lines[i].replace(/^-\s+/, '');
         i += 1;
+        const children = [];
+        // Support two-tier category anchors with indented single-thought child bullets.
+        while (i < lines.length && /^[ \t]{2,}-\s+/.test(lines[i])) {
+          children.push(`<li>${renderInline(lines[i].replace(/^[ \t]{2,}-\s+/, ''))}</li>`);
+          i += 1;
+        }
+        items.push(`<li>${renderInline(parentText)}${children.length > 0 ? `<ul>${children.join('')}</ul>` : ''}</li>`);
       }
       out.push(`<ul>${items.join('')}</ul>`);
       continue;
@@ -544,24 +551,25 @@ const HOME_TEMPLATES = [
 
 /** The loop a visitor follows: a number, what to do, what to say, and the video that shows it. */
 const HOME_STEPS = [
-  ['Ask', 'Describe it the way you would to a colleague. No shapes to drag.', 'Draw how our checkout works.', 'pick-a-template', 'Or start from a template and adapt it.'],
-  ['Change', 'Things change. Say what is different, and the picture is redrawn and checked.', 'Add a loyalty program connected to the API.', 'ai-update', 'A new card appears, connected and in place.'],
-  ['Present', 'The same picture is your slide deck. Walk people through it one piece at a time.', 'Make slides that walk new hires through it.', 'present-and-reveal', 'Step through, look around, and return to the same step.'],
+  ['Ask', 'Start from a ready template or describe your system in any language. No shapes to drag.', 'Draw how our checkout works.', 'pick-a-template', 'Open any of the 10 bundled templates and return in one click.'],
+  ['Change', 'When systems change, describe the difference. The diagram updates, lays out, and checks zero overlaps.', 'Add a Loyalty Program card connected to API Service.', 'ai-update', 'A new card appears, connected and ready to inspect.'],
+  ['Present', 'The same live diagram becomes your slide deck. Reveal one piece at a time without screenshots.', 'Make slides that walk new hires through checkout.', 'present-and-reveal', 'Reveal steps, jump slides, check Overview, and resume.'],
 ];
 
 const HOME_USES = [
-  ['line-details', 'Keep the picture simple', 'Put explanations behind boxes and lines. People click what they care about.'],
-  ['find-a-card', 'Find anything', 'Type a name and the view moves to it.'],
-  ['zoom-to-area', 'Zoom to what matters', 'Draw a box around a part of a large diagram.'],
-  ['pin-positions', 'Place things your way', 'Drag a box and ask your assistant to keep it there.'],
+  ['drill-and-zoom', 'Drill deeper and box-zoom', 'Open linked sub-diagrams without crowding one canvas, zoom with a right-drag box, and return to your slide.'],
+  ['line-details', 'Keep pictures clean', 'Put policy rules behind clicks and hover any card in Overview to highlight its neighbors.'],
+  ['find-a-card', 'Search and map big systems', 'Type any card name to jump straight to it and toggle the small map when zoomed in.'],
+  ['pin-positions', 'Lock manual tweaks', 'Drag any card where you want it, copy coordinates, and paste them to your AI assistant.'],
 ];
 
 const HOME_QUESTIONS = [
-  ['Is it really free?', 'Yes, for personal and work use. Your AI assistant may charge its own fee.'],
-  ['What do I need?', 'A computer with Node.js 22 or newer, and an AI coding assistant.'],
-  ['Where do my diagrams go?', 'They stay on your computer. A cloud AI assistant still sends what it reads to its provider.'],
-  ['What can it not do?', 'It has no freehand drawing, shared live editing, cloud vendor icons, or PowerPoint export.'],
-  ['Can I use it without an AI assistant?', 'You can open and present diagrams without one. To create or change one, ask an assistant or edit its text file by hand.'],
+  ['Is it really free?', 'Yes. PresentMyDiagrams uses the MIT license for personal and work use. Your AI assistant may charge its own fee.'],
+  ['What do I need?', 'Node.js 22 or newer and an AI coding assistant such as Claude Code, Codex, or Cursor.'],
+  ['Where do my diagrams go?', 'Nowhere unless you move them. Diagrams stay on your computer or internal enterprise servers as Git-versioned JSON and one offline HTML file. A cloud AI assistant still sends what it reads to its provider.'],
+  ['Can it generate diagrams in other languages?', 'Yes. Prompt in English, German, French, Spanish, Japanese, or any language, and ask your assistant to create or translate diagrams and slides into that language.'],
+  ['What tools pair well alongside it?', 'Use Excalidraw for freehand sketching and sticky notes, draw.io for cloud vendor icon packs, and Mermaid for tiny inline charts inside GitHub READMEs. PresentMyDiagrams prints landscape PDFs locally instead of PowerPoint files.'],
+  ['Can I use it inside an existing repository?', 'Yes. Install @kanad13/present-my-diagrams and run npx pmd init ./diagrams, layout, check, and build with --dir ./diagrams.'],
 ];
 
 function homeBody(guides, templates) {
@@ -575,34 +583,50 @@ function homeBody(guides, templates) {
       <p>${link(`/demo/#/${t.demoAddress}`, 'Try it now', 'pick-try')} ${link(`/templates/${t.slug}/`, 'Copy the prompt')}</p>
     </li>`;
   };
+  const alreadyLinkedSlugs = new Set(['vs-drawio', 'vs-mermaid', 'compare', 'offline-html-diagrams', 'diagram-to-pdf', 'get-started']);
+  const remainingGuides = guides.filter((g) => !g.nav && !alreadyLinkedSlugs.has(g.slug));
   return `
     <section class="hero hero-home">
       <div>
-        <p class="eyebrow">Free and open source</p>
-        <h1>Say it. Your AI draws it. You present it.</h1>
-        <p class="lead">Describe a system, a process, or a plan in everyday words. Get a diagram you can click through and present as slides, in one file that stays on your computer.</p>
+        <p class="eyebrow">Free · MIT License · Offline HTML</p>
+        <h1>Stop dragging boxes. Stop pasting screenshots into slides.</h1>
+        <p class="lead">Describe a system or process in any language (English, German, French, Spanish, Japanese, and more) to Claude Code, Codex, or Cursor. Get clickable diagrams and live slides in one private HTML file.</p>
         <p class="actions">${link('/demo/', 'Try the live demo', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
-        <p class="sub-note">The demo runs in your browser. Nothing to install, no sign-up.</p>
+        <p class="sub-note">Runs in your browser. Zero install, zero account, zero tracking.</p>
       </div>
       <figure class="ask">
         <p class="bubble"><span>You tell your AI assistant</span>“Make a slide that shows where checkout gets stuck.”</p>
-        <img class="shot" src="/assets/slide-deck-example.png" width="1280" height="853" alt="A slide with a three-step checkout flow and its key takeaways" />
+        <img class="shot" src="/assets/slide-deck-example.png" width="1280" height="853" alt="A live slide with a three-step checkout flow and its key takeaways" />
       </figure>
     </section>
 
     <ul class="trust">
-      <li><strong>Free, forever yours</strong>MIT license. Use it at work and change it.</li>
-      <li><strong>No account</strong>Nothing to sign up for. One file opens in your browser.</li>
-      <li><strong>Your files stay with you</strong>The tool uploads nothing and works offline.</li>
+      <li><strong>Free forever (MIT)</strong>Use it personally or at work with zero fees or accounts.</li>
+      <li><strong>Git-native and enterprise ready</strong>Plain-text JSON beside your code. Diff in PRs and host internally.</li>
+      <li><strong>Multilingual and offline</strong>Prompt in any language. Ships inside one offline <code>dist/index.html</code>.</li>
     </ul>
 
     <section class="narrow">
-      <h2>See it in one minute</h2>
-      ${video('hero', 'Silent tour: ask for a change, present it step by step, and open the details.')}
+      <h2>See the full loop in 60 seconds</h2>
+      ${video('hero', 'Tour: browse templates, ask your AI for a change, zoom in, present slides, drill deeper, and inspect licenses.')}
+    </section>
+
+    <section class="narrow">
+      <h2>Why manual drawing and static AI images break down</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Approach</th><th>Where it breaks</th><th>PresentMyDiagrams</th></tr></thead>
+          <tbody>
+            <tr><td>Drag-and-drop tools (${link('/vs-drawio/', 'compare draw.io')})</td><td>You place every box and reconnect arrows whenever systems change.</td><td>Your AI edits JSON, runs offline layout, and checks zero overlaps.</td></tr>
+            <tr><td>Static AI images (${link('/vs-mermaid/', 'compare Mermaid')})</td><td>Flat pictures you cannot click, search, drill into, or present step by step.</td><td>Interactive canvas with detail drawers, search, box zoom, links, and live slides.</td></tr>
+            <tr><td>Full tool matrix</td><td>Different teams need whiteboards, vendor icons, or Markdown embeds.</td><td>Open Compare in the top bar for all five tools.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section>
-      <h2>From a sentence to a presentation</h2>
+      <h2>Ask, change, and present from one source</h2>
       <ol class="flow">${HOME_STEPS.map(
         ([name, text, say, clip, caption], i) => `<li>
           <div><p class="flow-number">${i + 1}</p><h3>${name}</h3><p>${text}</p><p class="bubble"><span>You say</span>“${say}”</p></div>
@@ -612,46 +636,53 @@ function homeBody(guides, templates) {
     </section>
 
     <section>
-      <h2>What do you need to explain?</h2>
-      <p class="sub">Each template is ready to open. Try it, then copy its prompt and make it yours.</p>
-      <ul class="picks">${HOME_TEMPLATES.map(card).join('')}</ul>
-    </section>
-
-    <section>
-      <h2>Made for explaining</h2>
+      <h2>Explore without cluttering the canvas</h2>
       <ul class="uses">${HOME_USES.map(([clip, heading, text]) => `<li><h3>${heading}</h3><p>${text}</p>${video(clip, DEMO.clips[clip].outcome)}</li>`).join('')}</ul>
     </section>
 
+    <section>
+      <h2>Pick a template by what you need to explain</h2>
+      <p class="sub">Every template opens in the live demo with a copyable AI prompt. Open Templates in the top bar to browse all 10.</p>
+      <ul class="picks">${HOME_TEMPLATES.map(card).join('')}</ul>
+    </section>
+
     <section class="band">
-      <h2>Your work stays yours</h2>
+      <h2>Built for privacy, enterprise, and Git</h2>
       <div class="private">
-        <div><h3>On your computer</h3><p>Diagrams are small text files in a folder you own. The finished page opens with the internet switched off.</p></div>
-        <div><h3>No middleman</h3><p>There is no PresentMyDiagrams server, account, or tracking. This website sets no cookies.</p></div>
-        <div><h3>One thing to know</h3><p>A cloud AI assistant sends what you tell it to its provider. Check its terms before you describe a private system.</p></div>
+        <div><h3>Privacy and enterprise ready</h3><p>Zero vendor servers, accounts, or uploads. Host ${link('/offline-html-diagrams/', 'offline HTML files')} on intranets, SharePoint, or air-gapped networks. Pair with local or approved AI models.</p></div>
+        <div><h3>Git-native version control</h3><p>Each diagram is plain-text JSON. Keep it beside your code, diff changes in pull requests, and roll back cleanly.</p></div>
+        <div><h3>Multilingual and printable</h3><p>Create or translate decks in any language. Print one landscape page per slide with ${link('/diagram-to-pdf/', 'local PDF export')}.</p></div>
       </div>
     </section>
 
-    <section class="narrow">
-      <h2>Start in a few minutes</h2>
-      <p>You need a computer with <strong>Node.js 22 or newer</strong> and an AI coding assistant such as Claude Code, Codex, or Cursor. In a terminal (the window where you type commands), run these once:</p>
+    <section class="narrow" id="quickstart">
+      <h2>Start in 60 seconds</h2>
+      <p>You need <strong>Node.js 22 or newer</strong> and Claude Code, Codex, or Cursor. Choose the setup that fits you:</p>
+      <h3>No terminal? Ask your AI assistant</h3>
+      <pre class="prompt-block"><code>Clone ${MADE_WITH.repository}.git into a folder without # in the path, run npm install and npm run build, and tell me when dist/index.html is ready.</code></pre>
+      <h3>Standalone clone (recommended first run)</h3>
       <pre><code>git clone ${MADE_WITH.repository}.git
 cd present-my-diagrams
 npm install
 npm run build</code></pre>
-      <p>Open <code>dist/index.html</code> to see the samples. Then open the folder in your assistant and say what to draw.</p>
-      <p>Never used a terminal? Give your assistant the GitHub address and ask it to install and open the project.</p>
+      <h3>Inside an existing repo (Node CLI)</h3>
+      <p>GitHub Packages requires a read token even for public packages. Open Get started in the top bar for token and PDF steps.</p>
+      <pre><code>npm install -D @kanad13/present-my-diagrams
+npx pmd init ./diagrams
+npx pmd layout --dir ./diagrams
+npx pmd check --dir ./diagrams
+npx pmd build --dir ./diagrams</code></pre>
     </section>
 
     <section class="narrow">
-      <h2>Is it for you?</h2>
-      <p>It suits people who explain things that change: team leads, founders, engineers, analysts, and teachers. It has no freehand drawing, shared live editing, cloud vendor icons, or PowerPoint export.</p>
+      <h2>Scope, tool fit, and common questions</h2>
       <dl class="questions">${HOME_QUESTIONS.map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl>
-      <p class="links">${link(`${MADE_WITH.repository}/blob/main/010-docs/030-user-guide.md`, 'Read the user guide')}${link(ISSUES_URL, 'Report a problem or suggest a feature')}${link(`${MADE_WITH.repository}/blob/main/LICENSE`, 'MIT license')}</p>
+      <p class="links">${link(`${MADE_WITH.repository}/blob/main/010-docs/030-user-guide.md`, 'Read the full user guide')}${link(ISSUES_URL, 'Open an issue on GitHub')}${link(`${MADE_WITH.repository}/blob/main/LICENSE`, 'MIT license')}</p>
     </section>
 
     <section class="narrow">
-      <h2>Guides</h2>
-      ${guideList(guides.filter((g) => !g.nav))}
+      <h2>More guides</h2>
+      ${guideList(remainingGuides)}
     </section>`;
 }
 
@@ -747,12 +778,12 @@ export function buildSite() {
 
   const author = { '@type': 'Person', name: MADE_WITH.creator, url: AUTHOR_URL };
   const homeDescription =
-    'Free, open-source diagram and presentation tool. Your AI assistant draws it; you click through it, present it, and share one offline file.';
+    'Free, MIT-licensed tool for AI diagrams and slides. Describe your system in any language; get Git-versioned JSON and one offline HTML file.';
 
   write(
     'index.html',
     renderPage({
-      title: 'Open-source AI diagram and presentation tool | PresentMyDiagrams',
+      title: 'Offline AI diagram and slide tool | PresentMyDiagrams',
       description: homeDescription,
       route: '/',
       graph: [

@@ -1,6 +1,6 @@
 # Tool Comparison: PresentMyDiagrams and Alternatives
 
-Tools differ in drawing freedom, interactivity, manual speed, and upkeep. The table compares them by need. The sections below it state what each tool does best and where it falls short.
+Tools differ in drawing freedom, interactivity, maintenance speed, and hosting control. The matrix compares them by need, and the notes below state where each tool fits best.
 
 ## Side-by-Side Matrix
 
@@ -22,34 +22,39 @@ Tools differ in drawing freedom, interactivity, manual speed, and upkeep. The ta
 ## Each Tool
 
 - **PresentMyDiagrams:**
-  - Best for diagrams and decks that an AI agent keeps current.
-  - Readers get search, a detail drawer, slides, and linked diagrams in one offline file.
-  - Every change needs Node.js on your machine and a rebuild.
-  - It has no drawing pen, sticky notes, vendor icons, or shared editing.
+  - Best for structured diagrams and decks maintained by AI agents in any language.
+  - Readers get search, a detail drawer, slides, and linked diagrams in one offline HTML file.
+  - Plain-text JSON lives in Git for pull-request diffs and enterprise or air-gapped hosting.
+  - Requires Node.js 22+ and a local rebuild after each edit.
+  - Leaves freehand sketching, sticky notes, vendor icons, and live multi-user editing to companion tools.
 - **draw.io (`diagrams.net`):**
-  - Best for diagrams that you arrange by hand and that need cloud vendor icons.
-  - It offers a large shape library, pages, layers, and full control over placement.
-  - Its code is Apache-2.0. Its icon sets may not be used in Atlassian products.
-  - Hand-placed diagrams take time to update when a system changes.
+  - Best for manual placement and built-in cloud vendor icons.
+  - Offers a large shape library, pages, layers, and full manual control.
+  - Uses Apache-2.0 for code; icon sets exclude Atlassian products.
+  - Manual layouts take extra time to adjust when systems change.
 - **Excalidraw:**
-  - Best for live sketching and brainstorming with a team.
-  - It is an MIT-licensed whiteboard with plain JSON files, search, and links.
-  - It has no moving lines, detail drawer, or table cards with a port for each column.
+  - Best for live sketching and brainstorming in meetings.
+  - Provides an MIT-licensed whiteboard with JSON files, search, and links.
+  - Lacks moving lines, a detail drawer, and field-level table ports.
 - **Mermaid and D2:**
-  - Best for small diagrams that live next to code as short text.
-  - GitHub draws Mermaid inside Markdown. D2 needs an exported image there.
+  - Best for small text diagrams embedded near code.
+  - GitHub renders Mermaid directly in Markdown; D2 exports as an image.
   - Confluence needs a plugin or an exported image for both.
-  - Automatic layout limits where you can place boxes. D2 can fix positions with its TALA layout engine.
+  - Automatic layout limits placement; D2 can pin positions with TALA.
 - **tldraw:**
-  - Best for building your own whiteboard product.
-  - It offers custom React shapes and starter kits for AI agents.
-  - Its source is visible, but the license is not open source.
-  - Development is free. Production use needs a trial, a paid commercial license, or a hobby license that tldraw can grant to non-commercial projects.
+  - Best for building custom whiteboard products.
+  - Provides React shapes and starter kits for AI agents.
+  - Source is visible; production use needs a trial, commercial license, or granted hobby license.
 
 ## Which One to Pick
 
-- **An AI agent maintains your diagrams, and people explore or present them:** PresentMyDiagrams
-- **You need vendor icons and exact placement by hand:** draw.io
-- **You sketch together in a meeting:** Excalidraw
-- **You want a small diagram inside a GitHub page:** Mermaid
-- **You build a whiteboard application:** tldraw
+- **AI-maintained, Git-versioned diagrams for exploration and slides:**
+  - PresentMyDiagrams
+- **Vendor icons and manual placement:**
+  - draw.io
+- **Live team sketching:**
+  - Excalidraw
+- **Small diagram inside GitHub Markdown:**
+  - Mermaid
+- **Custom whiteboard application:**
+  - tldraw

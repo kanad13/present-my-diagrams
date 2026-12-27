@@ -7,17 +7,16 @@ Holds Markdown source files for the plain-language guides compiled to `https://p
 ## Contents
 
 - [AGENTS.md](AGENTS.md): Frontmatter and writing rules for guide pages.
-- [010-vs-mermaid.md](010-vs-mermaid.md): Comparison guide for readers evaluating Mermaid alternatives.
-- [020-vs-drawio.md](020-vs-drawio.md): Comparison guide for readers evaluating draw.io alternatives.
-- [030-diagram-to-slides.md](030-diagram-to-slides.md): Guide for turning live diagrams into step-by-step walkthrough decks.
-- [040-ai-agent-diagrams.md](040-ai-agent-diagrams.md): Guide for maintaining diagrams with Claude Code, Cursor, and Codex.
-- [050-offline-html-diagrams.md](050-offline-html-diagrams.md): Guide for shipping interactive single-file HTML diagrams offline.
-- [060-diagram-to-pdf.md](060-diagram-to-pdf.md): Guide for exporting diagrams and walkthrough decks to PDF locally.
-- [070-features.md](070-features.md): Main page listing what the tool does.
-- [080-examples.md](080-examples.md): Main page showing the kinds of diagram.
-- [090-get-started.md](090-get-started.md): Main page for making a first diagram.
-- [100-compare.md](100-compare.md): Main page comparing diagram tools.
-- [110-how-to.md](110-how-to.md): Main page with a video for each task.
+- [010-vs-mermaid.md](010-vs-mermaid.md): Mermaid alternative comparison focused on slides and interactive exploration.
+- [020-vs-drawio.md](020-vs-drawio.md): draw.io alternative comparison focused on AI editing and automatic layout.
+- [030-diagram-to-slides.md](030-diagram-to-slides.md): Guide for presenting diagrams as step-by-step walkthrough decks.
+- [040-ai-agent-diagrams.md](040-ai-agent-diagrams.md): Guide for maintaining living diagrams with Claude Code, Codex, and Cursor.
+- [050-offline-html-diagrams.md](050-offline-html-diagrams.md): Guide for shipping offline single-file HTML diagrams.
+- [060-diagram-to-pdf.md](060-diagram-to-pdf.md): Guide for exporting diagrams and slide decks to PDF locally.
+- [070-features.md](070-features.md): Main page listing viewer and authoring capabilities.
+- [090-get-started.md](090-get-started.md): Main page covering zero-terminal, standalone clone, and CLI setup.
+- [100-compare.md](100-compare.md): Main page comparing PresentMyDiagrams with five diagram tools.
+- [110-how-to.md](110-how-to.md): Main page mapping the 10-clip video catalog to user tasks.
 
 ## Navigation
 

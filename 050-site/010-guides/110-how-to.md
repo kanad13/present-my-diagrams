@@ -2,94 +2,72 @@
 slug: how-to
 order: 6.5
 nav: How to
-title: How to use PresentMyDiagrams, with a video for each task
-description: Short silent videos that show how to ask for a diagram, present it, search and zoom, read details, and arrange cards.
-h1: How do I...?
-lead: Pick your task and watch it. Each video is short and silent, with the steps written on screen.
+title: PresentMyDiagrams video tutorials (10 short clips) | PresentMyDiagrams
+description: Watch 10 short silent videos covering templates, multilingual AI edits, slide reveals, linked diagrams, search, pinning, dark mode, and shortcuts.
+h1: How-to video tutorials
+lead: Ten short silent videos (four end-to-end tours and six focused tips) with on-screen step captions.
 ---
 
-## Make a diagram
+## Guided tours
 
-### Ask for a change
+### 60-second overview
 
-Open the project folder in your AI assistant and say what to add or fix, in one sentence. You do not add boxes by hand.
+See how a free, offline HTML file turns a natural-language request into an interactive diagram, slide reveal, and linked data model.
 
-@video(ai-update "Ask for a change, and the assistant updates and checks the diagram.")
+@video(hero "Tour: open a template, ask your AI for a change, zoom in, present slides, drill deeper, and view licenses.")
 
-### Start from a template
+### Browse 10 templates
 
-Open a sample that looks like your problem, then ask the assistant to adapt it.
+Open architecture, cloud, data, workflow, and slide templates from the Start Here hub and return in one click.
 
-@video(pick-a-template "Open any template from the first page, and come back with one click.")
+@video(pick-a-template "Open C4 Container and Orders Data Model from the hub, then return.")
 
-### Keep a card where you put it
+### Describe a change in any language
 
-Drag the card. Select the gear button at the bottom right, then **Edit Layout**, then **Copy Positions**. Paste the text to your assistant and ask it to save the positions.
+Ask your AI assistant in English, German, French, or any language to add a connected component. It updates the JSON, runs offline layout, and verifies zero overlaps.
 
-@video(pin-positions "Edit Layout copies the positions of the cards that you moved.")
+@video(ai-update "Prompt in any language, zoom to the new Loyalty Program card, and inspect its details.")
 
-## Present it
+### Present step by step
 
-### Run a slide walkthrough
+Walk audiences through one diagram as slides, reveal cards gradually, jump slides, inspect Overview, and resume on your step.
 
-Select **Present Slides** at the bottom center. The right arrow shows the next step, then the next slide. Press Escape to look around, and select **Present Slides** to return.
+@video(present-and-reveal "Reveal step 2 and 3, jump via the slide counter, explore Overview, and return.")
 
-@video(present-and-reveal "Reveal a slide step by step, see the whole diagram, and resume.")
+## Focused feature clips
 
-### Jump to a slide
+### Drill deeper and box-zoom
 
-Select the counter at the bottom center, such as **Slide 1 / 6**, then choose a slide.
+Keep the top-level diagram readable by linking detail files, zooming with a right-drag box, and returning via **Back to**.
 
-@video(jump-to-slide "Choose any slide from the list.")
+@video(drill-and-zoom "Open Orders Data Model, right-drag to zoom, double right-click to reset, and go back.")
 
-## Explore it
+### Inspect line rules and neighbors
 
-### Find a card
+Keep policy explanations behind clicks and hover any card in Overview to fade unrelated boxes.
 
-Press the slash key and type a name.
+@video(line-details "Click failover rule to read policy details, press Esc, and hover App Cluster 1.")
 
-@video(find-a-card "Search, press Enter, and the view moves to the card.")
+### Search and map large diagrams
 
-### Zoom in on one part
+Jump straight to any card by name and open the overview minimap when zoomed in.
 
-Hold the right mouse button and drag a box. Press 0 to see everything again. On a trackpad, pinch or scroll to zoom.
+@video(find-a-card "Type Standby Database, press Enter to jump, and toggle Map.")
 
-@video(zoom-to-area "Draw a box to zoom in.")
+### Drag and pin card positions
 
-### Read the details of a line
+Move any card in the browser, copy its coordinates, and paste them to your AI assistant so future layouts keep it locked.
 
-Some lines carry a small labeled button, such as **failover rule**. Select it to read the rule.
+@video(pin-positions "Open Settings and Edit Layout, drag a card, and click Copy Positions.")
 
-@video(line-details "A side panel explains the line.")
+### Switch to dark mode and pause motion
 
-### See what a card connects to
+Adjust theme and freeze moving lines or camera glides from **Settings**.
 
-Point at a card. Cards that are not its neighbors fade.
+@video(dark-theme "Switch Theme to Dark and toggle Pause Motion.")
 
-@video(hover-neighbors "Point at a card to see its neighbors.")
+### Shortcuts, video links, and licenses
 
-### See where you are
+Reach every keyboard shortcut, link to these videos, source code, and bundled MIT/ISC/BSD license texts inside the offline file.
 
-Select Map on a large diagram.
-
-@video(show-map "A small map shows the whole diagram.")
-
-### Open a deeper diagram
-
-Select Open on a card, and Back to when you are done.
-
-@video(drill-and-zoom "Open a data model, zoom in, and return to your slide.")
-
-## Make it comfortable
-
-### Switch to dark mode
-
-Select the gear button at the bottom right, then **Theme**.
-
-@video(dark-theme "Choose light, dark, or your system setting.")
-
-### See every shortcut
-
-Select the question mark button at the bottom left.
-
-@video(shortcuts-help "One panel lists the keys and mouse actions.")
+@video(shortcuts-help "Open ? for shortcuts and i for videos, docs, GitHub, and licenses.")

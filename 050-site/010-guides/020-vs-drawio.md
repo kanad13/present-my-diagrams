@@ -1,25 +1,27 @@
 ---
 slug: vs-drawio
 order: 2
-title: A draw.io alternative where AI does the drawing | PresentMyDiagrams
-description: Stop dragging boxes: ask your AI assistant to draw and update the diagram.
+title: draw.io alternative with AI layout | PresentMyDiagrams
+description: Compare manual shape dragging in draw.io with natural-language AI diagramming, automatic offline layout, and pinned card positions.
 h1: draw.io or PresentMyDiagrams?
-lead: With draw.io you place every shape yourself. With PresentMyDiagrams you describe the change and your AI assistant makes it.
+lead: With draw.io you place and reconnect every shape by hand. With PresentMyDiagrams you describe the change and your AI assistant updates and verifies the diagram.
 ---
 
-## The short answer
+## Choose by who maintains the layout
 
-Choose draw.io when you want exact control over placement, or you need official cloud provider icons. Choose PresentMyDiagrams when your diagrams change often and you would rather not rearrange them by hand.
+Pick draw.io when you need official cloud vendor icon packs or freehand placement across complex shapes. Pick PresentMyDiagrams when systems change frequently and you want an AI assistant to update structured JSON, run automatic layout, and check for overlaps.
 
 ## Side by side
 
 | You want to | PresentMyDiagrams | draw.io |
 | :--- | :--- | :--- |
-| Draw by hand | No | Yes |
-| Have boxes arranged for you | Yes | Partly, from its arrange menu |
-| Use cloud provider icons | No | Yes |
-| Present step by step | Yes | With pages and layers |
+| Freehand drawing and sticky notes | No | Yes |
+| Cloud vendor icon libraries | No | Yes (with license limits on Atlassian) |
+| Boxes arranged automatically on edits | Yes, with zero-overlap checks | Manual arrange menus |
+| Present step by step with dimmed context | Yes, built in | Multiple pages and layers |
+| Details tucked behind clicks | Yes, side panel | Links and tooltips |
+| Share as one offline interactive file | Yes, single HTML file | HTML export needs internet |
 
-## Fine-tuning still works
+## Manual adjustments stay locked
 
-Drag any box where you want it, copy the positions, and give them to your assistant. Those boxes then stay put.
+You still control placement when you want it. Drag any card in the browser, copy its coordinates from **Edit Layout**, and paste them to your AI assistant so future layouts never move that card.

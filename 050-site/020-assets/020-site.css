@@ -132,6 +132,8 @@ figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
 .steps p { margin: 0; color: var(--muted); }
 .points { padding-left: 1.2rem; }
 .points li { margin-bottom: 0.6rem; }
+.article ul ul { margin: 0.25rem 0 0.75rem; padding-left: 1.35rem; }
+.article ul ul li { margin-bottom: 0.25rem; }
 .questions dt { font-weight: 700; }
 .questions dd { margin: 0.2rem 0 1.25rem; color: var(--muted); }
 .guide-list { list-style: none; padding: 0; margin: 0; }
@@ -173,7 +175,7 @@ main { overflow-x: clip; }
 .hero-home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: center; text-align: left; padding-top: 2.5rem; }
 .hero-home .lead { margin-left: 0; }
 .hero-home .actions { justify-content: flex-start; }
-.hero-home h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); }
+.hero-home h1 { font-size: clamp(1.95rem, 3.8vw, 2.75rem); }
 .sub-note { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }
 .eyebrow { margin: 0 0 0.75rem; color: var(--accent); font-weight: 700; }
 .ask { margin: 0; }

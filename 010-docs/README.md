@@ -22,7 +22,7 @@ flowchart LR
   classDef c4 fill:#D9770624,stroke:#F59E0B,stroke-width:1.5px;
   classDef c5 fill:#DC262624,stroke:#EF4444,stroke-width:2px;
 
-  Prompt["1. Describe System<br/>Plain-English prompt"]:::c1
+  Prompt["1. Describe System<br/>Any-language prompt"]:::c1
   Json["2. Edit Diagram JSON<br/>Closed schema"]:::c2
   Layout["3. Offline Layout<br/>npm run layout"]:::c3
   Verify["4. Automated Checks<br/>npm run verify"]:::c4
