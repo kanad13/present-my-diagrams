@@ -26,12 +26,12 @@ const VIEWER_URL = pathToFileURL(DIST_HTML).toString();
 const PARALLEL_PAGES = 4;
 
 const DOCS = readDiagrams();
-const TOUR = '020-start-here-hub';
-const TICKETS = '080-orders-data-model';
-const CLOUD = '040-multi-az-vpc';
-const MICRO = '060-microservices-event-driven';
-const DECK_ID = '110-presentation-slide-layouts';
-const DECK = `#/${DECK_ID}`;
+const HUB = '020-start-here-hub';
+const ORDERS = '080-orders-data-model';
+const VPC = '040-multi-az-vpc';
+const MICROSERVICES = '060-microservices-event-driven';
+const SLIDES_ID = '110-presentation-slide-layouts';
+const SLIDES = `#/${SLIDES_ID}`;
 // Slide 3 of Presentation Slide Layouts reveals these nodes and reply line step by step.
 const TIMELINE = ['sp-req', 'sp-queue', 'sp-ledger'];
 const TIMELINE_EDGES = ['e-sp-2', 'e-sp-reply'];
@@ -42,7 +42,7 @@ const counter = (page) => page.locator('[data-pmd-slide-counter]');
 const card = (page, id) => page.locator(`.react-flow__node[data-id="${id}"]`);
 const back = (page) => page.locator('[data-pmd-back="true"]');
 const drawer = (page) => page.locator('[data-pmd-detail-drawer="true"]');
-const devTools = (page) => page.locator('aside[aria-label="Edit Layout panel"]');
+const editLayout = (page) => page.locator('aside[aria-label="Edit Layout panel"]');
 const settings = (page) => page.locator('[data-pmd-settings="true"]');
 const settingsPanel = (page) => page.locator('[data-pmd-settings-panel="true"]');
 const rightBar = (page) => page.locator('[data-pmd-right-bar="true"]');
@@ -78,10 +78,10 @@ const settle = (page) =>
 const openSettings = async (page) => {
   if (!(await settingsPanel(page).count())) await settings(page).click();
 };
-const openDevTools = async (page) => {
-  if (!(await devTools(page).count())) {
+const openEditLayout = async (page) => {
+  if (!(await editLayout(page).count())) {
     await openSettings(page);
-    await page.locator('[data-pmd-devtools]').click();
+    await page.locator('[data-pmd-edit-layout]').click();
   }
 };
 const move = async (page, action) => {
@@ -183,43 +183,43 @@ const readDeck = (page) =>
 
 /** Bundled samples that each scenario drives. */
 const NEEDS = {
-  'reveal steps move forward and back without moving the camera': [DECK_ID],
-  'a reply line waits for its own step': [DECK_ID],
-  'upcoming cards and their lines are unreachable': [DECK_ID],
-  'overview, search, and the slide picker respect reveal steps': [DECK_ID],
-  'drill-down returns to the same slide and step': [TOUR, TICKETS, DECK_ID],
-  'addresses reopen a position and survive bad input': [TOUR, TICKETS, DECK_ID],
-  'switching diagrams never records a stale position': [TOUR, DECK_ID],
-  'guided tour runs from first slide to linked diagram and back': [TOUR, TICKETS],
-  'bottom bars never overlap while the detail drawer narrows the canvas': [DECK_ID],
-  'returning from a linked diagram restores the slide behind Overview': [DECK_ID, TICKETS],
-  'a linked diagram keeps its Back button after a reload': [TOUR, TICKETS],
-  'landing hub lists every other bundled diagram on Slide 1': [TOUR],
-  'search finds every text of a card and centers the match': [CLOUD],
-  'keyboard shortcuts work, and form fields and the browser keep their own keys': [DECK_ID],
-  'Escape closes one layer at a time': [DECK_ID],
-  'cards and lines open with the keyboard and give focus back': [CLOUD],
-  'the drawer shows the details of cards, lines, and ports': [CLOUD, MICRO, TICKETS],
-  'zoom controls reach every level and Fit View shows the whole diagram': [CLOUD],
-  'the minimap hides, moves the canvas, and stays closed on narrow windows': [CLOUD],
-  'hovering a card keeps only its own lines and neighbors clear': [CLOUD],
-  'pausing motion stops dots, status lights, and camera moves': [MICRO, TICKETS],
-  'DevTools lists every card and copies only moved ones': [CLOUD],
-  'a right-button box fills the canvas, and a double right-click frames the view again': [CLOUD],
-  'a box on a slide keeps the slide, and the next step frames it again': [DECK_ID],
-  'a box leaves cards and the drawer alone, and left-drag and the wheel keep working': [CLOUD],
-  'every button, dropdown, and text box explains itself in a tooltip': [TOUR, TICKETS, DECK_ID, CLOUD],
-  'slips, slow clicks, and canceled boxes move nothing': [CLOUD],
-  'the browser menu opens in text boxes only': [CLOUD],
-  'zooms glide gently instead of jumping': [CLOUD],
-  'plus and minus zoom one step on the center of the canvas': [CLOUD],
-  'Shift selects several cards to move, and a double-click zooms in on its spot': [CLOUD],
-  'the user guide names only controls and shortcuts that exist': [TOUR, TICKETS, DECK_ID, CLOUD, MICRO],
+  'reveal steps move forward and back without moving the camera': [SLIDES_ID],
+  'a reply line waits for its own step': [SLIDES_ID],
+  'upcoming cards and their lines are unreachable': [SLIDES_ID],
+  'overview, search, and the slide picker respect reveal steps': [SLIDES_ID],
+  'drill-down returns to the same slide and step': [HUB, ORDERS, SLIDES_ID],
+  'addresses reopen a position and survive bad input': [HUB, ORDERS, SLIDES_ID],
+  'switching diagrams never records a stale position': [HUB, SLIDES_ID],
+  'guided tour runs from first slide to linked diagram and back': [HUB, ORDERS],
+  'bottom bars never overlap while the detail drawer narrows the canvas': [SLIDES_ID],
+  'returning from a linked diagram restores the slide behind Overview': [SLIDES_ID, ORDERS],
+  'a linked diagram keeps its Back button after a reload': [HUB, ORDERS],
+  'landing hub lists every other bundled diagram on Slide 1': [HUB],
+  'search finds every text of a card and centers the match': [VPC],
+  'keyboard shortcuts work, and form fields and the browser keep their own keys': [SLIDES_ID],
+  'Escape closes one layer at a time': [SLIDES_ID],
+  'cards and lines open with the keyboard and give focus back': [VPC],
+  'the drawer shows the details of cards, lines, and ports': [VPC, MICROSERVICES, ORDERS],
+  'zoom controls reach every level and Fit View shows the whole diagram': [VPC],
+  'the minimap hides, moves the canvas, and stays closed on narrow windows': [VPC],
+  'hovering a card keeps only its own lines and neighbors clear': [VPC],
+  'pausing motion stops dots, status lights, and camera moves': [MICROSERVICES, ORDERS],
+  'Edit Layout lists every card and copies only moved ones': [VPC],
+  'a right-button box fills the canvas, and a double right-click frames the view again': [VPC],
+  'a box on a slide keeps the slide, and the next step frames it again': [SLIDES_ID],
+  'a box leaves cards and the drawer alone, and left-drag and the wheel keep working': [VPC],
+  'every button, dropdown, and text box explains itself in a tooltip': [HUB, ORDERS, SLIDES_ID, VPC],
+  'slips, slow clicks, and canceled boxes move nothing': [VPC],
+  'the browser menu opens in text boxes only': [VPC],
+  'zooms glide gently instead of jumping': [VPC],
+  'plus and minus zoom one step on the center of the canvas': [VPC],
+  'Shift selects several cards to move, and a double-click zooms in on its spot': [VPC],
+  'the user guide names only controls and shortcuts that exist': [HUB, ORDERS, SLIDES_ID, VPC, MICROSERVICES],
 };
 
 const SCENARIOS = {
   'reveal steps move forward and back without moving the camera': async (page) => {
-    await openDiagram(page, DECK_ID);
+    await openDiagram(page, SLIDES_ID);
     await next(page);
     await next(page);
     const first = await readDeck(page);
@@ -272,7 +272,7 @@ const SCENARIOS = {
 
   'a reply line waits for its own step': async (page) => {
     const readStep = async (step) => {
-      await page.goto(`${VIEWER_URL}${DECK}/slide/4/step/${step}`);
+      await page.goto(`${VIEWER_URL}${SLIDES}/slide/4/step/${step}`);
       await settle(page);
       return readDeck(page);
     };
@@ -289,7 +289,7 @@ const SCENARIOS = {
   },
 
   'upcoming cards and their lines are unreachable': async (page) => {
-    await openDiagram(page, DECK_ID);
+    await openDiagram(page, SLIDES_ID);
     await next(page);
     await next(page);
     const state = await readDeck(page);
@@ -311,7 +311,7 @@ const SCENARIOS = {
   },
 
   'overview, search, and the slide picker respect reveal steps': async (page) => {
-    await openDiagram(page, DECK_ID);
+    await openDiagram(page, SLIDES_ID);
     await next(page);
     await next(page);
     await next(page);
@@ -362,22 +362,22 @@ const SCENARIOS = {
   },
 
   'drill-down returns to the same slide and step': async (page) => {
-    await open(page, `#/${TOUR}/slide/1`);
+    await open(page, `#/${HUB}/slide/1`);
     assert.equal(await back(page).count(), 0);
-    await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
-    assert.equal(await selected(page), TICKETS);
+    await move(page, () => page.locator(`[data-pmd-diagram-link="${ORDERS}"]`).click());
+    assert.equal(await selected(page), ORDERS);
     assert.match(await back(page).innerText(), /Back to Start Here: Diagram & Slide Hub/);
     assert.equal(await page.locator('[data-pmd-detail-drawer="true"]').count(), 0);
     await move(page, () => back(page).click());
-    assert.equal(await selected(page), TOUR);
+    assert.equal(await selected(page), HUB);
     assert.equal(await back(page).count(), 0);
     assert.equal((await readDeck(page)).counter, 'Slide 1 / 3');
 
     // Enter through the drawer, from a deck position, and return with the browser's Back button.
-    await page.goto(`${VIEWER_URL}${DECK}/slide/3/step/3`);
+    await page.goto(`${VIEWER_URL}${SLIDES}/slide/3/step/3`);
     await settle(page);
     const before = await readDeck(page);
-    await openDiagram(page, TOUR);
+    await openDiagram(page, HUB);
     await move(page, () => page.keyboard.press('0'));
     await page.locator('[data-pmd-node="hub-er"]').click({ position: { x: 60, y: 40 } });
     await move(page, () => drawer(page).getByRole('button', { name: 'Open diagram: Orders Data Model' }).click());
@@ -392,14 +392,14 @@ const SCENARIOS = {
     const homeAddr = first.initialView === 'slides' && first.slides?.length ? `#/${first.id}/slide/1` : `#/${first.id}/overview`;
     const firstStep = homeAddr.endsWith('/slide/1') && first.slides[0].steps ? `Step 1 of ${first.slides[0].steps.length}` : '';
     const cases = {
-      [`${DECK}/slide/3/step/3`]: [`${DECK}/slide/3/step/3`, 'Step 3 of 3'],
-      [`${DECK}/slide/99/step/99`]: [`${DECK}/slide/6`, ''],
-      [`${DECK}/slide/0`]: [`${DECK}/slide/1`, ''],
-      [`${DECK}/overview`]: [`${DECK}/overview`, ''],
-      [DECK]: [`${DECK}/slide/1`, ''],
-      [`${DECK}/slide/3`]: [`${DECK}/slide/3`, 'Step 1 of 3'],
-      [`${DECK}/zzz`]: [`${DECK}/slide/1`, ''],
-      [`#/${TICKETS}/slide/2`]: [`#/${TICKETS}/slide/2`, ''],
+      [`${SLIDES}/slide/3/step/3`]: [`${SLIDES}/slide/3/step/3`, 'Step 3 of 3'],
+      [`${SLIDES}/slide/99/step/99`]: [`${SLIDES}/slide/6`, ''],
+      [`${SLIDES}/slide/0`]: [`${SLIDES}/slide/1`, ''],
+      [`${SLIDES}/overview`]: [`${SLIDES}/overview`, ''],
+      [SLIDES]: [`${SLIDES}/slide/1`, ''],
+      [`${SLIDES}/slide/3`]: [`${SLIDES}/slide/3`, 'Step 1 of 3'],
+      [`${SLIDES}/zzz`]: [`${SLIDES}/slide/1`, ''],
+      [`#/${ORDERS}/slide/2`]: [`#/${ORDERS}/slide/2`, ''],
       '#/999-missing/slide/2': [homeAddr, firstStep],
       '#nonsense': [homeAddr, firstStep],
       '': [homeAddr, firstStep],
@@ -411,15 +411,15 @@ const SCENARIOS = {
       await settle(page);
       assert.deepEqual([await address(page), (await readDeck(page)).step], [expected, step], `opened ${input}`);
     }
-    await page.goto(`${VIEWER_URL}${DECK}/slide/5`);
+    await page.goto(`${VIEWER_URL}${SLIDES}/slide/5`);
     await move(page, () => page.reload());
     assert.equal((await readDeck(page)).counter, 'Slide 5 / 6', 'reload lost the slide');
-    await move(page, () => page.evaluate((hash) => { window.location.hash = hash; }, `${DECK}/slide/3/step/2`));
+    await move(page, () => page.evaluate((hash) => { window.location.hash = hash; }, `${SLIDES}/slide/3/step/2`));
     assert.equal((await readDeck(page)).step, 'Step 2 of 3', 'a hand-edited address was ignored');
   },
 
   'switching diagrams never records a stale position': async (page) => {
-    await page.goto(`${VIEWER_URL}${DECK}/slide/5`);
+    await page.goto(`${VIEWER_URL}${SLIDES}/slide/5`);
     await settle(page);
     await page.evaluate(() => {
       const original = window.history.replaceState;
@@ -429,20 +429,20 @@ const SCENARIOS = {
         return original.call(this, state, title, url);
       };
     });
-    await openDiagram(page, TOUR);
+    await openDiagram(page, HUB);
     await move(page, () => page.goBack());
     const recorded = await page.evaluate(() => window.recorded);
-    assert.deepEqual([...new Set(recorded)], [`#/${TOUR}/slide/1`, `${DECK}/slide/5`]);
+    assert.deepEqual([...new Set(recorded)], [`#/${HUB}/slide/1`, `${SLIDES}/slide/5`]);
   },
 
   'guided tour runs from first slide to linked diagram and back': async (page) => {
-    await open(page, `#/${TOUR}/slide/1`);
+    await open(page, `#/${HUB}/slide/1`);
     const seen = new Set();
     for (let press = 0; press < 20 && (await button(page, 'Next step or slide').getAttribute('aria-disabled')) !== 'true'; press += 1) {
       const { counter: place } = await readDeck(page);
       if (place === 'Slide 1 / 3' && !seen.has(place)) {
-        await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
-        assert.equal(await selected(page), TICKETS);
+        await move(page, () => page.locator(`[data-pmd-diagram-link="${ORDERS}"]`).click());
+        assert.equal(await selected(page), ORDERS);
         await move(page, () => back(page).click());
         assert.equal((await readDeck(page)).counter, 'Slide 1 / 3', 'the tour lost its place');
       }
@@ -461,7 +461,7 @@ const SCENARIOS = {
     const links = await about(page).locator('a').evaluateAll((els) =>
       els.map((a) => ({ href: a.getAttribute('href'), target: a.target, rel: a.rel }))
     );
-    assert.deepEqual(links.map((l) => l.href), [MADE_WITH.website, MADE_WITH.repository, TOOL_AUTHOR_URL]);
+    assert.deepEqual(links.map((l) => l.href), [MADE_WITH.website, `${MADE_WITH.website}/how-to/`, MADE_WITH.repository, TOOL_AUTHOR_URL]);
     assert.ok(links.every((l) => l.target === '_blank' && l.rel.includes('noopener') && l.rel.includes('noreferrer')));
     await about(page).getByRole('button', { name: 'Show licenses' }).click();
     assert.match(await about(page).locator('[data-pmd-licenses="true"]').innerText(), /Permission is hereby granted/);
@@ -488,7 +488,7 @@ const SCENARIOS = {
   },
 
   'bottom bars never overlap while the detail drawer narrows the canvas': async (page) => {
-    await page.locator('select[aria-label="Select diagram"]').selectOption(DECK_ID);
+    await page.locator('select[aria-label="Select diagram"]').selectOption(SLIDES_ID);
     const readLayout = () =>
       page.evaluate(() => {
         const rect = (sel) => document.querySelector(sel)?.getBoundingClientRect() ?? null;
@@ -527,30 +527,30 @@ const SCENARIOS = {
   },
 
   'returning from a linked diagram restores the slide behind Overview': async (page) => {
-    await open(page, `${DECK}/slide/3/step/3`);
+    await open(page, `${SLIDES}/slide/3/step/3`);
     await move(page, () => toggle(page).click());
-    await openDiagram(page, TICKETS);
+    await openDiagram(page, ORDERS);
     await move(page, () => page.goBack());
-    assert.equal(await address(page), `${DECK}/overview`);
+    assert.equal(await address(page), `${SLIDES}/overview`);
     await move(page, () => page.keyboard.press('ArrowRight'));
     assert.deepEqual([(await readDeck(page)).counter, (await readDeck(page)).step], ['Slide 3 / 6', 'Step 3 of 3']);
   },
 
   'a linked diagram keeps its Back button after a reload': async (page) => {
-    await open(page, `#/${TOUR}/slide/1`);
-    await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
+    await open(page, `#/${HUB}/slide/1`);
+    await move(page, () => page.locator(`[data-pmd-diagram-link="${ORDERS}"]`).click());
     await move(page, () => page.reload());
     assert.match(await back(page).innerText(), /Back to Start Here: Diagram & Slide Hub/);
   },
 
   'landing hub lists every other bundled diagram on Slide 1': async (page) => {
-    await open(page, `#/${TOUR}/slide/1`);
-    const hub = DOCS.find((doc) => doc.id === TOUR);
+    await open(page, `#/${HUB}/slide/1`);
+    const hub = DOCS.find((doc) => doc.id === HUB);
     const slide1Targets = new Set(hub.slides[0].targetIds);
     const linked = new Set(
       hub.nodes.filter((node) => slide1Targets.has(node.id) && node.opensDiagram).map((node) => node.opensDiagram)
     );
-    const expected = DOCS.filter((doc) => doc.id !== TOUR).map((doc) => doc.id).sort();
+    const expected = DOCS.filter((doc) => doc.id !== HUB).map((doc) => doc.id).sort();
     assert.deepEqual([...linked].sort(), expected, 'Hub Slide 1 must link to every other bundled diagram');
     for (const id of expected) {
       assert.equal(await page.locator(`[data-pmd-diagram-link="${id}"]`).count(), 1, `missing Open button for ${id}`);
@@ -558,8 +558,8 @@ const SCENARIOS = {
   },
 
   'search finds every text of a card and centers the match': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
-    const target = DOCS.find((doc) => doc.id === CLOUD).nodes.find((node) => node.id === 'db-standby');
+    await open(page, `#/${VPC}/overview`);
+    const target = DOCS.find((doc) => doc.id === VPC).nodes.find((node) => node.id === 'db-standby');
     for (const query of [target.title, target.subtitle, target.id]) {
       await search(page).fill(query);
       assert.equal(await results(page).count(), 1, `"${query}" must find one card`);
@@ -581,7 +581,7 @@ const SCENARIOS = {
   },
 
   'keyboard shortcuts work, and form fields and the browser keep their own keys': async (page) => {
-    await open(page, `${DECK}/slide/3/step/1`);
+    await open(page, `${SLIDES}/slide/3/step/1`);
     for (const keys of ['/', 'ControlOrMeta+k']) {
       await page.keyboard.press(keys);
       assert.equal(await focusName(page), 'Search cards', `${keys} must focus the search box`);
@@ -612,20 +612,20 @@ const SCENARIOS = {
     await move(page, () => page.keyboard.press('Home'));
     assert.equal((await readDeck(page)).counter, 'Slide 1 / 6');
     await move(page, () => page.keyboard.press('0'));
-    assert.equal(await address(page), `${DECK}/overview`);
+    assert.equal(await address(page), `${SLIDES}/overview`);
     await page.keyboard.press('?');
     assert.equal(await shortcuts(page).count(), 1, '? must open the shortcut list');
   },
 
   'Escape closes one layer at a time': async (page) => {
-    await open(page, `${DECK}/slide/6`);
-    await openDevTools(page);
+    await open(page, `${SLIDES}/slide/6`);
+    await openEditLayout(page);
     await card(page, 'template-guide').click({ position: { x: 60, y: 60 } });
     await page.keyboard.press('?');
     const listOpen = async () => [
       await shortcuts(page).count(),
       await drawer(page).count(),
-      await devTools(page).count(),
+      await editLayout(page).count(),
       await page.locator('[data-pmd-slide-title-banner]').count(),
     ];
     assert.deepEqual(await listOpen(), [1, 1, 1, 1]);
@@ -651,7 +651,7 @@ const SCENARIOS = {
   },
 
   'cards and lines open with the keyboard and give focus back': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     await card(page, 'db-standby').focus();
     await page.keyboard.press('Enter');
     assert.equal(await focusName(page), 'Close detail drawer');
@@ -666,11 +666,11 @@ const SCENARIOS = {
     assert.equal(await focusName(page), 'alb');
     await settings(page).focus();
     await page.keyboard.press('Enter');
-    await page.locator('[data-pmd-devtools]').focus();
+    await page.locator('[data-pmd-edit-layout]').focus();
     await page.keyboard.press('Enter');
     assert.equal(await focusName(page), 'Close Edit Layout');
     await page.keyboard.press('Enter');
-    assert.ok(await page.locator('[data-pmd-settings]:focus').count(), 'closing DevTools must give focus back to the Settings button');
+    assert.ok(await page.locator('[data-pmd-settings]:focus').count(), 'closing Edit Layout must give focus back to the Settings button');
     await page.locator('.react-flow__edge[data-id="e-alb-az2"]').focus();
     await page.keyboard.press('Enter');
     assert.match(await drawer(page).innerText(), /3 consecutive failed health checks/);
@@ -688,8 +688,8 @@ const SCENARIOS = {
   },
 
   'the drawer shows the details of cards, lines, and ports': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
-    const doc = DOCS.find((entry) => entry.id === CLOUD);
+    await open(page, `#/${VPC}/overview`);
+    const doc = DOCS.find((entry) => entry.id === VPC);
     const node = doc.nodes.find((entry) => entry.id === 'alb');
     const expectText = async (texts) => {
       const shown = await drawer(page).innerText();
@@ -722,14 +722,14 @@ const SCENARIOS = {
     const edge = doc.edges.find((entry) => entry.id === 'e-alb-az2');
     await page.locator('[data-pmd-edge-button="e-alb-az2"]').click();
     await expectText([edge.label, ...[edge.details].flat()]);
-    await open(page, `#/${MICRO}/overview`);
-    const microDoc = DOCS.find((entry) => entry.id === MICRO);
+    await open(page, `#/${MICROSERVICES}/overview`);
+    const microDoc = DOCS.find((entry) => entry.id === MICROSERVICES);
     const bus = microDoc.nodes.find((entry) => entry.id === 'service-bus');
     const port = bus.handles.find((handle) => handle.id === 'dlq');
     await page.locator('[data-pmd-button-handle="dlq"]').click();
     await expectText([port.label, port.actionNote]);
-    await open(page, `#/${TICKETS}/overview`);
-    const erDoc = DOCS.find((entry) => entry.id === TICKETS);
+    await open(page, `#/${ORDERS}/overview`);
+    const erDoc = DOCS.find((entry) => entry.id === ORDERS);
     const cust = erDoc.nodes.find((entry) => entry.id === 'customers');
     await card(page, cust.id).hover({ position: { x: 60, y: 40 } });
     await page.locator('.react-flow__node-toolbar').waitFor();
@@ -753,7 +753,7 @@ const SCENARIOS = {
   },
 
   'zoom controls reach every level and Fit View shows the whole diagram': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     const fitted = await cameraOf(page);
     for (const level of [0.5, 0.75, 1, 1.25, 1.5, 2]) {
       await move(page, () => presets(page).selectOption(String(level)));
@@ -774,7 +774,7 @@ const SCENARIOS = {
   },
 
   'the minimap hides, moves the canvas, and stays closed on narrow windows': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     const map = page.locator('.react-flow__minimap');
     assert.equal(await map.count(), 0, 'the minimap must start hidden by default');
     await page.locator('[data-pmd-map]').click();
@@ -798,7 +798,7 @@ const SCENARIOS = {
   },
 
   'hovering a card keeps only its own lines and neighbors clear': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     await card(page, 'app-az1').hover({ position: { x: 60, y: 40 } });
     await page.waitForTimeout(300);
     const clear = await page.evaluate(() => ({
@@ -842,7 +842,7 @@ const SCENARIOS = {
   },
 
   'pausing motion stops dots, status lights, and camera moves': async (page) => {
-    await open(page, `#/${MICRO}/overview`);
+    await open(page, `#/${MICROSERVICES}/overview`);
     const dots = page.locator('[data-pmd-animated-dot]');
     const pulse = () =>
       page.evaluate(() => {
@@ -865,26 +865,26 @@ const SCENARIOS = {
     await motion.click();
     assert.ok((await dots.count()) > 0);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await open(page, `#/${TICKETS}/overview`);
+    await open(page, `#/${ORDERS}/overview`);
     assert.deepEqual([await dots.count(), await pulse()], [0, false], 'the reduced-motion setting was ignored');
     await openSettings(page);
     await motion.click();
     assert.deepEqual([(await dots.count()) > 0, await pulse()], [true, true], 'Resume Motion did nothing');
   },
 
-  'DevTools lists every card and copies only moved ones': async (page) => {
+  'Edit Layout lists every card and copies only moved ones': async (page) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'clipboard', {
         value: { writeText: async (text) => (window.refuse ? Promise.reject(new Error('blocked')) : void (window.copied = text)) },
       });
     });
-    await open(page, `#/${CLOUD}/overview`);
-    const doc = DOCS.find((entry) => entry.id === CLOUD);
-    await openDevTools(page);
-    assert.equal(await devTools(page).locator('tbody tr').count(), doc.nodes.length);
-    const copy = devTools(page).getByRole('button', { name: 'Copy Positions' });
+    await open(page, `#/${VPC}/overview`);
+    const doc = DOCS.find((entry) => entry.id === VPC);
+    await openEditLayout(page);
+    assert.equal(await editLayout(page).locator('tbody tr').count(), doc.nodes.length);
+    const copy = editLayout(page).getByRole('button', { name: 'Copy Positions' });
     await copy.click();
-    assert.match(await devTools(page).innerText(), /Drag a card first/);
+    assert.match(await editLayout(page).innerText(), /Drag a card first/);
     const box = await card(page, 'alb').boundingBox();
     const zoom = await zoomOf(page);
     await page.mouse.move(box.x + 40, box.y + 25);
@@ -901,11 +901,11 @@ const SCENARIOS = {
     assert.ok(Math.abs(entry.position.x - start.x) <= 1 && Math.abs(entry.position.y - start.y - moved) <= 1, JSON.stringify(entry));
     await page.evaluate(() => { window.refuse = true; });
     await copy.click();
-    assert.deepEqual(JSON.parse(await devTools(page).locator('textarea').inputValue()), [entry], 'no fallback without a clipboard');
+    assert.deepEqual(JSON.parse(await editLayout(page).locator('textarea').inputValue()), [entry], 'no fallback without a clipboard');
   },
 
   'a right-button box fills the canvas, and a double right-click frames the view again': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     const place = () => card(page, 'alb').evaluate((element) => element.style.transform);
     const before = await viewOf(page);
     const placed = await place();
@@ -967,21 +967,21 @@ const SCENARIOS = {
   },
 
   'a box on a slide keeps the slide, and the next step frames it again': async (page) => {
-    await open(page, `${DECK}/slide/3/step/1`);
+    await open(page, `${SLIDES}/slide/3/step/1`);
     const before = await viewOf(page);
     await drawBox(page, [400, 300], [760, 520]);
     assert.ok((await viewOf(page)).zoom > before.zoom, 'the box did not zoom');
-    assert.equal(await address(page), `${DECK}/slide/3`);
+    assert.equal(await address(page), `${SLIDES}/slide/3`);
     await doubleRightClick(page, 600, 400);
     assertSameView(await viewOf(page), before, 'a double right-click did not frame the slide');
-    assert.equal(await address(page), `${DECK}/slide/3`, 'a double right-click left the slide');
+    assert.equal(await address(page), `${SLIDES}/slide/3`, 'a double right-click left the slide');
     await drawBox(page, [400, 300], [760, 520]);
     await move(page, () => page.keyboard.press('ArrowRight'));
     assertSameView(await viewOf(page), before, 'the next step did not frame the slide');
   },
 
   'a box leaves cards and the drawer alone, and left-drag and the wheel keep working': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     const place = () => card(page, 'alb').evaluate((element) => element.style.transform);
     const placed = await place();
     await card(page, 'db-standby').click();
@@ -1017,21 +1017,21 @@ const SCENARIOS = {
     const look = async () => {
       for (const control of await readControls()) seen.set(control.name, control);
     };
-    await open(page, `#/${TOUR}/overview`);
+    await open(page, `#/${HUB}/overview`);
     await look();
     await page.locator('[data-pmd-node="hub-er"]').click({ position: { x: 60, y: 40 } });
     await look();
     await openSettings(page);
     await look();
-    await page.locator('[data-pmd-devtools]').click();
+    await page.locator('[data-pmd-edit-layout]').click();
     await button(page, 'Toggle about panel').click();
     await look();
     await button(page, 'Toggle keyboard shortcuts').click();
     await look();
-    await open(page, `#/${DECK_ID}/slide/1`);
+    await open(page, `#/${SLIDES_ID}/slide/1`);
     await counter(page).click();
     await look();
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     await look();
     const controls = [...seen.values()];
     for (const name of ['Map', 'Zoom in', 'Search cards', 'Close detail drawer', 'Copy Positions', 'Show licenses', 'Next step or slide']) {
@@ -1047,7 +1047,7 @@ const SCENARIOS = {
   },
 
   'slips, slow clicks, and canceled boxes move nothing': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     await drawBox(page, [300, 200], [700, 500]);
     const before = await viewOf(page);
     const rightClick = (x, y) => page.mouse.click(x, y, { button: 'right' });
@@ -1108,8 +1108,8 @@ const SCENARIOS = {
   },
 
   'the browser menu opens in text boxes only': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
-    await openDevTools(page);
+    await open(page, `#/${VPC}/overview`);
+    await openEditLayout(page);
     await button(page, 'Toggle about panel').click();
     const spot = await emptySpot(page);
     await page.evaluate(() => {
@@ -1122,7 +1122,7 @@ const SCENARIOS = {
       'top bar': () => page.locator('header').click({ button: 'right', position: { x: 5, y: 5 } }),
       'bottom bar': () => button(page, 'Toggle about panel').click({ button: 'right' }),
       popup: () => about(page).click({ button: 'right', position: { x: 10, y: 10 } }),
-      DevTools: () => devTools(page).click({ button: 'right', position: { x: 10, y: 60 } }),
+      'Edit Layout': () => editLayout(page).click({ button: 'right', position: { x: 10, y: 60 } }),
       'Ctrl on canvas': async () => {
         await page.keyboard.down('Control');
         await page.mouse.click(...spot, { button: 'right' });
@@ -1141,7 +1141,7 @@ const SCENARIOS = {
   'zooms glide gently instead of jumping': async (page) => {
     // Shared CI runners introduce frame-scheduling jitter on 40ms rAF samples, causing false peak-speed spikes.
     if (process.env.CI) return;
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     const watch = async (action) => {
       await page.evaluate(() => {
         window.track = [];
@@ -1185,7 +1185,7 @@ const SCENARIOS = {
   },
 
   'plus and minus zoom one step on the center of the canvas': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     const centerOf = ({ x, y, zoom, width, height }) => [(width / 2 - x) / zoom, (height / 2 - y) / zoom];
     for (const [key, factor] of [['+', 1.2], ['=', 1.2], ['-', 1 / 1.2]]) {
       const before = await viewOf(page);
@@ -1243,7 +1243,7 @@ const SCENARIOS = {
   },
 
   'Shift selects several cards to move, and a double-click zooms in on its spot': async (page) => {
-    await open(page, `#/${CLOUD}/overview`);
+    await open(page, `#/${VPC}/overview`);
     const places = () =>
       page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.react-flow__node')].map((n) => [n.dataset.id, n.style.transform])));
     const spot = await emptySpot(page);
@@ -1300,28 +1300,28 @@ const SCENARIOS = {
       );
       for (const text of texts) if (text) seen.add(text.trim());
     };
-    await open(page, `#/${TOUR}/overview`);
+    await open(page, `#/${HUB}/overview`);
     await look();
     await page.locator('[data-pmd-node="hub-er"]').click({ position: { x: 60, y: 40 } });
     await look();
     await openSettings(page);
     await look();
-    await page.locator('[data-pmd-devtools]').click();
+    await page.locator('[data-pmd-edit-layout]').click();
     await button(page, 'Toggle about panel').click();
     await look();
-    await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).first().click());
+    await move(page, () => page.locator(`[data-pmd-diagram-link="${ORDERS}"]`).first().click());
     await look();
-    await open(page, `#/${DECK_ID}/slide/2`);
+    await open(page, `#/${SLIDES_ID}/slide/2`);
     await next(page);
     await look();
     await move(page, () => toggle(page).click());
     await look();
-    await open(page, `#/${MICRO}/overview`);
+    await open(page, `#/${MICROSERVICES}/overview`);
     await look();
     // No sample shows every status, so take their words from the source.
     const statuses = fs.readFileSync(path.join(ROOT, '020-app', 'interactionContext.tsx'), 'utf8').split('STATUS_LABELS')[1].split('};')[0];
     for (const [, word] of statuses.matchAll(/: '(.+?)'/g)) seen.add(word);
-    // A control may add a name, as in `Back to Ticket Management` or `Open diagram: Incident`.
+    // A control may add a name, as in `Back to Start Here: Diagram & Slide Hub` or `Open diagram: Orders Data Model`.
     const plain = (text) => text.replace(/^[‹\s]+/, '').toLowerCase();
     const isReal = (name) => [...seen].some((text) => plain(text) === name.toLowerCase() || (text.length < 80 && plain(text).startsWith(`${name.toLowerCase()} `)) || plain(text).startsWith(`${name.toLowerCase()}:`));
     assert.deepEqual(named.filter((name) => !isReal(name)), [], 'the guide names controls that the viewer does not show');
@@ -1335,7 +1335,7 @@ const SCENARIOS = {
     assert.deepEqual(inGuide.sort(), inPopup.sort(), 'the shortcut table in the guide and the shortcut popup differ');
 
     // Press every key, so that a new shortcut cannot stay out of the guide.
-    await openDiagram(page, DECK_ID);
+    await openDiagram(page, SLIDES_ID);
     const answered = await page.evaluate(() => {
       const printable = Array.from({ length: 94 }, (_, index) => String.fromCharCode(33 + index));
       const named = ['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown', 'Tab', ' ', 'Backspace', 'Delete'];

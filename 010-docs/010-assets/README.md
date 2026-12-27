@@ -19,7 +19,7 @@ Run `npm run build && npm run capture:docs` after the viewer or a bundled sample
 - [060-dark-mode-vpc.png](060-dark-mode-vpc.png): Dark-mode overview of the Multi-AZ High-Availability VPC diagram.
 - [080-reveal-steps.png](080-reveal-steps.png): Slide 3 of Presentation Slide Layouts at step 2 of 3, before the delayed receipt reply appears.
 - [090-linked-diagram.png](090-linked-diagram.png): Orders Data Model entity-relationship schema opened from Start Here: Diagram & Slide Hub, showing the high-contrast `Back to` pill.
-- [110-building-blocks.png](110-building-blocks.png): Overview of the Building Block Reference diagram (`990-smoke-fixture.json`).
+- [110-building-blocks.png](110-building-blocks.png): Overview of the Building Block Reference diagram (`990-building-blocks.json`).
 - [120-zoom-to-area.png](120-zoom-to-area.png): Multi-AZ High-Availability VPC overview while a reader draws a zoom box around AZ 1.
 - [130-captured-from.json](130-captured-from.json): Fingerprint of each viewer source and sample at the last capture. The capture script writes it.
 - [140-videos.json](140-videos.json): The address and source fingerprint of each published demo video. The publish script writes it.

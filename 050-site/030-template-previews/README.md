@@ -20,7 +20,7 @@ Run `npm run capture:site` after updating any template in `030-diagrams/` or cha
 - [090-cross-functional-swimlane.png](090-cross-functional-swimlane.png): Slide 1 preview of the Cross-Functional Swimlane template.
 - [100-release-promotion-policy.png](100-release-promotion-policy.png): Slide 1 preview of the Release Promotion Policy template.
 - [110-presentation-slide-layouts.png](110-presentation-slide-layouts.png): Slide 3 preview of the Presentation Slide Layouts deck.
-- [990-smoke-fixture.png](990-smoke-fixture.png): Overview preview of the Building Block Reference diagram.
+- [990-building-blocks.png](990-building-blocks.png): Overview preview of the Building Block Reference diagram.
 
 ## Navigation
 

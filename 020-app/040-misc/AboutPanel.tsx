@@ -98,6 +98,20 @@ export function AboutPanel({ onClose }: { onClose: () => void }) {
           </span>
         </a>
 
+        <a className={ROW_CLASS} href={`${website}/how-to/`} target="_blank" rel="noopener noreferrer" title="Watch short silent videos for every feature">
+          <span className={ICON_WRAP} aria-hidden="true">
+            <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-slate-900 dark:text-slate-100">How-to Videos</span>
+            <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
+              {displayHost(website)}/how-to · Short silent tutorials
+            </span>
+          </span>
+        </a>
+
         <a className={ROW_CLASS} href={repository} target="_blank" rel="noopener noreferrer">
           <span className={ICON_WRAP} aria-hidden="true">
             <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

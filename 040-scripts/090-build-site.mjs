@@ -121,15 +121,15 @@ const TEMPLATE_META = {
     summary: 'Five presentation slide layouts: summary, two-column comparison, stacked split flow, progressive reveal, and roadmap.',
     prompt: 'Copy Slides 1, 2, and 3 from 110-presentation-slide-layouts to build a 3-slide RFC deck comparing our caching options.',
   },
-  '990-smoke-fixture': {
+  '990-building-blocks': {
     slug: 'building-block-reference',
     category: 'Reference',
-    demoAddress: '990-smoke-fixture/overview',
+    demoAddress: '990-building-blocks/overview',
     seoTitle: 'Diagram building blocks: cards, tables, groups, and ports',
     h1: 'Diagram building blocks: cards, tables, groups, and ports',
     seoDescription: 'Explore every supported node kind, handle kind, edge kind, and semantic tone inside PresentMyDiagrams.',
     summary: 'Visual reference showing every supported node kind, handle kind, edge kind, and tone in one compact file.',
-    prompt: 'Inspect 990-smoke-fixture before adding custom diagrams so every card, port, and animated edge follows the closed schema.',
+    prompt: 'Inspect 990-building-blocks before adding custom diagrams so every card, port, and animated edge follows the closed schema.',
   },
 };
 
@@ -657,11 +657,11 @@ npm run build</code></pre>
 
 /**
  * The notices describe this website, and the license covers the software. They name no person,
- * and a GitHub ticket is the only contact.
+ * and a GitHub issue is the only contact.
  */
 function noticePages() {
   const questions = `<h2>Questions</h2>
-        <p>For any question about this notice or this website, please ${link(ISSUES_URL, 'raise a ticket on GitHub')}. Tickets are public, so please do not include personal information.</p>`;
+        <p>For any question about this notice or this website, please ${link(ISSUES_URL, 'open an issue on GitHub')}. Issues are public, so please do not include personal information.</p>`;
   return [
     {
       slug: 'privacy',

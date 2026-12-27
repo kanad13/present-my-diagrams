@@ -431,7 +431,7 @@
         "Use edgeWithButton on path convergence edges to document exact selection criteria."
       ],
       "details": [
-        "Drivers: A blind reader must tell Path A apart from Path B, see where both converge, and trace how images reach both the Knowledge Base and the calling App.",
+        "Drivers: Readers must tell Path A apart from Path B, see where both converge, and trace how images reach both the Knowledge Base and the calling App without opening the drawer.",
         "How to adapt: Replace source names, search service, and VLM provider (e.g., S3, OpenSearch, Bedrock/Vertex). Update the edgeWithButton details with real selection trade-offs. Replace or remove this Template Guide slide."
       ],
       "pinned": true,

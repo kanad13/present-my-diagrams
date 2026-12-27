@@ -66,6 +66,17 @@ export function ShortcutsPanel({ onClose }: { onClose: () => void }) {
           </div>
         ))}
       </dl>
+      <p className="mt-2.5 border-t border-slate-100 pt-2 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <a
+          href={`${__PMD_ABOUT__.website}/how-to/`}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Watch short silent videos for every feature"
+          className="font-medium text-blue-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-400"
+        >
+          Watch how-to videos
+        </a>
+      </p>
     </div>
   );
 }

@@ -25,8 +25,8 @@ Extends [../AGENTS.md](../AGENTS.md) for files inside `030-diagrams/`. This file
 Offer this once, when a user has their first own diagram beside the bundled samples. [README.md](README.md) marks each **bundled sample**.
 
 1. Ask whether to work on a new Git branch, so `main` stays ready for updates from the original repository.
-2. Ask whether to delete the samples. Keep [990-smoke-fixture.json](990-smoke-fixture.json), because it is the working reference for agents.
-3. For each deleted sample, remove its line in [README.md](README.md), every sentence in this file that links to it, and every `opensDiagram` that names it, also in the smoke fixture. Replace its ID in the example commands of this file and of the [user guide](../010-docs/030-user-guide.md).
+2. Ask whether to delete the samples. Keep [990-building-blocks.json](990-building-blocks.json), because it is the working reference for agents.
+3. For each deleted sample, remove its line in [README.md](README.md), every sentence in this file that links to it, and every `opensDiagram` that names it, also in the building blocks reference. Replace its ID in the example commands of this file and of the [user guide](../010-docs/030-user-guide.md).
 4. If the landing hub is gone, renumber the user's main diagram to `020-`, because the viewer opens the lowest number first. Change the file name, the `id`, and the links to it.
 5. In the root [README.md](../README.md), correct the step that says the landing hub opens, and remove the "See It Work" section. Its videos show the samples.
 6. Run `npm run verify`. The navigation check skips scenarios whose sample is missing, and the docs check skips the screenshots. Do not run `npm run capture:docs`, because it needs every sample.
@@ -293,7 +293,7 @@ All edges accept `tone`, `dashed`, `label`, and `details`. Selecting any line op
 
 ## Reference Example
 
-[990-smoke-fixture.json](990-smoke-fixture.json) shows every node, port, and edge kind in one small file. [020-start-here-hub.json](020-start-here-hub.json) is the landing hub linking every diagram and slide template.
+[990-building-blocks.json](990-building-blocks.json) shows every node, port, and edge kind in one small file. [020-start-here-hub.json](020-start-here-hub.json) is the landing hub linking every diagram and slide template.
 
 ## Articulation
 

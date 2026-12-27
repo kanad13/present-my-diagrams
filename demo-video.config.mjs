@@ -181,7 +181,7 @@ export default {
       steps: [
         { do: 'click', target: '[data-pmd-settings="true"]', say: 'Click the gear to open “Settings”' },
         { do: 'click', target: '[data-pmd-theme="true"]', count: 2, say: 'Click “Theme” twice to choose dark' },
-        { do: 'click', target: '[data-pmd-devtools="true"]', say: 'Click “Edit Layout”' },
+        { do: 'click', target: '[data-pmd-edit-layout="true"]', say: 'Click “Edit Layout”' },
         { do: 'drag', target: card('db-standby'), by: [0, -50], say: 'Drag a card to where you want it' },
         {
           do: 'click',
@@ -266,7 +266,7 @@ export default {
       ready: card('db-standby'),
       steps: [
         { do: 'click', target: '[data-pmd-settings="true"]', say: 'Click the gear to open “Settings”' },
-        { do: 'click', target: '[data-pmd-devtools="true"]', say: 'Click “Edit Layout”' },
+        { do: 'click', target: '[data-pmd-edit-layout="true"]', say: 'Click “Edit Layout”' },
         { do: 'drag', target: card('db-standby'), by: [0, -50], say: 'Drag a card to its new place' },
         {
           do: 'click',

@@ -6,7 +6,7 @@
  *   preferences and layout pinning inside the bottom-right dock.
  *
  * Approach & Invariants:
- *   Opening Edit Layout closes this popup so the DevTools drawer appears unobstructed.
+ *   Opening Edit Layout closes this popup so the Edit Layout drawer appears unobstructed.
  *   Every button keeps a distinct `title` tooltip explaining its behavior.
  */
 import { useRef } from 'react';
@@ -59,10 +59,10 @@ const LayoutIcon = (
 interface SettingsPanelProps {
   preference: ThemePreference;
   isMotionOn: boolean;
-  showDevTools: boolean;
+  showEditLayout: boolean;
   onCycleTheme: () => void;
   onToggleMotion: () => void;
-  onToggleDevTools: () => void;
+  onToggleEditLayout: () => void;
   onClose: () => void;
 }
 
@@ -75,10 +75,10 @@ interface SettingsPanelProps {
 export function SettingsPanel({
   preference,
   isMotionOn,
-  showDevTools,
+  showEditLayout,
   onCycleTheme,
   onToggleMotion,
-  onToggleDevTools,
+  onToggleEditLayout,
   onClose,
 }: SettingsPanelProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -143,14 +143,14 @@ export function SettingsPanel({
 
         <button
           type="button"
-          data-pmd-devtools="true"
+          data-pmd-edit-layout="true"
           title="Drag cards, then copy their pinned positions for your AI agent"
-          aria-pressed={showDevTools}
+          aria-pressed={showEditLayout}
           onClick={() => {
-            onToggleDevTools();
+            onToggleEditLayout();
             onClose();
           }}
-          className={`${ROW_BASE} font-mono ${showDevTools ? PRESSED_ROW : QUIET_ROW}`}
+          className={`${ROW_BASE} font-mono ${showEditLayout ? PRESSED_ROW : QUIET_ROW}`}
         >
           <span className="flex items-center gap-2">
             {LayoutIcon}

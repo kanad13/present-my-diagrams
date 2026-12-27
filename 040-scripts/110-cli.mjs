@@ -25,7 +25,7 @@ const PKG = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 
 const MINIMAL_FILES = new Set([
   '010-schema.json',
   '020-start-here-hub.json',
-  '990-smoke-fixture.json',
+  '990-building-blocks.json',
   'README.md',
 ]);
 
@@ -87,7 +87,7 @@ npx pmd export-pdf <diagram-id>${suffix}
 - Keep overview aspect ratios compact (\`1.4:1\` to \`1.9:1\`) and avoid stretching more than 3–4 cards in one row.
 - Leave \`status\` off prose, planned, and non-runtime cards.
 - Mark missing details that the user did not supply as \`to confirm\` instead of inventing facts.
-- Reference [990-smoke-fixture.json](990-smoke-fixture.json) for one valid example of every node, port, and edge kind.
+- Reference [990-building-blocks.json](990-building-blocks.json) for one valid example of every node, port, and edge kind.
 `;
 }
 

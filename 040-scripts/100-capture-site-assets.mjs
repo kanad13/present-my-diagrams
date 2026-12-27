@@ -46,7 +46,7 @@ export const TEMPLATE_PREVIEWS = [
   { id: '090-cross-functional-swimlane', address: '090-cross-functional-swimlane/slide/1' },
   { id: '100-release-promotion-policy', address: '100-release-promotion-policy/slide/1' },
   { id: '110-presentation-slide-layouts', address: '110-presentation-slide-layouts/slide/3/step/3' },
-  { id: '990-smoke-fixture', address: '990-smoke-fixture/overview' },
+  { id: '990-building-blocks', address: '990-building-blocks/overview' },
 ];
 
 async function captureShot(browser, { address, width, height, colorScheme = 'light', slideCrop = false }, outPath) {

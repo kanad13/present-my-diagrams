@@ -10,7 +10,7 @@
  *   Slide View and to `0.35` when a reader points at a card in Overview. Every
  *   camera move that waits for a new layout goes through `scheduleCamera`, so a newer
  *   move always replaces an older one. `Escape` closes one layer at a time: zoom box,
- *   slide list, popup, `DetailDrawer`, `DevTools`, then Slide View.
+ *   slide list, popup, `DetailDrawer`, `EditLayoutPanel`, then Slide View.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FocusEvent as ReactFocusEvent, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent } from 'react';
@@ -35,7 +35,7 @@ import { edgeTypes } from './020-edges';
 import type { AppEdge } from './020-edges/EdgeWithButton';
 import { MarqueeZoom, NodeSearch, SlideControls, ZoomSelect, ZoomSlider } from './030-controls';
 import { usePointerBlur } from './030-controls/usePointerBlur';
-import { DevTools } from './040-misc/DevTools';
+import { EditLayoutPanel } from './040-misc/EditLayoutPanel';
 import { AboutPanel } from './040-misc/AboutPanel';
 import { DetailDrawer } from './040-misc/DetailDrawer';
 import { SettingsPanel } from './040-misc/SettingsPanel';
@@ -150,7 +150,7 @@ function DiagramWorkspace({
   const isMotionOn = motionChoice ?? !prefersReducedMotion;
   // Starts hidden so the canvas stays uncluttered; readers toggle it anytime with Map.
   const showMiniMap = miniMapChoice ?? false;
-  const [showDevTools, setShowDevTools] = useState(false);
+  const [showEditLayout, setShowEditLayout] = useState(false);
   // Popups share a single active slot so opening one closes the others.
   const [openPopup, setOpenPopup] = useState<'shortcuts' | 'about' | 'settings' | null>(null);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
@@ -486,7 +486,7 @@ function DiagramWorkspace({
       if (event.key === 'Escape') {
         if (openPopup) run(() => setOpenPopup(null));
         else if (detail) run(() => setDetail(null));
-        else if (showDevTools) run(() => setShowDevTools(false));
+        else if (showEditLayout) run(() => setShowEditLayout(false));
         else if (viewMode === 'slides') run(showOverview);
         return;
       }
@@ -510,7 +510,7 @@ function DiagramWorkspace({
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [openPopup, detail, showDevTools, hasSlides, viewMode, slides.length, goToSlide, moveBy, showOverview, zoomStep]);
+  }, [openPopup, detail, showEditLayout, hasSlides, viewMode, slides.length, goToSlide, moveBy, showOverview, zoomStep]);
 
   const contextValue = useMemo(
     () => ({
@@ -716,10 +716,10 @@ function DiagramWorkspace({
                   <SettingsPanel
                     preference={preference}
                     isMotionOn={isMotionOn}
-                    showDevTools={showDevTools}
+                    showEditLayout={showEditLayout}
                     onCycleTheme={cyclePreference}
                     onToggleMotion={() => setMotionChoice(!isMotionOn)}
-                    onToggleDevTools={() => setShowDevTools((prev) => !prev)}
+                    onToggleEditLayout={() => setShowEditLayout((prev) => !prev)}
                     onClose={() => setOpenPopup(null)}
                   />
                 ) : null}
@@ -748,7 +748,7 @@ function DiagramWorkspace({
                     className={`relative ${BAR_BUTTON} ${openPopup === 'settings' ? PRESSED_BUTTON : QUIET_BUTTON}`}
                   >
                     {SettingsIcon}
-                    {!isMotionOn || showDevTools ? (
+                    {!isMotionOn || showEditLayout ? (
                       <span
                         className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-white dark:ring-slate-900"
                         aria-hidden="true"
@@ -776,7 +776,7 @@ function DiagramWorkspace({
               onFrameArea={frameArea}
               onReset={resetView}
             />
-            {showDevTools ? <DevTools key={activeDoc.id} onClose={() => setShowDevTools(false)} /> : null}
+            {showEditLayout ? <EditLayoutPanel key={activeDoc.id} onClose={() => setShowEditLayout(false)} /> : null}
           </div>
           <DetailDrawer payload={detail} onClose={() => setDetail(null)} />
         </main>

@@ -22,7 +22,7 @@ Read [AGENTS.md](AGENTS.md) and [010-schema.json](010-schema.json) before creati
 - [090-cross-functional-swimlane.json](090-cross-functional-swimlane.json): Bundled sample: cross-functional swimlane workflow with 4 horizontal team lanes, zero-crossing rejection/report corridors, decision gates, and a rework loop.
 - [100-release-promotion-policy.json](100-release-promotion-policy.json): Bundled sample: Git branching and release promotion policy with `edgeWithButton` gates, normal vs. hotfix reveal steps, and dashed cherry-pick backport return path.
 - [110-presentation-slide-layouts.json](110-presentation-slide-layouts.json): Bundled sample: five Google-Slides-inspired deck layouts (summary, two-column comparison, stacked split diagram+text, progressive reveal, and roadmap grid).
-- [990-smoke-fixture.json](990-smoke-fixture.json): Reference file for AI agents with one of every node, port, and edge kind, and a group that opens the hub. Keep it when you delete the samples.
+- [990-building-blocks.json](990-building-blocks.json): Reference file for AI agents with one of every node, port, and edge kind, and a group that opens the hub. Keep it when you delete the samples.
 
 To delete the samples, follow [Starting a Clean User Workspace](AGENTS.md#starting-a-clean-user-workspace).
 

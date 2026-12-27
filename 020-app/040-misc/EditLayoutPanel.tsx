@@ -1,5 +1,5 @@
 /**
- * Toggleable viewport and node-geometry inspector (`DevTools`).
+ * Toggleable viewport and node-geometry inspector (`EditLayoutPanel`).
  *
  * Displays live viewport coordinates, a table of node bounds and parents, and
  * a `Copy Positions` action. The copied JSON holds only the cards that the reader
@@ -17,7 +17,7 @@ import { useReturnFocus } from '../useReturnFocus';
  * @param props - Component props.
  * @param props.onClose - Hides the panel.
  */
-export function DevTools({ onClose }: { onClose: () => void }) {
+export function EditLayoutPanel({ onClose }: { onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
   useReturnFocus(closeRef, 'keyboard');
   const viewport = useViewport();

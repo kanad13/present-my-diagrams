@@ -48,7 +48,7 @@ export const SHOTS = [
     address: '040-multi-az-vpc/overview',
     prepare: async (page) => {
       await page.locator('[data-pmd-settings="true"]').click();
-      await page.locator('[data-pmd-devtools]').click();
+      await page.locator('[data-pmd-edit-layout]').click();
       await page.locator('aside[aria-label="Edit Layout panel"]').waitFor();
       await page.waitForTimeout(300);
       await fit(page);
@@ -71,7 +71,7 @@ export const SHOTS = [
       await page.locator('[data-pmd-back="true"]').waitFor();
     },
   },
-  { file: '110-building-blocks.png', address: '990-smoke-fixture/overview' },
+  { file: '110-building-blocks.png', address: '990-building-blocks/overview' },
   {
     file: '120-zoom-to-area.png',
     address: '040-multi-az-vpc/overview',

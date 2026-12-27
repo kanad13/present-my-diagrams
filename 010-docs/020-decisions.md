@@ -152,7 +152,7 @@ This file holds the fixed project context and the active architectural decision 
 - Open the details of a focused card or line with `Enter`. A panel opened from the keyboard takes focus and gives it back when it closes.
 - Leave browser shortcuts and form fields their own keys.
 - Close the detail drawer on a click anywhere outside it. Moving the canvas keeps it open.
-- Close one layer per `Escape`: zoom box, slide list, popup, detail drawer, DevTools, then Slide View.
+- Close one layer per `Escape`: zoom box, slide list, popup, detail drawer, Edit Layout, then Slide View.
 - Soften cards without a direct line to the hovered card to `0.35`, in Overview only.
 - Keep every control usable in narrow windows.
 
@@ -345,7 +345,7 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Ship reusable diagram and presentation templates directly in [030-diagrams/](../030-diagrams/README.md) (`020`–`110`), with [990-smoke-fixture.json](../030-diagrams/990-smoke-fixture.json) last as the agent building-block reference.
+- Ship reusable diagram and presentation templates directly in [030-diagrams/](../030-diagrams/README.md) (`020`–`110`), with [990-building-blocks.json](../030-diagrams/990-building-blocks.json) last as the agent building-block reference.
 - Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), whose Slide 1 shows an orientation card plus all 10 templates and reference diagrams (`030`–`990`) via `opensDiagram` links, with Slides 2 and 3 holding universal quality drivers and scope boundaries.
 - Give each pattern template (`030`–`110`) a dedicated `Template Guide` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained and blind-reader ready.
 - Keep raw schema limits and port-spreading rules centralized in [030-diagrams/AGENTS.md](../030-diagrams/AGENTS.md) so template notes never drift from the contract.

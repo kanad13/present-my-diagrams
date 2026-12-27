@@ -1,5 +1,5 @@
 /**
- * Keyboard focus rules for the drawer, DevTools, and the popups.
+ * Keyboard focus rules for the drawer, Edit Layout panel, and the popups.
  *
  * A panel that opens from the keyboard takes focus, so its content comes next for
  * keyboard and screen-reader users. Closing it returns focus to the control that

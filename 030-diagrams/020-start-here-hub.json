@@ -7,14 +7,14 @@
     "repository": "https://github.com/kanad13/present-my-diagrams"
   },
   "title": "Start Here: Diagram & Slide Hub",
-  "subtitle": "Interactive template gallery: open any archetype, inspect details, or step through slides",
+  "subtitle": "Interactive template gallery: open any pattern, inspect details, or step through slides",
   "direction": "LR",
   "initialView": "slides",
   "slides": [
     {
       "id": "gallery",
       "title": "1. Template & Slide Gallery",
-      "caption": "Select Open on any card to explore a diagram or deck, or select i (bottom-left) for website, GitHub, and licenses.",
+      "caption": "Select Open on any card to explore, or select i (bottom-left) for videos, GitHub, and licenses.",
       "targetIds": [
         "hub-welcome",
         "hub-c4",
@@ -32,7 +32,7 @@
     {
       "id": "quality-drivers",
       "title": "2. What Makes a Good Diagram",
-      "caption": "Every template passes a blind-reader check on Slide 1 with zero drawer text.",
+      "caption": "Every template is self-contained on Slide 1 with zero side-panel text required.",
       "targetIds": [
         "guide-drivers"
       ]
@@ -57,7 +57,7 @@
       "items": [
         "Explore every diagram and slide template built by this tool.",
         "Select Open on any card, or press → for design rules.",
-        "Select i (bottom-left) for the site, GitHub, and licenses."
+        "Select i for videos, docs, and licenses, or ? for shortcuts."
       ],
       "details": [
         "This single HTML file bundles the viewer, every template, and all license notices with zero servers or tracking.",
@@ -98,7 +98,7 @@
       "subtitle": "Every card, table, port & line kind",
       "tag": "REFERENCE",
       "tone": "neutral",
-      "opensDiagram": "990-smoke-fixture",
+      "opensDiagram": "990-building-blocks",
       "details": [
         "Shows one example of every node kind, port kind, and edge kind supported by 030-diagrams/010-schema.json.",
         "Keep this reference file when deleting bundled samples to start a clean workspace."
@@ -279,13 +279,13 @@
       "tag": "PRINCIPLES",
       "tone": "blue",
       "items": [
-        "Blind-reader legibility: Slide 1 explains structure, flow, and failure paths with zero drawer text.",
+        "Self-contained at a glance: Slide 1 explains structure, flow, and failure paths without side-panel text.",
         "Semantic compression: Every border, tone, dash, or port label encodes a real domain distinction.",
         "Explicit operational paths: Draw live traffic, rework loops, and failure routes instead of static boxes.",
         "Agent maintainability: Conform to 030-diagrams/010-schema.json and let elkjs compute unpinned geometry."
       ],
       "details": [
-        "Every template in this catalog passes a blind comprehension check using Slide 1 PNG alone.",
+        "Every template in this catalog reads clearly from Slide 1 alone without opening the detail drawer.",
         "Keep details drawers for owners, SLAs, protocols, and step-by-step adaptation instructions.",
         "Full schema caps and port-spreading rules live in 030-diagrams/AGENTS.md (one home per fact)."
       ],
