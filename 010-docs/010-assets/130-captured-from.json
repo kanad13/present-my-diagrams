@@ -18,7 +18,7 @@
   "020-app/030-controls/ZoomSlider.tsx": "5f4df6dd55550e6a",
   "020-app/030-controls/index.ts": "b96b9ca72b3e2309",
   "020-app/030-controls/usePointerBlur.ts": "cd6d06b6b291020d",
-  "020-app/040-misc/AboutPanel.tsx": "5973ae01013a5606",
+  "020-app/040-misc/AboutPanel.tsx": "54e2282308a56bef",
   "020-app/040-misc/DetailDrawer.tsx": "dc42d9b5ff711504",
   "020-app/040-misc/DevTools.tsx": "9e93b69cd42489c8",
   "020-app/040-misc/SettingsPanel.tsx": "0f0d7002b1be75b7",

@@ -79,7 +79,7 @@ export function AboutPanel({ onClose }: { onClose: () => void }) {
       </div>
 
       <p className="leading-relaxed text-slate-600 dark:text-slate-300">
-        Open AI-built diagrams and slide decks in one offline file. Everything runs locally with no servers or tracking.
+        Let AI draw your diagrams and presentations. You just prompt. Free, open source, and runs offline.
       </p>
 
       <div className="mt-3 space-y-1.5">
