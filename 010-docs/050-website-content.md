@@ -48,7 +48,7 @@ First-time visitors learn five core facts on `/`. An AI assistant draws diagrams
 4. **Ask, change, and present:** Three steps using `pick-a-template`, `ai-update`, and `present-and-reveal`.
 5. **Explore without clutter:** Showcases `drill-and-zoom`, `line-details`, `find-a-card`, and `pin-positions`.
 6. **Pick a template by job:** Close-up previews for VPC, ER data model, and slide deck plus links to all templates.
-7. **Built for privacy, enterprise, and Git:** Highlights zero-cloud privacy, internal sharing, Git-native JSON diffs, multilingual output, local PDF export, the company-use page, and the security page.
+7. **Built for privacy, enterprise, and Git:** Highlights privacy with no cloud service, internal sharing, Git-native JSON diffs, multilingual output, local PDF export, the company-use page, and the security page.
 8. **Start in 60 seconds:** Shows public `npm install -D present-my-diagrams`, zero-terminal AI prompt, and source clone commands.
 9. **Scope, tool fit, and guides:** Frames companion tools constructively, answers common questions, and links to remaining guides.
 
@@ -67,7 +67,7 @@ Videos stay on GitHub as defined in [ADR-120](020-decisions.md#adr-120---demo-vi
 | :--- | :--- | :--- |
 | One topic per URL with direct answer near the top | [Bing guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a) | Every route targets one unique query and answers it in the opening paragraph. |
 | Descriptive images, alt text, and sitemap `<lastmod>` | Bing guidelines | Screenshots use descriptive filenames, alt text, and Git commit dates in `sitemap.xml`. |
-| IndexNow submission | Bing guidelines | Pending owner approval. |
+| IndexNow submission | Bing guidelines | Requires owner approval. |
 | Useful static HTML without filler | [Google AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) | All pages render static HTML without requiring scripts. |
 | Honest structured data | [Google software markup](https://developers.google.com/search/docs/appearance/structured-data/software-app) | `SoftwareApplication` metadata omits invented ratings or reviews. |
 

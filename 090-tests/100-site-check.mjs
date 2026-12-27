@@ -72,7 +72,7 @@ function checkTargetExists(href) {
 }
 
 /**
- * Strips single-line comments and parses `wrangler.jsonc` safely.
+ * Strips whole-line comments and parses `wrangler.jsonc`.
  *
  * @param {string} text Raw JSONC text.
  * @returns {object} Parsed configuration object.

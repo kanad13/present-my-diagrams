@@ -427,7 +427,7 @@ export function loadGuides() {
     .sort((a, b) => a.order - b.order);
 }
 
-/** Loads all reusable templates (`030`–`990`) directly from `030-diagrams/*.json`. */
+/** Loads the templates that `TEMPLATE_META` lists from `030-diagrams/`. */
 export function loadTemplates() {
   return Object.entries(TEMPLATE_META).map(([id, meta]) => {
     const file = `${id}.json`;
@@ -649,7 +649,7 @@ function homeBody(guides, templates) {
     <section class="band">
       <h2>Built for privacy, enterprise, and Git</h2>
       <div class="private">
-        <div><h3>Privacy and enterprise ready</h3><p>Zero vendor servers, accounts, or uploads. Host ${link('/offline-html-diagrams/', 'offline HTML files')} on intranets, SharePoint, or air-gapped networks. Pair with local or approved AI models. ${link('/enterprise/', 'Check it for company use')}, or see ${link('/security/', 'how it is secured and tested')}.</p></div>
+        <div><h3>Privacy and enterprise ready</h3><p>Zero vendor servers, accounts, or uploads. Host ${link('/offline-html-diagrams/', 'offline HTML files')} on intranets, SharePoint, or air-gapped networks. Pair with local or approved AI models. ${link('/enterprise/', 'Check it for company use')}, or see ${link('/security/', 'its security tests')}.</p></div>
         <div><h3>Git-native version control</h3><p>Each diagram is plain-text JSON. Keep it beside your code, diff changes in pull requests, and roll back cleanly.</p></div>
         <div><h3>Multilingual and printable</h3><p>Create or translate decks in any language. Print one landscape page per slide with ${link('/diagram-to-pdf/', 'local PDF export')}.</p></div>
       </div>

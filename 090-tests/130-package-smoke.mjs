@@ -5,6 +5,7 @@
  *   Proves that a real user with zero `.npmrc` config and zero tokens can install
  *   `present-my-diagrams` from `https://registry.npmjs.org`, scaffold a workspace,
  *   lay out, validate, build, and open `dist/index.html` offline in Chromium.
+ *   Also proves that the registry holds a provenance record for the version.
  *
  * Approach & Invariants:
  *   Excluded from offline `npm run verify`. Uses a temporary directory and passes
@@ -29,6 +30,14 @@ const SPEC = `${PKG.name}@${PKG.version}`;
 export async function runPackageSmoke() {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-live-npm-'));
   try {
+    // The security page promises this record for every version.
+    const predicate = execFileSync(
+      'npm',
+      ['view', SPEC, 'dist.attestations.provenance.predicateType', '--registry=https://registry.npmjs.org'],
+      { encoding: 'utf8' }
+    ).trim();
+    assert.match(predicate, /^https:\/\/slsa\.dev\/provenance\//, `${SPEC} has no provenance record on the registry.`);
+
     fs.writeFileSync(path.join(tmpDir, 'package.json'), JSON.stringify({ name: 'pmd-live-smoke', private: true }));
     execFileSync(
       'npm',

@@ -7,8 +7,8 @@
  *
  * Approach & Invariants:
  *   Exports every diagram to a temporary folder. Reads cards and lines from the
- *   printed page, and proves that the ink reached the paper by comparing the PDF's
- *   own drawing commands page by page. Also proves that a failed export leaves no file.
+ *   printed page, and proves that the ink reached the paper by counting the drawing
+ *   commands on each page of the PDF. Also proves that a failed export leaves no file.
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';

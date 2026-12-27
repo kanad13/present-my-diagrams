@@ -14,7 +14,7 @@ Read [AGENTS.md](AGENTS.md) before you change a script. [Documentation & Contrib
 - [010-layout.mjs](010-layout.mjs): Sizes and places the cards of a diagram, and writes the tool credit.
 - [020-capture-doc-assets.mjs](020-capture-doc-assets.mjs): Takes the screenshots in `010-docs/010-assets/`, and records the sources that they show.
 - [030-browser.mjs](030-browser.mjs): Starts Chromium or WebKit, and blocks the network for every script and check that opens the viewer.
-- [040-credits.mjs](040-credits.mjs): Reads the creator credit from `package.json`.
+- [040-credits.mjs](040-credits.mjs): Reads and stamps the creator credit from `package.json`.
 - [050-export-pdf.mjs](050-export-pdf.mjs): Prints one diagram or deck to `exports/<id>.pdf`.
 - [060-project-files.mjs](060-project-files.mjs): Shared paths, diagram list, and the check for an outdated build.
 - [090-build-site.mjs](090-build-site.mjs): Builds the static SEO website, `/templates/` directory, per-template pages, and `/demo/` bundle into `dist-site/`.

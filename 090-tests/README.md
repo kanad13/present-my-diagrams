@@ -12,9 +12,9 @@ Run the full suite from the repository root:
 npm run verify
 ```
 
-It needs Node.js 22.12 or newer, `npm install`, and one run of `npm run setup:browser`. On Linux, run `npx playwright install --with-deps chromium` instead. Without the matching browsers, the checks print a warning and use older downloads, or an installed Chrome or Edge in place of Chromium.
+Install Node.js 22.12 or newer. Run `npm install`, then run `npm run setup:browser` once. On Linux, run `npx playwright install --with-deps chromium` instead. Without the matching browsers, the checks print a warning and use older downloads, or an installed Chrome or Edge in place of Chromium.
 
-The [verify workflow](../.github/workflows/verify.yml) runs the same command on GitHub for every pull request and every push. It also runs `npm audit`, and runs the package check on Windows and on the oldest supported Node.js.
+The [verify workflow](../.github/workflows/verify.yml) runs the same command on GitHub for every pull request and every push. It also runs `npm audit`. A second job runs the package check on Windows and on the oldest supported Node.js.
 
 ## Workflow Verification Map
 
@@ -40,13 +40,14 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 | `npm run check:visual` | Changing a diagram or the viewer | In every diagram, slide, and step, everything in the file appears, no text is hidden or cut off, and nothing overlaps. |
 | `npm run check:navigation` | Changing the viewer | The controls, `Settings` and `About` popups, bottom-right `Map` dock, elevated minimap, tooltips, mouse gestures, shortcuts, hub completeness, and page addresses work without overlapping bars. The user guide names only controls that exist, and lists every shortcut. On a Mac, it runs in Chromium and WebKit. |
 | `npm run check:export` | Changing the viewer or the export | Each diagram prints to a PDF with the right pages, cards, lines, and text. A failed export writes no file. |
-| `npm run check:site` | Changing `050-site/`, `090-build-site.mjs`, or `wrangler.jsonc` | The user guide plays every video in `demo-video.config.mjs`. The built `dist-site/` has every required page including `404.html`, valid SEO metadata, JSON-LD, sitemap with `<lastmod>`, `robots.txt`, `llms.txt`, `llms-full.txt`, `_headers`, `security.txt`, valid `wrangler.jsonc`, Cloudflare hosting in the Privacy Notice, valid local links, links that open in a new tab without a referrer, no destination linked twice on a page, enforced HTTP headers and CSP on `/` and `/demo/`, and a byte-identical `/demo/index.html` that opens cleanly over HTTP and `file://`. |
-| `npm run check:package` | Changing `package.json`, `110-cli.mjs`, `vite.config.ts`, or build/layout scripts | Packs the real `.tgz` tarball, installs it without install scripts in a temporary consumer folder, runs `pmd init`, `layout`, `check`, and `build`, and opens the output HTML offline in Chromium. The build keeps the user's diagrams and packages, writes no local folder into the page, and also works in a project that holds an older Vite and React. A second `init` changes nothing, and `npm sbom` lists the package. |
-| `npm run check:security` | Changing the viewer, `vite.config.ts`, a workflow, or a dependency | The built page shows from a folder, a web server, and inner frames. Attacks reach no other server and run no code, while a copy without the policy lets them through. Markup in diagram text stays text. Workflows, dependencies, licenses, and tracked files follow the rules on the [security page](../050-site/010-guides/120-security.md). |
-| `npm run smoke:site` | After deploying `presentmydiagrams.com` | Live Cloudflare edge returns `200` with `_headers` security/CSP rules on `/` and `/demo/`, a `security.txt` that stays valid for 30 days, `ETag` without `immutable` on `/assets/site.css`, `404` on `/nonexistent`, `301` from `www` (HTTP and HTTPS) to apex, and renders `/demo/` in Chromium with zero errors. Excluded from offline `npm run verify`. |
-| `npm run smoke:package` | After publishing to `npmjs.org` | Installs live `present-my-diagrams` with zero auth tokens in an isolated temp folder, runs `init`, `layout`, `check`, and `build` with `--dir ./diagrams`, and opens `diagrams/dist/index.html` offline in Chromium. Excluded from offline `npm run verify`. |
+| `npm run check:site` | Changing `050-site/`, `090-build-site.mjs`, or `wrangler.jsonc` | The user guide plays every video in `demo-video.config.mjs`. `dist-site/` has every required page, including `404.html`. It has valid SEO metadata, JSON-LD, and a sitemap with `<lastmod>`. It has `robots.txt`, `llms.txt`, `llms-full.txt`, `_headers`, `security.txt`, and a valid `wrangler.jsonc`. The Privacy Notice names Cloudflare hosting. Local links work, open in a new tab without a referrer, and appear once per page. `/` and `/demo/` carry their headers and policy. `/demo/index.html` matches the offline file and opens over HTTP and `file://`. |
+| `npm run check:package` | Changing `package.json`, `110-cli.mjs`, `vite.config.ts`, or build/layout scripts | The packed `.tgz` installs without install scripts. `pmd init`, `layout`, `check`, and `build` run, and the page opens offline in Chromium. The build keeps the user's diagrams and packages. It writes no local folder into the page. It also works beside an older Vite and React. A second `init` changes no diagram. `build` keeps a page that another tool built, and rejects unknown arguments. Users receive no install script except `fsevents`. `npm sbom` lists the package. |
+| `npm run check:security` | Changing the viewer, `vite.config.ts`, a workflow, or a dependency | The built page shows from a folder, a web server, and inner frames. Attacks reach no other server and run no code. A copy without the policy lets them through. Markup in diagram text stays text. Workflows, dependencies, licenses, and tracked files follow the rules on the [security page](../050-site/010-guides/120-security.md). |
+| `npm run smoke:site` | After deploying `presentmydiagrams.com` | The live site returns `200` with its security headers on `/` and `/demo/`. Its `security.txt` stays valid for 30 days. `/assets/site.css` has an `ETag` and no `immutable`. `/nonexistent` returns `404`. `www` redirects to the apex with `301`. `/demo/` renders in Chromium with zero errors. `npm run verify` skips this check. |
+| `npm run smoke:package` | After publishing to `npmjs.org` | Installs live `present-my-diagrams` with zero auth tokens in an isolated temp folder, runs `init`, `layout`, `check`, and `build` with `--dir ./diagrams`. It requires a provenance record for the version, and opens `diagrams/dist/index.html` offline in Chromium. Excluded from offline `npm run verify`. |
 
-- `check:visual`, `check:navigation`, `check:export`, and `check:security` need a current build, and stop when the build is older than its sources.
+- `check:visual`, `check:navigation`, `check:export`, and `check:security` need a current build.
+- These checks stop when the build is older than its sources.
 - They open the built file over `file://` and fail on any network request.
 - `npm run verify` runs all checks, including `build:site` and `check:site`.
 
@@ -59,8 +60,12 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 ## Manual Verification Gates
 
 - **Cold start:** Start at the [root README](../README.md). Reach the decisions, the main content, and this file in at most two clicks each.
-- **After a release:** Open the [npm page](https://www.npmjs.com/package/present-my-diagrams) and confirm that the Readme tab shows the README.
-- **After a change to the security policy or the build:** Upload `dist/index.html` to SharePoint and attach it in Confluence, and confirm that the diagram shows.
+- **After a release:**
+  - Open the [npm page](https://www.npmjs.com/package/present-my-diagrams).
+  - Confirm that the Readme tab shows the README.
+- **After a change to the security policy or the build:**
+  - Upload `dist/index.html` to SharePoint and attach it in Confluence.
+  - Confirm that the diagram shows in both.
 
 ## What the Checks Cannot See
 
@@ -71,7 +76,7 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 - **Videos:** No check watches a video. Open each contact sheet in `exports/videos/` before you publish.
 - **Deleted samples:** `check:navigation` uses the bundled samples. It skips a scenario whose sample is missing, and prints how many it skipped. `check:docs` skips the screenshots when any of their samples is missing.
 - **Live edge routing:** `npm run verify` runs offline and does not check Cloudflare DNS, TLS, `www` redirects, or edge `_headers` execution. Run `npm run smoke:site` after deploying to `presentmydiagrams.com`.
-- **Company platforms:** The security check imitates the inner frames that document libraries use. It does not run SharePoint or Confluence.
+- **Company platforms:** The security check imitates the inner frames of document libraries, without running SharePoint or Confluence.
 - **Other package managers:** The package check uses npm only.
 - **Scripts and tests:** TypeScript checks only `020-app/`.
 
@@ -82,7 +87,7 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 - [020-schema-check.mjs](020-schema-check.mjs): Schema evaluation and references inside and between diagrams.
 - [030-visual-verify.mjs](030-visual-verify.mjs): Rendered result of every diagram, slide, and step.
 - [040-unit-tests.mjs](040-unit-tests.mjs): Layout, deck rules, page addresses, and shared helpers.
-- [050-navigation-verify.mjs](050-navigation-verify.mjs): Controls, shortcuts, addresses, and licenses.
+- [050-navigation-verify.mjs](050-navigation-verify.mjs): Controls, shortcuts, addresses, and licenses. It steps the page's clock to check that each view change glides.
 - [060-export-verify.mjs](060-export-verify.mjs): PDF export and its failure cases.
 - [070-contract-tests.mjs](070-contract-tests.mjs): Accepted and rejected input for the static checkers.
 - [080-docs-check.mjs](080-docs-check.mjs): Screenshots against the viewer sources that they show.
@@ -90,7 +95,7 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 - [110-site-smoke.mjs](110-site-smoke.mjs): Post-deploy live smoke check for `https://presentmydiagrams.com`.
 - [120-package-check.mjs](120-package-check.mjs): End-to-end tarball pack, isolated install, CLI workflow, and offline Chromium smoke check.
 - [130-package-smoke.mjs](130-package-smoke.mjs): Post-publish live smoke check installing `present-my-diagrams` directly from `npmjs.org`.
-- [140-security-check.mjs](140-security-check.mjs): Attacks on the built page, and rules for workflows, dependencies, and secrets.
+- [140-security-check.mjs](140-security-check.mjs): Attacks on the built page, and rules for workflows, dependencies, licenses, and secrets.
 
 ## Navigation
 

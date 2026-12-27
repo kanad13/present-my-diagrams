@@ -22,6 +22,8 @@ import { fileURLToPath } from 'node:url';
 
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PKG = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
+// The generator tag that `vite.config.ts` writes into each built page.
+const OWN_PAGE_MARK = '<meta name="generator" content="PresentMyDiagrams ';
 const MINIMAL_FILES = new Set([
   '010-schema.json',
   '020-start-here-hub.json',
@@ -41,9 +43,22 @@ Usage:
   pmd --help                             Show this help text
 `;
 
-/** Builds standalone AI-assistant authoring rules with zero links outside the consumer workspace. */
-function buildConsumerAgentsMd(dirFlagHint) {
-  const suffix = dirFlagHint ? ` --dir ${dirFlagHint}` : '';
+/**
+ * Formats ` --dir <path>` for the generated commands, quoted when a shell would split the path.
+ *
+ * @returns {string} The flag with a leading space, or an empty string.
+ */
+function dirFlag(dirHint) {
+  if (!dirHint) return '';
+  return /^[\w./\\-]+$/.test(dirHint) ? ` --dir ${dirHint}` : ` --dir "${dirHint}"`;
+}
+
+/**
+ * Builds standalone AI-assistant authoring rules with zero links outside the consumer workspace.
+ *
+ * @returns {string} Markdown for the `AGENTS.md` of a new diagram folder.
+ */
+function buildConsumerAgentsMd(suffix) {
   return `# Diagrams Authoring Rules (\`030-diagrams/\`)
 
 This folder holds every diagram and presentation deck built into \`dist/index.html\`. Read this file and [010-schema.json](010-schema.json) before creating or editing any diagram JSON file.
@@ -113,7 +128,11 @@ function findPackageDir(name) {
   }
 }
 
-/** Extracts an optional `--dir <path>` or `--dir=<path>` flag from CLI args. */
+/**
+ * Extracts an optional `--dir <path>` or `--dir=<path>` flag from CLI args.
+ *
+ * @returns {{ workdir: string, rest: string[] }} Diagram workspace, and the arguments that are left.
+ */
 function parseDirArg(args, defaultCwd) {
   const rest = [];
   let dir = defaultCwd;
@@ -137,6 +156,7 @@ function parseDirArg(args, defaultCwd) {
   return { workdir: dir, rest };
 }
 
+/** Runs one of this package's scripts against the workspace, and exits with its status on failure. */
 function runScript(relScript, args, workdir) {
   execFileSync(process.execPath, [path.join(PACKAGE_ROOT, relScript), ...args], {
     cwd: workdir,
@@ -145,9 +165,25 @@ function runScript(relScript, args, workdir) {
   });
 }
 
+/** Removes card links to diagrams that the minimal set leaves out, so `pmd check` passes. */
+function dropMissingLinks(folder) {
+  const files = fs.readdirSync(folder).filter((name) => name.endsWith('.json') && name !== '010-schema.json');
+  for (const name of files) {
+    const file = path.join(folder, name);
+    const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const node of doc.nodes) {
+      if (node.opensDiagram && !files.includes(`${node.opensDiagram}.json`)) delete node.opensDiagram;
+    }
+    fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
+  }
+}
+
+/** Copies the templates into a new `030-diagrams/` folder. It stops if that folder already holds files. */
 function initWorkspace(args, cwd) {
   const minimal = args.includes('--minimal');
   const positional = args.filter((a) => !a.startsWith('-'));
+  const unknown = [...args.filter((a) => a.startsWith('-') && a !== '--minimal'), ...positional.slice(1)];
+  if (unknown.length > 0) throw new Error(`Unknown argument "${unknown[0]}". Usage: pmd init [dir] [--minimal]`);
   const rawTarget = positional[0] ?? '.';
   const targetDir = path.resolve(cwd, rawTarget);
   const relHint = path.resolve(targetDir) === path.resolve(cwd) ? '' : rawTarget;
@@ -164,12 +200,13 @@ function initWorkspace(args, cwd) {
     if (minimal && !MINIMAL_FILES.has(entry)) continue;
     fs.copyFileSync(path.join(sourceDiagrams, entry), path.join(targetDiagrams, entry));
   }
+  if (minimal) dropMissingLinks(targetDiagrams);
   // Write standalone consumer rules instead of copying repo-internal links and npm scripts.
-  fs.writeFileSync(path.join(targetDiagrams, 'AGENTS.md'), buildConsumerAgentsMd(relHint));
+  const flag = dirFlag(relHint);
+  fs.writeFileSync(path.join(targetDiagrams, 'AGENTS.md'), buildConsumerAgentsMd(flag));
 
   const readmePath = path.join(targetDir, 'README.md');
   if (!fs.existsSync(readmePath)) {
-    const flag = relHint ? ` --dir ${relHint}` : '';
     fs.writeFileSync(
       readmePath,
       `# Diagrams Workspace\n\nEdit or add diagram JSON files in \`030-diagrams/\`, then run:\n\n\`\`\`bash\nnpx pmd layout${flag}\nnpx pmd check${flag}\nnpx pmd build${flag}\n\`\`\`\n\nOpen \`dist/index.html\` in your browser. To export a PDF (requires Playwright):\n\n\`\`\`bash\nnpx pmd export-pdf <diagram-id>${flag}\n\`\`\`\n`
@@ -177,7 +214,6 @@ function initWorkspace(args, cwd) {
   }
   const agentsPath = path.join(targetDir, 'AGENTS.md');
   if (!fs.existsSync(agentsPath)) {
-    const flag = relHint ? ` --dir ${relHint}` : '';
     fs.writeFileSync(
       agentsPath,
       `# Workspace Instructions\n\nRead [030-diagrams/AGENTS.md](030-diagrams/AGENTS.md) before creating or editing any diagram JSON.\n\nRun \`npx pmd layout${flag} && npx pmd check${flag} && npx pmd build${flag}\` after every diagram change.\n`
@@ -187,12 +223,21 @@ function initWorkspace(args, cwd) {
   console.log(`Initialized PresentMyDiagrams workspace in ${targetDir} (${minimal ? 'minimal' : 'all templates'}).`);
 }
 
+/** Builds the viewer in a temporary folder, then copies the one finished page into the workspace. */
 function buildWorkspace(workdir) {
   const callerDiagrams = path.join(workdir, '030-diagrams');
   if (!fs.existsSync(callerDiagrams)) {
     throw new Error(`No 030-diagrams/ directory in ${workdir}. Run "pmd init" or pass "--dir <path>".`);
   }
+  // A user's own web app can build into the same folder, so only a page from this tool is replaced.
+  const outFile = path.join(workdir, 'dist', 'index.html');
+  if (fs.existsSync(outFile) && !fs.readFileSync(outFile, 'utf8').includes(OWN_PAGE_MARK)) {
+    throw new Error(`${outFile} was not built by PresentMyDiagrams. Move it, or choose another folder with --dir.`);
+  }
   const viteBin = path.join(findPackageDir('vite'), 'bin', 'vite.js');
+  if (viteBin.includes('?')) {
+    throw new Error(`Cannot build from a folder whose path holds "?": ${viteBin}. Rename that folder.`);
+  }
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-cli-build-'));
   try {
     // A junction needs no administrator rights on Windows; other systems ignore the type.
@@ -208,21 +253,24 @@ function buildWorkspace(workdir) {
       fs.copyFileSync(path.join(PACKAGE_ROOT, name), path.join(tmpDir, name));
     }
     fs.symlinkSync(callerDiagrams, path.join(tmpDir, '030-diagrams'), 'junction');
-    execFileSync(process.execPath, [viteBin, 'build'], { cwd: tmpDir, stdio: 'inherit' });
-    const outDir = path.join(workdir, 'dist');
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.copyFileSync(path.join(tmpDir, 'dist', 'index.html'), path.join(outDir, 'index.html'));
-    console.log(`Built ${path.join(outDir, 'index.html')}.`);
+    // A NODE_ENV of "development" in the shell would ship the development build of React.
+    const env = { ...process.env, NODE_ENV: 'production' };
+    execFileSync(process.execPath, [viteBin, 'build'], { cwd: tmpDir, env, stdio: 'inherit' });
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.copyFileSync(path.join(tmpDir, 'dist', 'index.html'), outFile);
+    console.log(`Built ${outFile}.`);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 }
 
+/** Routes one command line to its command, and rejects what it does not know. */
 function main(argv) {
   const [command, ...args] = argv;
   const cwd = process.cwd();
 
-  if (!command || command === '--help' || command === '-h') {
+  // Help never runs a command, also in "pmd build --help".
+  if (!command || [command, ...args].some((arg) => arg === '--help' || arg === '-h')) {
     process.stdout.write(HELP_TEXT);
     return;
   }
@@ -245,6 +293,7 @@ function main(argv) {
     return;
   }
   if (command === 'build') {
+    if (rest.length > 0) throw new Error(`Unknown argument "${rest[0]}". Usage: pmd build [--dir <path>]`);
     buildWorkspace(workdir);
     return;
   }

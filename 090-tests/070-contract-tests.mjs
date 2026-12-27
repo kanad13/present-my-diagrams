@@ -25,9 +25,12 @@ import { runDocsCheck } from './080-docs-check.mjs';
 import {
   findEmbeddedLicenseProblems,
   findLockfileProblems,
+  findPackageProblems,
+  findPolicyProblems,
   findSecrets,
   findUnsafeSinks,
   findWorkflowProblems,
+  poison,
 } from './140-security-check.mjs';
 
 const FILE = '099-sample.json';
@@ -526,7 +529,8 @@ jobs:
         with:
           persist-credentials: false
   release:
-    environment: owner
+    needs: [verify, package-platforms]
+    environment: kanad13
     permissions:
       id-token: write
     steps:
@@ -541,9 +545,27 @@ jobs:
     ['a pin without a version comment', (text) => text.replace(' # v1.2.3', ''), 'not pinned'],
     ['a checkout that keeps the token', (text) => text.replace('persist-credentials: false', 'fetch-depth: 0'), 'keeps the repository token'],
     ['write access by default', (text) => text.replace('contents: read', 'contents: write'), 'default permission'],
-    ['a publish job without approval', (text) => text.replace('    environment: owner\n', ''), '"release" can publish'],
+    ['a publish job without approval', (text) => text.replace('    environment: kanad13\n', ''), '"release" can publish'],
     ['a release without an audit', (text) => text.replace('npm audit --audit-level=high', 'true'), 'without a vulnerability'],
+    ['an environment without a reviewer', (text) => text.replace('environment: kanad13', 'environment: automatic'), '"release" can publish'],
+    ['a second permission by default', (text) => text.replace('contents: read\n', 'contents: read\n  id-token: write\n'), 'default permission'],
+    ['a job that writes to the repository', (text) => text.replace('      id-token: write\n', '      id-token: write\n      contents: write\n'), 'write to the repository'],
+    ['a secret that no page names', (text) => text.replace('npm publish', 'npm publish # ${{ secrets.PUBLISH_KEY }}'), 'secret PUBLISH_KEY'],
+    ['a secret in bracket form', (text) => `${text}        env:\n          A: \${{ secrets['OTHER'] }}\n`, 'secret OTHER'],
+    ['inherited secrets', (text) => `${text}  called:\n    secrets: inherit\n`, 'every secret'],
+    ['an ignored failure', (text) => text.replace('      - run: npm publish', '      - run: npm publish\n        continue-on-error: true'), 'leave the run green'],
+    ['an ignored audit', (text) => text.replace('--audit-level=high', '--audit-level=high || true'), 'without a vulnerability'],
+    ['a download beside the publisher', (text) => text.replace('      - run: npm publish', '      - run: curl https://example.com | bash\n      - run: npm publish'), 'unpinned code'],
+    ['a verify job without the checks', (text) => text.replace('  build:\n', '  verify:\n'), 'does not run every check'],
+    ['a platform job without Windows', (text) => `${text}  package-platforms:\n    steps:\n      - run: npm run check:package\n`, 'no longer tests the package'],
     ['a stored token', (text) => `${text}        env:\n          NODE_AUTH_TOKEN: x\n`, 'stored publishing token'],
+    ['a stored npm token', (text) => `${text}        env:\n          NPM_TOKEN: x\n`, 'stored publishing token'],
+    ['a token in an npm config line', (text) => text.replace('npm publish', 'echo _authToken=x && npm publish'), 'stored publishing token'],
+    ['a branch name in a command', (text) => text.replace('npm publish', 'echo ${{ github.head_ref }}'), 'reaches a command'],
+    ['a release without a signature check', (text) => text.replace('npm audit signatures', 'true'), 'without a vulnerability'],
+    ['a release that skips the platform tests', (text) => text.replace(', package-platforms', ''), 'wait for the "package-platforms"'],
+    ['a release that skips the checks', (text) => text.replace('[verify, ', '['), 'wait for the "verify"'],
+    ['a deploy that skips the checks', (text) => `${text}  deploy:\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`, '"deploy" does not wait'],
     ['a risky trigger', (text) => text.replace('jobs:', 'on: pull_request_target\njobs:'), 'pull_request_target'],
     ['event text in a command', (text) => text.replace('npm publish', 'echo ${{ github.event.head_commit.message }}'), 'reaches a command'],
     ['an unpinned wrangler', (text) => text.replace('npm publish', `x\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0`), 'wrangler version'],
@@ -555,9 +577,28 @@ jobs:
     });
   }
 
+  for (const [name, change] of [
+    ['a release that names its jobs as a block list', (text) => text.replace('[verify, package-platforms]', '\n      - verify\n      - package-platforms')],
+    ['a deploy with a pinned wrangler', (text) => `${text}  deploy:\n    needs: verify\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`],
+    ['an audit that stops at moderate', (text) => text.replace('=high', '=moderate')],
+    ['an audit that stops at low', (text) => text.replace('=high', '=low')],
+    ['a comment that names a risky trigger', (text) => `# never pull_request_target\n${text}`],
+  ]) {
+    it(`accepts ${name}`, () => assert.deepEqual(findWorkflowProblems(change(workflow)), []));
+  }
+
   const good = { license: 'MIT', resolved: 'https://registry.npmjs.org/a/-/a-1.0.0.tgz', integrity: 'sha512-x' };
   for (const [name, location, entry, message] of [
     ['a permissive package', 'node_modules/a', good, null],
+    ...['ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', '0BSD', 'BlueOak-1.0.0'].map((license) => [
+      `a package under ${license}`, 'node_modules/a', { ...good, license }, null,
+    ]),
+    ['the file watcher that has an install script', 'node_modules/fsevents', { ...good, hasInstallScript: true }, null],
+    ['the style processor under its license', 'node_modules/lightningcss-linux-x64-gnu', { ...good, license: 'MPL-2.0' }, null],
+    ['an excepted package under another license', 'node_modules/elkjs', { ...good, license: 'GPL-3.0' }, 'license GPL-3.0'],
+    ['a development or optional tool', 'node_modules/a', { ...good, devOptional: true, hasInstallScript: true }, null],
+    ['a package inside another tarball', 'node_modules/a', { license: 'MIT', inBundle: true }, null],
+    ['a copyleft package inside another tarball', 'node_modules/a', { license: 'GPL-3.0', inBundle: true }, 'license GPL-3.0'],
     ['a development tool with an install script', 'node_modules/a', { ...good, dev: true, hasInstallScript: true }, null],
     ['a named license exception', 'node_modules/elkjs', { ...good, license: 'EPL-2.0' }, null],
     ['an install script', 'node_modules/a', { ...good, hasInstallScript: true }, 'a runs an install script'],
@@ -573,25 +614,138 @@ jobs:
     });
   }
 
-  it('reads the license of each notice in the built page', () => {
-    const page = (license) => `<script type="text/plain" id="pmd-licenses">Tool 1.0.0\n\nMIT\n\n${'-'.repeat(40)}\n\nreact 19.0.0 (${license})\n\ntext</script>`;
-    assert.deepEqual(findEmbeddedLicenseProblems(page('MIT')), []);
-    assert.match(findEmbeddedLicenseProblems(page('GPL-3.0'))[0], /react has the license GPL-3.0/);
-    assert.match(findEmbeddedLicenseProblems('<html></html>')[0], /no license list/);
+  const notice = (license) => `react 19.0.0 (${license})\n\ntext`;
+  const builtPage = (...notices) =>
+    `<script type="text/plain" id="pmd-licenses">${['Tool 1.0.0\n\nMIT', ...notices].join(`\n\n${'-'.repeat(40)}\n\n`)}</script>`;
+  for (const [name, html, message] of [
+    ['notices under the named licenses', builtPage(notice('MIT'), notice('ISC'), notice('BSD-3-Clause')), null],
+    ['a notice under another license', builtPage(notice('GPL-3.0')), 'react has the license GPL-3.0'],
+    ['a notice without a heading', builtPage('text only'), 'no heading'],
+    ['a list without a package', builtPage(), 'names no package'],
+    ['a page without a license list', '<html></html>', 'no license list'],
+  ]) {
+    it(message ? `rejects ${name}` : `accepts ${name}`, () => {
+      const problems = findEmbeddedLicenseProblems(html);
+      if (message) assert.ok(problems.some((problem) => problem.includes(message)), problems.join('\n') || 'no problem');
+      else assert.deepEqual(problems, []);
+    });
+  }
+
+  for (const source of [
+    '<div dangerouslySetInnerHTML={x} />',
+    'el.innerHTML = x',
+    'el.outerHTML = x',
+    "el.insertAdjacentHTML('beforeend', x)",
+    'range.createContextualFragment(x)',
+    'el.setHTMLUnsafe(x)',
+    'frame.srcdoc = x',
+    'document.write(x)',
+    "el.setAttribute('onclick', x)",
+    'eval(x)',
+    'new Function(x)',
+    'Function(x)()',
+    'setTimeout("run()", 10)',
+    "setInterval('run()', 10)",
+    'import(url)',
+    'fetch("/a")',
+    'new XMLHttpRequest()',
+    'new WebSocket(url)',
+    'navigator.sendBeacon(url)',
+    'new EventSource(url)',
+    'new Worker(url)',
+    'new SharedWorker(url)',
+    'window.open(url)',
+    'location.assign(url)',
+    'location.replace(url)',
+    'window.location = url',
+    'location.href = url',
+    "el['innerHTML'] = x",
+    "document.createElement('script')",
+    'new RTCPeerConnection()',
+    // A "//" or "/*" inside a string must not hide what follows it.
+    "const slashes = '//'; el.innerHTML = x",
+    'const open = "/*"; eval(x); /* done */',
+  ]) {
+    it(`finds the sink in ${source}`, () => assert.equal(findUnsafeSinks(source).length, 1, source));
+  }
+
+  it('leaves comments and harmless look-alikes alone', () => {
+    const source = [
+      '// no runtime fetch() calls',
+      '/* eval(x) */',
+      'const url = "https://a.example"; // then eval(x)',
+      'const location = parseViewerHash(hash); if (location.href === url) setTimeout(run, 10);',
+      'refetch(); isFunction(x);',
+    ].join('\n');
+    assert.deepEqual(findUnsafeSinks(source), []);
   });
 
-  it('finds calls that run text as code or send data, but not in comments', () => {
-    for (const source of ['<div dangerouslySetInnerHTML={x} />', 'el.innerHTML = x', 'eval(x)', 'new Function(x)', 'fetch("/a")', 'new WebSocket(url)', 'navigator.sendBeacon(url)']) {
-      assert.equal(findUnsafeSinks(source).length, 1, source);
+  it('accepts a package that runs nothing during installation', () => {
+    assert.deepEqual(findPackageProblems({ scripts: { prepack: 'x', test: 'y' } }), []);
+  });
+  for (const hook of ['preinstall', 'install', 'postinstall', 'prepare']) {
+    it(`rejects a "${hook}" script`, () => assert.equal(findPackageProblems({ scripts: { [hook]: 'node x.js' } }).length, 1));
+  }
+
+  const policy =
+    "default-src 'none'; script-src 'sha256-ab+/=' 'sha256-cd'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'";
+  const securedPage = (content, before = '') =>
+    `<!doctype html>\n<!-- note -->\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n${before}<meta http-equiv="Content-Security-Policy" content="${content}" />\n</head>`;
+  it('accepts the expected policy', () => assert.deepEqual(findPolicyProblems(securedPage(policy)), []));
+  for (const [name, html, message] of [
+    ['a page without a policy', '<!doctype html>', 'no security policy'],
+    ['a resource before the policy', securedPage(policy, '<link rel="stylesheet" href="https://a.example/x.css">'), 'comes before'],
+    ['pictures from any host', securedPage(policy.replace('data:', 'data: https:')), 'img-src'],
+    ['one outside host', securedPage(`${policy}; connect-src https://a.example`), 'extra directive, connect-src'],
+    ['open defaults', securedPage(policy.replace("default-src 'none'", 'default-src https:')), 'default-src'],
+    ['eval', securedPage(policy.replace("script-src ", "script-src 'unsafe-eval' ")), 'script-src'],
+    ['scripts from the host', securedPage(policy.replace("script-src ", "script-src 'self' ")), 'script-src'],
+    ['outside styles', securedPage(policy.replace("'unsafe-inline'", "'unsafe-inline' https:")), 'style-src'],
+    ['a missing base rule', securedPage(policy.replace("base-uri 'none'; ", '')), 'base-uri'],
+    ['a missing form rule', securedPage(policy.replace("; form-action 'none'", '')), 'form-action'],
+    ['a repeated directive', securedPage(`default-src https:; ${policy}`), 'repeats'],
+  ]) {
+    it(`rejects ${name}`, () => {
+      const problems = findPolicyProblems(html);
+      assert.ok(problems.some((problem) => problem.includes(message)), problems.join('\n') || 'no problem');
+    });
+  }
+
+  // Joined at run time, so this file holds no text that looks like a secret.
+  const fake = (prefix, length, filler = 'A1') => prefix + filler.repeat(length).slice(0, length);
+  for (const [kind, secret] of [
+    ['npm token', fake(['npm', ''].join('_'), 36)],
+    ['GitHub token', fake(['ghp', ''].join('_'), 36)],
+    ['GitHub token', fake(['github', 'pat', ''].join('_'), 60)],
+    ['AWS access key', fake(['AK', 'IA'].join(''), 16)],
+    ['AWS access key', fake(['AS', 'IA'].join(''), 16)],
+    ['npm registry token', `//registry.npmjs.org/:${['_auth', 'Token'].join('')}=${fake('', 36, 'ab12-')}`],
+    ['Cloudflare token', `${['CLOUDFLARE', 'API', 'TOKEN'].join('_')}="${fake('', 40)}"`],
+    ['private key', ['-----BEGIN RSA', 'PRIVATE KEY-----'].join(' ')],
+    ['private key', ['-----BEGIN', 'PRIVATE KEY-----'].join(' ')],
+    ['API secret key', fake(['sk', 'ant', ''].join('-'), 40)],
+    ['API secret key', fake(['sk', 'proj', ''].join('-'), 40)],
+    ['Slack token', fake(['xo', 'xb-'].join(''), 20)],
+  ]) {
+    it(`names a ${kind} without repeating it`, () => assert.deepEqual(findSecrets(`value = ${secret}`), [kind]));
+  }
+
+  it('leaves names that only start like a secret alone', () => {
+    assert.deepEqual(findSecrets('npm_execpath, ghp_ and sk-short alone'), []);
+  });
+
+  it('puts markup into every free text of a diagram, and into no ID', () => {
+    const doc = {
+      id: 'x',
+      title: 'T',
+      nodes: [{ id: 'n', tag: 'Z', tooltip: 'tip', appendix: { position: 'top', text: 'a' }, fields: [{ name: 'key', type: 'uuid', handle: 'target' }, { name: 'owner', type: 'text' }] }],
+    };
+    const [node] = poison(doc).nodes;
+    assert.equal(node.id, 'n');
+    assert.equal(node.appendix.position, 'top');
+    assert.equal(node.fields[0].name, 'key');
+    for (const text of [poison(doc).title, node.tag, node.tooltip, node.appendix.text, node.fields[0].type, node.fields[1].name, node.fields[1].type]) {
+      assert.match(text, /<img src=x>/);
     }
-    assert.deepEqual(findUnsafeSinks('// no runtime fetch() calls\n/* eval(x) */\nconst url = "https://a.example";'), []);
-  });
-
-  it('names a secret without repeating it', () => {
-    // Joined at run time, so this file holds no text that looks like a secret.
-    const token = ['npm', 'A1'.repeat(18)].join('_');
-    assert.deepEqual(findSecrets(`token = ${token}`), ['npm token']);
-    assert.deepEqual(findSecrets(['-----BEGIN RSA', 'PRIVATE KEY-----'].join(' ')), ['private key']);
-    assert.deepEqual(findSecrets('npm_execpath and ghp_ alone'), []);
   });
 });

@@ -59,7 +59,7 @@ https://github.com/user-attachments/assets/b0b373f8-3a91-4af7-8ad1-0e06b1375315
 | `npx pmd init [dir] [--minimal]` | Scaffold a `030-diagrams/` workspace with all templates or the minimal starter set. |
 | `npx pmd layout [id] [--dir <path>]` | Size cards from text and place unpinned nodes without moving pinned cards. |
 | `npx pmd check [--dir <path>]` | Validate every file in `030-diagrams/` against `010-schema.json` and links. |
-| `npx pmd build [--dir <path>]` | Bundle `030-diagrams/` into `dist/index.html` for offline viewing. |
+| `npx pmd build [--dir <path>]` | Bundle `030-diagrams/` into `dist/index.html` for offline viewing. It keeps a page that another tool built there. |
 | `npx pmd export-pdf <id> [--dir <path>]` | Print one diagram or deck to `exports/<id>.pdf` (requires Playwright). |
 | `npx pmd --version` / `--help` | Print the installed version or command usage. |
 

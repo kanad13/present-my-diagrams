@@ -6,11 +6,11 @@ Use [private vulnerability reporting](https://github.com/kanad13/present-my-diag
 
 Include the version (`npx pmd --version`), the steps that show the problem, and the effect.
 
-One person maintains this project in their spare time. Reports get a best-effort response, with no guaranteed response time.
+One person maintains this project in their spare time. The maintainer answers reports when possible and promises no response time.
 
 ## Supported Versions
 
-Only the latest version of [`present-my-diagrams` on npm](https://www.npmjs.com/package/present-my-diagrams) receives security fixes. The website always runs the latest commit on `main`.
+Only the latest version of [`present-my-diagrams` on npm](https://www.npmjs.com/package/present-my-diagrams) receives security fixes. The website runs the latest commit on `main` that passes the tests.
 
 ## Scope
 
@@ -18,33 +18,42 @@ Only the latest version of [`present-my-diagrams` on npm](https://www.npmjs.com/
   - The `pmd` command-line tool and the files in the npm package.
   - The viewer inside `dist/index.html`, including its Content Security Policy.
   - The website `presentmydiagrams.com`.
-  - The release and deployment workflow in this repository.
+  - The workflow in this repository that releases and deploys.
 - **Out of scope:**
-  - The AI assistant that you use to edit diagrams. Report its problems to its provider.
+  - The AI assistant that you use to edit diagrams.
   - Anything that needs prior write access to the computer or repository that runs the build.
+
+Report problems with an AI assistant to its provider.
 
 ## Security Posture
 
 Each protection has an automated check. The check fails when the protection breaks.
 
-| Protection                                                                                    | Check                                                         |
-| :-------------------------------------------------------------------------------------------- | :------------------------------------------------------------ |
-| The built page refuses requests to other servers and runs only its own code.                  | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
-| Markup in a diagram shows as text.                                                            | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
-| Viewer source holds no call that turns text into code or markup.                              | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
-| Tracked files hold no token or private key of a known format.                                 | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
-| Workflows pin each action to a commit, store no publishing token, and audit before a release. | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
-| Only `fsevents` runs an install script, and each dependency license is listed.                | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
-| `pmd build` keeps the user's diagrams and packages, and writes no local folder into the page. | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
-| `pmd init` does not write into a folder that already holds diagrams.                          | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+| Protection                                                       | Check                                                         |
+| :--------------------------------------------------------------- | :------------------------------------------------------------ |
+| The built page refuses background requests to other servers.     | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Code added to the open page does not run.                        | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Markup in a diagram shows as text.                               | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Viewer source holds no call that turns text into code or markup. | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Viewer source holds no call that sends data or opens a page.     | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Tracked files hold no token or private key of a known format.    | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Workflows pin each action to a commit and store no npm token.    | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| A release waits for the audit and for every platform test.       | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Each dependency license is on an allowed list.                   | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Users receive no install script except `fsevents`.               | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+| The package itself runs no script during installation.           | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| `pmd build` keeps the user's diagrams and packages.              | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+| `pmd build` writes no local folder into the page.                | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+| `pmd build` replaces only a page that it built.                  | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+| `pmd init` does not write into a folder that holds diagrams.     | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
 
-The [verify workflow](workflows/verify.yml) runs these checks on each push and pull request. [How PresentMyDiagrams is secured and tested](https://presentmydiagrams.com/security/) explains them in plain words, with their limits.
+The [verify workflow](workflows/verify.yml) runs these checks on each push and pull request. [Security and testing](https://presentmydiagrams.com/security/) explains the checks in plain words, with their limits.
 
 ## Verify a Release
 
-GitHub Actions publishes each version through [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/), with a provenance attestation that names the source commit. A maintainer approves each release.
+GitHub Actions publishes each version through [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/). Each version carries a provenance attestation that names the source commit. A maintainer approves each release.
 
-Check the signatures and attestations of your installed packages:
+To check the signatures and attestations of your installed packages, run this command:
 
 ```bash
 npm audit signatures

@@ -14,7 +14,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
-import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { MADE_WITH, TOOL_AUTHOR_URL, TOOL_LICENSE, TOOL_VERSION } from './040-scripts/040-credits.mjs';
@@ -152,7 +151,7 @@ function contentSecurityPolicy(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(async ({ command }) => ({
   base: './',
   // A user's project can hold another React. Two copies in one page break the viewer.
   resolve: { dedupe: ['react', 'react-dom'] },
@@ -160,7 +159,9 @@ export default defineConfig({
     __PMD_ABOUT__: JSON.stringify({ ...MADE_WITH, authorUrl: TOOL_AUTHOR_URL, version: TOOL_VERSION, license: TOOL_LICENSE }),
   },
   plugins: [
-    react(),
+    // Fast Refresh serves development only. In a build, this plugin would import the Vite of a
+    // user's project, which can be too old for it.
+    command === 'serve' ? (await import('@vitejs/plugin-react')).default() : null,
     tailwindcss(),
     provenance(),
     // Remove Vite's module preloader: it fetches chunks, and a single HTML file has none.
@@ -173,4 +174,4 @@ export default defineConfig({
     cssCodeSplit: false,
     emptyOutDir: true,
   },
-});
+}));

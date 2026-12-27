@@ -40,7 +40,11 @@ function assertLocalMarkdownLinks(filePath) {
   }
 }
 
-/** Runs npm through its JavaScript entry point, which works on every system. */
+/**
+ * Runs npm through its JavaScript entry point, which works on every system.
+ *
+ * @returns {string | Buffer} Standard output of npm.
+ */
 function runNpm(args, options) {
   const cli = process.env.npm_execpath;
   return cli ? execFileSync(process.execPath, [cli, ...args], options) : execFileSync('npm', args, options);
@@ -61,6 +65,7 @@ function probeSecurityPolicy(page) {
     script.textContent = 'window.__pmdInjected = true';
     document.body.append(script);
     // Violation events arrive after the current task.
+    // A short pause between tries keeps the wait for the server from busy-looping.
     await new Promise((resolve) => setTimeout(resolve, 100));
     script.remove();
     return { fetched, injected: Boolean(window.__pmdInjected), violations: violations.sort() };
@@ -103,26 +108,64 @@ async function assertViewerOpens(builtHtml) {
  *
  * @param {string} tmpDir Folder for the project.
  * @param {string} tarball Packed package.
+ * @param {string} vite Version range of the project's own Vite.
+ * @param {string[]} flags Extra npm install flags.
  * @returns {string} Path of the page that `pmd build` wrote.
  */
-function buildInExistingApp(tmpDir, tarball) {
-  const appDir = path.join(tmpDir, 'existing-app');
+function buildInExistingApp(tmpDir, tarball, vite, flags = []) {
+  const appDir = path.join(tmpDir, `existing-app-${vite.replace(/\D/g, '')}`);
   fs.mkdirSync(appDir);
-  const devDependencies = { react: '^18.0.0', 'react-dom': '^18.0.0', vite: '^6.0.0' };
+  const devDependencies = { react: '^18.0.0', 'react-dom': '^18.0.0', vite };
   fs.writeFileSync(path.join(appDir, 'package.json'), JSON.stringify({ name: 'pmd-existing-app', version: '1.0.0', private: true, devDependencies }));
-  const install = (...args) => runNpm(['install', '--prefer-offline', '--ignore-scripts', '--no-audit', '--no-fund', ...args], { cwd: appDir, stdio: 'pipe' });
+  const install = (...args) => runNpm(['install', '--prefer-offline', '--ignore-scripts', '--no-audit', '--no-fund', ...flags, ...args], { cwd: appDir, stdio: 'pipe' });
   install();
   install(tarball);
   const cli = path.join(appDir, 'node_modules', PKG.name, '040-scripts', '110-cli.mjs');
+  // A shell that sets NODE_ENV for development must not change the shared page.
+  const env = { ...process.env, NODE_ENV: 'development' };
   for (const args of [['init', './diagrams'], ['build', '--dir', './diagrams']]) {
-    execFileSync(process.execPath, [cli, ...args], { cwd: appDir, stdio: 'pipe' });
+    execFileSync(process.execPath, [cli, ...args], { cwd: appDir, env, stdio: 'pipe' });
   }
   const version = JSON.parse(fs.readFileSync(path.join(appDir, 'node_modules', 'vite', 'package.json'), 'utf8')).version;
-  assert.ok(version.startsWith('6.'), `The project's own Vite changed to ${version}, so this check no longer covers a conflict.`);
-  return path.join(appDir, 'diagrams', 'dist', 'index.html');
+  assert.ok(`^${version}`.startsWith(vite.slice(0, 2)), `The project's own Vite changed to ${version}, so this check no longer covers a conflict.`);
+  const built = path.join(appDir, 'diagrams', 'dist', 'index.html');
+  // React prints this warning only in its development build.
+  assert.ok(!fs.readFileSync(built, 'utf8').includes('Each child in a list should have'), 'pmd build shipped the development build of React.');
+  return built;
 }
 
-/** Runs the end-to-end tarball packaging, install, CLI, and browser smoke check. */
+/**
+ * Proves that wrong arguments and foreign files stop the command before it writes.
+ *
+ * @param {(args: string[]) => import('node:child_process').SpawnSyncReturns<string>} run Runs `pmd`.
+ * @param {string} consumerDir Folder of the consumer project.
+ */
+function assertCautious(run, consumerDir) {
+  const own = path.join(consumerDir, 'own-app');
+  const page = path.join(own, 'dist', 'index.html');
+  fs.mkdirSync(path.dirname(page), { recursive: true });
+  assert.equal(run(['init', './own-app', '--minimal']).status, 0, 'pmd init --minimal failed.');
+  const checked = run(['check', '--dir', './own-app']);
+  assert.equal(checked.status, 0, `The minimal set fails pmd check:\n${checked.stderr}`);
+
+  fs.writeFileSync(page, '<!doctype html><title>My own app</title>');
+  assert.notEqual(run(['build', '--dir', './own-app']).status, 0, 'pmd build replaced a page that it did not build.');
+  assert.equal(fs.readFileSync(page, 'utf8'), '<!doctype html><title>My own app</title>', 'pmd build changed a foreign page.');
+  fs.rmSync(page);
+
+  assert.notEqual(run(['build', '--dir', './own-app', '--outDir', 'x']).status, 0, 'pmd build ignored an unknown argument.');
+  assert.equal(run(['build', '--dir', './own-app', '--help']).status, 0, 'pmd build --help failed.');
+  assert.ok(!fs.existsSync(page), 'A rejected command or a help request still built a page.');
+
+  assert.notEqual(run(['init', '--dir=elsewhere']).status, 0, 'pmd init ignored an unknown argument.');
+  assert.ok(!fs.existsSync(path.join(consumerDir, '030-diagrams')), 'A rejected pmd init still wrote diagrams.');
+}
+
+/**
+ * Runs the end-to-end tarball packaging, install, CLI, and browser smoke check.
+ *
+ * @returns {Promise<void>} Resolves when every package check passes.
+ */
 export async function runPackageCheck() {
   const tmpDir = fs.mkdtempSync(path.join(process.env.PMD_CHECK_ROOT || os.tmpdir(), 'pmd-pkg-check-'));
   try {
@@ -168,13 +211,20 @@ export async function runPackageCheck() {
     pmd(['init', `./${workspaceName}`], { stdio: 'pipe' });
     assert.ok(fs.existsSync(path.join(workspaceDir, '030-diagrams', '020-start-here-hub.json')));
 
+    // A generated command must survive a shell, so a folder name with a space is quoted.
+    const readme = fs.readFileSync(path.join(workspaceDir, 'README.md'), 'utf8');
+    assert.ok(readme.includes(`npx pmd build --dir "./${workspaceName}"`), 'pmd init wrote an unquoted folder path.');
+
     // A second run must not overwrite diagrams that the user has edited.
-    const hubFile = path.join(workspaceDir, '030-diagrams', '020-start-here-hub.json');
-    const edited = `${fs.readFileSync(hubFile, 'utf8')}\n`;
-    fs.writeFileSync(hubFile, edited);
+    const diagramFolder = path.join(workspaceDir, '030-diagrams');
+    const readDiagrams = () =>
+      Object.fromEntries(fs.readdirSync(diagramFolder).sort().map((name) => [name, fs.readFileSync(path.join(diagramFolder, name), 'utf8')]));
+    const hubFile = path.join(diagramFolder, '020-start-here-hub.json');
+    fs.writeFileSync(hubFile, `${fs.readFileSync(hubFile, 'utf8')}\n`);
+    const edited = readDiagrams();
     const again = spawnSync(command, [...prefix, 'init', `./${workspaceName}`], { cwd: consumerDir, encoding: 'utf8' });
     assert.notEqual(again.status, 0, 'pmd init wrote into a folder that already holds diagrams.');
-    assert.equal(fs.readFileSync(hubFile, 'utf8'), edited, 'pmd init changed an edited diagram.');
+    assert.deepEqual(readDiagrams(), edited, 'A second pmd init changed files in 030-diagrams/.');
 
     const consumerAgentsPath = path.join(workspaceDir, '030-diagrams', 'AGENTS.md');
     const consumerAgents = fs.readFileSync(consumerAgentsPath, 'utf8');
@@ -185,21 +235,30 @@ export async function runPackageCheck() {
 
     pmd(['layout', '--dir', `./${workspaceName}`], { stdio: 'pipe' });
     pmd(['check', '--dir', `./${workspaceName}`], { stdio: 'pipe' });
-    const listDiagrams = () => fs.readdirSync(path.join(workspaceDir, '030-diagrams')).sort();
-    const diagramsBefore = listDiagrams();
+    assertCautious((args) => spawnSync(command, [...prefix, ...args], { cwd: consumerDir, encoding: 'utf8' }), consumerDir);
+
+    const diagramsBefore = readDiagrams();
     pmd(['build', '--dir', `./${workspaceName}`], { stdio: 'pipe' });
     // The build links these folders into a temporary folder. Removing it must not follow the links.
-    assert.deepEqual(listDiagrams(), diagramsBefore, 'pmd build changed the files in 030-diagrams/.');
+    assert.deepEqual(readDiagrams(), diagramsBefore, 'pmd build changed the files in 030-diagrams/.');
     for (const name of Object.keys(PKG.dependencies)) {
       assert.ok(fs.existsSync(path.join(consumerDir, 'node_modules', name, 'package.json')), `pmd build deleted the installed ${name}.`);
     }
+
+    // The security page names the one install script that users receive.
+    const installed = JSON.parse(fs.readFileSync(path.join(consumerDir, 'package-lock.json'), 'utf8')).packages;
+    const scripted = Object.keys(installed)
+      .filter((location) => installed[location].hasInstallScript)
+      .map((location) => location.split('node_modules/').pop())
+      .filter((name) => name !== 'fsevents');
+    assert.deepEqual(scripted, [], `Users receive install scripts from: ${scripted.join(', ')}`);
 
     const builtHtml = path.join(workspaceDir, 'dist', 'index.html');
     assert.ok(fs.existsSync(builtHtml) && fs.statSync(builtHtml).size > 100000, 'pmd build did not produce dist/index.html');
 
     // A shared file must not name the computer that built it.
     const html = fs.readFileSync(builtHtml, 'utf8');
-    for (const local of [tmpDir, fs.realpathSync(tmpDir), os.homedir(), 'pmd-cli-build-']) {
+    for (const local of [tmpDir, fs.realpathSync(tmpDir), path.basename(tmpDir), os.homedir(), 'pmd-cli-build-']) {
       for (const form of [local, local.replaceAll('\\', '/'), local.replaceAll('\\', '\\\\')]) {
         assert.ok(!html.includes(form), `dist/index.html names a local folder: ${form}`);
       }
@@ -227,7 +286,9 @@ export async function runPackageCheck() {
     );
 
     await assertViewerOpens(builtHtml);
-    await assertViewerOpens(buildInExistingApp(tmpDir, tarball));
+    await assertViewerOpens(buildInExistingApp(tmpDir, tarball, '^6.0.0'));
+    // This npm setting installs no peer packages, so a plugin can pick up the project's older Vite.
+    await assertViewerOpens(buildInExistingApp(tmpDir, tarball, '^5.0.0', ['--legacy-peer-deps']));
     return { filename, sizeBytes: fs.statSync(builtHtml).size };
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

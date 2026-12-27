@@ -123,7 +123,7 @@ This file holds the fixed project context and the active architectural decision 
 - Derive the expected result of each visual check from the diagram JSON, so the check also covers diagrams that users add.
 - Export PDF files with `npm run export:pdf -- <id>`, which prints the viewer's own canvas.
 - Support Chrome and Safari on a Mac. Run the navigation check in Chromium and, on a Mac, in WebKit, the engine of Safari. Every other script uses Chromium.
-- Launch browsers only through [030-browser.mjs](../040-scripts/030-browser.mjs), so every script picks them by the same rules.
+- Launch browsers only through [030-browser.mjs](../040-scripts/030-browser.mjs), so every script picks them by the same rules. The copied demo video scripts in ADR-120 are the exception.
 - See [090-tests/README.md](../090-tests/README.md) for the list of checks and the CI (continuous integration) triggers.
 
 ### Rejected approaches
@@ -326,7 +326,7 @@ This file holds the fixed project context and the active architectural decision 
 - Organize the site around pain-point contrast, search-intent titles, a consolidated `/templates/` gallery (no separate `/examples/` route), and dual-track onboarding (zero-terminal AI prompt, standalone clone, and Node CLI).
 - Play each task video from its GitHub attachment address and load nothing until a reader plays it. Take each video label from [demo-video.config.mjs](../demo-video.config.mjs) and each still from [050-site/040-video-posters/](../050-site/040-video-posters/README.md).
 - Write short legal notices about the website that name no person and give GitHub issues as the only contact. The owner accepts that they leave out items that EU and German law list.
-- Deploy `dist-site/` through `.github/workflows/verify.yml` (`deploy` job gated on `needs: verify`) using `cloudflare/wrangler-action@v4` on push to `main` and manual `workflow_dispatch`, authenticating with a scoped Account API token instead of the Cloudflare GitHub App so tests stay blocking and GitHub permissions stay minimal.
+- Deploy `dist-site/` through `.github/workflows/verify.yml` (`deploy` job gated on `needs: verify`) using `cloudflare/wrangler-action` on push to `main` and manual `workflow_dispatch`, authenticating with a scoped Account API token instead of the Cloudflare GitHub App so tests stay blocking and GitHub permissions stay minimal.
 - Omit `immutable` caching on unhashed `/assets/*` files so Cloudflare's default `must-revalidate` + `ETag` keeps edits fresh, and detach `Content-Security-Policy` on `/demo/*` with `! Content-Security-Policy` so the single-file viewer runs while marketing pages keep `script-src 'self'`. See [050-site/README.md](../050-site/README.md#hosting-and-deployment) for configuration and primary Cloudflare and GitHub citations.
 - Keep user authoring, layout, verification, PDF export, and personal diagrams 100% local and offline.
 
@@ -335,7 +335,7 @@ This file holds the fixed project context and the active architectural decision 
 - `Serving raw dist/index.html at the domain root`: Gives search engines and visitors no landing page, no guide content, and no structured metadata.
 - `Mixing marketing pages into dist/index.html`: Bloats the single-file offline bundle and couples local diagrams to website copy.
 - `Separate repository for the marketing site`: Duplicates screenshots, viewer credits, and deployment steps across two repositories.
-- `FAQ structured data`: Google Search no longer shows FAQ rich results.
+- `FAQ structured data`: Google Search shows no FAQ rich results.
 - `Client-side SPA framework for marketing pages`: Adds JavaScript weight and slows indexing where static HTML suffices.
 
 ### Revisit when
@@ -371,17 +371,23 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Publish unscoped `present-my-diagrams` (binary names `present-my-diagrams` and `pmd`) to `https://registry.npmjs.org` with public access from [040-scripts/110-cli.mjs](../040-scripts/110-cli.mjs), so consumers install with zero authentication tokens.
+- Publish unscoped `present-my-diagrams` (binary names `present-my-diagrams` and `pmd`) to `https://registry.npmjs.org` with public access, with the command line in [040-scripts/110-cli.mjs](../040-scripts/110-cli.mjs). Consumers install with zero authentication tokens.
 - Run `layout`, `check`, `build`, and `export-pdf` against the caller's working directory or explicit `--dir <path>` via `PMD_WORKDIR` in [040-scripts/060-project-files.mjs](../040-scripts/060-project-files.mjs).
 - Generate a standalone consumer `030-diagrams/AGENTS.md` on `pmd init` using `npx pmd` commands and zero links to internal repository folders.
 - Resolve optional Playwright lazily in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs) from the package tree or caller workspace, printing install guidance when absent.
-- Verify the real packed `.tgz` in an isolated temporary consumer directory on every run via [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`), covering `--dir`, standalone consumer `AGENTS.md` integrity, Playwright-missing `export-pdf` handling, a project that holds other tool versions, and an offline Chromium load check of `dist/index.html`.
+- Verify the packed `.tgz` in a temporary consumer folder on every run with [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`). [090-tests/README.md](../090-tests/README.md) lists what it proves.
 - Gate package releases in [verify.yml](../.github/workflows/verify.yml) with `check-publish` (skips already-published versions so routine pushes to `main` create zero approval prompts) followed by `publish-package` targeting GitHub Environment `kanad13` with [required reviewers](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) (`prevent_self_review: false` for solo-maintainer approval).
-- Publish new versions directly to `npmjs.org` via `npm publish --access public` using Node 24 and `id-token: write` for [npm Trusted Publishing (OIDC)](https://docs.npmjs.com/trusted-publishers/), producing automatic SLSA provenance with zero static tokens.
+- Publish new versions to `npmjs.org` with `npm publish --access public` on Node 24.
+- Authenticate with `id-token: write` through [npm Trusted Publishing (OIDC)](https://docs.npmjs.com/trusted-publishers/). The publish stores no npm token and adds SLSA provenance.
 - Verify live registry installs after publishing via [130-package-smoke.mjs](../090-tests/130-package-smoke.mjs) (`npm run smoke:package`).
-- Look at the Readme tab of the [npm page](https://www.npmjs.com/package/present-my-diagrams) after publishing. The registry holds the README, but the website can omit it for a package that staged publishing created ([npm/cli#10570](https://github.com/npm/cli/issues/10570)). Only npm support can rebuild that page.
+- Look at the Readme tab of the [npm page](https://www.npmjs.com/package/present-my-diagrams) after publishing. The registry holds the README.
+- The website can omit the README of a package first published through staged publishing ([npm/cli#10570](https://github.com/npm/cli/issues/10570)). Only npm support can rebuild that page.
 - Link each runtime dependency on its own into the build folder, because npm places them in several folders when a project holds other versions.
-- Move runtime build dependencies (`vite`, `elkjs`, `tailwindcss`, `@tailwindcss/vite`, `@vitejs/plugin-react`, `vite-plugin-singlefile`) into `dependencies` while keeping Playwright optional for `export-pdf`.
+- Keep the packages that `pmd build` needs in `dependencies`.
+- Load `@vitejs/plugin-react` only in the development server. Under `legacy-peer-deps`, its import of Vite reaches an older Vite in the user's project.
+- Replace `dist/index.html` only when its generator tag names PresentMyDiagrams, because a user's web app can build into the same folder.
+- Reject unknown arguments to `init` and `build` before writing any file.
+- Keep Playwright out of `dependencies`. A user adds it for `export-pdf`.
 
 ### Rejected approaches
 
@@ -390,12 +396,13 @@ This file holds the fixed project context and the active architectural decision 
 - `Static NPM_TOKEN secret in GitHub Actions`: Fails with `EOTP` under 2FA enforcement and creates a long-lived credential risk.
 - `Scoped GitHub Packages release`: Forces every consumer to configure `~/.npmrc` and a GitHub Personal Access Token (`read:packages`) even for public installs.
 - `Python package on PyPI`: Doubles dependency and support surface while still requiring Node.js to run the viewer, layout engine, and bundler.
-- `Container image as primary delivery`: Adds Docker overhead for local desktop users who already run Node.js 22 and want to open `dist/index.html` locally.
+- `Container image as primary delivery`: Adds Docker overhead for local desktop users who already run Node.js and want to open `dist/index.html` locally.
 - `Testing source files instead of a packed tarball`: Misses broken `files` allowlist entries, missing runtime dependencies, and `bin` path errors.
 
 ### Revisit when
 
-- Users need a pre-baked headless Linux container image for CI PDF exports, or npm shows the README for packages that staged publishing created ([npm/cli#10570](https://github.com/npm/cli/issues/10570)).
+- Users need a container image that exports PDFs on headless Linux in CI.
+- npm shows the README of a package first published through staged publishing ([npm/cli#10570](https://github.com/npm/cli/issues/10570)), so the manual check has no purpose.
 
 ---
 
@@ -403,20 +410,27 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Write a Content Security Policy into `dist/index.html` at build time. It starts from `default-src 'none'` and names each inline script by its SHA-256 hash, so the browser blocks requests to other servers and injected scripts.
-- Back each public security claim with a check. [140-security-check.mjs](../090-tests/140-security-check.mjs) attacks the built page and audits workflows, dependencies, licenses, and tracked files. [120-package-check.mjs](../090-tests/120-package-check.mjs) checks what a user installs.
-- Stay on a Vite release that receives [regular patches](https://vite.dev/releases), and keep the npm package installable with `--ignore-scripts`.
-- Pin every GitHub action to a commit, and pin the `wrangler` version. Let [Dependabot](../.github/dependabot.yml) propose updates after seven days.
+- Write a Content Security Policy into `dist/index.html` at build time.
+- Start the policy from `default-src 'none'`, and name each inline script by its SHA-256 hash. The browser then blocks injected scripts and requests to other servers.
+- Allow inline styles, because React Flow positions cards with style attributes. Allow pictures from the hosting server and from `data:` addresses.
+- Back each public security claim with a check. [140-security-check.mjs](../090-tests/140-security-check.mjs) attacks the built page and audits the repository. [120-package-check.mjs](../090-tests/120-package-check.mjs) checks what a user installs.
+- Require Node.js 22.12 or newer, the oldest 22 release that Vite 8 supports.
+- Stay on a Vite release that receives [regular patches](https://vite.dev/releases).
+- Keep the npm package installable with `--ignore-scripts`.
+- Pin every GitHub action to a commit, and pin the `wrangler` version.
+- Let [Dependabot](../.github/dependabot.yml) propose updates after seven days.
 - Stop a deployment or release when `npm audit` reports a high or critical finding, or a registry signature fails.
 - Pack, install, and build on Windows and on the oldest supported Node.js before a release.
 - Accept vulnerability reports through [private reporting](../.github/SECURITY.md), and name that address in `/.well-known/security.txt`.
-- State protections and their tests on the [security page](../050-site/010-guides/120-security.md), and adoption facts for companies on the [enterprise page](../050-site/010-guides/080-enterprise.md). Both pages name what the project does not offer.
+- State protections and their tests on the [security page](../050-site/010-guides/120-security.md).
+- State adoption facts for companies on the [enterprise page](../050-site/010-guides/080-enterprise.md).
+- Name what the project does not offer on both pages.
 
 ### Rejected approaches
 
 - `'unsafe-inline' for scripts in the built page`: Lets markup that reaches the page run code.
 - `Policy only in website headers`: Does not travel with a file that someone emails or copies.
-- `Exact dependency versions in package.json`: Pins only direct packages, and keeps consumers from taking fixes. Consumer lockfiles pin the whole tree.
+- `Exact dependency versions in package.json`: Pins only direct packages and keeps consumers from taking fixes, while their lockfiles already pin the whole tree.
 - `npm-shrinkwrap.json in the package`: Blocks consumers from patching a flaw without a new release here.
 
 ### Revisit when
