@@ -1,6 +1,6 @@
 {
   "name": "@kanad13/present-my-diagrams",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Interactive architecture diagrams and walkthrough decks maintained by AI coding agents and shipped as one offline HTML file.",
   "license": "MIT",
   "author": {
