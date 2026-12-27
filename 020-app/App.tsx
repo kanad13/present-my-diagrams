@@ -536,6 +536,9 @@ function DiagramWorkspace({
         .join('. ')
     : '';
   const returnTitle = returnTo ? getDiagramTitle(returnTo) : null;
+  // A link from outside lands on one diagram with no history, so offer the way to the first one.
+  const [homeDoc] = REGISTERED_DIAGRAMS;
+  const showHome = !returnTitle && activeDoc.id !== homeDoc.id;
 
   return (
     <InteractionContext.Provider value={contextValue}>
@@ -669,6 +672,20 @@ function DiagramWorkspace({
                   </button>
                 </Panel>
               ) : null}
+              {showHome ? (
+                <Panel position="top-left">
+                  <button
+                    type="button"
+                    data-pmd-home="true"
+                    title={`Open ${homeDoc.title}`}
+                    onClick={() => onOpenDiagram(homeDoc.id)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200 dark:focus-visible:ring-offset-slate-950"
+                  >
+                    {BackArrowIcon}
+                    <span>All examples</span>
+                  </button>
+                </Panel>
+              ) : null}
               <Panel
                 position="bottom-left"
                 // An open popup must stay above the slide title and the slide bar in a low window.
@@ -762,7 +779,7 @@ function DiagramWorkspace({
                   slides={slides}
                   position={position}
                   viewMode={viewMode}
-                  hasBackButton={returnTitle !== null}
+                  hasBackButton={returnTitle !== null || showHome}
                   onPrev={() => moveBy(-1)}
                   onNext={() => moveBy(1)}
                   onToggleMode={handleToggleSlideMode}

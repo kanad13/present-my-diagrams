@@ -404,17 +404,20 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Template Guide: Microservices",
-      "subtitle": "Replace or remove this card when adapting for your services",
-      "tag": "TEMPLATE GUIDE",
+      "title": "Make this yours",
+      "subtitle": "This is an example. Yours takes one sentence.",
+      "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
+        "Add PresentMyDiagrams to your project folder.",
+        "Open Claude Code, Codex, or Cursor there.",
+        "Ask: “Draw our checkout services and the queue between them.”"
+      ],
+      "details": [
         "Place observability, secrets, and the container registry in a side Platform group outside compute.",
         "Keep database-per-service ownership explicit by placing each store directly under its owning container.",
         "Never attach telemetry arrows to a labeledGroup border; route one dashed edge from the orchestrator.",
-        "Put queue retry and dead-letter rules on a button handle (retry / DLQ) beside the broker."
-      ],
-      "details": [
+        "Put queue retry and dead-letter rules on a button handle (retry / DLQ) beside the broker.",
         "Drivers: Slide 1 must show the async queue loop, each domain service's isolated data store, and where telemetry, secrets, and images live.",
         "How to adapt: Rename cloud services (e.g., SQS/Kafka, ECS/Cloud Run, RDS/DynamoDB) and update the retry / DLQ actionNote with real backoff limits. Replace or remove this Template Guide slide."
       ],

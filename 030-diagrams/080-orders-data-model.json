@@ -195,17 +195,20 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Template Guide: ER Data Model",
-      "subtitle": "Replace or remove this card when adapting for your schema",
-      "tag": "TEMPLATE GUIDE",
+      "title": "Make this yours",
+      "subtitle": "This is an example. Yours takes one sentence.",
+      "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
+        "Add PresentMyDiagrams to your project folder.",
+        "Open Claude Code, Codex, or Cursor there.",
+        "Ask: “Draw our billing tables and how they connect.”"
+      ],
+      "details": [
         "Use databaseSchema nodes only when field names are known; write 'to confirm' for unknown types.",
         "Attach handles ('source', 'target', or 'both') directly to PK and FK fields.",
         "Use edgeWithButton for cascade, retention, or soft-delete rules between tables.",
-        "Keep central hub tables in the middle column so foreign-key arrows stay short and clean."
-      ],
-      "details": [
+        "Keep central hub tables in the middle column so foreign-key arrows stay short and clean.",
         "Drivers: Readers must trace exact foreign-key links, cardinality (1 : N), and deletion rules directly on Slide 1.",
         "How to adapt: Replace tables and columns with real SQL/ORM definitions, preserve 'to confirm' for unverified fields, and replace or remove this Template Guide slide."
       ],

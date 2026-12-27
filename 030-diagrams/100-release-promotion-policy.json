@@ -256,17 +256,20 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Template Guide: Release Policy",
-      "subtitle": "Replace or remove this card when adapting for your repo",
-      "tag": "TEMPLATE GUIDE",
+      "title": "Make this yours",
+      "subtitle": "This is an example. Yours takes one sentence.",
+      "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
+        "Add PresentMyDiagrams to your project folder.",
+        "Open Claude Code, Codex, or Cursor there.",
+        "Ask: “Draw how a change gets from a branch to production.”"
+      ],
+      "details": [
         "Model branch promotion as a 6-card policy state flow so merge gates and exit criteria stay legible.",
         "Use edgeWithButton for mandatory promotion gates so reviewers read exact exit criteria.",
         "Keep the Emergency Hotfix -> Nightly backport as a dashed bottom return path.",
-        "Use steps reveal (Slide 2) to separate normal promotion from incident patching."
-      ],
-      "details": [
+        "Use steps reveal (Slide 2) to separate normal promotion from incident patching.",
         "Drivers: Policy gates, approvals, and return paths communicate release rules more clearly than unnamed commit dots.",
         "When NOT to use: If you need exact commit SHA history or branch timelines, use Mermaid gitGraph instead.",
         "How to adapt: Rename branches to match your repo (e.g., develop, main, staging), edit gate button details with real CI checks and reviewers, and replace or remove this Template Guide slide."

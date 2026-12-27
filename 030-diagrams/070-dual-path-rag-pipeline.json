@@ -420,17 +420,20 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Template Guide: Dual-Path RAG",
-      "subtitle": "Replace or remove this card when adapting for an AI architecture",
-      "tag": "TEMPLATE GUIDE",
+      "title": "Make this yours",
+      "subtitle": "This is an example. Yours takes one sentence.",
+      "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
+        "Add PresentMyDiagrams to your project folder.",
+        "Open Claude Code, Codex, or Cursor there.",
+        "Ask: “Compare our two ways of loading documents into search.”"
+      ],
+      "details": [
         "Compare managed ingestion (Path A) and custom indexing (Path B) alongside shared multimodal retrieval.",
         "Keep both ingestion paths inside separate labeledGroups (emerald managed vs. blue custom).",
         "Route extracted images cleanly through Asset Blob Store rather than overlapping group borders.",
-        "Use edgeWithButton on path convergence edges to document exact selection criteria."
-      ],
-      "details": [
+        "Use edgeWithButton on path convergence edges to document exact selection criteria.",
         "Drivers: Readers must tell Path A apart from Path B, see where both converge, and trace how images reach both the Knowledge Base and the calling App without opening the drawer.",
         "How to adapt: Replace source names, search service, and VLM provider (e.g., S3, OpenSearch, Bedrock/Vertex). Update the edgeWithButton details with real selection trade-offs. Replace or remove this Template Guide slide."
       ],

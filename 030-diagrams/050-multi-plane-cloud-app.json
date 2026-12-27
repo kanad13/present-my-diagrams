@@ -476,17 +476,20 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Template Guide: Multi-Plane App",
-      "subtitle": "Replace or remove this card when adapting for a real architecture",
-      "tag": "TEMPLATE GUIDE",
+      "title": "Make this yours",
+      "subtitle": "This is an example. Yours takes one sentence.",
+      "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
+        "Add PresentMyDiagrams to your project folder.",
+        "Open Claude Code, Codex, or Cursor there.",
+        "Ask: “Draw how we deploy, how requests run, and where analytics go.”"
+      ],
+      "details": [
         "Split control/build, sync requests, and async pipelines into 3 horizontal labeledGroup bands.",
         "Stack Client between Cognito and Static S3 so live API calls run straight right with zero crossings.",
         "Use solid animatedSvg for live user requests and dashed edges for deploys and async streams.",
-        "Add one slide per plane so presenters isolate one workflow without losing overall context."
-      ],
-      "details": [
+        "Add one slide per plane so presenters isolate one workflow without losing overall context.",
         "Drivers: Mixing CI/CD, auth, static hosting, API traffic, and async enrichment without planes causes crossing wires and unclear execution order.",
         "Layout rationale: Dedicated bands eliminate crossing edges across planes, while placing Cognito above and S3 below Client clears the horizontal API Gateway -> Fargate -> DynamoDB path and vertical API Gateway -> Kinesis path.",
         "How to adapt: Rename AWS services to your stack (e.g., GitHub Actions, Cloud Run, Kafka, GCS). For larger systems, move CI/CD to its own file via opensDiagram. Replace or remove this Template Guide slide."

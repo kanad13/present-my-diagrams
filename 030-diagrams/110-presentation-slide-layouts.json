@@ -448,17 +448,20 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Template Guide: Slide Layouts",
-      "subtitle": "Copy individual slides into your own deck JSON",
-      "tag": "TEMPLATE GUIDE",
+      "title": "Make this yours",
+      "subtitle": "This is an example. Yours takes one sentence.",
+      "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
+        "Add PresentMyDiagrams to your project folder.",
+        "Open Claude Code, Codex, or Cursor there.",
+        "Ask: “Make slides that show where our checkout gets stuck.”"
+      ],
+      "details": [
         "5 reusable slide patterns: summary, comparison, stacked split, progressive reveal, and roadmap.",
         "Stack the live flow above summary takeaways on split slides so both stay legible at high zoom.",
         "Keep steps[0].show at 2+ connected cards and reserve final showEdges steps for delayed replies.",
-        "Avoid photo heroes, pie/bar charts, wide data tables, and chevron lists; use cards and textCard bullets."
-      ],
-      "details": [
+        "Avoid photo heroes, pie/bar charts, wide data tables, and chevron lists; use cards and textCard bullets.",
         "Drivers: Every slide fits inside one camera frame with crisp >= 75% readability and zero overlapping bars.",
         "How to adapt: Copy any single slide plus its target nodes into your deck in 030-diagrams/, delete unused layouts, and remove this Template Guide slide."
       ],

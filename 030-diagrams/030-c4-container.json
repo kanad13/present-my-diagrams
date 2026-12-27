@@ -275,17 +275,20 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Template Guide: C4 Container",
-      "subtitle": "Replace or remove this card when adapting for a real system",
-      "tag": "TEMPLATE GUIDE",
+      "title": "Make this yours",
+      "subtitle": "This is an example. Yours takes one sentence.",
+      "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
+        "Add PresentMyDiagrams to your project folder.",
+        "Open Claude Code, Codex, or Cursor there.",
+        "Ask: “Draw our app: the web app, the API, the cache and the database.”"
+      ],
+      "details": [
         "Use for Level 2 runtime boundaries: people and external systems outside, containers inside.",
         "Colors: neutral for actors/external systems, blue for owned containers, violet for data stores.",
         "No bulky legend box: tags and protocol edge labels self-describe every relationship.",
-        "Drill deeper into any complex container with opensDiagram instead of crowding this canvas."
-      ],
-      "details": [
+        "Drill deeper into any complex container with opensDiagram instead of crowding this canvas.",
         "Drivers: Keep Slide 1 self-contained with explicit actor entry arrows and directional protocol labels (HTTPS, JSON, REST API, HTML).",
         "Layout rationale: Draw Support Staff -> Web Application directly, keep Visualization -> Web Application inside the boundary, and use tags plus protocol labels instead of a separate legend box.",
         "Constraints: Follow 030-diagrams/AGENTS.md for schema caps, aspect ratio, and handle spacing.",

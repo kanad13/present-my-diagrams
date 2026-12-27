@@ -452,17 +452,20 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Template Guide: Swimlane Flow",
-      "subtitle": "Replace or remove this card when adapting for a real process",
-      "tag": "TEMPLATE GUIDE",
+      "title": "Make this yours",
+      "subtitle": "This is an example. Yours takes one sentence.",
+      "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
+        "Add PresentMyDiagrams to your project folder.",
+        "Open Claude Code, Codex, or Cursor there.",
+        "Ask: “Draw our vendor approval process, one lane per team.”"
+      ],
+      "details": [
         "Pin four horizontal labeledGroup lanes so team ownership reads top-to-bottom in a compact aspect ratio.",
         "Reserve an empty vertical corridor above rising rejection and report lines so zero arrows cross cards.",
         "Fold passive artifacts (Order Form, signed terms) onto edge labels to keep overview zoom >= 60%.",
-        "Route rework loops (like high AR balance) along the bottom edge back into the target decision card."
-      ],
-      "details": [
+        "Route rework loops (like high AR balance) along the bottom edge back into the target decision card.",
         "Drivers: Readers must identify the owning department, every input to a decision gate, and where rework loops land without opening the drawer.",
         "Layout rationale: Horizontal swimlanes group ownership visually; keeping Approval left of Credit Check gives the red bad-credit edge an unobstructed straight-up corridor to Sale Not Approved. Folding passive documents onto labeled edges keeps the diagram compact enough to read comfortably at overview zoom.",
         "How to adapt: Rename lanes for real teams, preserve empty vertical corridors for upward handoffs, and replace or remove this Template Guide slide with process-specific rationale."
