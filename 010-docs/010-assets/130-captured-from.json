@@ -21,9 +21,9 @@
   "020-app/040-misc/AboutPanel.tsx": "3e709481f416e187",
   "020-app/040-misc/DetailDrawer.tsx": "dc42d9b5ff711504",
   "020-app/040-misc/EditLayoutPanel.tsx": "e4c878c1b3f88907",
-  "020-app/040-misc/SettingsPanel.tsx": "3c466e38474c6d63",
+  "020-app/040-misc/SettingsPanel.tsx": "c298d6f70b85ac94",
   "020-app/040-misc/ShortcutsPanel.tsx": "54657ae9d3632e2c",
-  "020-app/App.tsx": "115fa69fbb0c1fdb",
+  "020-app/App.tsx": "4ec93458f2a4a803",
   "020-app/cardMetrics.mjs": "f91a23e2a8f901ae",
   "020-app/diagramRegistry.ts": "0329c3764ed9faff",
   "020-app/flowGraph.ts": "9367d91340661535",
@@ -39,11 +39,11 @@
   "020-app/viewerLocation.ts": "5cdc559d97ec56aa",
   "020-app/viewport.ts": "71699d1063fc15c3",
   "020-app/vite-env.d.ts": "ba25481ff369fc80",
-  "030-diagrams/020-start-here-hub.json": "dd0b5c1c8c286b9e",
-  "030-diagrams/040-multi-az-vpc.json": "e3202d29567a0cc9",
-  "030-diagrams/110-presentation-slide-layouts.json": "1343a254372cf8fc",
+  "030-diagrams/020-start-here-hub.json": "480e2b79d6c2dae6",
+  "030-diagrams/040-multi-az-vpc.json": "6c55ef28bf900956",
+  "030-diagrams/110-presentation-slide-layouts.json": "5fb46760904287af",
   "030-diagrams/990-building-blocks.json": "7a16b5633c3a2458",
-  "040-scripts/020-capture-doc-assets.mjs": "4f12faf800885b3c",
+  "040-scripts/020-capture-doc-assets.mjs": "53e7952eaa8e959e",
   "index.html": "a9a13f94c14e8a4e",
-  "package.json (credit and version)": "f4a7d537cad321d2"
+  "package.json (credit and version)": "632b75c52a5346f1"
 }

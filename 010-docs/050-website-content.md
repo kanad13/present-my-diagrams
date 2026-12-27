@@ -19,17 +19,17 @@ Top navigation displays five links (`Templates`, `How to`, `Features`, `Get star
 
 | Page | Search Intent Target | Unique Job |
 | :--- | :--- | :--- |
-| `/` | Offline AI diagram and slide tool | Contrast manual drawing and static AI images against offline interactive diagrams; host tour video, template showcase, and dual-track quickstart. |
+| `/` | Offline AI diagram and slide tool | Show in seconds that one typed sentence becomes a presentable diagram, then give the two setup steps. |
 | `/demo/` | Interactive diagram live demo | Serve a byte-identical online copy of `dist/index.html` with zero sign-up. |
 | `/templates/` | AI diagram and slide templates | Consolidate all 10 reusable templates, preview images, and the building-block reference in one gallery. |
 | `/templates/<slug>/` | One query per diagram pattern (C4, VPC, ER, RAG, swimlane, slides) | Provide a preview, copyable AI prompt, layout rules, structure counts, and deep link into `/demo/`. |
 | `/how-to/` | PresentMyDiagrams video tutorials | Present the 10-clip video catalog (4 tours and 6 feature clips) mapped to reader tasks. |
 | `/features/` | Interactive diagram viewer features | List viewer, authoring, navigation, sharing, and PDF export capabilities in one sheet. |
-| `/get-started/` | Install PresentMyDiagrams CLI or clone | Document primary public npm CLI (`present-my-diagrams`, `--dir`, folder layout, upgrades, PDF), zero-terminal AI setup, and source clone. |
+| `/get-started/` | Install PresentMyDiagrams CLI or clone | Document the public npm command (`npx -y present-my-diagrams`, `--dir`, folder layout, upgrades, PDF), zero-terminal AI setup, and source clone. |
 | `/compare/` | AI diagram tool comparison | Compare PresentMyDiagrams honestly with Mermaid, D2, draw.io, Excalidraw, and tldraw. |
 | `/vs-mermaid/` | Mermaid alternative with slides | Compare inline Markdown charts with clickable diagrams and slides. |
 | `/vs-drawio/` | draw.io alternative with AI | Compare manual shape placement and vendor icons with AI-edited JSON and pinned layout. |
-| `/diagram-to-slides/` | Diagram presentation slides | Explain camera-framed slides, step-by-step reveals, and live Overview switching. |
+| `/diagram-to-slides/` | Diagram presentation slides | Explain slides that zoom to one part, step-by-step reveals, and live Overview switching. |
 | `/ai-agent-diagrams/` | AI-maintained architecture diagrams | Explain the closed contract, offline layout, automated checks, and human fact review. |
 | `/offline-html-diagrams/` | Offline HTML architecture diagrams | Explain zero-network viewing, enterprise self-hosting, Git-native JSON, and cloud AI boundaries. |
 | `/enterprise/` | Is this diagram tool safe for company use | State network use, shared-file contents, AI data flow, licenses, requirements, hosting, and adoption limits. |
@@ -40,17 +40,15 @@ Top navigation displays five links (`Templates`, `How to`, `Features`, `Get star
 
 ## Home Page Structure
 
-First-time visitors learn five core facts on `/`. An AI assistant draws diagrams in any language. The same diagram presents as live slides. The tool is free and MIT-licensed. The output is Git-native JSON and one offline HTML file built for privacy and enterprise hosting.
+A first-time visitor learns four facts on `/` within seconds. This is a free add-on for an AI coding assistant. The assistant draws the diagram. The visitor installs one package and asks in one sentence. The result is a picture to click through and present.
 
-1. **Above-the-fold hero:** Headline (*"Say it. Your AI draws it. You present it."*), multilingual lead, live demo button, GitHub button, prompt-and-slide visual, and three trust points (free MIT, Git-native and enterprise ready, multilingual and offline).
-2. **One-minute tour:** Plays the `hero` video from the 10-template hub through AI editing, box zoom, slide reveal, linked drill-down, and info popup.
-3. **Why alternatives break down:** Short table contrasting drag-and-drop tools and static AI images against PresentMyDiagrams.
-4. **Ask, change, and present:** Three steps using `pick-a-template`, `ai-update`, and `present-and-reveal`.
-5. **Explore without clutter:** Showcases `drill-and-zoom`, `line-details`, `find-a-card`, and `pin-positions`.
-6. **Pick a template by job:** Close-up previews for VPC, ER data model, and slide deck plus links to all templates.
-7. **Built for privacy, enterprise, and Git:** Highlights privacy with no cloud service, internal sharing, Git-native JSON diffs, multilingual output, local PDF export, the company-use page, and the security page.
-8. **Start in 60 seconds:** Shows public `npm install -D present-my-diagrams`, zero-terminal AI prompt, and source clone commands.
-9. **Scope, tool fit, and guides:** Frames companion tools constructively, answers common questions, and links to remaining guides.
+The page uses one centered column. It leaves file paths, folder setup, and troubleshooting to the README and the user guide.
+
+1. **Hero:** Headline (*"Type one sentence. Present the picture."*), a two-sentence lead, the live example and GitHub buttons, and a looping animation of a pizza order request becoming slides.
+2. **Two steps:** Install the package, then ask the assistant to draw diagrams or slides with PresentMyDiagrams. The page gives no exact prompt. It keeps the name, because an assistant that is not told draws something else.
+3. **Click through a finished diagram:** A tour of finished diagrams. It shows navigation, so its heading does not promise a diagram being made.
+4. **Pick a template by job:** A whole-diagram preview per template, with links to try it or see its prompt.
+5. **Your diagrams stay with you:** Data handling in two sentences, then links to the company-use page, security tests, two guides, the user guide, and the license.
 
 ## Demo Video Catalog (10 Clips)
 

@@ -4,7 +4,7 @@
 
 Use [private vulnerability reporting](https://github.com/kanad13/present-my-diagrams/security/advisories/new). Do not open a public issue for a security problem.
 
-Include the version (`npx pmd --version`), the steps that show the problem, and the effect.
+Include the version (`npx -y present-my-diagrams --version`), the steps that show the problem, and the effect.
 
 One person maintains this project in their spare time. The maintainer answers reports when possible and promises no response time.
 

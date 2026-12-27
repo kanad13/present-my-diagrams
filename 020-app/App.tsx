@@ -108,6 +108,9 @@ const PRESSED_BUTTON =
 const BAR_BUTTON = `flex h-7 min-w-7 items-center justify-center rounded border px-2 font-mono text-[11px] font-semibold transition-colors ${FOCUS_RING}`;
 const BAR_DIVIDER = <span className="h-4 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />;
 
+// The bundled samples start here. A user's own diagram sorts before it and becomes the home screen.
+const SAMPLE_HUB_ID = '020-start-here-hub';
+
 /**
  * Checks whether a focused control needs the slide keys for itself.
  *
@@ -682,7 +685,7 @@ function DiagramWorkspace({
                     className="inline-flex items-center gap-1.5 rounded-full border border-slate-900 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200 dark:focus-visible:ring-offset-slate-950"
                   >
                     {BackArrowIcon}
-                    <span>All examples</span>
+                    <span>{homeDoc.id === SAMPLE_HUB_ID ? 'All examples' : 'Home'}</span>
                   </button>
                 </Panel>
               ) : null}

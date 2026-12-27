@@ -15,8 +15,8 @@ lead: Every diagram, slide deck, and license notice ships inside one HTML file (
 - **Git-native source files:**
   - Each diagram is structured plain-text JSON.
   - Version diagrams beside code, diff changes in pull requests, and roll back cleanly.
-- **Multilingual and self-contained:**
-  - Write diagrams in any language with zero external fonts, icon CDNs, or network requests.
+- **Self-contained:**
+  - Diagrams need zero external fonts, icon CDNs, or network requests.
   - Send `dist/index.html` by email, chat, or shared drive.
   - Recipients need only Chrome or Safari.
   - The file tells the browser to block background network requests.

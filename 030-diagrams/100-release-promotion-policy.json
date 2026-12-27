@@ -256,14 +256,13 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Make this yours",
-      "subtitle": "This is an example. Yours takes one sentence.",
+      "title": "Draw your own release diagram",
+      "subtitle": "This diagram is an example. Two steps draw a new one.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Add PresentMyDiagrams to your project folder.",
-        "Open Claude Code, Codex, or Cursor there.",
-        "Ask: “Draw how a change gets from a branch to production.”"
+        "Install once: npm install -g present-my-diagrams",
+        "Ask your AI assistant: “Use PresentMyDiagrams to draw how a change gets from a branch to production.”"
       ],
       "details": [
         "Model branch promotion as a 6-card policy state flow so merge gates and exit criteria stay legible.",

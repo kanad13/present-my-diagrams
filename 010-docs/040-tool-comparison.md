@@ -1,6 +1,6 @@
 # Tool Comparison: PresentMyDiagrams and Alternatives
 
-Tools differ in drawing freedom, interactivity, maintenance speed, and hosting control. The matrix compares them by need, and the notes below state where each tool fits best.
+PresentMyDiagrams draws structured diagrams and slides that an AI assistant keeps up to date. Other tools give you more drawing freedom or vendor icons. The matrix compares them by need.
 
 ## Side-by-Side Matrix
 
@@ -22,11 +22,11 @@ Tools differ in drawing freedom, interactivity, maintenance speed, and hosting c
 ## Each Tool
 
 - **PresentMyDiagrams:**
-  - Best for structured diagrams and decks maintained by AI agents in any language.
+  - Best for structured diagrams and decks maintained by AI agents.
   - Readers get search, a detail drawer, slides, and linked diagrams in one offline HTML file.
   - Plain-text JSON lives in Git for pull-request diffs and enterprise or air-gapped hosting.
   - Requires Node.js 22.12 or newer and a local rebuild after each edit.
-  - Leaves freehand sketching, sticky notes, vendor icons, and live multi-user editing to companion tools.
+  - Does not do freehand sketching, sticky notes, vendor icons, or live editing by several people. Use Excalidraw or draw.io for those.
 - **draw.io (`diagrams.net`):**
   - Best for manual placement and built-in cloud vendor icons.
   - Offers a large shape library, pages, layers, and full manual control.

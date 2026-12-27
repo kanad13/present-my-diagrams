@@ -476,14 +476,13 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Make this yours",
-      "subtitle": "This is an example. Yours takes one sentence.",
+      "title": "Draw your own deployment diagram",
+      "subtitle": "This diagram is an example. Two steps draw a new one.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Add PresentMyDiagrams to your project folder.",
-        "Open Claude Code, Codex, or Cursor there.",
-        "Ask: “Draw how we deploy, how requests run, and where analytics go.”"
+        "Install once: npm install -g present-my-diagrams",
+        "Ask your AI assistant: “Use PresentMyDiagrams to draw how we deploy, how requests run, and where analytics go.”"
       ],
       "details": [
         "Split control/build, sync requests, and async pipelines into 3 horizontal labeledGroup bands.",

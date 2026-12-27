@@ -17,7 +17,7 @@ Pick draw.io when you need official cloud vendor icon packs or freehand placemen
 | :--- | :--- | :--- |
 | Freehand drawing and sticky notes | No | Yes |
 | Cloud vendor icon libraries | No | Yes (with license limits on Atlassian) |
-| Boxes arranged automatically on edits | Yes, with zero-overlap checks | Manual arrange menus |
+| Boxes arranged automatically on edits | Yes, the layout keeps cards apart | Manual arrange menus |
 | Present step by step with dimmed context | Yes, built in | Multiple pages and layers |
 | Details tucked behind clicks | Yes, side panel | Links and tooltips |
 | Share as one offline interactive file | Yes, single HTML file | HTML export needs internet |

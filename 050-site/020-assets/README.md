@@ -14,13 +14,11 @@ Holds the stylesheet, icons, home page pictures, and social preview image copied
 - [050-hero-light.png](050-hero-light.png): Home page picture for the light theme.
 - [060-hero-dark.png](060-hero-dark.png): Home page picture for the dark theme.
 - [070-favicon.ico](070-favicon.ico): Icon served at `/favicon.ico`, which also covers `/demo/`.
-- [090-cloud-architecture.png](090-cloud-architecture.png): Home page close-up of the Multi-AZ High-Availability VPC diagram.
-- [100-data-model.png](100-data-model.png): Home page close-up of the Orders Data Model ER diagram.
-- [110-slide-deck.png](110-slide-deck.png): Home page close-up of the stacked Presentation Slide Layouts deck.
 - [150-site.js](150-site.js): Progressive-enhancement script adding a light/dark theme toggle and copy buttons on code blocks, served at `/assets/site.js`.
 - [160-hero-cut.jpg](160-hero-cut.jpg): Still shown before the tour video plays.
 - [170-hero-cut.mp4](170-hero-cut.mp4): Home page tour video, without its opening caption cards.
-- [180-step-slide.png](180-step-slide.png): Close-up of a slide for the third setup step.
+- [190-hero-loop.mp4](190-hero-loop.mp4): Home page intro loop, an animation of one sentence becoming a presented diagram.
+- [200-hero-loop.jpg](200-hero-loop.jpg): Still shown before the intro loop plays.
 
 ## Icon Credit
 

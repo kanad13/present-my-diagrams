@@ -147,6 +147,9 @@ function assertCautious(run, consumerDir) {
   assert.equal(run(['init', './own-app', '--minimal']).status, 0, 'pmd init --minimal failed.');
   const checked = run(['check', '--dir', './own-app']);
   assert.equal(checked.status, 0, `The minimal set fails pmd check:\n${checked.stderr}`);
+  const hub = JSON.parse(fs.readFileSync(path.join(own, '030-diagrams', '020-start-here-hub.json'), 'utf8'));
+  const deadCards = hub.nodes.filter((node) => node.id.startsWith('hub-') && node.id !== 'hub-welcome' && !node.opensDiagram);
+  assert.deepEqual(deadCards.map((node) => node.id), [], 'The minimal sample hub keeps cards that open nothing.');
 
   fs.writeFileSync(page, '<!doctype html><title>My own app</title>');
   assert.notEqual(run(['build', '--dir', './own-app']).status, 0, 'pmd build replaced a page that it did not build.');
@@ -213,7 +216,7 @@ export async function runPackageCheck() {
 
     // A generated command must survive a shell, so a folder name with a space is quoted.
     const readme = fs.readFileSync(path.join(workspaceDir, 'README.md'), 'utf8');
-    assert.ok(readme.includes(`npx pmd build --dir "./${workspaceName}"`), 'pmd init wrote an unquoted folder path.');
+    assert.ok(readme.includes(`npx -y present-my-diagrams build --dir "./${workspaceName}"`), 'pmd init wrote an unquoted folder path.');
 
     // A second run must not overwrite diagrams that the user has edited.
     const diagramFolder = path.join(workspaceDir, '030-diagrams');
@@ -229,6 +232,8 @@ export async function runPackageCheck() {
     const consumerAgentsPath = path.join(workspaceDir, '030-diagrams', 'AGENTS.md');
     const consumerAgents = fs.readFileSync(consumerAgentsPath, 'utf8');
     assertLocalMarkdownLinks(consumerAgentsPath);
+    // The source folder's index links to app and test folders that a user does not get.
+    assertLocalMarkdownLinks(path.join(workspaceDir, '030-diagrams', 'README.md'));
     for (const forbidden of ['npm run layout', 'npm run verify', 'npm run export:pdf', '../010-docs', '../020-app']) {
       assert.ok(!consumerAgents.includes(forbidden), `Consumer AGENTS.md leaked repo-internal reference "${forbidden}"`);
     }

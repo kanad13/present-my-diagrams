@@ -404,14 +404,13 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Make this yours",
-      "subtitle": "This is an example. Yours takes one sentence.",
+      "title": "Draw your own services diagram",
+      "subtitle": "This diagram is an example. Two steps draw a new one.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Add PresentMyDiagrams to your project folder.",
-        "Open Claude Code, Codex, or Cursor there.",
-        "Ask: “Draw our checkout services and the queue between them.”"
+        "Install once: npm install -g present-my-diagrams",
+        "Ask your AI assistant: “Use PresentMyDiagrams to draw our checkout services and the queue between them.”"
       ],
       "details": [
         "Place observability, secrets, and the container registry in a side Platform group outside compute.",

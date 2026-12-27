@@ -3,16 +3,13 @@ slug: features
 order: 7
 nav: Features
 title: Features of the interactive diagram viewer | PresentMyDiagrams
-description: AI authoring in any language, live slides, step reveals, detail drawers, linked diagrams, search, box zoom, dark mode, and local PDF export.
+description: AI authoring, live slides, step reveals, detail drawers, linked diagrams, search, box zoom, dark mode, and local PDF export.
 h1: Interactive diagram features
 lead: Your AI assistant draws and maintains each diagram. You explore it, present it, and share one offline file.
 ---
 
 ## Create and update with AI
 
-- **Multilingual authoring:**
-  - Prompt in English, German, French, Spanish, Japanese, or any language.
-  - Create or translate diagrams and slides on demand.
 - **Natural-language edits:**
   - Ask Claude Code, Codex, or Cursor to draw or revise diagrams without dragging shapes.
 - **Automatic offline layout:**

@@ -65,7 +65,7 @@ export const SHOTS = [
   { file: '080-reveal-steps.png', address: '110-presentation-slide-layouts/slide/3/step/2' },
   {
     file: '090-linked-diagram.png',
-    address: '020-start-here-hub/slide/1',
+    address: '020-start-here-hub/slide/2',
     prepare: async (page) => {
       await page.locator('[data-pmd-node="hub-er"] [data-pmd-diagram-link]').click();
       await page.locator('[data-pmd-back="true"]').waitFor();

@@ -11,7 +11,7 @@ Extends [../AGENTS.md](../AGENTS.md) for files inside `030-diagrams/`. This file
 - **Target compact `1.4:1–1.9:1` aspect ratio and `>= 75%` overview zoom:** Do not stretch more than 3–4 cards in one horizontal row. Wrap medium diagrams into balanced 2-row grids (pinning top-level row positions when needed) and tuck `placeholder` or tertiary nodes into an unused row or quadrant instead of extending the right edge into a wide ribbon.
 - **Never open a revealing slide with a lonely 1-card void:** Put at least 2 connected nodes in `steps[0].show` so the opening frame reads immediately as an active flow. Put delayed replies in a final `showEdges`-only step.
 - **Spread multi-branch outputs across distinct sides:** Give each outgoing branch its own `sourceHandle` on a separate edge (`left`/`bottom`/`right` for `"TB"` diagrams; `top`/`right`/`bottom` for `"LR"` diagrams), and give each incoming branch its own `targetHandle` so routed lines never stack or cross another label.
-- **Keep landing/hub Slide 1 compact and complete:** Arrange linked cards in a balanced 3-column multi-row grid so every bundled template and reference (`030`–`990`) stays readable on arrival (`>= 75%` zoom) alongside a short welcome `textCard`. Link deeper subsystems via `opensDiagram` rather than cramming internal architecture onto one canvas.
+- **Open the hub on an everyday example:** Slide 1 shows a short process that a reader outside software understands, such as a pizza order. Slide 2 is the gallery. Arrange its linked cards in a balanced 3-column grid, so every bundled template and reference (`030`–`990`) stays readable (`>= 75%` zoom) beside a short welcome `textCard`. Link deeper subsystems via `opensDiagram` rather than cramming internal architecture onto one canvas.
 - **Match the visual pattern to the subject:**
   - *Process or request flow:* `baseCard` flow with `animatedSvg` traffic and top or bottom return paths.
   - *Cloud, VPC, or zone topology:* Nested `labeledGroup` regions and zones with policy `edgeWithButton` rules.
@@ -88,7 +88,7 @@ Choose the outcome above, then follow these steps in order for every new or chan
 | `databaseSchema` | Table, record, or message whose fields are known. Write `to confirm` for a field type that the user did not give. | `id`, `kind`, `title`, `fields` (`[{ name, type, handle? }]`) | A table whose fields the user did not give. Use a `baseCard` instead of inventing fields. |
 | `placeholder` | Planned, deferred, or future TBD capability (dashed border, muted style). | `id`, `kind`, `title` | Active production steps. |
 | `labeledGroup` | Outer boundary grouping related nodes (cloud region, VPC, team lane, plane). | `id`, `kind`, `title` | Leaf steps or cards that carry edges directly. |
-| `textCard` | Plain-text bulleted card for slide-camera decks or concise contextual notes. | `id`, `kind`, `title`, `items` (`1–6` strings, `≤120` chars each) | Prose essays, Markdown tables, or code blocks. |
+| `textCard` | Plain-text bulleted card for slide decks or concise contextual notes. | `id`, `kind`, `title`, `items` (`1–6` strings, `≤120` chars each) | Prose essays, Markdown tables, or code blocks. |
 
 ### Group Rules (`labeledGroup`)
 
@@ -166,7 +166,7 @@ Add `steps` to a slide to build its picture one part at a time:
 - **Late lines:** Add `showEdges` with edge IDs when a line must appear after its cards, such as a reply. A step can hold only `showEdges`: `{ "showEdges": ["reply"], "caption": "The bank approves the payment." }`.
 - **Groups:** Listing a `labeledGroup` reveals its cards too. Never list a card in an earlier step than its group. To show an empty frame first, list the group in an early step and its cards in later steps.
 - **Captions:** A step caption replaces the slide caption during that step.
-- **Size:** Target about 6 nodes or fewer per slide, because the camera frames all targets from the first step.
+- **Size:** Target about 6 nodes or fewer per slide, because the view frames all targets from the first step.
 - **Shape:** Keep a single row to 3 or 4 cards. A longer row shrinks the text, so pin the cards in two rows or split the slide. The visual check rejects a slide whose text is too small.
 
 [110-presentation-slide-layouts.json](110-presentation-slide-layouts.json) uses `steps` and `showEdges` on slides 3 and 4.

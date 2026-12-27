@@ -27,7 +27,7 @@ lead: Choose each tool for how your diagrams are authored, maintained, and prese
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Free for work | Yes (MIT) | Yes (icon sets have limits) | Yes (MIT) | Yes (MIT / MPL-2.0) | License key needed in production |
 | AI agent maintains it | Primary workflow with automated checks | Possible via XML | Possible via JSON | Yes, via short text | Yes, via SDK |
-| Built-in slides | Yes, camera over live diagram | Separate pages | Frames | Step animations (D2) | Custom code |
+| Built-in slides | Yes, zooms across one live diagram | Separate pages | Frames | Step animations (D2) | Custom code |
 | Details on click | Side drawer | Links and tooltips | Links | Links and tooltips | Custom code |
 | Drag and pin boxes | Yes, via Edit Layout | Yes | Yes | No | Yes |
 | Renders inside GitHub pages | No (link HTML file) | As image | As image | Mermaid yes; D2 as image | No |

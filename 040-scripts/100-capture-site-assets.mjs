@@ -31,9 +31,6 @@ const ACCOUNT_TREE_PATH =
 const MARKETING_SHOTS = [
   { file: '050-hero-light.png', address: '020-start-here-hub/slide/1', width: 1530, height: 870, colorScheme: 'light' },
   { file: '060-hero-dark.png', address: '020-start-here-hub/slide/1', width: 1530, height: 870, colorScheme: 'dark' },
-  { file: '090-cloud-architecture.png', address: '040-multi-az-vpc/slide/1', width: 1080, height: 720, colorScheme: 'light', slideCrop: true },
-  { file: '100-data-model.png', address: '080-orders-data-model/slide/1', width: 1080, height: 720, colorScheme: 'light', slideCrop: true },
-  { file: '110-slide-deck.png', address: '110-presentation-slide-layouts/slide/3/step/3', width: 1080, height: 720, colorScheme: 'light', slideCrop: true },
 ];
 
 export const TEMPLATE_PREVIEWS = [
@@ -49,7 +46,7 @@ export const TEMPLATE_PREVIEWS = [
   { id: '990-building-blocks', address: '990-building-blocks/overview' },
 ];
 
-async function captureShot(browser, { address, width, height, colorScheme = 'light', slideCrop = false }, outPath) {
+async function captureShot(browser, { address, width, height, colorScheme = 'light', bare = false }, outPath) {
   const context = await browser.newContext({
     viewport: { width, height },
     deviceScaleFactor: 1,
@@ -64,11 +61,9 @@ async function captureShot(browser, { address, width, height, colorScheme = 'lig
     await page.locator('.react-flow__node').first().waitFor();
     await page.addStyleTag({ content: FREEZE_CSS });
     await page.waitForTimeout(900);
-    if (slideCrop) {
-      // Hide viewer chrome without pressing '0', keeping the camera tightly framed on the active slide.
-      await page.addStyleTag({
-        content: 'header, .react-flow__panel, .react-flow__attribution { display: none !important; }',
-      });
+    if (bare) {
+      // A preview shows the diagram alone, so a small card spends no space on toolbars.
+      await page.addStyleTag({ content: 'header, .react-flow__panel, .react-flow__attribution { display: none !important; }' });
       await page.waitForTimeout(150);
     }
     await page.mouse.move(2, 2);
@@ -191,7 +186,7 @@ async function main() {
     for (const preview of TEMPLATE_PREVIEWS) {
       await captureShot(
         browser,
-        { address: preview.address, width: 1280, height: 720, colorScheme: 'light' },
+        { address: preview.address, width: 1280, height: 720, colorScheme: 'light', bare: true },
         path.join(previewDraft, `${preview.id}.png`)
       );
     }

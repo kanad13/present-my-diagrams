@@ -3,24 +3,31 @@ slug: get-started
 order: 9
 nav: Get started
 title: Install present-my-diagrams CLI or clone | PresentMyDiagrams
-description: Install present-my-diagrams from public npm with zero tokens, scaffold a diagrams folder, prompt your AI assistant, upgrade safely, and export PDFs.
+description: Install present-my-diagrams, ask your AI assistant for a diagram, upgrade the viewer, and export PDFs.
 h1: Make your first diagram
 lead: Install Node.js 22.12 or newer and open Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
 ---
 
-## Option 1: Install in any repository (recommended)
-
-`present-my-diagrams` installs directly from public npm with zero tokens or account setup. It provides the `pmd` CLI so diagrams live beside your code without copying viewer source files.
+## Quickest: install, then ask
 
 ```
-npm install -D present-my-diagrams
-npx pmd init ./diagrams
-npx pmd layout --dir ./diagrams
-npx pmd check --dir ./diagrams
-npx pmd build --dir ./diagrams
+npm install -g present-my-diagrams
 ```
 
-Open `diagrams/dist/index.html` in Chrome or Safari to browse all 10 bundled templates.
+Open Claude Code, Codex, or Cursor in your folder and ask: *"Use PresentMyDiagrams to draw how a pizza order gets to my door, as slides. Then open it."*
+
+## Option 1: Set up a folder by hand
+
+`present-my-diagrams` runs from public npm with no account. Your diagrams live beside your files. This adds only a `diagrams/` folder. In a JavaScript project, `npm install -D present-my-diagrams` also pins the version.
+
+```
+npx -y present-my-diagrams init ./diagrams
+npx -y present-my-diagrams layout --dir ./diagrams
+npx -y present-my-diagrams check --dir ./diagrams
+npx -y present-my-diagrams build --dir ./diagrams
+```
+
+Open `diagrams/dist/index.html` in Chrome or Safari to browse nine templates and a building-block reference.
 
 ### What `init` creates
 
@@ -29,32 +36,31 @@ Open `diagrams/dist/index.html` in Chrome or Safari to browse all 10 bundled tem
   - `diagrams/030-diagrams/AGENTS.md` provides standalone authoring rules with zero external repository links.
 - **Diagrams and schema:**
   - `diagrams/030-diagrams/010-schema.json` enforces valid structure.
-  - All 10 templates ship by default; pass `--minimal` for only the schema, hub, and building-block reference.
-  - Run `npx pmd init .` to place the workspace at your repository root.
+  - Nine templates and the reference ship by default; pass `--minimal` for only the schema, hub, and building-block reference.
+  - Run `npx -y present-my-diagrams init .` to place the workspace at your repository root.
 
 ### Prompt your AI assistant
 
-Open your repository in Claude Code, Codex, or Cursor and ask in any language (English, German, French, Spanish, Japanese, and more):
+Open your folder in Claude Code, Codex, or Cursor and ask:
 
 | Goal | Example prompt |
 | :--- | :--- |
-| Map existing code | *"Read diagrams/AGENTS.md. Map our auth flow from src/auth/ with slides and build diagrams/dist/index.html."* |
+| Map existing code | *"Use PresentMyDiagrams to map our auth flow from src/auth/ as slides."* |
 | Adapt a template | *"Adapt 040-multi-az-vpc for our production VPC in eu-central-1 and rebuild."* |
-| Translate a deck | *"Translate this diagram and its slide notes into German and rebuild."* |
 | Add a linked detail view | *"Let readers click the database card to open its table schema."* |
 
-@video(ai-update "Ask in any language; your assistant updates the diagram, lays it out, and opens the new card.")
+@video(ai-update "Ask in plain words; your assistant updates the diagram, lays it out, and opens the new card.")
 
 ### CLI command reference
 
 | Command | Action |
 | :--- | :--- |
-| `npx pmd init [dir] [--minimal]` | Scaffold a `030-diagrams/` workspace. |
-| `npx pmd layout [id] [--dir <path>]` | Size cards and place unpinned nodes without moving pinned cards. |
-| `npx pmd check [--dir <path>]` | Validate JSON files, ports, and cross-diagram links. |
-| `npx pmd build [--dir <path>]` | Bundle `030-diagrams/` into `dist/index.html`. |
-| `npx pmd export-pdf <id> [--dir <path>]` | Print one landscape PDF page per slide (requires Playwright). |
-| `npx pmd --version` / `--help` | Show installed version or usage. |
+| `npx -y present-my-diagrams init [dir] [--minimal]` | Scaffold a `030-diagrams/` workspace. |
+| `npx -y present-my-diagrams layout [id] [--dir <path>]` | Size cards and place unpinned nodes without moving pinned cards. |
+| `npx -y present-my-diagrams check [--dir <path>]` | Validate JSON files, ports, and cross-diagram links. |
+| `npx -y present-my-diagrams build [--dir <path>]` | Bundle `030-diagrams/` into `dist/index.html`. |
+| `npx -y present-my-diagrams export-pdf <id> [--dir <path>]` | Print one landscape PDF page per slide (requires Playwright). |
+| `npx -y present-my-diagrams --version` / `--help` | Show installed version or usage. |
 
 Omit `--dir` when running commands directly inside `./diagrams`.
 
@@ -69,7 +75,7 @@ Add one script to your repository's `package.json`:
 - **Version control:**
   - Commit `diagrams/030-diagrams/*.json` to Git so changes diff cleanly in pull requests.
 - **Upgrade anytime:**
-  - Run `npm install -D present-my-diagrams@latest && npx pmd build --dir ./diagrams`.
+  - Run `npx -y present-my-diagrams@latest build --dir ./diagrams`.
   - Upgrades refresh the viewer and CLI without touching your diagram files.
 
 ### Optional PDF export
@@ -79,7 +85,7 @@ Install Playwright and Chromium once in your repository to print local PDFs:
 ```
 npm install -D playwright
 npx playwright install chromium
-npx pmd export-pdf 020-start-here-hub --dir ./diagrams
+npx -y present-my-diagrams export-pdf 020-start-here-hub --dir ./diagrams
 ```
 
 On Linux, add `--with-deps` to `npx playwright install`.
@@ -89,7 +95,7 @@ On Linux, add `--with-deps` to `npx playwright install`.
 Paste this prompt into Claude Code, Codex, or Cursor:
 
 ```
-Install present-my-diagrams as a dev dependency, run npx pmd init ./diagrams and npx pmd build --dir ./diagrams, and tell me when diagrams/dist/index.html is ready.
+Run npx -y present-my-diagrams init ./diagrams and npx -y present-my-diagrams build --dir ./diagrams, and tell me when diagrams/dist/index.html is ready.
 ```
 
 ## Option 3: Clone the source repository

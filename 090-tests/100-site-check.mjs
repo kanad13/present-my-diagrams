@@ -321,7 +321,12 @@ export async function runSiteCheck() {
   const unplayed = Object.keys(DEMO.clips).filter((name) => !new RegExp(`<!-- video:${name} -->\\s*https://`).test(guide));
   assert.deepEqual(unplayed, [], 'the user guide plays no video for these clips');
 
-  for (const rel of ['index.html', 'features/index.html', 'get-started/index.html', 'how-to/index.html']) {
+  // The home page serves its own two clips, so a visitor sees them without a third party.
+  const home = fs.readFileSync(path.join(SITE_DIR, 'index.html'), 'utf8');
+  assert.ok(/<video [^>]*autoplay[^>]*src="\/assets\/hero-loop\.mp4"/.test(home), 'index.html: missing the intro loop');
+  assert.ok(/<video [^>]*preload="none"[^>]*src="\/assets\/hero-cut\.mp4"/.test(home), 'index.html: missing the tour');
+
+  for (const rel of ['features/index.html', 'get-started/index.html', 'how-to/index.html']) {
     const html = fs.readFileSync(path.join(SITE_DIR, rel), 'utf8');
     assert.ok(/<video [^>]*preload="none"[^>]*src="https:\/\/github\.com\/user-attachments\//.test(html), `${rel}: missing video`);
   }

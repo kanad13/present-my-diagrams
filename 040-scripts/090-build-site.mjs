@@ -166,10 +166,8 @@ const ASSETS = {
   // Browsers ask for this path on `/demo/`, because the offline viewer declares no icon.
   '070-favicon.ico': 'favicon.ico',
   // Close-ups for the home page: a few boxes each, so their text stays readable when small.
-  '090-cloud-architecture.png': 'assets/cloud-architecture-example.png',
-  '100-data-model.png': 'assets/data-model-example.png',
-  '110-slide-deck.png': 'assets/slide-deck-example.png',
-  '180-step-slide.png': 'assets/step-slide.png',
+  '190-hero-loop.mp4': 'assets/hero-loop.mp4',
+  '200-hero-loop.jpg': 'assets/hero-loop.jpg',
   '170-hero-cut.mp4': 'assets/hero-cut.mp4',
   '160-hero-cut.jpg': 'assets/hero-cut.jpg',
 };
@@ -498,7 +496,8 @@ function templateDetailBody(template, allTemplates) {
         <figcaption>${escapeHtml(template.subtitle)}</figcaption>
       </figure>
       <h2>Prompt to adapt this template</h2>
-      <pre class="prompt-block"><code>${escapeHtml(template.prompt)}</code></pre>
+      <p>Run <code>npm install -g present-my-diagrams</code> once. Then give this to your AI assistant.</p>
+      <pre class="prompt-block"><code>${escapeHtml(templatePrompt(template))}</code></pre>
       <h2>Design and layout rules</h2>
       <ul class="points">${template.rules.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
       <h2>Structure at a glance</h2>
@@ -539,11 +538,14 @@ const HOME_FEATURES = [
   ['Share or print', 'Send the file, or export a PDF with one page per slide.'],
 ];
 
-/** Templates on the home page, named by the job a visitor has, with a readable close-up for the first three. */
+/** The prompt a reader copies. It names the tool, because an assistant that is not told draws something else. */
+const templatePrompt = (template) => `Use PresentMyDiagrams. ${template.prompt}`;
+
+/** Templates on the home page, named by the job a visitor has. */
 const HOME_TEMPLATES = [
-  ['040-multi-az-vpc', 'Show where your system runs', 'cloud-architecture-example.png'],
-  ['080-orders-data-model', 'Explain how your data fits together', 'data-model-example.png'],
-  ['110-presentation-slide-layouts', 'Pitch a proposal as slides', 'slide-deck-example.png'],
+  ['040-multi-az-vpc', 'Show where your system runs'],
+  ['080-orders-data-model', 'Explain how your data fits together'],
+  ['110-presentation-slide-layouts', 'Pitch a proposal as slides'],
   ['030-c4-container', 'Draw how your app is built'],
   ['090-cross-functional-swimlane', 'Map a process across teams'],
   ['070-dual-path-rag-pipeline', 'Compare two ways to do something'],
@@ -552,102 +554,60 @@ const HOME_TEMPLATES = [
   ['100-release-promotion-policy', 'Write down how changes get released'],
 ];
 
-/** The loop a visitor follows: a number, what to do, what to say, and the video that shows it. */
-const HOME_STEPS = [
-  ['Ask', 'Start from a ready template or describe your system in any language. No shapes to drag.', 'Draw how our checkout works.', 'pick-a-template', 'Open any of the 10 bundled templates and return in one click.'],
-  ['Change', 'When systems change, describe the difference. The diagram updates, lays out, and checks zero overlaps.', 'Add a Loyalty Program card connected to API Service.', 'ai-update', 'A new card appears, connected and ready to inspect.'],
-  ['Present', 'The same live diagram becomes your slide deck. Reveal one piece at a time without screenshots.', 'Make slides that walk new hires through checkout.', 'present-and-reveal', 'Reveal steps, jump slides, check Overview, and resume.'],
-];
-
-const HOME_USES = [
-  ['drill-and-zoom', 'Drill deeper and box-zoom', 'Open linked sub-diagrams without crowding one canvas, zoom with a right-drag box, and return to your slide.'],
-  ['line-details', 'Keep pictures clean', 'Put policy rules behind clicks and hover any card in Overview to highlight its neighbors.'],
-  ['find-a-card', 'Search and map big systems', 'Type any card name to jump straight to it and toggle the small map when zoomed in.'],
-  ['pin-positions', 'Lock manual tweaks', 'Drag any card where you want it, copy coordinates, and paste them to your AI assistant.'],
-];
-
-const HOME_QUESTIONS = [
+/** Short answers for readers that take the site as text, in `llms-full.txt`. */
+const COMMON_QUESTIONS = [
   ['Is it really free?', 'Yes. PresentMyDiagrams uses the MIT license for personal and work use. Your AI assistant may charge its own fee.'],
   ['What do I need?', 'Node.js 22.12 or newer and an AI coding assistant such as Claude Code, Codex, or Cursor.'],
-  ['Where do my diagrams go?', 'Nowhere unless you move them. Diagrams stay on your computer or internal enterprise servers as Git-versioned JSON and one offline HTML file. A cloud AI assistant still sends what it reads to its provider.'],
-  ['Can it generate diagrams in other languages?', 'Yes. Prompt in English, German, French, Spanish, Japanese, or any language, and ask your assistant to create or translate diagrams and slides into that language.'],
-  ['What tools pair well alongside it?', 'Use Excalidraw for freehand sketching and sticky notes, draw.io for cloud vendor icon packs, and Mermaid for tiny inline charts inside GitHub READMEs. PresentMyDiagrams prints landscape PDFs locally.'],
-  ['Can I use it inside an existing repository?', 'Yes. Run npm install -D present-my-diagrams, npx pmd init ./diagrams, then layout, check, and build with --dir ./diagrams. No token is required.'],
+  ['Where do my diagrams go?', 'Nowhere unless you move them. Diagrams stay on your computer as JSON files and one offline HTML file. A cloud AI assistant still sends what it reads to its provider.'],
+  ['What tools pair well alongside it?', 'Use Excalidraw for freehand sketching, draw.io for cloud vendor icon packs, and Mermaid for small charts inside GitHub READMEs.'],
 ];
 
-/** A self-hosted prototype clip. */
+/** A clip served from the site itself, unlike the clips that video() plays from GitHub. */
 function localVideo(name, label, extra = 'controls preload="none"') {
   return `<figure><video class="shot" ${extra} muted playsinline width="1280" height="720" poster="/assets/${name}.jpg" aria-label="${escapeHtml(label)}" src="/assets/${name}.mp4"></video></figure>`;
 }
 
-function homeBody(guides, templates) {
-  const template = (id) => templates.find((t) => t.id === id);
-  const card = ([id, job, closeUp]) => {
-    const t = template(id);
-    const image = closeUp ? `/assets/${closeUp}` : `/assets/templates/${t.slug}.png`;
-    return `<li class="pick${closeUp ? ' pick-lead' : ''}">
-      <div class="pick-shot"><img src="${image}" alt="${escapeHtml(t.title)} template" width="1280" height="${closeUp ? 853 : 720}" /></div>
+function homeBody(templates) {
+  const card = ([id, job]) => {
+    const t = templates.find((each) => each.id === id);
+    return `<li class="pick">
+      <div class="pick-shot"><img src="/assets/templates/${t.slug}.png" alt="${escapeHtml(t.title)} template" width="1280" height="720" /></div>
       <h3>${escapeHtml(job)}</h3>
-      <p>${link(`/demo/#/${t.demoAddress}`, 'Try it now', 'pick-try')} ${link(`/templates/${t.slug}/`, 'Copy the prompt')}</p>
+      <p>${link(`/demo/#/${t.demoAddress}`, 'Try it', 'pick-try')} ${link(`/templates/${t.slug}/`, 'See the prompt')}</p>
     </li>`;
   };
-  const alreadyLinkedSlugs = new Set(['enterprise', 'security', 'vs-drawio', 'vs-mermaid', 'compare', 'offline-html-diagrams', 'diagram-to-pdf', 'get-started']);
-  const remainingGuides = guides.filter((g) => !g.nav && !alreadyLinkedSlugs.has(g.slug));
   return `
-    <section class="hero hero-home">
-      <div>
-        <p class="eyebrow">Free add-on for Claude Code, Codex, and Cursor</p>
-        <h1>Your AI coding assistant draws your diagrams and slides.</h1>
-        <p class="lead">Add PresentMyDiagrams to your project and ask in plain words. You get one file to open in your browser, click through, and present.</p>
-        <p class="actions">${link('/demo/', 'See 10 examples', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
-        <p class="sub-note">Examples open with no install. Making your own needs Node.js and one of those assistants.</p>
-      </div>
-      <ol class="three">
-        <li><b>1</b><div><strong>Add it to your project</strong><code>npm install -D present-my-diagrams</code></div></li>
-        <li><b>2</b><div><strong>Ask your assistant</strong><q>Show where checkout gets stuck, as a slide.</q></div></li>
-        <li><b>3</b><div><strong>Open the file and present</strong><img class="shot" src="/assets/step-slide.png" alt="A slide with a three-step checkout flow" /></div></li>
+    <section class="hero">
+      <p class="eyebrow">Free add-on for Claude Code, Codex, and Cursor</p>
+      <h1>Type one sentence. Present the picture.</h1>
+      <p class="lead">Your AI coding assistant draws the diagram. You get one file to open in your browser, click through, and present.</p>
+      <p class="actions">${link('/demo/', 'Try the live example', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
+      <div class="stage">${localVideo('hero-loop', 'Animation: a typed sentence becomes a pizza order diagram, presented step by step', 'autoplay loop controls')}</div>
+      <p class="sub-note">An animation, sped up. A real drawing takes a minute or two.</p>
+    </section>
+
+    <section class="col" id="quickstart">
+      <h2>Draw your own diagram in two steps</h2>
+      <ol class="duo">
+        <li><h3>1. Install the package</h3><pre><code>npm install -g present-my-diagrams</code></pre><p>You need Node.js 22.12 or newer.</p></li>
+        <li><h3>2. Ask your AI assistant</h3><p class="ask">Ask it to draw diagrams or slides with PresentMyDiagrams.</p><p>Works in Claude Code, Codex, and Cursor.</p></li>
       </ol>
     </section>
 
-    <section class="narrow">
-      <h2>Watch one being made</h2>
-      ${localVideo('hero-cut', 'A diagram made from one sentence, then presented')}
+    <section class="col">
+      <h2>Click through a finished diagram</h2>
+      <div class="stage">${localVideo('hero-cut', 'A tour of finished diagrams: open a detail, reveal steps, open an example')}</div>
     </section>
 
-    <section>
+    <section class="col">
       <h2>Start from what you need to explain</h2>
       <ul class="picks">${HOME_TEMPLATES.map(card).join('')}</ul>
     </section>
 
-    <section class="narrow" id="quickstart">
-      <h2>Make your own</h2>
-      <p>You need <strong>Node.js 22.12 or newer</strong> and Claude Code, Codex, or Cursor.</p>
-      <pre><code>npm install -D present-my-diagrams
-npx pmd init ./diagrams
-npx pmd build --dir ./diagrams</code></pre>
-      <p>Then ask your assistant:</p>
-      <pre class="prompt-block"><code>Read diagrams/AGENTS.md and draw how our checkout works, with slides.</code></pre>
-    </section>
-
-    <section class="narrow">
-      <h2>Changing it later</h2>
-      <p>Say what changed. The assistant updates the picture and re-arranges it.</p>
-      ${video('ai-update', 'A new card appears, connected and ready to inspect.')}
-    </section>
-
-    <section class="band">
-      <h2>Private by design</h2>
-      <p>No server, account, or upload. Diagrams are files beside your code. A cloud AI assistant still sends what it reads to its provider. ${link('/enterprise/', 'Check it for company use')}, or see ${link('/security/', 'its security tests')}.</p>
-    </section>
-    <section class="narrow">
-      <h2>Common questions</h2>
-      <dl class="questions">${HOME_QUESTIONS.map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('')}</dl>
-      <p class="links">${link(`${MADE_WITH.repository}/blob/main/010-docs/030-user-guide.md`, 'Read the full user guide')}${link(ISSUES_URL, 'Open an issue on GitHub')}${link(`${MADE_WITH.repository}/blob/main/LICENSE`, 'MIT license')}</p>
-    </section>
-
-    <section class="narrow">
-      <h2>More guides</h2>
-      ${guideList(remainingGuides)}
+    <section class="col">
+      <h2>Your diagrams stay with you</h2>
+      <p>The tool has no server and no account, and uploads nothing. A cloud AI assistant still sends what it reads to its provider.</p>
+      <p class="links">${link('/enterprise/', 'Check it for company use')}${link('/security/', 'Security tests')}${link('/diagram-to-slides/', 'Diagrams as slides')}${link('/ai-agent-diagrams/', 'How the AI draws')}${link(`${MADE_WITH.repository}/blob/main/010-docs/030-user-guide.md`, 'User guide')}${link(`${MADE_WITH.repository}/blob/main/LICENSE`, 'MIT license')}</p>
     </section>`;
 }
 
@@ -743,7 +703,7 @@ export function buildSite() {
 
   const author = { '@type': 'Person', name: MADE_WITH.creator, url: AUTHOR_URL };
   const homeDescription =
-    'Free, MIT-licensed tool for AI diagrams and slides. Describe your system in any language; get Git-versioned JSON and one offline HTML file.';
+    'Free, MIT-licensed tool for AI diagrams and slides. Type one sentence and get a diagram you can click through and present, in one offline HTML file.';
 
   write(
     'index.html',
@@ -766,7 +726,7 @@ export function buildSite() {
           author,
         },
       ],
-      body: homeBody(guides, templates),
+      body: homeBody(templates),
     })
   );
 
@@ -944,8 +904,8 @@ ${list(guides.filter((g) => !g.nav))}
     [
       `# ${MADE_WITH.tool}\n\n${homeDescription}`,
       `## Features\n\n${HOME_FEATURES.map(([h, t]) => `- ${h}: ${t}`).join('\n')}`,
-      `## Common questions\n\n${HOME_QUESTIONS.map(([q, a]) => `${q}\n${a}`).join('\n\n')}`,
-      `# Diagram and slide templates\n\nURL: ${SITE_ORIGIN}/templates/\n\n${templates.map((t) => `## ${t.h1}\nURL: ${SITE_ORIGIN}/templates/${t.slug}/\n${t.seoDescription}\nPrompt: ${t.prompt}\n${t.rules.map((r) => `- ${r}`).join('\n')}`).join('\n\n')}`,
+      `## Common questions\n\n${COMMON_QUESTIONS.map(([q, a]) => `${q}\n${a}`).join('\n\n')}`,
+      `# Diagram and slide templates\n\nURL: ${SITE_ORIGIN}/templates/\n\n${templates.map((t) => `## ${t.h1}\nURL: ${SITE_ORIGIN}/templates/${t.slug}/\n${t.seoDescription}\nPrompt: ${templatePrompt(t)}\n${t.rules.map((r) => `- ${r}`).join('\n')}`).join('\n\n')}`,
       ...guides.map((g) => `# ${g.h1}\n\nURL: ${SITE_ORIGIN}/${g.slug}/\n\n${g.lead}\n\n${plain(g.body)}`),
     ].join('\n\n') + '\n'
   );

@@ -194,7 +194,7 @@ const NEEDS = {
   'bottom bars never overlap while the detail drawer narrows the canvas': [SLIDES_ID],
   'returning from a linked diagram restores the slide behind Overview': [SLIDES_ID, ORDERS],
   'a linked diagram keeps its Back button after a reload': [HUB, ORDERS],
-  'landing hub lists every other bundled diagram on Slide 1': [HUB],
+  'the hub gallery slide lists every other bundled diagram': [HUB],
   'search finds every text of a card and centers the match': [VPC],
   'keyboard shortcuts work, and form fields and the browser keep their own keys': [SLIDES_ID],
   'Escape closes one layer at a time': [SLIDES_ID],
@@ -362,7 +362,7 @@ const SCENARIOS = {
   },
 
   'drill-down returns to the same slide and step': async (page) => {
-    await open(page, `#/${HUB}/slide/1`);
+    await open(page, `#/${HUB}/slide/2`);
     assert.equal(await back(page).count(), 0);
     await move(page, () => page.locator(`[data-pmd-diagram-link="${ORDERS}"]`).click());
     assert.equal(await selected(page), ORDERS);
@@ -371,7 +371,7 @@ const SCENARIOS = {
     await move(page, () => back(page).click());
     assert.equal(await selected(page), HUB);
     assert.equal(await back(page).count(), 0);
-    assert.equal((await readDeck(page)).counter, 'Slide 1 / 3');
+    assert.equal((await readDeck(page)).counter, 'Slide 2 / 3');
 
     // Enter through the drawer, from a deck position, and return with the browser's Back button.
     await page.goto(`${VIEWER_URL}${SLIDES}/slide/3/step/3`);
@@ -440,11 +440,11 @@ const SCENARIOS = {
     const seen = new Set();
     for (let press = 0; press < 20 && (await button(page, 'Next step or slide').getAttribute('aria-disabled')) !== 'true'; press += 1) {
       const { counter: place } = await readDeck(page);
-      if (place === 'Slide 1 / 3' && !seen.has(place)) {
+      if (place === 'Slide 2 / 3' && !seen.has(place)) {
         await move(page, () => page.locator(`[data-pmd-diagram-link="${ORDERS}"]`).click());
         assert.equal(await selected(page), ORDERS);
         await move(page, () => back(page).click());
-        assert.equal((await readDeck(page)).counter, 'Slide 1 / 3', 'the tour lost its place');
+        assert.equal((await readDeck(page)).counter, 'Slide 2 / 3', 'the tour lost its place');
       }
       seen.add(place);
       await next(page);
@@ -537,21 +537,21 @@ const SCENARIOS = {
   },
 
   'a linked diagram keeps its Back button after a reload': async (page) => {
-    await open(page, `#/${HUB}/slide/1`);
+    await open(page, `#/${HUB}/slide/2`);
     await move(page, () => page.locator(`[data-pmd-diagram-link="${ORDERS}"]`).click());
     await move(page, () => page.reload());
     assert.match(await back(page).innerText(), /Back to Start Here: Examples/);
   },
 
-  'landing hub lists every other bundled diagram on Slide 1': async (page) => {
-    await open(page, `#/${HUB}/slide/1`);
+  'the hub gallery slide lists every other bundled diagram': async (page) => {
+    await open(page, `#/${HUB}/slide/2`);
     const hub = DOCS.find((doc) => doc.id === HUB);
-    const slide1Targets = new Set(hub.slides[0].targetIds);
+    const slide1Targets = new Set(hub.slides[1].targetIds);
     const linked = new Set(
       hub.nodes.filter((node) => slide1Targets.has(node.id) && node.opensDiagram).map((node) => node.opensDiagram)
     );
     const expected = DOCS.filter((doc) => doc.id !== HUB).map((doc) => doc.id).sort();
-    assert.deepEqual([...linked].sort(), expected, 'Hub Slide 1 must link to every other bundled diagram');
+    assert.deepEqual([...linked].sort(), expected, 'Hub Slide 2 must link to every other bundled diagram');
     for (const id of expected) {
       assert.equal(await page.locator(`[data-pmd-diagram-link="${id}"]`).count(), 1, `missing Open button for ${id}`);
     }
@@ -1364,6 +1364,9 @@ const SCENARIOS = {
     // No sample shows every status, so take their words from the source.
     const statuses = fs.readFileSync(path.join(ROOT, '020-app', 'interactionContext.tsx'), 'utf8').split('STATUS_LABELS')[1].split('};')[0];
     for (const [, word] of statuses.matchAll(/: '(.+?)'/g)) seen.add(word);
+    // Home replaces All examples only when a user's own diagram comes first, so no sample shows it.
+    assert.ok(fs.readFileSync(path.join(ROOT, '020-app', 'App.tsx'), 'utf8').includes(": 'Home'}"), 'the viewer has no Home button');
+    seen.add('Home');
     // A control may add a name, as in `Back to Start Here: Diagram & Slide Hub` or `Open diagram: Orders Data Model`.
     const plain = (text) => text.replace(/^[‹\s]+/, '').toLowerCase();
     const isReal = (name) => [...seen].some((text) => plain(text) === name.toLowerCase() || (text.length < 80 && plain(text).startsWith(`${name.toLowerCase()} `)) || plain(text).startsWith(`${name.toLowerCase()}:`));

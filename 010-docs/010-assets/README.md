@@ -11,8 +11,8 @@ Run `npm run build && npm run capture:docs` after the viewer or a bundled sample
 ## Contents
 
 - [AGENTS.md](AGENTS.md): Scope guard and rules for documentation images.
-- [010-start-here-slide.png](010-start-here-slide.png): Slide 1 of Start Here: Diagram & Slide Hub showing the welcome card and all 10 template and reference cards.
-- [020-start-here-overview.png](020-start-here-overview.png): Light-mode overview of Start Here: Diagram & Slide Hub showing Slide 1 gallery cards beside Slides 2 and 3.
+- [010-start-here-slide.png](010-start-here-slide.png): Slide 1 of Start Here: a pizza order drawn as six step cards, beside a card that says what the tool is.
+- [020-start-here-overview.png](020-start-here-overview.png): Light-mode overview of Start Here: the pizza order, the 10 example cards, and the two setup steps.
 - [030-interactive-drawer.png](030-interactive-drawer.png): Multi-AZ High-Availability VPC with the detail drawer opened from the `failover rule` edge button.
 - [040-edit-layout-and-search.png](040-edit-layout-and-search.png): Multi-AZ High-Availability VPC with `NodeSearch` results and the `Edit Layout` panel open.
 - [050-slide-walkthrough.png](050-slide-walkthrough.png): Slide View on Slide 3 of Presentation Slide Layouts showing the stacked diagram and summary bullets fully revealed.

@@ -195,14 +195,13 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Make this yours",
-      "subtitle": "This is an example. Yours takes one sentence.",
+      "title": "Draw your own data diagram",
+      "subtitle": "This diagram is an example. Two steps draw a new one.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Add PresentMyDiagrams to your project folder.",
-        "Open Claude Code, Codex, or Cursor there.",
-        "Ask: “Draw our billing tables and how they connect.”"
+        "Install once: npm install -g present-my-diagrams",
+        "Ask your AI assistant: “Use PresentMyDiagrams to draw our billing tables and how they connect.”"
       ],
       "details": [
         "Use databaseSchema nodes only when field names are known; write 'to confirm' for unknown types.",

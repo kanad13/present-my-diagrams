@@ -127,7 +127,7 @@ export function SettingsPanel({
         <button
           type="button"
           data-pmd-motion="true"
-          title={isMotionOn ? 'Stop moving dots and camera glides' : 'Start moving dots and camera glides'}
+          title={isMotionOn ? 'Stop moving dots and zoom animations' : 'Start moving dots and zoom animations'}
           onClick={onToggleMotion}
           className={`${ROW_BASE} ${
             isMotionOn

@@ -2,7 +2,8 @@
  * Progressive enhancement for presentmydiagrams.com.
  *
  * Adds a manual light/dark theme toggle (persisted in localStorage) and
- * one-click copy buttons on code blocks. Pages stay readable with JS disabled.
+ * one-click copy buttons on code blocks, and stops looping video when the
+ * reader asks for less motion. Pages stay readable with JS disabled.
  */
 (function () {
   var root = document.documentElement;
@@ -60,6 +61,14 @@
   if (mq && mq.addEventListener) {
     mq.addEventListener('change', function () {
       if (readPref() === 'system') applyTheme('system');
+    });
+  }
+
+  // A looping clip must not move for a reader who asks the system for less motion.
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video[autoplay]').forEach(function (video) {
+      video.removeAttribute('autoplay');
+      video.pause();
     });
   }
 

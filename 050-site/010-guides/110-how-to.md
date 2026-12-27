@@ -3,7 +3,7 @@ slug: how-to
 order: 6.5
 nav: How to
 title: PresentMyDiagrams video tutorials (10 short clips) | PresentMyDiagrams
-description: Watch 10 short silent videos covering templates, multilingual AI edits, slide reveals, linked diagrams, search, pinning, dark mode, and shortcuts.
+description: Watch 10 short silent videos covering templates, AI edits, slide reveals, linked diagrams, search, pinning, dark mode, and shortcuts.
 h1: How-to video tutorials
 lead: Ten short silent videos (four end-to-end tours and six focused tips) with on-screen step captions.
 ---
@@ -12,21 +12,21 @@ lead: Ten short silent videos (four end-to-end tours and six focused tips) with 
 
 ### 60-second overview
 
-Ask your AI assistant to generate a diagram and slide deck. PresentMyDiagrams delivers policy drawers, step-by-step reveals, linked drill-downs, and 10 ready templates in one offline HTML file.
+Ask your AI assistant to generate a diagram and slide deck. PresentMyDiagrams delivers policy drawers, step-by-step reveals, linked drill-downs, and ready templates in one offline HTML file.
 
-@video(hero "Say it. Your AI draws it. You present it: interactive diagram, step reveals, templates, and offline MIT viewer.")
+@video(hero "Type one sentence. Present the picture: a finished diagram, step reveals, templates, and the offline viewer.")
 
-### Browse 10 templates
+### Browse the templates
 
 Open architecture, cloud, data, workflow, and slide templates from the Start Here hub and return in one click.
 
 @video(pick-a-template "Open C4 Container and Orders Data Model from the hub, then return.")
 
-### Describe a change in any language
+### Describe a change
 
-Ask your AI assistant in English, German, French, or any language to add a connected component. It updates the JSON, runs offline layout, and verifies zero overlaps.
+Ask your AI assistant to add a connected component. It edits the diagram file, lays out the cards, and checks the file.
 
-@video(ai-update "Prompt in any language, zoom to the new Loyalty Program card, and inspect its details.")
+@video(ai-update "Ask for a change, zoom to the new Loyalty Program card, inspect it, and zoom back out.")
 
 ### Present step by step
 
@@ -62,7 +62,7 @@ Move any card in the browser, copy its coordinates, and paste them to your AI as
 
 ### Switch to dark mode and pause motion
 
-Adjust theme and freeze moving lines or camera glides from **Settings**.
+Adjust theme and freeze moving lines or zoom animations from **Settings**.
 
 @video(dark-theme "Switch Theme to Dark and toggle Pause Motion.")
 

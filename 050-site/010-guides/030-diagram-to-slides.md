@@ -9,9 +9,9 @@ lead: Present the live diagram itself. Stop pasting static screenshots into Powe
 
 ## One source for overview and slides
 
-Each slide moves the camera smoothly to one part of the diagram and fades the rest. Your audience keeps the full context in view. When you update a service, every slide showing that service updates automatically.
+Each slide zooms smoothly to one part of the diagram and fades the rest. Your audience keeps the full context in view. When you update a service, every slide showing that service updates automatically.
 
-![Start Here template hub rendered as Slide 1](../../010-docs/010-assets/010-start-here-slide.png "Slide 1 frames the active cards and fades surrounding context")
+![Slide 1 of the start screen: a pizza order drawn as step cards](../../010-docs/010-assets/010-start-here-slide.png "A slide frames its own cards and fades the rest")
 
 @video(present-and-reveal "Step through reveals, jump slides, switch to Overview, and resume on the same step.")
 

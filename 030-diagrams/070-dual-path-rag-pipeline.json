@@ -420,14 +420,13 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Make this yours",
-      "subtitle": "This is an example. Yours takes one sentence.",
+      "title": "Draw your own comparison diagram",
+      "subtitle": "This diagram is an example. Two steps draw a new one.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Add PresentMyDiagrams to your project folder.",
-        "Open Claude Code, Codex, or Cursor there.",
-        "Ask: “Compare our two ways of loading documents into search.”"
+        "Install once: npm install -g present-my-diagrams",
+        "Ask your AI assistant: “Use PresentMyDiagrams to compare our two ways of loading documents into search.”"
       ],
       "details": [
         "Compare managed ingestion (Path A) and custom indexing (Path B) alongside shared multimodal retrieval.",

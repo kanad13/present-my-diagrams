@@ -37,14 +37,11 @@ async function loadPlaywright() {
   } catch (err) {
     if (err?.code !== 'ERR_MODULE_NOT_FOUND' && err?.code !== 'MODULE_NOT_FOUND') throw err;
   }
-  const pkgJson = path.join(WORKDIR, 'package.json');
-  if (fs.existsSync(pkgJson)) {
-    try {
-      const req = createRequire(pkgJson);
-      return req('playwright');
-    } catch (err) {
-      if (err?.code !== 'ERR_MODULE_NOT_FOUND' && err?.code !== 'MODULE_NOT_FOUND') throw err;
-    }
+  // Node.js searches upward from this path, so the file itself does not need to exist.
+  try {
+    return createRequire(path.join(WORKDIR, 'package.json'))('playwright');
+  } catch (err) {
+    if (err?.code !== 'ERR_MODULE_NOT_FOUND' && err?.code !== 'MODULE_NOT_FOUND') throw err;
   }
   throw new Error(PLAYWRIGHT_MISSING);
 }

@@ -1,12 +1,42 @@
 # PresentMyDiagrams
 
-**Say it. Your AI draws it. You present it.**
+**Type one sentence. Present the picture.**
 
-Describe a system, workflow, or plan in any language (English, German, French, Spanish, Japanese, and more) to Claude Code, Codex, or Cursor. You get clickable diagrams and live slides inside one offline HTML file (`dist/index.html`). The tool is free and MIT-licensed.
+PresentMyDiagrams is a free add-on for Claude Code, Codex, and Cursor. Your AI assistant draws the diagram. You get one file that opens in your browser, where you click through the diagram and present it.
 
-**[Try the live demo](https://presentmydiagrams.com/demo/)** · **[Browse 10 templates](https://presentmydiagrams.com/templates/)** · **[User guide and videos](010-docs/030-user-guide.md)** · **[Website](https://presentmydiagrams.com)**
+![A pizza order drawn as six step cards, beside a card that says what the tool is](010-docs/010-assets/010-start-here-slide.png)
 
-## See it generated in 60 seconds
+**[Try the live demo](https://presentmydiagrams.com/demo/)** · **[Browse the templates](https://presentmydiagrams.com/templates/)** · **[User guide and videos](010-docs/030-user-guide.md)** · **[Website](https://presentmydiagrams.com)**
+
+## Draw your own diagram in two steps
+
+You need [Node.js 22.12 or newer](https://nodejs.org) and Claude Code, Codex, or Cursor.
+
+1. Install the package:
+
+```bash
+npm install -g present-my-diagrams
+```
+
+2. Ask your AI assistant, in the folder you want to draw about:
+
+```text
+Use PresentMyDiagrams to draw how a pizza order gets to my door, as slides. Then open it.
+```
+
+- **What you get:**
+  - Your assistant creates a diagrams folder and draws the diagram in it.
+  - The assistant builds one page, `dist/index.html`, inside that folder.
+  - Double-click `dist/index.html` if the page does not open by itself.
+  - Commit the `030-diagrams/*.json` files to Git to keep diagram versions beside your work.
+- **If something goes wrong:**
+  - Keep the name PresentMyDiagrams in your sentence. Without the name, the assistant draws something else.
+  - Keep folder paths free of `#`.
+  - If `npm install -g` reports `EACCES`, follow [npm's guide to permission errors](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally).
+
+## Click through a finished diagram
+
+Open a detail, reveal steps, and open an example.
 
 <!-- video:hero -->
 
@@ -14,37 +44,83 @@ https://github.com/user-attachments/assets/612ab764-dd81-45da-b534-0efbfbfd4a75
 
 <!-- /video:hero -->
 
-## Start in three ways
+## Change a diagram by asking
 
-Install [Node.js 22.12 or newer](https://nodejs.org) and open Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
+Ask for a change in one sentence. Your assistant edits the diagram file, lays out the cards, checks the file, and builds the page again.
 
-### 1. Install the npm package in your repository (recommended)
+<!-- video:ai-update -->
 
-No account or access token is required.
+https://github.com/user-attachments/assets/4f500f40-d07b-413e-85e2-502905e1cbcd
+
+<!-- /video:ai-update -->
+
+## Present a diagram as slides
+
+Reveal one step at a time, jump to any slide, and see all slides at once.
+
+<!-- video:present-and-reveal -->
+
+https://github.com/user-attachments/assets/e90e3491-563b-4927-97fb-f043f6c20f23
+
+<!-- /video:present-and-reveal -->
+
+## What you can ask for
+
+| You want to | Say or do this | Guide |
+| :--- | :--- | :--- |
+| Draw part of your code | *"Use PresentMyDiagrams to map src/checkout/ as slides."* | [Create with your assistant](010-docs/030-user-guide.md#3-create-and-update-diagrams-with-an-ai-agent) |
+| Explain something to new people | *"Use PresentMyDiagrams to make slides that show new hires how checkout works."* | [Present](010-docs/030-user-guide.md#4-present-walkthroughs-with-slide-view) |
+| Search, zoom, and read details | Press `/`, right-drag, or click | [Explore](010-docs/030-user-guide.md#5-explore-and-inspect-diagrams) |
+| Lock where a card sits | Drag the card and copy the positions | [Arrange cards](010-docs/030-user-guide.md#6-adjust-and-pin-layouts-with-edit-layout) |
+| Share or print | Send `dist/index.html`, or export a PDF | [Export a PDF](010-docs/030-user-guide.md#export-a-pdf) |
+
+## Use it at work
+
+The tool runs on your own computer.
+
+- **Your data:**
+  - The tool has no vendor server, account, cloud upload, or tracking cookie.
+  - A Content Security Policy inside `dist/index.html` makes the browser block background network requests.
+  - A cloud AI assistant still sends what it reads to its provider.
+  - A local or approved AI model keeps every diagram inside your organization.
+- **Sharing inside your organization:**
+  - Host `dist/index.html` on an intranet, SharePoint, a Confluence attachment, or an air-gapped network.
+  - The page is one file that opens in Chrome or Safari without plugins.
+- **Version control:**
+  - Every diagram is a plain-text JSON file beside your source code.
+  - You can compare changes in pull requests, branch with your features, and roll back.
+- **Before your organization adopts it:**
+  - [Using PresentMyDiagrams at work](https://presentmydiagrams.com/enterprise/) lists network use, releases, licenses, and limits.
+  - [Protections and their tests](https://presentmydiagrams.com/security/) shows what the checks prove.
+  - [Security policy](.github/SECURITY.md) explains how to report a vulnerability.
+
+## Is it the right tool?
+
+The [tool comparison](010-docs/040-tool-comparison.md) covers draw.io, Excalidraw, Mermaid, D2, and tldraw.
+
+- **Choose PresentMyDiagrams when:**
+  - Your systems change often. Your assistant updates the diagram, so you do not drag boxes or fix arrows.
+  - Readers need to click, search, open linked diagrams, or step through slides.
+- **Choose another tool when:**
+  - Use Excalidraw for freehand sketches and sticky notes.
+  - Use draw.io for cloud vendor icon packs.
+  - Use Mermaid for charts that show inside a GitHub README.
+
+## Other ways to set up
+
+- **Set up a folder by hand, without a global install:**
+  - Run both commands. They add only a `diagrams/` folder.
 
 ```bash
-npm install -D present-my-diagrams
-npx pmd init ./diagrams
-npx pmd layout --dir ./diagrams && npx pmd check --dir ./diagrams && npx pmd build --dir ./diagrams
+npx -y present-my-diagrams init ./diagrams
+npx -y present-my-diagrams build --dir ./diagrams
 ```
 
-1. Open `diagrams/dist/index.html` in Chrome or Safari to browse the 10 bundled templates.
-2. Open your repository in Claude Code, Codex, or Cursor.
-3. Paste a prompt such as: *"Read diagrams/AGENTS.md. Draw our authentication flow from src/auth/ with slides, and build diagrams/dist/index.html."*
-4. Commit `diagrams/030-diagrams/*.json` to Git so diagrams stay versioned beside your code.
-
-- **Package commands and upgrades:**
-  - See [1. Install and Open the Viewer](010-docs/030-user-guide.md#1-install-and-open-the-viewer) for the folder layout, full CLI table, `package.json` shortcut, PDF export, and upgrade steps.
-
-### 2. No terminal (AI-assisted setup)
-
-Paste this prompt into Claude Code, Codex, or Cursor:
-
-> *"Install `present-my-diagrams` as a dev dependency, run `npx pmd init ./diagrams` and `npx pmd build --dir ./diagrams`, and tell me when `diagrams/dist/index.html` is ready."*
-
-### 3. Clone the source repository
-
-Clone this repository when you want to customize the viewer code or run the full browser verification suite:
+- **Look at the samples:**
+  - Open `diagrams/dist/index.html` to browse nine templates and a building-block reference.
+  - The [user guide](010-docs/030-user-guide.md#1-install-and-open-the-viewer) lists every command, the `package.json` shortcut, PDF export, and upgrades.
+- **Change the viewer's code:**
+  - Clone this repository and build it.
 
 ```bash
 git clone https://github.com/kanad13/present-my-diagrams.git
@@ -53,88 +129,13 @@ npm install
 npm run build
 ```
 
-Double-click `dist/index.html` to view the templates. Open this folder in your AI assistant and describe your diagram.
+## Find your way around
 
-## Ask for a change
-
-<!-- video:ai-update -->
-
-https://github.com/user-attachments/assets/4f500f40-d07b-413e-85e2-502905e1cbcd
-
-<!-- /video:ai-update -->
-
-Your assistant edits structured JSON, runs offline layout without moving pinned cards, and verifies the diagram in a real browser.
-
-## Present the same diagram as slides
-
-<!-- video:present-and-reveal -->
-
-https://github.com/user-attachments/assets/e90e3491-563b-4927-97fb-f043f6c20f23
-
-<!-- /video:present-and-reveal -->
-
-## What do you want to do?
-
-| You want to | Say or do this | Guide |
-| :--- | :--- | :--- |
-| Generate a diagram from code | *"Read diagrams/AGENTS.md. Map src/checkout/ with slides."* | [Create with your assistant](010-docs/030-user-guide.md#3-create-and-update-diagrams-with-an-ai-agent) |
-| Present it as slides | *"Make slides for new hires."* | [Present](010-docs/030-user-guide.md#4-present-walkthroughs-with-slide-view) |
-| Search, zoom, and read details | Press `/`, right-drag, or click | [Explore](010-docs/030-user-guide.md#5-explore-and-inspect-diagrams) |
-| Lock card placement | Drag and copy coordinates | [Arrange cards](010-docs/030-user-guide.md#6-adjust-and-pin-layouts-with-edit-layout) |
-| Share or print | Send `dist/index.html` or export PDF | [Export a PDF](010-docs/030-user-guide.md#export-a-pdf) |
-
-## Why this exists
-
-| Alternative | Where it breaks | PresentMyDiagrams |
-| :--- | :--- | :--- |
-| Hand-drawn tools (`draw.io`, Lucidchart, PowerPoint) | You drag boxes and fix arrows every time systems change. | Your AI edits JSON, runs offline layout, and checks zero overlaps. |
-| Static AI diagrams (chat images, plain Mermaid) | Flat pictures you cannot click, search, drill into, or present step by step. | Interactive canvas with detail drawers, search, box zoom, linked files, and live slides. |
-
-## Built for privacy, enterprise, and Git
-
-PresentMyDiagrams makes explicit engineering trade-offs for ownership and control.
-
-- **Privacy-first design:**
-  - The viewer runs with zero vendor servers, SaaS accounts, cloud uploads, or tracking cookies.
-  - A Content Security Policy inside `dist/index.html` makes the browser block background network requests.
-  - A cloud AI assistant still sends what it reads to its provider.
-- **Enterprise and air-gapped hosting:**
-  - Host `dist/index.html` on internal servers, intranets, SharePoint, Confluence attachments, or air-gapped networks.
-  - Pair with a local or approved AI model to keep every diagram inside your organization.
-  - See [Using PresentMyDiagrams at work](https://presentmydiagrams.com/enterprise/) for network use, releases, licenses, and limits.
-  - See the [protections and their tests](https://presentmydiagrams.com/security/).
-  - Report a vulnerability through the [security policy](.github/SECURITY.md).
-- **Git-native version control:**
-  - Every diagram lives as structured plain-text JSON beside your source code.
-  - Diff changes in pull requests, branch alongside features, and roll back cleanly.
-- **Portable offline output:**
-  - One self-contained `dist/index.html` opens in Chrome or Safari with zero plugins or broken cloud links.
-- **Multilingual output:**
-  - Prompt in any language to create or translate diagram labels, slides, and detail panels.
-
-## Scope and tool fit
-
-PresentMyDiagrams focuses on structured diagrams and slide decks maintained by AI assistants.
-
-- **Freehand sketching or sticky notes:**
-  - Use Excalidraw for collaborative whiteboarding.
-- **Cloud vendor icons:**
-  - Use draw.io when you need vendor icon packs.
-- **Inline GitHub README charts:**
-  - Use Mermaid for charts rendered directly inside Markdown.
-- **Printable handouts:**
-  - Export local landscape PDFs with `npx pmd export-pdf <id> --dir ./diagrams` or `npm run export:pdf -- <id>`.
-
-## Key entry points
-
-- [User guide and all 10 videos](010-docs/030-user-guide.md)
-- [Tool comparison](010-docs/040-tool-comparison.md) (draw.io, Excalidraw, Mermaid, D2, tldraw)
+- [User guide](010-docs/030-user-guide.md), with 10 short videos
 - [Active plan](010-docs/010-plan.md) and [architectural decisions](010-docs/020-decisions.md)
-- [Diagram authoring contract](030-diagrams/AGENTS.md)
-- [Verification suite (`npm run verify`)](090-tests/README.md)
+- [Rules for writing diagram files](030-diagrams/AGENTS.md)
+- [Checks that `npm run verify` runs](090-tests/README.md)
 - [Repository rules](AGENTS.md)
-
-## Repository map
 
 | Folder | Role |
 | :--- | :--- |
@@ -147,4 +148,11 @@ PresentMyDiagrams focuses on structured diagrams and slide decks maintained by A
 
 ## Creator and license
 
-[Kunal Pathak](https://www.kunal-pathak.com) created PresentMyDiagrams ([presentmydiagrams.com](https://presentmydiagrams.com)) and publishes the source at [github.com/kanad13/present-my-diagrams](https://github.com/kanad13/present-my-diagrams). The code uses the [MIT license](LICENSE). Every package bundled inside `dist/index.html` uses MIT, ISC, or BSD-3-Clause, and the viewer displays each license text under **`i`**.
+- **Creator:**
+  - [Kunal Pathak](https://www.kunal-pathak.com) created PresentMyDiagrams.
+  - The website is [presentmydiagrams.com](https://presentmydiagrams.com).
+  - The source is at [github.com/kanad13/present-my-diagrams](https://github.com/kanad13/present-my-diagrams).
+- **License:**
+  - The code uses the [MIT license](LICENSE).
+  - Every package bundled inside `dist/index.html` uses MIT, ISC, or BSD-3-Clause.
+  - The viewer shows each license text under **`i`**.

@@ -7,58 +7,257 @@
     "repository": "https://github.com/kanad13/present-my-diagrams"
   },
   "title": "Start Here: Examples",
-  "subtitle": "Each picture was drawn from one sentence",
+  "subtitle": "Examples of what you can ask for",
   "direction": "LR",
   "initialView": "slides",
   "slides": [
     {
+      "id": "story",
+      "title": "“Show how a pizza order gets to my door”",
+      "caption": "Ask in one sentence like this, and your AI draws a picture like this. Click any card, or press Next.",
+      "targetIds": [
+        "story-order",
+        "story-pay",
+        "story-make",
+        "story-oven",
+        "story-drive",
+        "story-door",
+        "story-about"
+      ]
+    },
+    {
       "id": "gallery",
-      "title": "Examples, each drawn from one sentence",
-      "caption": "Press Open to look. Press Next to learn how to make your own.",
+      "title": "More examples you can open",
+      "caption": "Press Open to look. Press Next to draw your own diagram.",
       "targetIds": [
         "hub-welcome",
-        "hub-c4",
-        "hub-multiaz",
-        "hub-multiplane",
-        "hub-micro",
-        "hub-rag",
-        "hub-er",
-        "hub-swimlane",
-        "hub-release",
         "hub-slides",
-        "hub-blocks"
+        "hub-blocks",
+        "hub-c4",
+        "hub-multiplane",
+        "hub-rag",
+        "hub-swimlane",
+        "hub-multiaz",
+        "hub-micro",
+        "hub-er",
+        "hub-release"
       ]
     },
     {
       "id": "quality-drivers",
-      "title": "Make your own",
-      "caption": "For people who use an AI coding assistant.",
+      "title": "Draw your own diagram",
+      "caption": "You need an AI coding assistant such as Claude Code, Codex, or Cursor.",
       "targetIds": [
         "guide-drivers"
-      ]
-    },
-    {
-      "id": "constraints-declines",
-      "title": "Find your way around",
-      "caption": "Everything here is safe to click.",
-      "targetIds": [
-        "guide-constraints"
       ]
     }
   ],
   "nodes": [
     {
+      "id": "story-order",
+      "kind": "baseCard",
+      "title": "You order a pizza",
+      "subtitle": "On your phone",
+      "tag": "STEP 1",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "width": 264,
+      "height": 112,
+      "details": [
+        "Nothing here is software. Any process with steps can be drawn this way."
+      ]
+    },
+    {
+      "id": "story-pay",
+      "kind": "baseCard",
+      "title": "The shop takes payment",
+      "subtitle": "Card or cash",
+      "tag": "STEP 2",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 384,
+        "y": 40
+      },
+      "width": 266,
+      "height": 112,
+      "details": [
+        "The order reaches the kitchen only after payment."
+      ]
+    },
+    {
+      "id": "story-make",
+      "kind": "baseCard",
+      "title": "The cook makes it",
+      "subtitle": "Dough, sauce, toppings",
+      "tag": "STEP 3",
+      "tone": "blue",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "left"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "bottom"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 728,
+        "y": 40
+      },
+      "width": 264,
+      "height": 112,
+      "details": [
+        "One cook can prepare a pizza in about 5 minutes."
+      ]
+    },
+    {
+      "id": "story-oven",
+      "kind": "baseCard",
+      "title": "The oven bakes it",
+      "subtitle": "Only 2 pizzas fit at a time",
+      "tag": "STUCK HERE",
+      "tone": "amber",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "top"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "left"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 728,
+        "y": 240
+      },
+      "width": 264,
+      "height": 112,
+      "status": "warning",
+      "details": [
+        "On a busy night, pizzas wait here. A second oven halves the wait."
+      ]
+    },
+    {
+      "id": "story-drive",
+      "kind": "baseCard",
+      "title": "A driver delivers it",
+      "subtitle": "One trip, a few orders",
+      "tag": "STEP 5",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "right"
+        },
+        {
+          "id": "out",
+          "type": "source",
+          "position": "left"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 384,
+        "y": 240
+      },
+      "width": 264,
+      "height": 112,
+      "details": [
+        "The driver waits for two or three orders before leaving."
+      ]
+    },
+    {
+      "id": "story-door",
+      "kind": "baseCard",
+      "title": "Pizza at your door",
+      "subtitle": "About 40 minutes later",
+      "tag": "DONE",
+      "tone": "emerald",
+      "handles": [
+        {
+          "id": "in",
+          "type": "target",
+          "position": "right"
+        }
+      ],
+      "pinned": true,
+      "position": {
+        "x": 40,
+        "y": 240
+      },
+      "width": 264,
+      "height": 112,
+      "details": [
+        "Most of the 40 minutes is waiting for the oven and the driver."
+      ]
+    },
+    {
+      "id": "story-about",
+      "kind": "textCard",
+      "title": "What is this?",
+      "subtitle": "PresentMyDiagrams turns one sentence into a picture like this",
+      "tag": "ABOUT",
+      "tone": "violet",
+      "items": [
+        "Install once: npm install -g present-my-diagrams",
+        "Ask your AI assistant: “Use PresentMyDiagrams to draw how a pizza order gets to my door, as slides. Then open it.”",
+        "The assistant can be Claude Code, Codex, or Cursor.",
+        "You get one file like this one, to click through and present.",
+        "Works for anything with steps: a clinic visit, a job form, a party plan, a software system."
+      ],
+      "pinned": true,
+      "position": {
+        "x": 1072,
+        "y": 40
+      },
+      "width": 436,
+      "height": 326
+    },
+    {
       "id": "hub-welcome",
       "kind": "textCard",
       "title": "These are examples",
       "subtitle": "Press Open to look around",
-      "tag": "START HERE",
+      "tag": "EXAMPLES",
       "tone": "blue",
       "items": [
-        "To make your own, add this free tool to your project.",
-        "Then ask Claude Code, Codex, or Cursor in plain words.",
-        "You get one HTML file like this one.",
-        "Press Next for the steps."
+        "Each card opens a finished picture.",
+        "The top-left button brings you back.",
+        "Most come from software teams. Your subject can be anything.",
+        "Press Next to draw your own diagram."
       ],
       "details": [
         "This single HTML file bundles the viewer, every template, and all license notices with zero servers or tracking.",
@@ -67,7 +266,7 @@
       "pinned": true,
       "position": {
         "x": 40,
-        "y": 40
+        "y": 940
       },
       "width": 396,
       "height": 280
@@ -87,7 +286,7 @@
       "pinned": true,
       "position": {
         "x": 40,
-        "y": 336
+        "y": 1236
       },
       "width": 396,
       "height": 112
@@ -107,7 +306,7 @@
       "pinned": true,
       "position": {
         "x": 40,
-        "y": 484
+        "y": 1384
       },
       "width": 396,
       "height": 112
@@ -127,7 +326,7 @@
       "pinned": true,
       "position": {
         "x": 472,
-        "y": 40
+        "y": 940
       },
       "width": 296,
       "height": 112
@@ -147,7 +346,7 @@
       "pinned": true,
       "position": {
         "x": 472,
-        "y": 188
+        "y": 1088
       },
       "width": 296,
       "height": 112
@@ -167,7 +366,7 @@
       "pinned": true,
       "position": {
         "x": 472,
-        "y": 336
+        "y": 1236
       },
       "width": 296,
       "height": 112
@@ -187,7 +386,7 @@
       "pinned": true,
       "position": {
         "x": 472,
-        "y": 484
+        "y": 1384
       },
       "width": 296,
       "height": 112
@@ -207,7 +406,7 @@
       "pinned": true,
       "position": {
         "x": 804,
-        "y": 40
+        "y": 940
       },
       "width": 296,
       "height": 112
@@ -227,7 +426,7 @@
       "pinned": true,
       "position": {
         "x": 804,
-        "y": 188
+        "y": 1088
       },
       "width": 296,
       "height": 112
@@ -247,7 +446,7 @@
       "pinned": true,
       "position": {
         "x": 804,
-        "y": 336
+        "y": 1236
       },
       "width": 296,
       "height": 112
@@ -267,7 +466,7 @@
       "pinned": true,
       "position": {
         "x": 804,
-        "y": 484
+        "y": 1384
       },
       "width": 296,
       "height": 112
@@ -275,53 +474,78 @@
     {
       "id": "guide-drivers",
       "kind": "textCard",
-      "title": "Make your own",
-      "subtitle": "Three steps",
+      "title": "Draw your own diagram",
+      "subtitle": "Two steps",
       "tag": "YOUR TURN",
       "tone": "blue",
       "items": [
-        "1. Add PresentMyDiagrams to your project folder.",
-        "2. Open Claude Code, Codex, or Cursor there.",
-        "3. Ask: “Draw how our checkout works, with slides.”",
-        "Needs Node.js. The card drawer has the commands."
+        "1. Install once: npm install -g present-my-diagrams",
+        "2. In Claude Code, Codex, or Cursor, ask: “Use PresentMyDiagrams to draw how our checkout works. Then open it.”",
+        "You need Node.js 22.12 or newer."
       ],
       "details": [
-        "npm install -D present-my-diagrams",
-        "npx pmd init ./diagrams",
-        "Then ask your assistant: Read diagrams/AGENTS.md and draw how our checkout works, with slides."
+        "Keep the name PresentMyDiagrams in the sentence. Without the name, the assistant draws something else.",
+        "To set up a folder by hand: pmd init ./diagrams, then pmd build --dir ./diagrams."
       ],
       "pinned": true,
       "position": {
-        "x": 1700,
-        "y": 40
-      },
-      "width": 520,
-      "height": 320
-    },
-    {
-      "id": "guide-constraints",
-      "kind": "textCard",
-      "title": "Find your way around",
-      "subtitle": "The buttons you need",
-      "tag": "HELP",
-      "tone": "neutral",
-      "items": [
-        "Present: press Present Slides, then → for each step.",
-        "See everything at once: press Overview.",
-        "Go back: use the button at the top left.",
-        "Full screen: use your browser’s full-screen key."
-      ],
-      "details": [
-        "Press ? for every keyboard shortcut."
-      ],
-      "pinned": true,
-      "position": {
-        "x": 2800,
-        "y": 40
+        "x": 1572,
+        "y": 940
       },
       "width": 520,
       "height": 320
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "id": "e-order-pay",
+      "source": "story-order",
+      "sourceHandle": "out",
+      "target": "story-pay",
+      "targetHandle": "in",
+      "kind": "standard",
+      "tone": "blue",
+      "label": "order"
+    },
+    {
+      "id": "e-pay-make",
+      "source": "story-pay",
+      "sourceHandle": "out",
+      "target": "story-make",
+      "targetHandle": "in",
+      "kind": "standard",
+      "tone": "blue",
+      "label": "paid"
+    },
+    {
+      "id": "e-make-oven",
+      "source": "story-make",
+      "sourceHandle": "out",
+      "target": "story-oven",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "ready to bake"
+    },
+    {
+      "id": "e-oven-drive",
+      "source": "story-oven",
+      "sourceHandle": "out",
+      "target": "story-drive",
+      "targetHandle": "in",
+      "kind": "animatedSvg",
+      "tone": "blue",
+      "label": "baked"
+    },
+    {
+      "id": "e-drive-door",
+      "source": "story-drive",
+      "sourceHandle": "out",
+      "target": "story-door",
+      "targetHandle": "in",
+      "kind": "standard",
+      "tone": "blue",
+      "label": "on the way"
+    }
+  ]
 }

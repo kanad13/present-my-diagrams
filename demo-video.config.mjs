@@ -37,7 +37,7 @@ const ABOUT_PANEL = '[data-pmd-about="true"]';
 const FREE_NOTE = {
   do: 'note',
   label: 'FREE · OPEN SOURCE · OFFLINE',
-  say: 'Free, offline, multilingual. Describe your system; AI draws it.',
+  say: 'Free and offline. Describe your system; AI draws it.',
 };
 const REQUEST = {
   do: 'note',
@@ -47,7 +47,7 @@ const REQUEST = {
 const AGENT_WORK = {
   do: 'note',
   label: 'YOUR AI ASSISTANT',
-  say: 'Updates the diagram JSON, runs layout, and checks zero overlaps.',
+  say: 'Edits the diagram file, lays out the cards, and checks the file.',
 };
 const ZOOM_TO_NEW = {
   do: 'box',
@@ -68,8 +68,8 @@ export default {
 
   clips: {
     hero: {
-      title: 'Say it. Your AI draws it. You present it.',
-      outcome: 'Ask in any language. Get an interactive diagram and slide deck in one offline HTML file.',
+      title: 'Type one sentence. Present the picture.',
+      outcome: 'Ask in one sentence. Get an interactive diagram and slide deck in one offline HTML file.',
       sources: diagrams(HUB, VPC, ER, SLIDES),
       path: at(VPC, 'slide/1'),
       ready: FAILOVER,
@@ -89,9 +89,9 @@ export default {
         reveal('Press → to reveal the next step live'),
         reveal('Press → again to reveal the reply', {
           target: '[data-pmd-slide-title-banner]',
-          say: 'Camera stays steady while each piece appears',
+          say: 'The view stays still while each piece appears',
         }),
-        { do: 'open', value: viewer(HUB, 'slide/1') },
+        { do: 'open', value: viewer(HUB, 'slide/2') },
         {
           do: 'note',
           label: '10 READY TEMPLATES INCLUDED',
@@ -112,7 +112,7 @@ export default {
       title: 'Browse 10 ready-to-adapt templates',
       outcome: 'Explore architecture, cloud, data, workflow, and slide templates in one file',
       sources: diagrams(HUB, C4, ER),
-      path: at(HUB, 'slide/1'),
+      path: at(HUB, 'slide/2'),
       ready: OPEN_C4,
       steps: [
         { do: 'click', target: OPEN_C4, say: 'Click “Open” on C4 Container', settle: 2000 },
@@ -122,14 +122,14 @@ export default {
           do: 'click',
           target: BACK,
           say: 'Click “Back to” when done',
-          result: { target: card('hub-welcome'), say: 'Tell your AI to adapt any template' },
+          result: { target: card('hub-welcome'), say: 'Each Open button shows one example' },
         },
       ],
     },
 
     'ai-update': {
-      title: 'Describe a change in any language',
-      outcome: 'Your AI assistant edits, lays out, and verifies the diagram automatically',
+      title: 'Describe a change in one sentence',
+      outcome: 'Your AI assistant edits the diagram, lays out the cards, and checks the file',
       sources: [...diagrams(C4), ...VARIANT],
       path: at(C4),
       ready: '.react-flow__node',
@@ -146,6 +146,9 @@ export default {
           say: 'Click the new “Loyalty Program” card',
           result: { target: DRAWER, say: 'Extra context lives in this side panel' },
         },
+        { do: 'key', value: 'Escape', keys: ['Esc'], say: 'Press Esc to close the panel' },
+        { do: 'move', at: [120, 520] },
+        { do: 'click', button: 'right', count: 2, at: [120, 520], say: 'Double right-click empty space to zoom back out', settle: 1800 },
       ],
     },
 
@@ -178,7 +181,7 @@ export default {
       title: 'Drill into linked diagrams and box-zoom',
       outcome: 'Go deeper without crowding one canvas, then return to your exact slide',
       sources: diagrams(HUB, ER),
-      path: at(HUB, 'slide/1'),
+      path: at(HUB, 'slide/2'),
       ready: OPEN_ER,
       steps: [
         { do: 'click', target: OPEN_ER, say: 'Click “Open” on Orders Data Model', settle: 2000 },

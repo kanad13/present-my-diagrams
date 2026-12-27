@@ -300,7 +300,7 @@ This file holds the fixed project context and the active architectural decision 
 ### Rejected approaches
 
 - `A recorder of our own`: Duplicates the skill, and its video rules drift from it.
-- `Video files in Git`: GitHub shows a broken image instead of a player, and every new recording grows the history.
+- `Task video files in Git`: GitHub shows a broken image instead of a player, and every new recording grows the history. The two home page clips stay in Git, because the website serves them.
 - `Publishing from GitHub Actions`: GitHub refuses the built-in token.
 - `A personal access token as a CI secret`: Gives a workflow in a public repository the right to write as its owner.
 - `A failing check for old videos`: Blocks a contributor who cannot upload.
@@ -324,6 +324,7 @@ This file holds the fixed project context and the active architectural decision 
 - Open every link in a new tab without a referrer, and link to each destination once per page.
 - Serve pages with a strict Content Security Policy (`script-src 'self'`, `frame-ancestors 'none'`) and a minimal self-hosted progressive-enhancement script (`assets/site.js`) for theme toggling and code-block copy buttons.
 - Organize the site around pain-point contrast, search-intent titles, a consolidated `/templates/` gallery (no separate `/examples/` route), and dual-track onboarding (zero-terminal AI prompt, standalone clone, and Node CLI).
+- Serve two short silent clips on the home page from the site itself: the intro loop, which starts on its own, and the tour below it. A first-time visitor sees what the tool does without pressing play, and no third party learns of the visit. The intro loop is an animation, and the page says so.
 - Play each task video from its GitHub attachment address and load nothing until a reader plays it. Take each video label from [demo-video.config.mjs](../demo-video.config.mjs) and each still from [050-site/040-video-posters/](../050-site/040-video-posters/README.md).
 - Write short legal notices about the website that name no person and give GitHub issues as the only contact. The owner accepts that they leave out items that EU and German law list.
 - Deploy `dist-site/` through `.github/workflows/verify.yml` (`deploy` job gated on `needs: verify`) using `cloudflare/wrangler-action` on push to `main` and manual `workflow_dispatch`, authenticating with a scoped Account API token instead of the Cloudflare GitHub App so tests stay blocking and GitHub permissions stay minimal.
@@ -373,7 +374,7 @@ This file holds the fixed project context and the active architectural decision 
 
 - Publish unscoped `present-my-diagrams` (binary names `present-my-diagrams` and `pmd`) to `https://registry.npmjs.org` with public access, with the command line in [040-scripts/110-cli.mjs](../040-scripts/110-cli.mjs). Consumers install with zero authentication tokens.
 - Run `layout`, `check`, `build`, and `export-pdf` against the caller's working directory or explicit `--dir <path>` via `PMD_WORKDIR` in [040-scripts/060-project-files.mjs](../040-scripts/060-project-files.mjs).
-- Generate a standalone consumer `030-diagrams/AGENTS.md` on `pmd init` using `npx pmd` commands and zero links to internal repository folders.
+- Generate a standalone consumer `030-diagrams/AGENTS.md` on `pmd init` using `npx -y present-my-diagrams` commands and zero links to internal repository folders.
 - Resolve optional Playwright lazily in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs) from the package tree or caller workspace, printing install guidance when absent.
 - Verify the packed `.tgz` in a temporary consumer folder on every run with [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`). [090-tests/README.md](../090-tests/README.md) lists what it proves.
 - Gate package releases in [verify.yml](../.github/workflows/verify.yml) with `check-publish` (skips already-published versions so routine pushes to `main` create zero approval prompts) followed by `publish-package` targeting GitHub Environment `kanad13` with [required reviewers](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) (`prevent_self_review: false` for solo-maintainer approval).

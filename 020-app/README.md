@@ -15,14 +15,14 @@ Read [AGENTS.md](AGENTS.md) and [types.ts](types.ts) before you change a compone
 - [020-edges/README.md](020-edges/README.md): Lines with moving dots, buttons, or values from both cards.
 - [030-controls/README.md](030-controls/README.md): Search, zoom, and slide controls.
 - [040-misc/README.md](040-misc/README.md): Detail drawer, Edit Layout panel, and popups (`AboutPanel`, `ShortcutsPanel`, `SettingsPanel`).
-- [App.tsx](App.tsx): The page: header, canvas, camera moves, keyboard shortcuts, and panels.
+- [App.tsx](App.tsx): The page: header, canvas, view movement, keyboard shortcuts, and panels.
 - [main.tsx](main.tsx): Entry point.
 - [types.ts](types.ts): TypeScript types that match the diagram schema.
 - [diagramRegistry.ts](diagramRegistry.ts): Loads every diagram file at build time.
 - [flowGraph.ts](flowGraph.ts): Turns a diagram into React Flow nodes and edges.
 - [slideNavigation.ts](slideNavigation.ts): Rules for slides and reveal steps.
 - [viewerLocation.ts](viewerLocation.ts): Page addresses and browser history.
-- [viewport.ts](viewport.ts): Zoom limits, zoom step, camera timing, and margins that keep cards clear of the bars.
+- [viewport.ts](viewport.ts): Zoom limits, zoom step, view timing, and margins that keep cards clear of the bars.
 - [cardMetrics.mjs](cardMetrics.mjs): Card measurements shared with the layout script.
 - [interactionContext.tsx](interactionContext.tsx): Shared actions, and the text of the detail drawer.
 - [tones.ts](tones.ts): Light and dark colors of the six tones.

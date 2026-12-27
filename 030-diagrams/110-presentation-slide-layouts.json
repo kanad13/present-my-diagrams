@@ -62,7 +62,7 @@
     {
       "id": "layout-progressive-reveal",
       "title": "4. Full-Canvas Progressive Reveal",
-      "caption": "Build a request flow step by step while keeping the camera locked.",
+      "caption": "Build a request flow step by step while keeping the view still.",
       "targetIds": [
         "rv-client",
         "rv-api",
@@ -448,21 +448,20 @@
     {
       "id": "template-guide",
       "kind": "textCard",
-      "title": "Make this yours",
-      "subtitle": "This is an example. Yours takes one sentence.",
+      "title": "Draw your own slide deck",
+      "subtitle": "This diagram is an example. Two steps draw a new one.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Add PresentMyDiagrams to your project folder.",
-        "Open Claude Code, Codex, or Cursor there.",
-        "Ask: “Make slides that show where our checkout gets stuck.”"
+        "Install once: npm install -g present-my-diagrams",
+        "Ask your AI assistant: “Use PresentMyDiagrams to make slides that show where our checkout gets stuck.”"
       ],
       "details": [
         "5 reusable slide patterns: summary, comparison, stacked split, progressive reveal, and roadmap.",
         "Stack the live flow above summary takeaways on split slides so both stay legible at high zoom.",
         "Keep steps[0].show at 2+ connected cards and reserve final showEdges steps for delayed replies.",
         "Avoid photo heroes, pie/bar charts, wide data tables, and chevron lists; use cards and textCard bullets.",
-        "Drivers: Every slide fits inside one camera frame with crisp >= 75% readability and zero overlapping bars.",
+        "Drivers: Every slide fits inside one screen with crisp >= 75% readability and zero overlapping bars.",
         "How to adapt: Copy any single slide plus its target nodes into your deck in 030-diagrams/, delete unused layouts, and remove this Template Guide slide."
       ],
       "pinned": true,

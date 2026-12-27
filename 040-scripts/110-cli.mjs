@@ -28,8 +28,9 @@ const MINIMAL_FILES = new Set([
   '010-schema.json',
   '020-start-here-hub.json',
   '990-building-blocks.json',
-  'README.md',
 ]);
+// The sentence that the README, the sample hub, and this tool give a new user.
+const FIRST_REQUEST = 'Use PresentMyDiagrams to draw how a pizza order gets to my door, as slides. Then open it.';
 
 const HELP_TEXT = `PresentMyDiagrams CLI (${PKG.version})
 
@@ -41,6 +42,11 @@ Usage:
   pmd export-pdf <id> [--dir <path>]     Export one diagram or deck to exports/<id>.pdf
   pmd --version                          Print package version
   pmd --help                             Show this help text
+
+Ask your AI assistant:
+  "${FIRST_REQUEST}"
+
+AI assistants: run "pmd init diagrams", then read diagrams/030-diagrams/AGENTS.md before you draw.
 `;
 
 /**
@@ -68,24 +74,25 @@ This folder holds every diagram and presentation deck built into \`dist/index.ht
 Run from your repository root (or inside the diagrams workspace without \`--dir\`):
 
 \`\`\`bash
-npx pmd layout${suffix}
-npx pmd check${suffix}
-npx pmd build${suffix}
-npx pmd export-pdf <diagram-id>${suffix}
+npx -y present-my-diagrams layout${suffix}
+npx -y present-my-diagrams check${suffix}
+npx -y present-my-diagrams build${suffix}
+npx -y present-my-diagrams export-pdf <diagram-id>${suffix}
 \`\`\`
 
 ## Authoring Workflow
 
-1. Create or edit \`NNN-<kebab-name>.json\` using multiples of ten (\`020-\`, \`030-\`, \`040-\`). Set \`"id"\` to the filename without \`.json\`.
+1. Name the user's diagrams \`011-<kebab-name>.json\` to \`019-<kebab-name>.json\`. These sort before the samples, so the user's first diagram opens first. Set \`"id"\` to the filename without \`.json\`.
 2. Add or update its one-line entry in [README.md](README.md).
-3. Run \`npx pmd layout <diagram-id>${suffix}\`. It computes card sizes, positions, and the tool credit.
-4. Run \`npx pmd check${suffix}\` and fix any schema or reference error.
-5. Run \`npx pmd build${suffix}\` and open \`dist/index.html\` in your browser.
+3. Run \`npx -y present-my-diagrams layout <diagram-id>${suffix}\`. It computes card sizes, positions, and the tool credit.
+4. Run \`npx -y present-my-diagrams check${suffix}\` and fix any schema or reference error.
+5. Run \`npx -y present-my-diagrams build${suffix}\` and open \`dist/index.html\` in your browser.
 
 ## Landing Hub and Help Links
 
 - **One diagram:** Open directly on that diagram. The viewer's built-in **\`i\`** button provides the website, how-to videos, GitHub repository, and licenses, and **\`?\`** lists shortcuts.
-- **Two or more diagrams:** Keep \`020-start-here-hub.json\` (lowest number opens first) with a welcome \`textCard\` pointing readers to **\`?\`** for shortcuts and **\`i\`** for how-to videos and docs, plus one \`opensDiagram\` card per diagram.
+- **Samples:** Files \`020-\` to \`990-\` are samples. Delete the ones the user no longer wants, and keep \`990-building-blocks.json\` as a reference.
+- **A menu of several diagrams:** Give the first diagram one \`opensDiagram\` card per other diagram.
 
 ## Building Blocks and Limits
 
@@ -102,7 +109,7 @@ npx pmd export-pdf <diagram-id>${suffix}
 - Keep overview aspect ratios compact (\`1.4:1\` to \`1.9:1\`) and avoid stretching more than 3–4 cards in one row.
 - Leave \`status\` off prose, planned, and non-runtime cards.
 - Mark missing details that the user did not supply as \`to confirm\` instead of inventing facts.
-- **Multilingual output:** Write titles, labels, slides, and details in whichever language the user requests (English, German, French, Spanish, Japanese, Chinese, Korean, and more). Keep machine \`id\`s lowercase ASCII kebab-case.
+- **Language:** Write titles, labels, slides, and details in the language the user writes in. Keep machine \`id\`s lowercase ASCII kebab-case.
 - Reference [990-building-blocks.json](990-building-blocks.json) for one valid example of every node, port, and edge kind.
 `;
 }
@@ -165,17 +172,54 @@ function runScript(relScript, args, workdir) {
   });
 }
 
-/** Removes card links to diagrams that the minimal set leaves out, so `pmd check` passes. */
+/**
+ * Removes links to diagrams that the minimal set leaves out, so `pmd check` passes.
+ *
+ * The sample hub also loses each card whose only job is to open a missing diagram,
+ * because a card without its Open button reads as broken.
+ *
+ * @param {string} folder The new `030-diagrams/` folder.
+ */
 function dropMissingLinks(folder) {
   const files = fs.readdirSync(folder).filter((name) => name.endsWith('.json') && name !== '010-schema.json');
   for (const name of files) {
     const file = path.join(folder, name);
     const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const missing = (node) => node.opensDiagram && !files.includes(`${node.opensDiagram}.json`);
+    if (name === '020-start-here-hub.json') {
+      const gone = new Set(doc.nodes.filter(missing).map((node) => node.id));
+      doc.nodes = doc.nodes.filter((node) => !gone.has(node.id));
+      for (const slide of doc.slides ?? []) slide.targetIds = slide.targetIds.filter((id) => !gone.has(id));
+    }
     for (const node of doc.nodes) {
-      if (node.opensDiagram && !files.includes(`${node.opensDiagram}.json`)) delete node.opensDiagram;
+      if (missing(node)) delete node.opensDiagram;
     }
     fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
   }
+}
+
+/**
+ * Lists the new folder for its reader. The source folder's index links to files that users do not get.
+ *
+ * @param {string} folder The new `030-diagrams/` folder.
+ * @returns {string} Markdown for its `README.md`.
+ */
+function buildConsumerReadme(folder) {
+  const samples = fs
+    .readdirSync(folder)
+    .filter((name) => name.endsWith('.json') && name !== '010-schema.json')
+    .sort()
+    .map((name) => `- [${name}](${name}): Sample. ${JSON.parse(fs.readFileSync(path.join(folder, name), 'utf8')).title}.`);
+  return `# Diagrams (\`030-diagrams/\`)
+
+Holds the diagram files that the build turns into one page, \`dist/index.html\`.
+
+## Contents
+
+- [AGENTS.md](AGENTS.md): Rules your AI assistant follows to draw and edit a diagram.
+- [010-schema.json](010-schema.json): The shape that every diagram file follows.
+${samples.join('\n')}
+`;
 }
 
 /** Copies the templates into a new `030-diagrams/` folder. It stops if that folder already holds files. */
@@ -204,23 +248,25 @@ function initWorkspace(args, cwd) {
   // Write standalone consumer rules instead of copying repo-internal links and npm scripts.
   const flag = dirFlag(relHint);
   fs.writeFileSync(path.join(targetDiagrams, 'AGENTS.md'), buildConsumerAgentsMd(flag));
+  fs.writeFileSync(path.join(targetDiagrams, 'README.md'), buildConsumerReadme(targetDiagrams));
 
   const readmePath = path.join(targetDir, 'README.md');
   if (!fs.existsSync(readmePath)) {
     fs.writeFileSync(
       readmePath,
-      `# Diagrams Workspace\n\nEdit or add diagram JSON files in \`030-diagrams/\`, then run:\n\n\`\`\`bash\nnpx pmd layout${flag}\nnpx pmd check${flag}\nnpx pmd build${flag}\n\`\`\`\n\nOpen \`dist/index.html\` in your browser. To export a PDF (requires Playwright):\n\n\`\`\`bash\nnpx pmd export-pdf <diagram-id>${flag}\n\`\`\`\n`
+      `# Diagrams Workspace\n\nEdit or add diagram JSON files in \`030-diagrams/\`, then run:\n\n\`\`\`bash\nnpx -y present-my-diagrams layout${flag}\nnpx -y present-my-diagrams check${flag}\nnpx -y present-my-diagrams build${flag}\n\`\`\`\n\nOpen \`dist/index.html\` in your browser. To export a PDF (requires Playwright):\n\n\`\`\`bash\nnpx -y present-my-diagrams export-pdf <diagram-id>${flag}\n\`\`\`\n`
     );
   }
   const agentsPath = path.join(targetDir, 'AGENTS.md');
   if (!fs.existsSync(agentsPath)) {
     fs.writeFileSync(
       agentsPath,
-      `# Workspace Instructions\n\nRead [030-diagrams/AGENTS.md](030-diagrams/AGENTS.md) before creating or editing any diagram JSON.\n\nRun \`npx pmd layout${flag} && npx pmd check${flag} && npx pmd build${flag}\` after every diagram change.\n`
+      `# Workspace Instructions\n\nRead [030-diagrams/AGENTS.md](030-diagrams/AGENTS.md) before creating or editing any diagram JSON.\n\nRun \`npx -y present-my-diagrams layout${flag} && npx -y present-my-diagrams check${flag} && npx -y present-my-diagrams build${flag}\` after every diagram change.\n`
     );
   }
 
   console.log(`Initialized PresentMyDiagrams workspace in ${targetDir} (${minimal ? 'minimal' : 'all templates'}).`);
+  console.log(`Next, ask your AI assistant: "${FIRST_REQUEST}"`);
 }
 
 /** Builds the viewer in a temporary folder, then copies the one finished page into the workspace. */

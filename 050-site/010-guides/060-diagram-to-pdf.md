@@ -23,7 +23,7 @@ Playwright stays optional so routine CLI installs stay fast. Install Playwright 
 ```bash
 npm install -D playwright
 npx playwright install chromium
-npx pmd export-pdf 020-start-here-hub --dir ./diagrams
+npx -y present-my-diagrams export-pdf 020-start-here-hub --dir ./diagrams
 ```
 
 Find the output at `diagrams/exports/020-start-here-hub.pdf`.
