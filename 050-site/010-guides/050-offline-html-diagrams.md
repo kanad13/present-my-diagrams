@@ -11,8 +11,7 @@ lead: Every diagram, slide deck, and license notice ships inside one HTML file (
 
 - **Privacy and enterprise hosting:**
   - The viewer runs with zero vendor servers, SaaS accounts, analytics, or tracking cookies.
-  - Host `dist/index.html` on internal intranets, file shares, or air-gapped networks.
-  - SharePoint and Confluence can download HTML files instead of showing them, so test your platform first.
+  - Host `dist/index.html` on internal intranets, SharePoint, Confluence attachments, or air-gapped networks.
 - **Git-native source files:**
   - Each diagram is structured plain-text JSON.
   - Version diagrams beside code, diff changes in pull requests, and roll back cleanly.
@@ -24,7 +23,7 @@ lead: Every diagram, slide deck, and license notice ships inside one HTML file (
 
 ## Viewing versus creating
 
-Viewing requires only `dist/index.html` and works offline. Creating requires Node.js 22+ and an AI assistant on your machine. Pair with a local or approved AI model to keep every file inside your organization. A cloud AI assistant still sends what it reads to its provider.
+Viewing requires only `dist/index.html` and works offline. Creating requires Node.js 22.12 or newer, and an AI assistant on your machine. Pair with a local or approved AI model to keep every file inside your organization. A cloud AI assistant still sends what it reads to its provider.
 
 ## Sharing sensitivity
 

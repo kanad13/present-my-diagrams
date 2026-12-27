@@ -19,14 +19,9 @@ lead: The tool is free, runs on your own computers, and needs no account or vend
 
 PresentMyDiagrams collects no usage data.
 
-## The offline file blocks network requests
+## The offline file blocks outside requests
 
-Each built `dist/index.html` carries a Content Security Policy. This is a rule that the reader's browser enforces:
-
-- The page cannot fetch, load, or send data in the background.
-- Only the code that the build put into the file can run.
-
-Links in the **i** and **?** panels open a web page only when a reader selects them. To check this yourself, open the file, open your browser's developer tools, and watch the network list.
+Each built `dist/index.html` carries a rule that the reader's browser enforces. The page cannot contact other servers in the background, and only its own code can run. The [security and testing page](https://presentmydiagrams.com/security/) explains the rule, the tests, and their limits.
 
 ## What a shared file contains
 
@@ -43,19 +38,7 @@ You choose the AI assistant. It is not part of the package. A cloud assistant se
 
 ## How releases are made
 
-- **Source:**
-  - GitHub Actions publishes each version from the public source code, using [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
-  - The release process stores no publishing password or token.
-  - A maintainer approves each release.
-  - Each version carries a provenance record that links it to the exact source code.
-- **Checks before a release:**
-  - Automated tests run on Linux, and an install test runs on Windows.
-  - A known serious vulnerability in a dependency stops the release.
-- **Install scripts:**
-  - The package installs with `--ignore-scripts`.
-  - The only dependency with an install script is `fsevents`, an optional file watcher on macOS.
-
-Check the signatures of your installed copy:
+A maintainer approves each release. GitHub Actions publishes it with a provenance record, and no stored publishing token. You can check the signatures of your installed copy:
 
 ```
 npm audit signatures
@@ -72,7 +55,7 @@ PresentMyDiagrams uses the [MIT license](https://github.com/kanad13/present-my-d
 | Build tool to check with legal       | `elkjs`, which arranges the boxes                         | EPL-2.0                                                                 |
 | Build tool to check with legal       | `lightningcss`, which processes styles                    | MPL-2.0                                                                 |
 
-The **i** panel shows every license text inside the file. List the parts of your installed copy in the CycloneDX format:
+The **i** panel shows every license text inside the file. List the parts of your installed copy in the CycloneDX format. Your `package.json` needs a `version` field for this command:
 
 ```
 npm sbom --sbom-format cyclonedx
@@ -82,6 +65,7 @@ npm sbom --sbom-format cyclonedx
 
 - **To create diagrams:**
   - Node.js 22.12 or newer.
+  - npm. pnpm and Yarn are not tested.
 - **To read diagrams:**
   - A current browser. Automated tests cover the engines of Chrome and Safari.
   - Edge shares the Chrome engine but has no separate test. Firefox is not tested.
@@ -90,20 +74,29 @@ npm sbom --sbom-format cyclonedx
 
 ## Behind a firewall
 
-- Point npm at your company mirror.
-- Without a mirror, copy the installed `node_modules` folder from a connected computer with the same operating system and processor.
-- Building and reading need no internet connection.
+- **Installing:**
+  - Point npm at your company mirror.
+  - Without a mirror, copy the installed `node_modules` folder from a connected computer with the same operating system and processor.
+- **Working offline:**
+  - Building and reading need no internet connection.
 
 ## Hosting and sharing
 
-Send the file by email or chat, put it on a file share, or serve it from an intranet web server. SharePoint, Confluence, and some mail filters can download or block HTML files instead of showing them. Test your platform first.
+Send the file by email or chat, put it on a file share, upload it to SharePoint, attach it in Confluence, or serve it from an intranet web server. Some mail filters block HTML attachments, so share a link there instead.
 
 ## Limits to know before you adopt
 
-- One person maintains the project. It has no support contract and no guaranteed response time.
-- It has no security certification, independent security audit, or formal accessibility report.
-- The viewer has no user accounts, access control, or activity log. Use the permissions of your file share and your Git history.
-- The MIT license gives no warranty. You can stay on one version or maintain your own copy of the code.
+- **Support:**
+  - One person maintains the project.
+  - It has no support contract and no guaranteed response time.
+- **Assurance:**
+  - It has no security certification, independent security audit, or formal accessibility report.
+  - The MIT license gives no warranty.
+- **Access control:**
+  - The viewer has no user accounts, access control, or activity log.
+  - Use the permissions of your file share and your Git history.
+- **Continuity:**
+  - You can stay on one version or maintain your own copy of the code.
 
 ## Report a security problem
 

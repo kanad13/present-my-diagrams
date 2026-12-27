@@ -32,7 +32,8 @@ Top navigation displays five links (`Templates`, `How to`, `Features`, `Get star
 | `/diagram-to-slides/` | Diagram presentation slides | Explain camera-framed slides, step-by-step reveals, and live Overview switching. |
 | `/ai-agent-diagrams/` | AI-maintained architecture diagrams | Explain the closed contract, offline layout, automated checks, and human fact review. |
 | `/offline-html-diagrams/` | Offline HTML architecture diagrams | Explain zero-network viewing, enterprise self-hosting, Git-native JSON, and cloud AI boundaries. |
-| `/enterprise/` | Is this diagram tool safe for company use | State network use, the offline security policy, release provenance, licenses, data handling, platform support, and adoption limits. |
+| `/enterprise/` | Is this diagram tool safe for company use | State network use, shared-file contents, AI data flow, licenses, requirements, hosting, and adoption limits. |
+| `/security/` | Is this diagram tool secure and tested | State each protection, the automated attack that proves it, release safeguards, and the limits of the testing. |
 | `/diagram-to-pdf/` | Export diagrams to PDF locally | Explain Playwright setup and local PDF export (one landscape page per slide). |
 | `/privacy/` | Privacy Notice | Disclose zero cookies/analytics, Cloudflare hosting, local display preferences, and on-play GitHub/AWS video fetches. |
 | `/legal/` | Legal Notice | State non-commercial status, warranty disclaimer, MIT license, and GitHub issues contact. |
@@ -47,7 +48,7 @@ First-time visitors learn five core facts on `/`. An AI assistant draws diagrams
 4. **Ask, change, and present:** Three steps using `pick-a-template`, `ai-update`, and `present-and-reveal`.
 5. **Explore without clutter:** Showcases `drill-and-zoom`, `line-details`, `find-a-card`, and `pin-positions`.
 6. **Pick a template by job:** Close-up previews for VPC, ER data model, and slide deck plus links to all templates.
-7. **Built for privacy, enterprise, and Git:** Highlights zero-cloud privacy, internal sharing, Git-native JSON diffs, multilingual output, local PDF export, and the company-use page.
+7. **Built for privacy, enterprise, and Git:** Highlights zero-cloud privacy, internal sharing, Git-native JSON diffs, multilingual output, local PDF export, the company-use page, and the security page.
 8. **Start in 60 seconds:** Shows public `npm install -D present-my-diagrams`, zero-terminal AI prompt, and source clone commands.
 9. **Scope, tool fit, and guides:** Frames companion tools constructively, answers common questions, and links to remaining guides.
 

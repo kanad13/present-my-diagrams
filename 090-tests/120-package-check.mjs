@@ -13,7 +13,8 @@
  *   Installs with `--ignore-scripts`, because company setups often forbid install
  *   scripts. Runs on Windows too, where `npm` and `pmd` are batch files that Node.js
  *   cannot start directly. `PMD_CHECK_ROOT` moves the consumer folder to another
- *   drive. Also proves that the built page's security policy stops requests.
+ *   drive. Also proves that the built page's security policy stops requests, that the
+ *   build leaves the user's files alone, and that a project with other tool versions builds.
  *
  * Usage: npm run check:package
  */
@@ -66,6 +67,61 @@ function probeSecurityPolicy(page) {
   });
 }
 
+/** Opens a built page offline, and proves that it renders and keeps its security policy. */
+async function assertViewerOpens(builtHtml) {
+  const browser = await launchChromium();
+  const errors = [];
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    await blockNetwork(ctx);
+    const page = await ctx.newPage();
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(`console error: ${msg.text()}`);
+    });
+    page.on('pageerror', (err) => errors.push(`page error: ${err.message}`));
+    await page.goto(pathToFileURL(builtHtml).toString(), { waitUntil: 'load' });
+    await page.locator('.react-flow__node').first().waitFor({ timeout: 10000 });
+    assert.equal(await page.title(), 'PresentMyDiagrams');
+    assert.ok((await page.locator('.react-flow__node').count()) >= 10, 'Hub Slide 1 rendered fewer than 10 cards');
+    assert.deepEqual(errors, [], errors.join('\n'));
+    // The probe runs last, because each blocked attempt writes a console error.
+    const probe = await probeSecurityPolicy(page);
+    assert.deepEqual(
+      probe,
+      { fetched: false, injected: false, violations: ['connect-src', 'script-src-elem'] },
+      'The security policy in dist/index.html let a request or an injected script through.'
+    );
+  } finally {
+    await browser.close();
+  }
+}
+
+/**
+ * Adds the package to a project that already uses an older Vite and React, as most
+ * web projects do. npm then places this package's own copies below those, in
+ * several folders. An upgrade from an earlier version leaves the same layout.
+ *
+ * @param {string} tmpDir Folder for the project.
+ * @param {string} tarball Packed package.
+ * @returns {string} Path of the page that `pmd build` wrote.
+ */
+function buildInExistingApp(tmpDir, tarball) {
+  const appDir = path.join(tmpDir, 'existing-app');
+  fs.mkdirSync(appDir);
+  const devDependencies = { react: '^18.0.0', 'react-dom': '^18.0.0', vite: '^6.0.0' };
+  fs.writeFileSync(path.join(appDir, 'package.json'), JSON.stringify({ name: 'pmd-existing-app', version: '1.0.0', private: true, devDependencies }));
+  const install = (...args) => runNpm(['install', '--prefer-offline', '--ignore-scripts', '--no-audit', '--no-fund', ...args], { cwd: appDir, stdio: 'pipe' });
+  install();
+  install(tarball);
+  const cli = path.join(appDir, 'node_modules', PKG.name, '040-scripts', '110-cli.mjs');
+  for (const args of [['init', './diagrams'], ['build', '--dir', './diagrams']]) {
+    execFileSync(process.execPath, [cli, ...args], { cwd: appDir, stdio: 'pipe' });
+  }
+  const version = JSON.parse(fs.readFileSync(path.join(appDir, 'node_modules', 'vite', 'package.json'), 'utf8')).version;
+  assert.ok(version.startsWith('6.'), `The project's own Vite changed to ${version}, so this check no longer covers a conflict.`);
+  return path.join(appDir, 'diagrams', 'dist', 'index.html');
+}
+
 /** Runs the end-to-end tarball packaging, install, CLI, and browser smoke check. */
 export async function runPackageCheck() {
   const tmpDir = fs.mkdtempSync(path.join(process.env.PMD_CHECK_ROOT || os.tmpdir(), 'pmd-pkg-check-'));
@@ -80,7 +136,7 @@ export async function runPackageCheck() {
 
     const consumerDir = path.join(tmpDir, 'consumer');
     fs.mkdirSync(consumerDir);
-    fs.writeFileSync(path.join(consumerDir, 'package.json'), JSON.stringify({ name: 'pmd-smoke-consumer', private: true }));
+    fs.writeFileSync(path.join(consumerDir, 'package.json'), JSON.stringify({ name: 'pmd-smoke-consumer', version: '1.0.0', private: true }));
 
     runNpm(['install', '--prefer-offline', '--ignore-scripts', '--no-audit', '--no-fund', tarball], {
       cwd: consumerDir,
@@ -106,9 +162,19 @@ export async function runPackageCheck() {
     }
 
     // Exercise `--dir` directly from the consumer repo root without changing directories.
-    const workspaceDir = path.join(consumerDir, 'my-diagrams');
-    pmd(['init', './my-diagrams'], { stdio: 'pipe' });
+    // A space and a non-English letter are common in company folder names.
+    const workspaceName = 'my diagrams ü';
+    const workspaceDir = path.join(consumerDir, workspaceName);
+    pmd(['init', `./${workspaceName}`], { stdio: 'pipe' });
     assert.ok(fs.existsSync(path.join(workspaceDir, '030-diagrams', '020-start-here-hub.json')));
+
+    // A second run must not overwrite diagrams that the user has edited.
+    const hubFile = path.join(workspaceDir, '030-diagrams', '020-start-here-hub.json');
+    const edited = `${fs.readFileSync(hubFile, 'utf8')}\n`;
+    fs.writeFileSync(hubFile, edited);
+    const again = spawnSync(command, [...prefix, 'init', `./${workspaceName}`], { cwd: consumerDir, encoding: 'utf8' });
+    assert.notEqual(again.status, 0, 'pmd init wrote into a folder that already holds diagrams.');
+    assert.equal(fs.readFileSync(hubFile, 'utf8'), edited, 'pmd init changed an edited diagram.');
 
     const consumerAgentsPath = path.join(workspaceDir, '030-diagrams', 'AGENTS.md');
     const consumerAgents = fs.readFileSync(consumerAgentsPath, 'utf8');
@@ -117,16 +183,35 @@ export async function runPackageCheck() {
       assert.ok(!consumerAgents.includes(forbidden), `Consumer AGENTS.md leaked repo-internal reference "${forbidden}"`);
     }
 
-    pmd(['layout', '--dir', './my-diagrams'], { stdio: 'pipe' });
-    pmd(['check', '--dir', './my-diagrams'], { stdio: 'pipe' });
-    pmd(['build', '--dir', './my-diagrams'], { stdio: 'pipe' });
+    pmd(['layout', '--dir', `./${workspaceName}`], { stdio: 'pipe' });
+    pmd(['check', '--dir', `./${workspaceName}`], { stdio: 'pipe' });
+    const listDiagrams = () => fs.readdirSync(path.join(workspaceDir, '030-diagrams')).sort();
+    const diagramsBefore = listDiagrams();
+    pmd(['build', '--dir', `./${workspaceName}`], { stdio: 'pipe' });
+    // The build links these folders into a temporary folder. Removing it must not follow the links.
+    assert.deepEqual(listDiagrams(), diagramsBefore, 'pmd build changed the files in 030-diagrams/.');
+    for (const name of Object.keys(PKG.dependencies)) {
+      assert.ok(fs.existsSync(path.join(consumerDir, 'node_modules', name, 'package.json')), `pmd build deleted the installed ${name}.`);
+    }
 
     const builtHtml = path.join(workspaceDir, 'dist', 'index.html');
     assert.ok(fs.existsSync(builtHtml) && fs.statSync(builtHtml).size > 100000, 'pmd build did not produce dist/index.html');
 
+    // A shared file must not name the computer that built it.
+    const html = fs.readFileSync(builtHtml, 'utf8');
+    for (const local of [tmpDir, fs.realpathSync(tmpDir), os.homedir(), 'pmd-cli-build-']) {
+      for (const form of [local, local.replaceAll('\\', '/'), local.replaceAll('\\', '\\\\')]) {
+        assert.ok(!html.includes(form), `dist/index.html names a local folder: ${form}`);
+      }
+    }
+
+    // The enterprise page promises a parts list from npm itself.
+    const sbom = JSON.parse(runNpm(['sbom', '--sbom-format', 'cyclonedx'], { cwd: consumerDir, encoding: 'utf8', stdio: 'pipe' }));
+    assert.ok(sbom.components.some((part) => part.name === PKG.name), 'npm sbom does not list the package.');
+
     // Without Playwright installed in the consumer repo, export-pdf must fail cleanly with install guidance
     // rather than checking node_modules for dist/index.html or crashing with ERR_MODULE_NOT_FOUND.
-    const pdfAttempt = spawnSync(command, [...prefix, 'export-pdf', '020-start-here-hub', '--dir', './my-diagrams'], {
+    const pdfAttempt = spawnSync(command, [...prefix, 'export-pdf', '020-start-here-hub', '--dir', `./${workspaceName}`], {
       cwd: consumerDir,
       encoding: 'utf8',
     });
@@ -141,34 +226,8 @@ export async function runPackageCheck() {
       `export-pdf leaked raw ERR_MODULE_NOT_FOUND stack trace:\n${pdfOutput}`
     );
 
-    const browser = await launchChromium();
-    const errors = [];
-    try {
-      const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-      await blockNetwork(ctx);
-      const page = await ctx.newPage();
-      page.on('console', (msg) => {
-        if (msg.type() === 'error') errors.push(`console error: ${msg.text()}`);
-      });
-      page.on('pageerror', (err) => errors.push(`page error: ${err.message}`));
-      await page.goto(pathToFileURL(builtHtml).toString(), { waitUntil: 'load' });
-      await page.locator('.react-flow__node').first().waitFor({ timeout: 10000 });
-      assert.equal(await page.title(), 'PresentMyDiagrams');
-      assert.ok((await page.locator('.react-flow__node').count()) >= 10, 'Hub Slide 1 rendered fewer than 10 cards');
-      assert.deepEqual(errors, [], errors.join('\n'));
-      // The probe runs last, because each blocked attempt writes a console error.
-      const probe = await probeSecurityPolicy(page);
-      assert.deepEqual(
-        probe,
-        { fetched: false, injected: false, violations: ['connect-src', 'script-src-elem'] },
-        'The security policy in dist/index.html let a request or an injected script through.'
-      );
-      errors.length = 0;
-      await ctx.close();
-    } finally {
-      await browser.close();
-    }
-    assert.deepEqual(errors, [], errors.join('\n'));
+    await assertViewerOpens(builtHtml);
+    await assertViewerOpens(buildInExistingApp(tmpDir, tarball));
     return { filename, sizeBytes: fs.statSync(builtHtml).size };
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

@@ -25,7 +25,7 @@ Tools differ in drawing freedom, interactivity, maintenance speed, and hosting c
   - Best for structured diagrams and decks maintained by AI agents in any language.
   - Readers get search, a detail drawer, slides, and linked diagrams in one offline HTML file.
   - Plain-text JSON lives in Git for pull-request diffs and enterprise or air-gapped hosting.
-  - Requires Node.js 22+ and a local rebuild after each edit.
+  - Requires Node.js 22.12 or newer and a local rebuild after each edit.
   - Leaves freehand sketching, sticky notes, vendor icons, and live multi-user editing to companion tools.
 - **draw.io (`diagrams.net`):**
   - Best for manual placement and built-in cloud vendor icons.

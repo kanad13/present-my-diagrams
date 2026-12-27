@@ -154,6 +154,8 @@ function contentSecurityPolicy(): Plugin {
 
 export default defineConfig({
   base: './',
+  // A user's project can hold another React. Two copies in one page break the viewer.
+  resolve: { dedupe: ['react', 'react-dom'] },
   define: {
     __PMD_ABOUT__: JSON.stringify({ ...MADE_WITH, authorUrl: TOOL_AUTHOR_URL, version: TOOL_VERSION, license: TOOL_LICENSE }),
   },

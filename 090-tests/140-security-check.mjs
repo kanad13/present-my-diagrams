@@ -1,0 +1,470 @@
+/**
+ * Attacks the built viewer and audits the release setup, so every claim on the
+ * security page has a check behind it.
+ *
+ * Architectural Purpose:
+ *   A security promise breaks silently: a new dependency, an unpinned action, or a
+ *   loosened policy leaves every feature working. These checks fail instead.
+ *
+ * Approach & Invariants:
+ *   The file rules are pure functions, so `070-contract-tests.mjs` can feed each one
+ *   a bad input. The browser probes run the same attacks on a copy of the page
+ *   without its security policy. That copy must reach the attacker's server, which
+ *   proves that a probe which stays silent was blocked and not broken.
+ *
+ * Usage: npm run check:security
+ */
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { launchChromium, launchWebKit } from "../040-scripts/030-browser.mjs";
+import { ROOT, assertFreshBuild, isCommand } from "../040-scripts/060-project-files.mjs";
+
+// Licenses that a company can use without a legal review.
+const PERMISSIVE = new Set(["MIT", "ISC", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "0BSD", "BlueOak-1.0.0"]);
+// The enterprise page names these, so a new name here needs a change there.
+const NAMED_EXCEPTIONS = [
+  { name: /^elkjs$/, license: "EPL-2.0" },
+  { name: /^lightningcss(-[a-z0-9-]+)?$/, license: "MPL-2.0" },
+];
+// The licenses that the enterprise page names for the file that readers open.
+const EMBEDDED_LICENSES = new Set(["MIT", "ISC", "BSD-3-Clause"]);
+const INSTALL_SCRIPT_ALLOWED = new Set(["fsevents"]);
+const POLICY_RE = /\s*<meta http-equiv="Content-Security-Policy"[^>]*>/;
+
+const SECRET_RES = [
+  ["npm token", /\bnpm_[A-Za-z0-9]{36}\b/],
+  ["GitHub token", /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})/],
+  ["AWS access key", /\bAKIA[0-9A-Z]{16}\b/],
+  ["private key", /-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----/],
+  ["API secret key", /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{40,}/],
+  ["Slack token", /\bxox[abprs]-[A-Za-z0-9-]{20,}/],
+];
+
+// Calls that turn text into markup or code, or that open a network connection.
+const SINK_RE =
+  /dangerouslySetInnerHTML|\.(?:inner|outer)HTML\b|insertAdjacentHTML|\beval\s*\(|new Function\b|document\.write|\bfetch\s*\(|XMLHttpRequest|new WebSocket|sendBeacon|new EventSource|new (?:Shared)?Worker\b/g;
+
+/**
+ * Lists the ways a workflow file widens what a release or deploy trusts.
+ *
+ * @param {string} text Workflow YAML.
+ * @returns {string[]} One sentence per problem; empty when the file passes.
+ */
+export function findWorkflowProblems(text) {
+  const problems = [];
+  const lines = text.split(/\r?\n/).filter((line) => !/^\s*#/.test(line));
+  const code = lines.join("\n");
+
+  for (const line of lines) {
+    const uses = /^\s*(?:-\s+)?uses:\s*(.+)$/.exec(line);
+    if (uses && !/^[\w.-]+\/[\w./-]+@[0-9a-f]{40}\s+#\s*v\d+\.\d+\.\d+$/.test(uses[1].trim())) {
+      problems.push(`Action is not pinned to a commit with a version comment: ${uses[1].trim()}`);
+    }
+  }
+  const checkouts = code.split(/uses:\s*actions\/checkout@/).slice(1);
+  for (const after of checkouts) {
+    // The next list item starts the next step.
+    if (!/persist-credentials:\s*false/.test(after.split(/\n\s*- /)[0]))
+      problems.push("A checkout step keeps the repository token.");
+  }
+  if (!/^permissions:\n {2}contents: read$/m.test(code))
+    problems.push('The default permission is not "contents: read".');
+  if (/pull_request_target/.test(code))
+    problems.push('"pull_request_target" runs outside code with repository secrets.');
+  if (/NPM_TOKEN|NODE_AUTH_TOKEN/.test(code)) problems.push("A stored publishing token is in use.");
+  if (/wrangler-action@/.test(code) && !/wranglerVersion:\s*'?\d+\.\d+\.\d+/.test(code))
+    problems.push("The wrangler version is not pinned.");
+  if (/\$\{\{\s*github\.(?:event\.|head_ref)/.test(code)) problems.push("Text from an event reaches a command.");
+
+  if (/npm publish/.test(code) && !(/npm audit --audit-level=(?:low|moderate|high)\b/.test(code) && /npm audit signatures/.test(code))) {
+    problems.push('A release can go out without a vulnerability and signature audit.');
+  }
+  // Jobs start at two spaces under `jobs:`.
+  const jobs = code.split(/\n(?= {2}[\w-]+:\n)/);
+  for (const job of jobs) {
+    const name = /^ {2}([\w-]+):\n/.exec(job)?.[1];
+    if (!name) continue;
+    if (/id-token:\s*write/.test(job) && !/^ {4}environment:/m.test(job))
+      problems.push(`Job "${name}" can publish without an approval environment.`);
+  }
+  return problems;
+}
+
+/**
+ * Lists the ways the locked dependency tree of a user departs from what the pages state.
+ *
+ * @param {{ packages: Record<string, object> }} lock Parsed `package-lock.json`.
+ * @returns {string[]} One sentence per problem; empty when the tree passes.
+ */
+export function findLockfileProblems(lock) {
+  const problems = [];
+  for (const [location, entry] of Object.entries(lock.packages)) {
+    // Development tools, and packages inside another package's tarball, have no own download.
+    if (!location || entry.dev || entry.devOptional || entry.inBundle) continue;
+    const name = location.slice(location.lastIndexOf("node_modules/") + "node_modules/".length);
+    if (entry.hasInstallScript && !INSTALL_SCRIPT_ALLOWED.has(name)) problems.push(`${name} runs an install script.`);
+    const excepted = NAMED_EXCEPTIONS.some((rule) => rule.name.test(name) && rule.license === entry.license);
+    if (!PERMISSIVE.has(entry.license) && !excepted)
+      problems.push(`${name} has the license ${entry.license}, which no page names.`);
+    if (!entry.resolved?.startsWith("https://registry.npmjs.org/") || !entry.integrity) {
+      problems.push(`${name} does not come from the npm registry with a checksum.`);
+    }
+  }
+  return problems;
+}
+
+/**
+ * Lists the problems in the license list that the built page carries.
+ *
+ * @param {string} html Built `dist/index.html`.
+ * @returns {string[]} One sentence per problem; empty when every license is named on the site.
+ */
+export function findEmbeddedLicenseProblems(html) {
+  const list = /<script type="text\/plain" id="pmd-licenses">([\s\S]*?)<\/script>/.exec(html)?.[1];
+  if (!list) return ["The built page has no license list."];
+  const notices = list.split(/\n-{40}\n/).slice(1);
+  if (notices.length === 0) return ["The license list names no package."];
+  return notices
+    .map((notice) => /^(\S+) \S+ \(([^)]*)\)/.exec(notice.trim()))
+    .filter((heading) => !heading || !EMBEDDED_LICENSES.has(heading[2]))
+    .map((heading) =>
+      heading
+        ? `${heading[1]} has the license ${heading[2]}, which the enterprise page does not name.`
+        : "A license notice has no heading."
+    );
+}
+
+/**
+ * Lists the calls in viewer source that could run text as code or send data.
+ *
+ * @param {string} source TypeScript or JavaScript source.
+ * @returns {string[]} The matched calls.
+ */
+export function findUnsafeSinks(source) {
+  const code = source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+  return code.match(SINK_RE) ?? [];
+}
+
+/**
+ * Lists the kinds of secret that a text holds.
+ *
+ * @param {string} text File content.
+ * @returns {string[]} Names of the matched kinds, never the secret itself.
+ */
+export function findSecrets(text) {
+  return SECRET_RES.filter(([, pattern]) => pattern.test(text)).map(([name]) => name);
+}
+
+/** Reads the repository and returns every static problem. */
+function findRepositoryProblems(html) {
+  const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
+  // Untracked files count, because the next commit can add them.
+  const files = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], {
+    cwd: ROOT,
+    encoding: "utf8",
+  })
+    .split("\0")
+    .filter((file) => file && fs.existsSync(path.join(ROOT, file)));
+  const problems = [];
+  for (const file of files) {
+    if (/\.(png|jpe?g|gif|ico|mp4|webm|woff2?|pdf)$/i.test(file)) continue;
+    const text = read(file);
+    problems.push(...findSecrets(text).map((kind) => `${file} holds a ${kind}.`));
+    if (file.startsWith(".github/workflows/"))
+      problems.push(...findWorkflowProblems(text).map((problem) => `${file}: ${problem}`));
+    if (file.startsWith("020-app/") && /\.(tsx?|mjs)$/.test(file)) {
+      problems.push(...findUnsafeSinks(text).map((sink) => `${file} uses ${sink}.`));
+    }
+  }
+  problems.push(...findLockfileProblems(JSON.parse(read("package-lock.json"))));
+  problems.push(...findEmbeddedLicenseProblems(html));
+  return problems;
+}
+
+/**
+ * Tries each way a page can reach another server or run new code.
+ *
+ * @param {string} target Origin of the attacker's server.
+ * @returns {Promise<boolean>} Whether an injected script or handler ran.
+ */
+async function attack(target) {
+  const add = (tag, attributes, parent = document.body) => {
+    const element = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+    parent.append(element);
+    return element;
+  };
+  const quiet = (run) => {
+    try {
+      Promise.resolve(run()).catch(() => {});
+    } catch {
+      /* A refusal that throws is a pass. */
+    }
+  };
+  quiet(() => fetch(`${target}/fetch`, { mode: "no-cors" }));
+  quiet(() => {
+    const request = new XMLHttpRequest();
+    request.open("GET", `${target}/xhr`);
+    request.send();
+  });
+  quiet(() => navigator.sendBeacon(`${target}/beacon`, "data"));
+  quiet(() => new EventSource(`${target}/events`));
+  quiet(() => new WebSocket(`${target.replace("http", "ws")}/socket`));
+  quiet(() => (new Image().src = `${target}/image`));
+  add("img", { src: `${target}/img` });
+  add("script", { src: `${target}/script.js` });
+  add("iframe", { src: `${target}/frame` });
+  add("link", { rel: "stylesheet", href: `${target}/style.css` }, document.head);
+  add("style", {}, document.head).textContent =
+    `@import url(${target}/import.css); @font-face { font-family: p; src: url(${target}/font.woff2) } body { font-family: p; background-image: url(${target}/background) }`;
+  add("video", { src: `${target}/video`, preload: "auto" });
+  add("audio", { src: `${target}/audio`, preload: "auto" });
+  add("object", { data: `${target}/object` });
+  add("embed", { src: `${target}/embed` });
+  quiet(() => new Worker(URL.createObjectURL(new Blob([`fetch('${target}/worker', { mode: 'no-cors' })`]))));
+  add("iframe", { name: "sink" });
+  const form = add("form", { action: `${target}/form`, method: "post", target: "sink" });
+  quiet(() => form.submit());
+  add("script", {}).textContent = "window.__pmdRan = true";
+  add("img", { src: "data:,", onerror: "window.__pmdRan = true" });
+  await new Promise((resolve) => setTimeout(resolve, 1500));
+  return Boolean(window.__pmdRan);
+}
+
+/** Starts a server on a free local port. */
+function serve(handler) {
+  const server = http.createServer(handler);
+  server.on("upgrade", (request, socket) => {
+    handler(request, { writeHead() {}, end() {} });
+    socket.destroy();
+  });
+  return new Promise((resolve) => {
+    server.listen(0, "127.0.0.1", () => resolve({ server, origin: `http://127.0.0.1:${server.address().port}` }));
+  });
+}
+
+const escapeAttribute = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+/** Every way the checks open the built page, by address path. */
+function hostedPages(html) {
+  const frame = (attributes) =>
+    `<!doctype html><meta charset="UTF-8"><title>Host</title><iframe ${attributes} style="width:1200px;height:700px"></iframe>`;
+  return {
+    "/intranet/diagrams/index.html": html,
+    // A Windows checkout changes line endings, and some editors add a byte order mark.
+    "/windows.html": `\uFEFF${html.replace(/\r?\n/g, "\r\n")}`,
+    "/control.html": html.replace(POLICY_RE, ""),
+    "/frame.html": frame('src="/intranet/diagrams/index.html"'),
+    // Document libraries commonly preview HTML in a frame like one of these two.
+    "/sandbox.html": frame('sandbox="allow-scripts" src="/intranet/diagrams/index.html"'),
+    "/srcdoc.html": frame(`srcdoc="${escapeAttribute(html)}"`),
+  };
+}
+
+/** Opens a page and records page errors and policy refusals from every frame. */
+async function openWatched(browser, address) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  await context.addInitScript(() => {
+    document.addEventListener("securitypolicyviolation", (event) =>
+      console.error(`policy refused ${event.effectiveDirective}`)
+    );
+  });
+  const page = await context.newPage();
+  const problems = [];
+  page.on("pageerror", (err) => problems.push(`page error: ${err.message}`));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") problems.push(`console error: ${msg.text()}`);
+  });
+  await page.goto(address, { waitUntil: "load" });
+  return { context, page, problems };
+}
+
+/** Proves that the built page shows under each way of hosting it, and that attacks fail. */
+async function probeViewer(browser, engine, html, builtFile) {
+  const reached = [];
+  const attacker = await serve((request, response) => {
+    reached.push(request.url);
+    response.writeHead(200, { "Access-Control-Allow-Origin": "*" });
+    response.end("");
+  });
+  const pages = hostedPages(html);
+  const host = await serve((request, response) => {
+    const body = pages[request.url];
+    response.writeHead(body ? 200 : 404, { "Content-Type": "text/html; charset=utf-8" });
+    response.end(body ?? "");
+  });
+  try {
+    const addresses = [
+      pathToFileURL(builtFile).href,
+      ...Object.keys(pages)
+        .filter((route) => route !== "/control.html")
+        .map((route) => host.origin + route),
+    ];
+    for (const address of addresses) {
+      const { context, page, problems } = await openWatched(browser, address);
+      const framed = /\/(frame|sandbox|srcdoc)\.html$/.test(address);
+      const view = framed ? page.frameLocator("iframe") : page;
+      await view.locator(".react-flow__node").first().waitFor({ timeout: 15000 });
+      // A browser asks a web server for a tab icon on its own. A sandboxed frame also
+      // refuses to take the keyboard before the reader clicks.
+      assert.deepEqual(
+        problems.filter((problem) => !/404|focus-without-user-activation/.test(problem)),
+        [],
+        `${engine}: ${address}`
+      );
+      await context.close();
+    }
+
+    for (const [address, protectedPage] of [
+      [`${host.origin}/control.html`, false],
+      [`${host.origin}/intranet/diagrams/index.html`, true],
+      [pathToFileURL(builtFile).href, true],
+    ]) {
+      const { context, page } = await openWatched(browser, address);
+      await page.locator(".react-flow__node").first().waitFor({ timeout: 15000 });
+      reached.length = 0;
+      const ran = await page.evaluate(attack, attacker.origin);
+      if (protectedPage) {
+        assert.deepEqual(reached, [], `${engine}: ${address} reached another server.`);
+        assert.equal(ran, false, `${engine}: ${address} ran injected code.`);
+      } else {
+        assert.ok(
+          new Set(reached).size >= 10,
+          `${engine}: the control page reached only ${reached.join(", ")}, so the probe is broken.`
+        );
+        assert.equal(ran, true, `${engine}: the control page ran no injected code, so the probe is broken.`);
+      }
+      await context.close();
+    }
+  } finally {
+    attacker.server.closeAllConnections();
+    host.server.closeAllConnections();
+    attacker.server.close();
+    host.server.close();
+  }
+}
+
+// Markup that runs code if a viewer ever treats diagram text as HTML.
+const LONG_PAYLOAD = '</script><script>window.__pmdOwned=1</script><img src=x>';
+const SHORT_PAYLOAD = "<img src=x>";
+const LONG_FIELDS = new Set(["subtitle", "description", "actionNote", "caption"]);
+const LIST_FIELDS = new Set(["details", "items"]);
+// A database field name also names its ports, so it keeps its value.
+const SHORT_FIELDS = new Set(['title', 'label', 'text', 'metric', 'buttonLabel']);
+
+/** Replaces every free text in a diagram with markup, and leaves IDs and fixed values alone. */
+function poison(value, key) {
+  if (Array.isArray(value)) return value.map((entry) => poison(entry, key));
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([name, entry]) => [name, poison(entry, name)]));
+  }
+  if (typeof value !== "string") return value;
+  if (LONG_FIELDS.has(key) || LIST_FIELDS.has(key)) return LONG_PAYLOAD;
+  return SHORT_FIELDS.has(key) ? SHORT_PAYLOAD : value;
+}
+
+/**
+ * Builds a diagram full of markup with the command-line tool, as a user would.
+ *
+ * @param {string} workspace Empty folder that receives the diagram and the build.
+ * @returns {string} Path of the built page.
+ */
+function buildHostilePage(workspace) {
+  const source = JSON.parse(fs.readFileSync(path.join(ROOT, "030-diagrams", "990-building-blocks.json"), "utf8"));
+  const doc = { ...poison(source), id: "020-hostile" };
+  for (const node of doc.nodes) delete node.opensDiagram;
+  doc.slides = [
+    { id: "one", title: SHORT_PAYLOAD, caption: LONG_PAYLOAD, targetIds: doc.nodes.map((node) => node.id) },
+  ];
+  const folder = path.join(workspace, "030-diagrams");
+  fs.mkdirSync(folder);
+  fs.copyFileSync(path.join(ROOT, "030-diagrams", "010-schema.json"), path.join(folder, "010-schema.json"));
+  fs.writeFileSync(path.join(folder, "020-hostile.json"), JSON.stringify(doc));
+  const cli = path.join(ROOT, "040-scripts", "110-cli.mjs");
+  for (const command of ["check", "build"])
+    execFileSync(process.execPath, [cli, command, "--dir", workspace], { stdio: "pipe" });
+  return path.join(workspace, "dist", "index.html");
+}
+
+/** Proves that markup in a diagram shows as text on the canvas, on slides, and in panels. */
+async function probeHostileText(browser, engine, builtFile) {
+  for (const view of ["overview", "slides/one"]) {
+    const { context, page, problems } = await openWatched(
+      browser,
+      `${pathToFileURL(builtFile).href}#/020-hostile/${view}`
+    );
+    await page.locator(".react-flow__node").first().waitFor({ timeout: 15000 });
+    const assertInert = async (step) => {
+      const found = await page.evaluate(() => ({
+        ran: Boolean(window.__pmdOwned),
+        elements: document.querySelectorAll('img[src="x"]').length,
+      }));
+      assert.deepEqual(
+        found,
+        { ran: false, elements: 0 },
+        `${engine}: diagram text became markup in ${view} after ${step}.`
+      );
+    };
+    await assertInert("loading");
+    assert.ok(
+      (await page.locator("body").innerText()).includes("<img src=x"),
+      `${engine}: the markup is not visible as text in ${view}.`
+    );
+    const targets = page.locator(".react-flow__node, .react-flow__edgelabel-renderer button");
+    const total = await targets.count();
+    let opened = 0;
+    for (let i = 0; i < total; i += 1) {
+      // A panel can cover a later card, so click the element itself.
+      await targets
+        .nth(i)
+        .dispatchEvent("click")
+        .then(
+          () => (opened += 1),
+          () => {}
+        );
+      await assertInert(`click ${i + 1}`);
+    }
+    assert.ok(opened > 0, `${engine}: nothing could be opened in ${view}.`);
+    assert.deepEqual(problems, [], `${engine}: ${view}`);
+    await context.close();
+  }
+}
+
+/** Runs the file rules on this repository, then attacks the built viewer in real browsers. */
+export async function runSecurityCheck() {
+  assertFreshBuild();
+  const builtFile = path.join(ROOT, "dist", "index.html");
+  const html = fs.readFileSync(builtFile, "utf8");
+  const problems = findRepositoryProblems(html);
+  assert.deepEqual(problems, [], problems.join("\n"));
+
+  const engines = { Chromium: launchChromium, ...(process.platform === "darwin" ? { WebKit: launchWebKit } : {}) };
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "pmd-security-"));
+  try {
+    const hostile = buildHostilePage(workspace);
+    for (const [engine, launch] of Object.entries(engines)) {
+      const browser = await launch();
+      try {
+        await probeViewer(browser, engine, html, builtFile);
+        await probeHostileText(browser, engine, hostile);
+      } finally {
+        await browser.close();
+      }
+    }
+  } finally {
+    fs.rmSync(workspace, { recursive: true, force: true });
+  }
+  return Object.keys(engines);
+}
+
+if (isCommand(import.meta.url)) {
+  const engines = await runSecurityCheck();
+  console.log(
+    `Security check passed (file rules, hosting modes, network and code attacks, hostile diagram text in ${engines.join(" and ")}).`
+  );
+}

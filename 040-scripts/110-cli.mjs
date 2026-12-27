@@ -92,17 +92,25 @@ npx pmd export-pdf <diagram-id>${suffix}
 `;
 }
 
-/** Finds the nearest `node_modules` folder containing Vite (supports hoisted or nested installs). */
-function findNodeModules() {
+/**
+ * Finds one installed dependency the way Node.js does, walking up from this package.
+ *
+ * One `node_modules` folder is not enough: when the project already has another
+ * version of a tool, npm places this package's dependencies in several folders.
+ *
+ * @param {string} name Package name from `dependencies`.
+ * @returns {string} Real folder of the installed package.
+ * @throws {Error} When the dependency is not installed.
+ */
+function findPackageDir(name) {
   let dir = PACKAGE_ROOT;
   while (true) {
-    const candidate = path.join(dir, 'node_modules');
-    if (fs.existsSync(path.join(candidate, 'vite', 'package.json'))) return candidate;
+    const candidate = path.join(dir, 'node_modules', name);
+    if (fs.existsSync(path.join(candidate, 'package.json'))) return fs.realpathSync(candidate);
     const parent = path.dirname(dir);
-    if (parent === dir) break;
+    if (parent === dir) throw new Error(`Could not find the installed dependency "${name}". Run "npm install" again.`);
     dir = parent;
   }
-  throw new Error('Could not locate installed node_modules containing vite.');
 }
 
 /** Extracts an optional `--dir <path>` or `--dir=<path>` flag from CLI args. */
@@ -184,12 +192,15 @@ function buildWorkspace(workdir) {
   if (!fs.existsSync(callerDiagrams)) {
     throw new Error(`No 030-diagrams/ directory in ${workdir}. Run "pmd init" or pass "--dir <path>".`);
   }
-  const hostNodeModules = findNodeModules();
-  const viteBin = path.join(hostNodeModules, 'vite', 'bin', 'vite.js');
+  const viteBin = path.join(findPackageDir('vite'), 'bin', 'vite.js');
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-cli-build-'));
   try {
     // A junction needs no administrator rights on Windows; other systems ignore the type.
-    fs.symlinkSync(hostNodeModules, path.join(tmpDir, 'node_modules'), 'junction');
+    for (const name of Object.keys(PKG.dependencies)) {
+      const link = path.join(tmpDir, 'node_modules', name);
+      fs.mkdirSync(path.dirname(link), { recursive: true });
+      fs.symlinkSync(findPackageDir(name), link, 'junction');
+    }
     for (const name of ['020-app', '040-scripts']) {
       fs.cpSync(path.join(PACKAGE_ROOT, name), path.join(tmpDir, name), { recursive: true });
     }

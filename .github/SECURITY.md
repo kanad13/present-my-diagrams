@@ -14,17 +14,31 @@ Only the latest version of [`present-my-diagrams` on npm](https://www.npmjs.com/
 
 ## Scope
 
-In scope:
+- **In scope:**
+  - The `pmd` command-line tool and the files in the npm package.
+  - The viewer inside `dist/index.html`, including its Content Security Policy.
+  - The website `presentmydiagrams.com`.
+  - The release and deployment workflow in this repository.
+- **Out of scope:**
+  - The AI assistant that you use to edit diagrams. Report its problems to its provider.
+  - Anything that needs prior write access to the computer or repository that runs the build.
 
-- The `pmd` command-line tool and the files in the npm package.
-- The viewer inside `dist/index.html`, including its Content Security Policy.
-- The website `presentmydiagrams.com`.
-- The release and deployment workflow in this repository.
+## Security Posture
 
-Out of scope:
+Each protection has an automated check. The check fails when the protection breaks.
 
-- The AI assistant that you use to edit diagrams. Report its problems to its provider.
-- Anything that needs prior write access to the computer or repository that runs the build.
+| Protection                                                                                    | Check                                                         |
+| :-------------------------------------------------------------------------------------------- | :------------------------------------------------------------ |
+| The built page refuses requests to other servers and runs only its own code.                  | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Markup in a diagram shows as text.                                                            | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Viewer source holds no call that turns text into code or markup.                              | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Tracked files hold no token or private key of a known format.                                 | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Workflows pin each action to a commit, store no publishing token, and audit before a release. | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| Only `fsevents` runs an install script, and each dependency license is listed.                | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
+| `pmd build` keeps the user's diagrams and packages, and writes no local folder into the page. | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+| `pmd init` does not write into a folder that already holds diagrams.                          | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+
+The [verify workflow](workflows/verify.yml) runs these checks on each push and pull request. [How PresentMyDiagrams is secured and tested](https://presentmydiagrams.com/security/) explains them in plain words, with their limits.
 
 ## Verify a Release
 

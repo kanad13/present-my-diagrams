@@ -50,9 +50,18 @@ jobs:
           path: dist-site
           include-hidden-files: true # Includes `_headers`.
 
-  # Windows differs in file links and line endings, so the packed CLI runs there too.
-  package-windows:
-    runs-on: windows-latest
+  # The packed CLI also runs on Windows, which differs in file links and line
+  # endings, and on the oldest Node.js that package.json allows.
+  package-platforms:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            node: 22
+          - os: ubuntu-latest
+            node: 22.12.0
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -60,10 +69,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npx playwright install chromium
+      # Linux runners also need the system libraries that --with-deps installs.
+      - run: npx playwright install --with-deps chromium
       - run: npm run check:package
         env:
           # The workspace drive differs from the drive of the system temp folder,
@@ -99,7 +109,7 @@ jobs:
           fi
 
   publish-package:
-    needs: [verify, package-windows, check-publish]
+    needs: [verify, package-platforms, check-publish]
     if: needs.check-publish.outputs.should_publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10

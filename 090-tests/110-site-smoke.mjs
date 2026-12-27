@@ -25,6 +25,7 @@ async function checkSecurityHeaders(res, label) {
   assert.equal(res.headers.get('x-frame-options'), 'DENY', `${label}: missing X-Frame-Options: DENY`);
   assert.equal(res.headers.get('referrer-policy'), 'no-referrer', `${label}: missing Referrer-Policy: no-referrer`);
   assert.ok((res.headers.get('strict-transport-security') || '').includes('max-age=31536000'), `${label}: missing HSTS`);
+  assert.equal(res.headers.get('cross-origin-opener-policy'), 'same-origin', `${label}: missing Cross-Origin-Opener-Policy`);
 }
 
 /**
@@ -53,6 +54,9 @@ export async function runSiteSmoke() {
 
   const securityRes = await fetch(`${ORIGIN}/.well-known/security.txt`);
   assert.equal(securityRes.status, 200, 'GET /.well-known/security.txt must return 200');
+  // The file expires a year after the last deploy, so a quiet site needs a redeploy first.
+  const expires = Date.parse(/^Expires: (.+)$/m.exec(await securityRes.text())?.[1] ?? '');
+  assert.ok(expires - Date.now() > 30 * 24 * 60 * 60 * 1000, 'security.txt expires within 30 days; deploy the site again.');
 
   const notFoundRes = await fetch(`${ORIGIN}/nonexistent`);
   assert.equal(notFoundRes.status, 404, 'GET /nonexistent must return 404');

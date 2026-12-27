@@ -583,7 +583,7 @@ function homeBody(guides, templates) {
       <p>${link(`/demo/#/${t.demoAddress}`, 'Try it now', 'pick-try')} ${link(`/templates/${t.slug}/`, 'Copy the prompt')}</p>
     </li>`;
   };
-  const alreadyLinkedSlugs = new Set(['enterprise', 'vs-drawio', 'vs-mermaid', 'compare', 'offline-html-diagrams', 'diagram-to-pdf', 'get-started']);
+  const alreadyLinkedSlugs = new Set(['enterprise', 'security', 'vs-drawio', 'vs-mermaid', 'compare', 'offline-html-diagrams', 'diagram-to-pdf', 'get-started']);
   const remainingGuides = guides.filter((g) => !g.nav && !alreadyLinkedSlugs.has(g.slug));
   return `
     <section class="hero hero-home">
@@ -649,7 +649,7 @@ function homeBody(guides, templates) {
     <section class="band">
       <h2>Built for privacy, enterprise, and Git</h2>
       <div class="private">
-        <div><h3>Privacy and enterprise ready</h3><p>Zero vendor servers, accounts, or uploads. Share ${link('/offline-html-diagrams/', 'offline HTML files')} inside your network, and pair with local or approved AI models. ${link('/enterprise/', 'Check it for company use')}.</p></div>
+        <div><h3>Privacy and enterprise ready</h3><p>Zero vendor servers, accounts, or uploads. Host ${link('/offline-html-diagrams/', 'offline HTML files')} on intranets, SharePoint, or air-gapped networks. Pair with local or approved AI models. ${link('/enterprise/', 'Check it for company use')}, or see ${link('/security/', 'how it is secured and tested')}.</p></div>
         <div><h3>Git-native version control</h3><p>Each diagram is plain-text JSON. Keep it beside your code, diff changes in pull requests, and roll back cleanly.</p></div>
         <div><h3>Multilingual and printable</h3><p>Create or translate decks in any language. Print one landscape page per slide with ${link('/diagram-to-pdf/', 'local PDF export')}.</p></div>
       </div>

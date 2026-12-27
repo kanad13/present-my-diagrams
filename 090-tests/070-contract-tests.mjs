@@ -1,5 +1,5 @@
 /**
- * Unit tests for the three static checkers: diagram contract, repository structure, and screenshots.
+ * Unit tests for the static checkers: diagram contract, repository structure, screenshots, and security.
  *
  * Architectural Purpose:
  *   Proves that every rule rejects a bad file. The bundled files are all valid, so
@@ -22,6 +22,13 @@ import { ROOT, listDiagramIds } from '../040-scripts/060-project-files.mjs';
 import { listAnchors, listLinks, runStructureCheck } from './010-structure-check.mjs';
 import { applySchema, listPorts, validateDiagramLinks, validateDiagramObject } from './020-schema-check.mjs';
 import { runDocsCheck } from './080-docs-check.mjs';
+import {
+  findEmbeddedLicenseProblems,
+  findLockfileProblems,
+  findSecrets,
+  findUnsafeSinks,
+  findWorkflowProblems,
+} from './140-security-check.mjs';
 
 const FILE = '099-sample.json';
 const place = (x, y, width = 240, height = 100) => ({ position: { x, y }, width, height });
@@ -504,5 +511,87 @@ describe('screenshot checker', () => {
     const { errors, skipped } = checkTree((at) => fs.rmSync(at(`030-diagrams/${samples[0]}.json`)), false);
     assert.deepEqual(errors, []);
     assert.match(skipped, new RegExp(samples[0]));
+  });
+});
+
+describe('the security rules', () => {
+  const PIN = `actions/checkout@${'a'.repeat(40)} # v1.2.3`;
+  const workflow = `name: x
+permissions:
+  contents: read
+jobs:
+  build:
+    steps:
+      - uses: ${PIN}
+        with:
+          persist-credentials: false
+  release:
+    environment: owner
+    permissions:
+      id-token: write
+    steps:
+      - run: npm audit --audit-level=high
+      - run: npm audit signatures
+      - run: npm publish
+`;
+
+  for (const [name, change, message] of [
+    ['an unchanged workflow', (text) => text, null],
+    ['an action on a tag', (text) => text.replace(PIN, 'actions/checkout@v4'), 'not pinned'],
+    ['a pin without a version comment', (text) => text.replace(' # v1.2.3', ''), 'not pinned'],
+    ['a checkout that keeps the token', (text) => text.replace('persist-credentials: false', 'fetch-depth: 0'), 'keeps the repository token'],
+    ['write access by default', (text) => text.replace('contents: read', 'contents: write'), 'default permission'],
+    ['a publish job without approval', (text) => text.replace('    environment: owner\n', ''), '"release" can publish'],
+    ['a release without an audit', (text) => text.replace('npm audit --audit-level=high', 'true'), 'without a vulnerability'],
+    ['a stored token', (text) => `${text}        env:\n          NODE_AUTH_TOKEN: x\n`, 'stored publishing token'],
+    ['a risky trigger', (text) => text.replace('jobs:', 'on: pull_request_target\njobs:'), 'pull_request_target'],
+    ['event text in a command', (text) => text.replace('npm publish', 'echo ${{ github.event.head_commit.message }}'), 'reaches a command'],
+    ['an unpinned wrangler', (text) => text.replace('npm publish', `x\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0`), 'wrangler version'],
+  ]) {
+    it(message ? `rejects ${name}` : `accepts ${name}`, () => {
+      const problems = findWorkflowProblems(change(workflow));
+      if (message) assert.ok(problems.some((problem) => problem.includes(message)), problems.join('\n') || 'no problem');
+      else assert.deepEqual(problems, []);
+    });
+  }
+
+  const good = { license: 'MIT', resolved: 'https://registry.npmjs.org/a/-/a-1.0.0.tgz', integrity: 'sha512-x' };
+  for (const [name, location, entry, message] of [
+    ['a permissive package', 'node_modules/a', good, null],
+    ['a development tool with an install script', 'node_modules/a', { ...good, dev: true, hasInstallScript: true }, null],
+    ['a named license exception', 'node_modules/elkjs', { ...good, license: 'EPL-2.0' }, null],
+    ['an install script', 'node_modules/a', { ...good, hasInstallScript: true }, 'a runs an install script'],
+    ['a new copyleft package', 'node_modules/a', { ...good, license: 'GPL-3.0' }, 'license GPL-3.0'],
+    ['a named license on another package', 'node_modules/a', { ...good, license: 'EPL-2.0' }, 'license EPL-2.0'],
+    ['a package from another server', 'node_modules/a', { ...good, resolved: 'https://example.com/a.tgz' }, 'npm registry'],
+    ['a nested package without a checksum', 'node_modules/b/node_modules/a', { ...good, integrity: undefined }, 'a does not come'],
+  ]) {
+    it(message ? `rejects ${name}` : `accepts ${name}`, () => {
+      const problems = findLockfileProblems({ packages: { '': {}, [location]: entry } });
+      if (message) assert.ok(problems.some((problem) => problem.includes(message)), problems.join('\n') || 'no problem');
+      else assert.deepEqual(problems, []);
+    });
+  }
+
+  it('reads the license of each notice in the built page', () => {
+    const page = (license) => `<script type="text/plain" id="pmd-licenses">Tool 1.0.0\n\nMIT\n\n${'-'.repeat(40)}\n\nreact 19.0.0 (${license})\n\ntext</script>`;
+    assert.deepEqual(findEmbeddedLicenseProblems(page('MIT')), []);
+    assert.match(findEmbeddedLicenseProblems(page('GPL-3.0'))[0], /react has the license GPL-3.0/);
+    assert.match(findEmbeddedLicenseProblems('<html></html>')[0], /no license list/);
+  });
+
+  it('finds calls that run text as code or send data, but not in comments', () => {
+    for (const source of ['<div dangerouslySetInnerHTML={x} />', 'el.innerHTML = x', 'eval(x)', 'new Function(x)', 'fetch("/a")', 'new WebSocket(url)', 'navigator.sendBeacon(url)']) {
+      assert.equal(findUnsafeSinks(source).length, 1, source);
+    }
+    assert.deepEqual(findUnsafeSinks('// no runtime fetch() calls\n/* eval(x) */\nconst url = "https://a.example";'), []);
+  });
+
+  it('names a secret without repeating it', () => {
+    // Joined at run time, so this file holds no text that looks like a secret.
+    const token = ['npm', 'A1'.repeat(18)].join('_');
+    assert.deepEqual(findSecrets(`token = ${token}`), ['npm token']);
+    assert.deepEqual(findSecrets(['-----BEGIN RSA', 'PRIVATE KEY-----'].join(' ')), ['private key']);
+    assert.deepEqual(findSecrets('npm_execpath and ghp_ alone'), []);
   });
 });

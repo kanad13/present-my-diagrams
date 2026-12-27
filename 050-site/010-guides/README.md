@@ -18,6 +18,7 @@ Holds Markdown source files for the plain-language guides compiled to `https://p
 - [090-get-started.md](090-get-started.md): Main page covering zero-terminal, standalone clone, and CLI setup.
 - [100-compare.md](100-compare.md): Main page comparing PresentMyDiagrams with five diagram tools.
 - [110-how-to.md](110-how-to.md): Main page mapping the 10-clip video catalog to user tasks.
+- [120-security.md](120-security.md): Protections, the tests that attack them, and the limits of that testing.
 
 ## Navigation
 

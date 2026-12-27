@@ -375,10 +375,12 @@ This file holds the fixed project context and the active architectural decision 
 - Run `layout`, `check`, `build`, and `export-pdf` against the caller's working directory or explicit `--dir <path>` via `PMD_WORKDIR` in [040-scripts/060-project-files.mjs](../040-scripts/060-project-files.mjs).
 - Generate a standalone consumer `030-diagrams/AGENTS.md` on `pmd init` using `npx pmd` commands and zero links to internal repository folders.
 - Resolve optional Playwright lazily in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs) from the package tree or caller workspace, printing install guidance when absent.
-- Verify the real packed `.tgz` in an isolated temporary consumer directory on every run via [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`), covering `--dir`, standalone consumer `AGENTS.md` integrity, Playwright-missing `export-pdf` handling, and an offline Chromium load check of `dist/index.html`.
+- Verify the real packed `.tgz` in an isolated temporary consumer directory on every run via [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`), covering `--dir`, standalone consumer `AGENTS.md` integrity, Playwright-missing `export-pdf` handling, a project that holds other tool versions, and an offline Chromium load check of `dist/index.html`.
 - Gate package releases in [verify.yml](../.github/workflows/verify.yml) with `check-publish` (skips already-published versions so routine pushes to `main` create zero approval prompts) followed by `publish-package` targeting GitHub Environment `kanad13` with [required reviewers](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) (`prevent_self_review: false` for solo-maintainer approval).
-- Publish new versions directly to `npmjs.org` via `npm publish --access public` using Node 24 and `id-token: write` for [npm Trusted Publishing (OIDC)](https://docs.npmjs.com/trusted-publishers/), producing automatic SLSA provenance with zero static tokens and populating the `npmjs.com` README page.
+- Publish new versions directly to `npmjs.org` via `npm publish --access public` using Node 24 and `id-token: write` for [npm Trusted Publishing (OIDC)](https://docs.npmjs.com/trusted-publishers/), producing automatic SLSA provenance with zero static tokens.
 - Verify live registry installs after publishing via [130-package-smoke.mjs](../090-tests/130-package-smoke.mjs) (`npm run smoke:package`).
+- Look at the Readme tab of the [npm page](https://www.npmjs.com/package/present-my-diagrams) after publishing. The registry holds the README, but the website can omit it for a package that staged publishing created ([npm/cli#10570](https://github.com/npm/cli/issues/10570)). Only npm support can rebuild that page.
+- Link each runtime dependency on its own into the build folder, because npm places them in several folders when a project holds other versions.
 - Move runtime build dependencies (`vite`, `elkjs`, `tailwindcss`, `@tailwindcss/vite`, `@vitejs/plugin-react`, `vite-plugin-singlefile`) into `dependencies` while keeping Playwright optional for `export-pdf`.
 
 ### Rejected approaches
@@ -393,7 +395,7 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Revisit when
 
-- Users need a pre-baked headless Linux container image for CI PDF exports, or npm fixes the staged-publishing README rendering defect ([npm/cli#9405](https://github.com/npm/cli/issues/9405)) so `npm stage publish` renders package READMEs reliably.
+- Users need a pre-baked headless Linux container image for CI PDF exports, or npm shows the README for packages that staged publishing created ([npm/cli#10570](https://github.com/npm/cli/issues/10570)).
 
 ---
 
@@ -401,14 +403,14 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Write a Content Security Policy into `dist/index.html` at build time. It starts from `default-src 'none'` and names each inline script by its SHA-256 hash, so the browser blocks background requests and injected scripts.
-- Prove the policy in [120-package-check.mjs](../090-tests/120-package-check.mjs), on the page that a consumer builds.
+- Write a Content Security Policy into `dist/index.html` at build time. It starts from `default-src 'none'` and names each inline script by its SHA-256 hash, so the browser blocks requests to other servers and injected scripts.
+- Back each public security claim with a check. [140-security-check.mjs](../090-tests/140-security-check.mjs) attacks the built page and audits workflows, dependencies, licenses, and tracked files. [120-package-check.mjs](../090-tests/120-package-check.mjs) checks what a user installs.
 - Stay on a Vite release that receives [regular patches](https://vite.dev/releases), and keep the npm package installable with `--ignore-scripts`.
 - Pin every GitHub action to a commit, and pin the `wrangler` version. Let [Dependabot](../.github/dependabot.yml) propose updates after seven days.
 - Stop a deployment or release when `npm audit` reports a high or critical finding, or a registry signature fails.
-- Pack, install, and build on Windows before a release.
+- Pack, install, and build on Windows and on the oldest supported Node.js before a release.
 - Accept vulnerability reports through [private reporting](../.github/SECURITY.md), and name that address in `/.well-known/security.txt`.
-- State adoption facts for companies on [one website page](../050-site/010-guides/080-enterprise.md), including what the project does not offer.
+- State protections and their tests on the [security page](../050-site/010-guides/120-security.md), and adoption facts for companies on the [enterprise page](../050-site/010-guides/080-enterprise.md). Both pages name what the project does not offer.
 
 ### Rejected approaches
 
@@ -416,7 +418,6 @@ This file holds the fixed project context and the active architectural decision 
 - `Policy only in website headers`: Does not travel with a file that someone emails or copies.
 - `Exact dependency versions in package.json`: Pins only direct packages, and keeps consumers from taking fixes. Consumer lockfiles pin the whole tree.
 - `npm-shrinkwrap.json in the package`: Blocks consumers from patching a flaw without a new release here.
-- `Claims that SharePoint or Confluence show the file`: No vendor document confirms it.
 
 ### Revisit when
 
