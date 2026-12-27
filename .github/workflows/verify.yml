@@ -1,6 +1,6 @@
 # Runs the documented verification command on a clean machine, packs the Node CLI
 # tarball on every branch and main push, deploys presentmydiagrams.com to
-# Cloudflare Workers on main, and publishes new package versions to GitHub Packages.
+# Cloudflare Workers on main, and publishes new package versions to npmjs.org.
 name: verify
 
 on:
@@ -49,24 +49,23 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          registry-url: https://npm.pkg.github.com
+          registry-url: https://registry.npmjs.org
           cache: npm
       - run: |
           NAME=$(node -p "require('./package.json').name")
           VERSION=$(node -p "require('./package.json').version")
-          if npm view "${NAME}@${VERSION}" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
-            echo "${NAME}@${VERSION} is already published to GitHub Packages; skipping."
+          if npm view "${NAME}@${VERSION}" version --registry=https://registry.npmjs.org >/dev/null 2>&1; then
+            echo "${NAME}@${VERSION} is already published to npmjs.org; skipping."
           else
-            npm publish
+            npm publish --access public
           fi
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   deploy:
     needs: verify

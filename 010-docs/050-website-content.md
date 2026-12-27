@@ -23,7 +23,7 @@ Top navigation displays five links (`Templates`, `How to`, `Features`, `Get star
 | `/templates/<slug>/` | One query per diagram pattern (C4, VPC, ER, RAG, swimlane, slides) | Provide a preview, copyable AI prompt, layout rules, structure counts, and deep link into `/demo/`. |
 | `/how-to/` | PresentMyDiagrams video tutorials | Present the 10-clip video catalog (4 tours and 6 feature clips) mapped to reader tasks. |
 | `/features/` | Interactive diagram viewer features | List viewer, authoring, navigation, sharing, and PDF export capabilities in one sheet. |
-| `/get-started/` | Install PresentMyDiagrams standalone or CLI | Document zero-terminal AI setup, standalone clone, and `@kanad13/present-my-diagrams` (`--dir`, token note, Playwright PDF). |
+| `/get-started/` | Install PresentMyDiagrams CLI or clone | Document primary public npm CLI (`present-my-diagrams`, `--dir`, folder layout, upgrades, PDF), zero-terminal AI setup, and source clone. |
 | `/compare/` | AI diagram tool comparison | Compare PresentMyDiagrams honestly with Mermaid, D2, draw.io, Excalidraw, and tldraw. |
 | `/vs-mermaid/` | Mermaid alternative with slides | Compare inline Markdown charts with clickable diagrams and slides. |
 | `/vs-drawio/` | draw.io alternative with AI | Compare manual shape placement and vendor icons with AI-edited JSON and pinned layout. |
@@ -45,7 +45,7 @@ First-time visitors learn five core facts on `/`. An AI assistant draws diagrams
 5. **Explore without clutter:** Showcases `drill-and-zoom`, `line-details`, `find-a-card`, and `pin-positions`.
 6. **Pick a template by job:** Close-up previews for VPC, ER data model, and slide deck plus links to all templates.
 7. **Built for privacy, enterprise, and Git:** Highlights zero-cloud privacy, intranet hosting, Git-native JSON diffs, multilingual output, and local PDF export.
-8. **Start in 60 seconds:** Shows the zero-terminal prompt, standalone clone commands, and `@kanad13/present-my-diagrams` CLI workflow.
+8. **Start in 60 seconds:** Shows public `npm install -D present-my-diagrams`, zero-terminal AI prompt, and source clone commands.
 9. **Scope, tool fit, and guides:** Frames companion tools constructively, answers common questions, and links to remaining guides.
 
 ## Demo Video Catalog (10 Clips)
@@ -75,7 +75,8 @@ Crawler support files: `/robots.txt` (`Allow: /` and `Content-Signal`), `/sitema
   - Submit `https://presentmydiagrams.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - **GitHub metadata:**
   - Set repository description, homepage URL (`https://presentmydiagrams.com`), and topics (`architecture-diagrams`, `ai-agents`, `react-flow`, `offline-html`, `c4-model`, `slide-deck`, `elkjs`).
-- **Public npm registry:**
-  - Publish to public `npmjs.org` via npm Trusted Publishing so `npx` requires zero GitHub Packages token.
+- **Package publishing:**
+  - Publish unscoped `present-my-diagrams` to public `npmjs.org` so installs require zero tokens.
+  - Migrate CI publishing to npm Trusted Publishing (OIDC) when ready to replace `NPM_TOKEN`.
 - **External links:**
   - Share launch posts and submit links to curated architecture-diagram and AI-coding lists.

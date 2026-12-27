@@ -6,7 +6,7 @@ Describe a system, workflow, or plan in any language (English, German, French, S
 
 **[Try the live demo](https://presentmydiagrams.com/demo/)** · **[Browse 10 templates](https://presentmydiagrams.com/templates/)** · **[User guide and videos](010-docs/030-user-guide.md)** · **[Website](https://presentmydiagrams.com)**
 
-## 60-second tour
+## See it generated in 60 seconds
 
 <!-- video:hero -->
 
@@ -16,9 +16,35 @@ https://github.com/user-attachments/assets/0a58ab41-73ab-4841-b3ad-8deb7578d163
 
 ## Start in three ways
 
-Install [Node.js 22 or newer](https://nodejs.org) and open an AI coding assistant. Keep folder paths free of `#`.
+Install [Node.js 22 or newer](https://nodejs.org) and open Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
 
-### 1. Standalone clone (recommended first run)
+### 1. Install the npm package in your repository (recommended)
+
+No account or access token is required.
+
+```bash
+npm install -D present-my-diagrams
+npx pmd init ./diagrams
+npx pmd layout --dir ./diagrams && npx pmd check --dir ./diagrams && npx pmd build --dir ./diagrams
+```
+
+1. Open `diagrams/dist/index.html` in Chrome or Safari to browse the 10 bundled templates.
+2. Open your repository in Claude Code, Codex, or Cursor.
+3. Paste a prompt such as: *"Read diagrams/AGENTS.md. Draw our authentication flow from src/auth/ with slides, and build diagrams/dist/index.html."*
+4. Commit `diagrams/030-diagrams/*.json` to Git so diagrams stay versioned beside your code.
+
+- **Package commands and upgrades:**
+  - See [1. Install and Open the Viewer](010-docs/030-user-guide.md#1-install-and-open-the-viewer) for the folder layout, full CLI table, `package.json` shortcut, PDF export, and upgrade steps.
+
+### 2. No terminal (AI-assisted setup)
+
+Paste this prompt into Claude Code, Codex, or Cursor:
+
+> *"Install `present-my-diagrams` as a dev dependency, run `npx pmd init ./diagrams` and `npx pmd build --dir ./diagrams`, and tell me when `diagrams/dist/index.html` is ready."*
+
+### 3. Clone the source repository
+
+Clone this repository when you want to customize the viewer code or run the full browser verification suite:
 
 ```bash
 git clone https://github.com/kanad13/present-my-diagrams.git
@@ -27,31 +53,7 @@ npm install
 npm run build
 ```
 
-1. Double-click `dist/index.html` to view the 10 bundled templates.
-2. Open the project folder in Claude Code, Codex, or Cursor.
-3. Ask for a diagram, such as: *"Draw how our checkout works."*
-4. Reload `dist/index.html` after your assistant updates, lays out, and verifies the file.
-
-### 2. No terminal (AI-assisted setup)
-
-Paste this prompt into Claude Code, Codex, or Cursor:
-
-> *"Clone `https://github.com/kanad13/present-my-diagrams.git` into a folder without `#` in its path, run `npm install` and `npm run build`, and tell me when `dist/index.html` is ready."*
-
-### 3. Existing repository (Node CLI)
-
-`@kanad13/present-my-diagrams` currently publishes to GitHub Packages (`https://npm.pkg.github.com`). GitHub Packages requires a read token (`read:packages`) in `~/.npmrc`, even for public packages. See the [user guide](010-docs/030-user-guide.md#1-install-and-open-the-viewer) for token setup and PDF export.
-
-```bash
-npm install -D @kanad13/present-my-diagrams
-npx pmd init ./diagrams
-npx pmd layout --dir ./diagrams && npx pmd check --dir ./diagrams && npx pmd build --dir ./diagrams
-```
-
-- **Minimal starter:**
-  - Pass `--minimal` to `npx pmd init ./diagrams` to copy only the schema, hub, and building-block reference.
-- **Output file:**
-  - Open `diagrams/dist/index.html` in Chrome or Safari.
+Double-click `dist/index.html` to view the templates. Open this folder in your AI assistant and describe your diagram.
 
 ## Ask for a change
 
@@ -75,7 +77,7 @@ https://github.com/user-attachments/assets/df0dd738-d3dc-4c97-bbfd-c78dd03fdace
 
 | You want to | Say or do this | Guide |
 | :--- | :--- | :--- |
-| Draw a system | *"Draw how our checkout works."* | [Create with your assistant](010-docs/030-user-guide.md#3-create-and-update-diagrams-with-an-ai-agent) |
+| Generate a diagram from code | *"Read diagrams/AGENTS.md. Map src/checkout/ with slides."* | [Create with your assistant](010-docs/030-user-guide.md#3-create-and-update-diagrams-with-an-ai-agent) |
 | Present it as slides | *"Make slides for new hires."* | [Present](010-docs/030-user-guide.md#4-present-walkthroughs-with-slide-view) |
 | Search, zoom, and read details | Press `/`, right-drag, or click | [Explore](010-docs/030-user-guide.md#5-explore-and-inspect-diagrams) |
 | Lock card placement | Drag and copy coordinates | [Arrange cards](010-docs/030-user-guide.md#6-adjust-and-pin-layouts-with-edit-layout) |
@@ -108,7 +110,7 @@ PresentMyDiagrams makes explicit engineering trade-offs for ownership and contro
 
 ## Scope and tool fit
 
-PresentMyDiagrams focuses on structured diagrams and slide decks that stay maintained by AI assistants.
+PresentMyDiagrams focuses on structured diagrams and slide decks maintained by AI assistants.
 
 - **Freehand sketching or sticky notes:**
   - Use Excalidraw for collaborative whiteboarding.
@@ -117,7 +119,7 @@ PresentMyDiagrams focuses on structured diagrams and slide decks that stay maint
 - **Inline GitHub README charts:**
   - Use Mermaid for charts rendered directly inside Markdown.
 - **Printable handouts:**
-  - Export local landscape PDFs with `npm run export:pdf -- <id>` or `npx pmd export-pdf <id> --dir ./diagrams`.
+  - Export local landscape PDFs with `npx pmd export-pdf <id> --dir ./diagrams` or `npm run export:pdf -- <id>`.
 
 ## Key entry points
 

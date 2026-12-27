@@ -569,7 +569,7 @@ const HOME_QUESTIONS = [
   ['Where do my diagrams go?', 'Nowhere unless you move them. Diagrams stay on your computer or internal enterprise servers as Git-versioned JSON and one offline HTML file. A cloud AI assistant still sends what it reads to its provider.'],
   ['Can it generate diagrams in other languages?', 'Yes. Prompt in English, German, French, Spanish, Japanese, or any language, and ask your assistant to create or translate diagrams and slides into that language.'],
   ['What tools pair well alongside it?', 'Use Excalidraw for freehand sketching and sticky notes, draw.io for cloud vendor icon packs, and Mermaid for tiny inline charts inside GitHub READMEs. PresentMyDiagrams prints landscape PDFs locally instead of PowerPoint files.'],
-  ['Can I use it inside an existing repository?', 'Yes. Install @kanad13/present-my-diagrams and run npx pmd init ./diagrams, layout, check, and build with --dir ./diagrams.'],
+  ['Can I use it inside an existing repository?', 'Yes. Run npm install -D present-my-diagrams, npx pmd init ./diagrams, then layout, check, and build with --dir ./diagrams. No token is required.'],
 ];
 
 function homeBody(guides, templates) {
@@ -608,7 +608,7 @@ function homeBody(guides, templates) {
 
     <section class="narrow">
       <h2>See the full loop in 60 seconds</h2>
-      ${video('hero', 'Tour: browse templates, ask your AI for a change, zoom in, present slides, drill deeper, and inspect licenses.')}
+      ${video('hero', 'Say it. Your AI draws it. You present it: interactive diagram, step-by-step slides, 10 templates, and offline MIT viewer.')}
     </section>
 
     <section class="narrow">
@@ -657,21 +657,21 @@ function homeBody(guides, templates) {
 
     <section class="narrow" id="quickstart">
       <h2>Start in 60 seconds</h2>
-      <p>You need <strong>Node.js 22 or newer</strong> and Claude Code, Codex, or Cursor. Choose the setup that fits you:</p>
-      <h3>No terminal? Ask your AI assistant</h3>
-      <pre class="prompt-block"><code>Clone ${MADE_WITH.repository}.git into a folder without # in the path, run npm install and npm run build, and tell me when dist/index.html is ready.</code></pre>
-      <h3>Standalone clone (recommended first run)</h3>
-      <pre><code>git clone ${MADE_WITH.repository}.git
-cd present-my-diagrams
-npm install
-npm run build</code></pre>
-      <h3>Inside an existing repo (Node CLI)</h3>
-      <p>GitHub Packages requires a read token even for public packages. Open Get started in the top bar for token and PDF steps.</p>
-      <pre><code>npm install -D @kanad13/present-my-diagrams
+      <p>Install <strong>Node.js 22 or newer</strong> and open Claude Code, Codex, or Cursor.</p>
+      <h3>Inside any repository (recommended)</h3>
+      <p>Installs from public npm with zero account or access token. Open Get started in the top bar for the folder layout, prompts, upgrades, and PDF export.</p>
+      <pre><code>npm install -D present-my-diagrams
 npx pmd init ./diagrams
 npx pmd layout --dir ./diagrams
 npx pmd check --dir ./diagrams
 npx pmd build --dir ./diagrams</code></pre>
+      <h3>No terminal? Ask your AI assistant</h3>
+      <pre class="prompt-block"><code>Install present-my-diagrams as a dev dependency, run npx pmd init ./diagrams and npx pmd build --dir ./diagrams, and tell me when diagrams/dist/index.html is ready.</code></pre>
+      <h3>Clone the source repository</h3>
+      <pre><code>git clone ${MADE_WITH.repository}.git
+cd present-my-diagrams
+npm install
+npm run build</code></pre>
     </section>
 
     <section class="narrow">

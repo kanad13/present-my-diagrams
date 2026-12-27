@@ -1,5 +1,5 @@
 {
-  "name": "@kanad13/present-my-diagrams",
+  "name": "present-my-diagrams",
   "version": "1.0.0",
   "description": "Say it. Your AI draws it. You present it. Free, offline, multilingual HTML diagrams and slides maintained by AI agents.",
   "license": "MIT",
@@ -12,12 +12,28 @@
     "type": "git",
     "url": "git+https://github.com/kanad13/present-my-diagrams.git"
   },
+  "keywords": [
+    "architecture-diagrams",
+    "ai-agents",
+    "diagrams-as-code",
+    "react-flow",
+    "elkjs",
+    "offline-html",
+    "presentation-slides",
+    "c4-model",
+    "mermaid-alternative",
+    "drawio-alternative",
+    "claude-code",
+    "cursor",
+    "cli"
+  ],
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
   },
   "bin": {
-    "present-my-diagrams": "./040-scripts/110-cli.mjs",
-    "pmd": "./040-scripts/110-cli.mjs"
+    "present-my-diagrams": "040-scripts/110-cli.mjs",
+    "pmd": "040-scripts/110-cli.mjs"
   },
   "files": [
     "020-app/",

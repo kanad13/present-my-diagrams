@@ -16,18 +16,7 @@ lead: Generate printable PDF handouts on your computer without uploading diagram
 - **Linked diagrams:**
   - Export each linked diagram separately by its file name without `.json`.
 
-## From a standalone clone
-
-Install Playwright Chromium once, then export any diagram ID:
-
-```bash
-npm run setup:browser
-npm run export:pdf -- 020-start-here-hub
-```
-
-On Linux, run `npx playwright install --with-deps chromium` instead of `npm run setup:browser`. Find the output at `exports/020-start-here-hub.pdf`.
-
-## From an existing repo using the CLI
+## From an existing repository (recommended)
 
 Playwright stays optional so routine CLI installs stay fast. Install Playwright and Chromium once, then run `pmd export-pdf`:
 
@@ -38,3 +27,14 @@ npx pmd export-pdf 020-start-here-hub --dir ./diagrams
 ```
 
 Find the output at `diagrams/exports/020-start-here-hub.pdf`.
+
+## From a source clone
+
+Install Playwright Chromium once, then export any diagram ID:
+
+```bash
+npm run setup:browser
+npm run export:pdf -- 020-start-here-hub
+```
+
+On Linux, run `npx playwright install --with-deps chromium` instead of `npm run setup:browser`. Find the output at `exports/020-start-here-hub.pdf`.

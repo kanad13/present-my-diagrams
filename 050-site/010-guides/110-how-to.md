@@ -12,9 +12,9 @@ lead: Ten short silent videos (four end-to-end tours and six focused tips) with 
 
 ### 60-second overview
 
-See how a free, offline HTML file turns a natural-language request into an interactive diagram, slide reveal, and linked data model.
+Ask your AI assistant to generate a diagram and slide deck. PresentMyDiagrams delivers policy drawers, step-by-step reveals, linked drill-downs, and 10 ready templates in one offline HTML file.
 
-@video(hero "Tour: open a template, ask your AI for a change, zoom in, present slides, drill deeper, and view licenses.")
+@video(hero "Say it. Your AI draws it. You present it: interactive diagram, step reveals, templates, and offline MIT viewer.")
 
 ### Browse 10 templates
 

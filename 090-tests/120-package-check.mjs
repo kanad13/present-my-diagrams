@@ -1,5 +1,5 @@
 /**
- * Packs `@kanad13/present-my-diagrams` into a real `.tgz`, installs it in an isolated
+ * Packs `present-my-diagrams` into a real `.tgz`, installs it in an isolated
  * temporary folder, executes the full CLI workflow (including `--dir` from the repo
  * root, standalone consumer `AGENTS.md` integrity, and Playwright-missing `export-pdf`),
  * and opens the built HTML offline.
@@ -7,7 +7,7 @@
  * Architectural Purpose:
  *   Catches missing `files` whitelist entries, broken `bin` wiring, hoisted `node_modules`
  *   bugs, leaked repo-internal links/commands in consumer templates, and unbundled runtime
- *   dependencies before publishing to GitHub Packages.
+ *   dependencies before publishing to npmjs.org.
  *
  * Usage: npm run check:package
  */

@@ -366,24 +366,25 @@ This file holds the fixed project context and the active architectural decision 
 
 ---
 
-## ADR-150 - Scoped Node CLI package published to GitHub Packages
+## ADR-150 - Public Node CLI package published to npmjs.org
 
 ### Selected approach
 
-- Publish `@kanad13/present-my-diagrams` (binary names `present-my-diagrams` and `pmd`) to `https://npm.pkg.github.com` from [040-scripts/110-cli.mjs](../040-scripts/110-cli.mjs).
+- Publish unscoped `present-my-diagrams` (binary names `present-my-diagrams` and `pmd`) to `https://registry.npmjs.org` with public access from [040-scripts/110-cli.mjs](../040-scripts/110-cli.mjs), so consumers install with zero authentication tokens.
 - Run `layout`, `check`, `build`, and `export-pdf` against the caller's working directory or explicit `--dir <path>` via `PMD_WORKDIR` in [040-scripts/060-project-files.mjs](../040-scripts/060-project-files.mjs).
 - Generate a standalone consumer `030-diagrams/AGENTS.md` on `pmd init` using `npx pmd` commands and zero links to internal repository folders.
 - Resolve optional Playwright lazily in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs) from the package tree or caller workspace, printing install guidance when absent.
 - Verify the real packed `.tgz` in an isolated temporary consumer directory on every run via [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`), covering `--dir`, standalone consumer `AGENTS.md` integrity, Playwright-missing `export-pdf` handling, and an offline Chromium load check of `dist/index.html`.
-- Build and upload the `npm-package` tarball artifact on every branch and `main` push in [verify.yml](../.github/workflows/verify.yml); publish new versions to GitHub Packages on `main` only when that version does not already exist.
+- Build and upload the `npm-package` tarball artifact on every branch and `main` push in [verify.yml](../.github/workflows/verify.yml); publish new versions to `npmjs.org` on `main` using `NPM_TOKEN` only when that version does not already exist.
 - Move runtime build dependencies (`vite`, `elkjs`, `tailwindcss`, `@tailwindcss/vite`, `@vitejs/plugin-react`, `vite-plugin-singlefile`) into `dependencies` while keeping Playwright optional for `export-pdf`.
 
 ### Rejected approaches
 
+- `Scoped GitHub Packages release`: Forces every consumer to configure `~/.npmrc` and a GitHub Personal Access Token (`read:packages`) even for public installs.
 - `Python package on PyPI`: Doubles dependency and support surface while still requiring Node.js to run the viewer, layout engine, and bundler.
 - `Container image as primary delivery`: Adds Docker overhead for local desktop users who already run Node.js 22 and want to open `dist/index.html` locally.
 - `Testing source files instead of a packed tarball`: Misses broken `files` allowlist entries, missing runtime dependencies, and `bin` path errors.
 
 ### Revisit when
 
-- Users need a public npmjs.org release or a pre-baked headless Linux container image for CI PDF exports.
+- Maintainers switch CI publishing to npm Trusted Publishing (OIDC) without `NPM_TOKEN`, or users need a pre-baked headless Linux container image for CI PDF exports.

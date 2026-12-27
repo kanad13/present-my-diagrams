@@ -25,13 +25,19 @@ https://github.com/user-attachments/assets/0a58ab41-73ab-4841-b3ad-8deb7578d163
 
 Install [Node.js 22 or newer](https://nodejs.org) (which includes `npm`) and open an AI coding assistant such as Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
 
-### Option A: Standalone clone (recommended first run)
+### Option A: Install the npm package in your repository (recommended)
 
-1. Run `npm install`.
-2. Run `npm run build`.
-3. Double-click `dist/index.html`. It opens offline with zero server or account.
+Install `present-my-diagrams` from public npm with zero tokens or account setup:
 
-The viewer opens on **Start Here**, which links all 10 templates and the building-block reference. Use **Diagrams** at the top left to switch files anytime.
+```bash
+npm install -D present-my-diagrams
+npx pmd init ./diagrams
+npx pmd layout --dir ./diagrams
+npx pmd check --dir ./diagrams
+npx pmd build --dir ./diagrams
+```
+
+Open `diagrams/dist/index.html` in Chrome or Safari. The viewer opens on **Start Here**, which links all 10 templates and the building-block reference. Use **Diagrams** at the top left to switch files anytime.
 
 <!-- video:pick-a-template -->
 
@@ -41,39 +47,57 @@ https://github.com/user-attachments/assets/2bbdb900-42f3-4463-94b1-3c32464d628f
 
 ![Start Here: Diagram & Slide Hub slide 1 template catalog](010-assets/010-start-here-slide.png)
 
-- **Browser checks and PDF setup:**
-  - Run `npm run setup:browser` once before checks or PDF export.
-  - On Linux, run `npx playwright install --with-deps chromium` instead.
+- **What `init` creates:**
+  - `diagrams/AGENTS.md` and `diagrams/README.md` tell Claude Code, Codex, and Cursor how to run `pmd`.
+  - `diagrams/030-diagrams/AGENTS.md` holds standalone authoring rules with zero external repository links.
+  - `diagrams/030-diagrams/010-schema.json` and the bundled templates (or pass `--minimal` for only the schema, hub, and building-block reference).
+  - Run `npx pmd init .` to place the workspace at the repository root instead of `./diagrams`.
+- **CLI command reference:**
 
-### Option B: Existing repository (Node CLI)
+| Command | Purpose |
+| :--- | :--- |
+| `npx pmd init [dir] [--minimal]` | Scaffold a `030-diagrams/` workspace with all templates or the minimal starter set. |
+| `npx pmd layout [id] [--dir <path>]` | Size cards from text and place unpinned nodes without moving pinned cards. |
+| `npx pmd check [--dir <path>]` | Validate every file in `030-diagrams/` against `010-schema.json` and links. |
+| `npx pmd build [--dir <path>]` | Bundle `030-diagrams/` into `dist/index.html` for offline viewing. |
+| `npx pmd export-pdf <id> [--dir <path>]` | Print one diagram or deck to `exports/<id>.pdf` (requires Playwright). |
+| `npx pmd --version` / `--help` | Print the installed version or command usage. |
 
-`@kanad13/present-my-diagrams` currently publishes to GitHub Packages (`https://npm.pkg.github.com`). GitHub Packages requires a Personal Access Token with `read:packages` scope in `~/.npmrc`, even for public packages.
+- **Add a shortcut in `package.json`:**
 
-```ini
-@kanad13:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+```json
+{
+  "scripts": {
+    "diagrams": "pmd layout --dir ./diagrams && pmd check --dir ./diagrams && pmd build --dir ./diagrams"
+  }
+}
 ```
 
-Install the package, initialize a workspace, and build from your repository root using `--dir`:
+- **Generate diagrams from your existing repo:**
+  - *"Read diagrams/AGENTS.md. Map our authentication flow from src/auth/ with slides and build diagrams/dist/index.html."*
+  - *"Adapt 040-multi-az-vpc into German for our EU production infrastructure, and rebuild."*
+  - Commit `diagrams/030-diagrams/*.json` to Git; optionally rebuild or ignore `diagrams/dist/index.html`.
+- **Upgrade the viewer later:**
+  - Run `npm install -D present-my-diagrams@latest && npx pmd build --dir ./diagrams`.
+  - Upgrading updates the viewer and CLI without modifying your diagram JSON files.
 
-```bash
-npm install -D @kanad13/present-my-diagrams
-npx pmd init ./diagrams
-npx pmd layout --dir ./diagrams
-npx pmd check --dir ./diagrams
-npx pmd build --dir ./diagrams
-```
-
-- **CLI options:**
-  - Pass `--minimal` to `npx pmd init ./diagrams` to copy only the schema, hub, and building-block reference.
-  - Omit `--dir` when running commands directly inside `./diagrams`.
-  - Open `diagrams/dist/index.html` in Chrome or Safari.
-
-### Option C: No terminal
+### Option B: No terminal
 
 Paste this prompt into Claude Code, Codex, or Cursor:
 
-> *"Clone `https://github.com/kanad13/present-my-diagrams.git` into a folder without `#` in its path, run `npm install` and `npm run build`, and tell me when `dist/index.html` is ready."*
+> *"Install `present-my-diagrams` as a dev dependency, run `npx pmd init ./diagrams` and `npx pmd build --dir ./diagrams`, and tell me when `diagrams/dist/index.html` is ready."*
+
+### Option C: Clone the source repository
+
+Clone this repository when you want to customize viewer components or run the full browser verification suite:
+
+1. Run `git clone https://github.com/kanad13/present-my-diagrams.git && cd present-my-diagrams`.
+2. Run `npm install && npm run build`.
+3. Double-click `dist/index.html`. It opens offline with zero server or account.
+
+- **Browser checks and PDF setup:**
+  - Run `npm run setup:browser` once before checks or PDF export.
+  - On Linux, run `npx playwright install --with-deps chromium` instead.
 
 ## 2. Choose Your Outcome
 

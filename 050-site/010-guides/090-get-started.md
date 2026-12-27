@@ -2,74 +2,79 @@
 slug: get-started
 order: 9
 nav: Get started
-title: Install PresentMyDiagrams standalone or CLI | PresentMyDiagrams
-description: Set up PresentMyDiagrams with a zero-terminal AI prompt, a standalone clone, or the Node CLI using --dir and Playwright PDF export.
+title: Install present-my-diagrams CLI or clone | PresentMyDiagrams
+description: Install present-my-diagrams from public npm with zero tokens, scaffold a diagrams folder, prompt your AI assistant, upgrade safely, and export PDFs.
 h1: Make your first diagram
 lead: Install Node.js 22 or newer and open Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
 ---
 
-## Option 1: No terminal (AI-assisted setup)
+## Option 1: Install in any repository (recommended)
 
-Paste this prompt into Claude Code, Codex, or Cursor:
-
-```
-Clone https://github.com/kanad13/present-my-diagrams.git into a folder without # in the path, run npm install and npm run build, and tell me when dist/index.html is ready to open.
-```
-
-Double-click `dist/index.html` to browse the 10 bundled templates. Then describe your system in any language (English, German, French, Spanish, Japanese, and more).
-
-## Option 2: Standalone clone (recommended first run)
-
-Run these commands once to install the viewer, templates, and checks with zero registry tokens:
+`present-my-diagrams` installs directly from public npm with zero tokens or account setup. It provides the `pmd` CLI so diagrams live beside your code without copying viewer source files.
 
 ```
-git clone https://github.com/kanad13/present-my-diagrams.git
-cd present-my-diagrams
-npm install
-npm run build
-```
-
-Open `dist/index.html` in Chrome or Safari. Open the `present-my-diagrams` folder in your AI assistant and ask for a diagram:
-
-| You say | You get |
-| :--- | :--- |
-| *"Draw how our checkout works."* | An interactive diagram to search and zoom |
-| *"Make slides that walk new hires through it."* | A presentation opening on Slide 1 |
-| *"Reveal the flow one piece at a time."* | Step-by-step animated slide reveals |
-| *"Let people click into payments for detail."* | A linked second diagram with a **Back to** button |
-
-@video(ai-update "Ask in any language; your assistant updates the diagram, lays it out, and opens the new card.")
-
-## Option 3: Existing repository (Node CLI)
-
-`@kanad13/present-my-diagrams` provides the `pmd` CLI so diagrams live beside your code without copying viewer files.
-
-- **Registry token requirement:**
-  - GitHub Packages (`https://npm.pkg.github.com`) hosts this package.
-  - GitHub requires a Personal Access Token with `read:packages` scope, even for public packages.
-  - Add these lines to your user `~/.npmrc` and never commit tokens:
-
-```
-@kanad13:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
-```
-
-Install the package and initialize a workspace (pass `--minimal` for only the schema, hub, and building-block reference):
-
-```
-npm install -D @kanad13/present-my-diagrams
+npm install -D present-my-diagrams
 npx pmd init ./diagrams
-```
-
-Run `layout`, `check`, and `build` from your repository root with `--dir` (or omit `--dir` inside `./diagrams`):
-
-```
 npx pmd layout --dir ./diagrams
 npx pmd check --dir ./diagrams
 npx pmd build --dir ./diagrams
 ```
 
-Open `diagrams/dist/index.html` in Chrome or Safari. Install Playwright and Chromium once for local PDF export:
+Open `diagrams/dist/index.html` in Chrome or Safari to browse all 10 bundled templates.
+
+### What `init` creates
+
+- **AI instruction files:**
+  - `diagrams/AGENTS.md` and `diagrams/README.md` show Claude Code, Codex, and Cursor the exact `pmd` commands.
+  - `diagrams/030-diagrams/AGENTS.md` provides standalone authoring rules with zero external repository links.
+- **Diagrams and schema:**
+  - `diagrams/030-diagrams/010-schema.json` enforces valid structure.
+  - All 10 templates ship by default; pass `--minimal` for only the schema, hub, and building-block reference.
+  - Run `npx pmd init .` to place the workspace at your repository root.
+
+### Prompt your AI assistant
+
+Open your repository in Claude Code, Codex, or Cursor and ask in any language (English, German, French, Spanish, Japanese, and more):
+
+| Goal | Example prompt |
+| :--- | :--- |
+| Map existing code | *"Read diagrams/AGENTS.md. Map our auth flow from src/auth/ with slides and build diagrams/dist/index.html."* |
+| Adapt a template | *"Adapt 040-multi-az-vpc for our production VPC in eu-central-1 and rebuild."* |
+| Translate a deck | *"Translate this diagram and its slide notes into German and rebuild."* |
+| Add a linked detail view | *"Let readers click the database card to open its table schema."* |
+
+@video(ai-update "Ask in any language; your assistant updates the diagram, lays it out, and opens the new card.")
+
+### CLI command reference
+
+| Command | Action |
+| :--- | :--- |
+| `npx pmd init [dir] [--minimal]` | Scaffold a `030-diagrams/` workspace. |
+| `npx pmd layout [id] [--dir <path>]` | Size cards and place unpinned nodes without moving pinned cards. |
+| `npx pmd check [--dir <path>]` | Validate JSON files, ports, and cross-diagram links. |
+| `npx pmd build [--dir <path>]` | Bundle `030-diagrams/` into `dist/index.html`. |
+| `npx pmd export-pdf <id> [--dir <path>]` | Print one landscape PDF page per slide (requires Playwright). |
+| `npx pmd --version` / `--help` | Show installed version or usage. |
+
+Omit `--dir` when running commands directly inside `./diagrams`.
+
+### Automate and upgrade
+
+Add one script to your repository's `package.json`:
+
+```
+"diagrams": "pmd layout --dir ./diagrams && pmd check --dir ./diagrams && pmd build --dir ./diagrams"
+```
+
+- **Version control:**
+  - Commit `diagrams/030-diagrams/*.json` to Git so changes diff cleanly in pull requests.
+- **Upgrade anytime:**
+  - Run `npm install -D present-my-diagrams@latest && npx pmd build --dir ./diagrams`.
+  - Upgrades refresh the viewer and CLI without touching your diagram files.
+
+### Optional PDF export
+
+Install Playwright and Chromium once in your repository to print local PDFs:
 
 ```
 npm install -D playwright
@@ -78,6 +83,27 @@ npx pmd export-pdf 020-start-here-hub --dir ./diagrams
 ```
 
 On Linux, add `--with-deps` to `npx playwright install`.
+
+## Option 2: No terminal (AI-assisted setup)
+
+Paste this prompt into Claude Code, Codex, or Cursor:
+
+```
+Install present-my-diagrams as a dev dependency, run npx pmd init ./diagrams and npx pmd build --dir ./diagrams, and tell me when diagrams/dist/index.html is ready.
+```
+
+## Option 3: Clone the source repository
+
+Clone the source repository when you want to edit viewer components or run the full browser verification suite:
+
+```
+git clone https://github.com/kanad13/present-my-diagrams.git
+cd present-my-diagrams
+npm install
+npm run build
+```
+
+Double-click `dist/index.html` to explore the templates.
 
 ## Privacy and enterprise note
 
