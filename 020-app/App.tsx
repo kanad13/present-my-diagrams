@@ -38,6 +38,7 @@ import { usePointerBlur } from './030-controls/usePointerBlur';
 import { DevTools } from './040-misc/DevTools';
 import { AboutPanel } from './040-misc/AboutPanel';
 import { DetailDrawer } from './040-misc/DetailDrawer';
+import { SettingsPanel } from './040-misc/SettingsPanel';
 import { ShortcutsPanel } from './040-misc/ShortcutsPanel';
 import { buildFlowGraph, computeHoverActiveIds } from './flowGraph';
 import { InteractionContext, buildEdgeDetail, buildNodeDetail } from './interactionContext';
@@ -48,7 +49,6 @@ import { getDefaultLocation, readLocation, readReturnTo, writeLocation } from '.
 import type { ViewMode, ViewerLocation } from './viewerLocation';
 import { useMediaQuery } from './useMediaQuery';
 import { useTheme } from './theme';
-import type { ThemePreference } from './theme';
 import { CAMERA_MOVE_MS, MAX_ZOOM, MIN_ZOOM, SLIDE_MAX_ZOOM, ZOOM_STEP, ZOOM_STEP_MS, easeCamera, easeStep, getFitPadding } from './viewport';
 
 const SLIDE_DIMMED_OPACITY = 0.22; // Keeps surrounding context legible without competing with the active slide.
@@ -56,35 +56,15 @@ const HOVER_DIMMED_OPACITY = 0.35; // Keeps softened text readable.
 const EDGE_LABEL_BG_OPACITY = 0.96; // Hides the line behind a label, but not a crossing one.
 
 const ICON_SVG = 'h-3.5 w-3.5 shrink-0';
-const ThemeIcon = (
-  <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+const BrandIcon = (
+  <svg className={ICON_SVG} viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+    <path d="M604-180v-65h-94q-24.75 0-42.37-17.63Q450-280.25 450-305v-350h-93v70q0 24.75-17.62 42.37Q321.75-525 297-525H140q-24.75 0-42.37-17.63Q80-560.25 80-585v-195q0-24.75 17.63-42.38Q115.25-840 140-840h157q24.75 0 42.38 17.62Q357-804.75 357-780v65h247v-65q0-24.75 17.63-42.38Q639.25-840 664-840h156q24.75 0 42.38 17.62Q880-804.75 880-780v195q0 24.75-17.62 42.37Q844.75-525 820-525H664q-24.75 0-42.37-17.63Q604-560.25 604-585v-70h-94v350h94v-70q0-24.75 17.63-42.38Q639.25-435 664-435h156q24.75 0 42.38 17.62Q880-399.75 880-375v195q0 24.75-17.62 42.37Q844.75-120 820-120H664q-24.75 0-42.37-17.63Q604-155.25 604-180Z" />
   </svg>
 );
-const PauseIcon = (
+const SettingsIcon = (
   <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="6" y="4" width="4" height="16" rx="1" />
-    <rect x="14" y="4" width="4" height="16" rx="1" />
-  </svg>
-);
-const PlayIcon = (
-  <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <polygon points="6 4 20 12 6 20 6 4" />
-  </svg>
-);
-const LayoutIcon = (
-  <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="3" y="3" width="7" height="7" rx="1" />
-    <rect x="14" y="3" width="7" height="7" rx="1" />
-    <rect x="14" y="14" width="7" height="7" rx="1" />
-    <rect x="3" y="14" width="7" height="7" rx="1" />
-  </svg>
-);
-const HomeIcon = (
-  <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M3 10.5 12 3l9 7.5" />
-    <path d="M5 10v10h14V10" />
+    <circle cx="12" cy="12" r="3" />
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
   </svg>
 );
 const BackArrowIcon = (
@@ -93,12 +73,6 @@ const BackArrowIcon = (
     <path d="m12 19-7-7 7-7" />
   </svg>
 );
-
-const THEME_LABELS: Record<ThemePreference, string> = {
-  system: 'Theme: System',
-  light: 'Theme: Light',
-  dark: 'Theme: Dark',
-};
 
 // React Flow reads `keyboardDisabled` while its arrow-key moves are on and `default` while they are
 // off, which is the reverse of what the names suggest.
@@ -131,7 +105,6 @@ const QUIET_BUTTON =
   'border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
 const PRESSED_BUTTON =
   'border-slate-900 bg-slate-900 text-white dark:border-slate-100 dark:bg-slate-100 dark:text-slate-900';
-const HEADER_BUTTON = `inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 text-xs font-medium transition-colors ${FOCUS_RING}`;
 const BAR_BUTTON = `flex h-7 min-w-7 items-center justify-center rounded border px-2 font-mono text-[11px] font-semibold transition-colors ${FOCUS_RING}`;
 const BAR_DIVIDER = <span className="h-4 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />;
 
@@ -178,8 +151,8 @@ function DiagramWorkspace({
   // Starts hidden so the canvas stays uncluttered; readers toggle it anytime with Map.
   const showMiniMap = miniMapChoice ?? false;
   const [showDevTools, setShowDevTools] = useState(false);
-  // The info and shortcuts popups share one corner, so only one can be open.
-  const [openPopup, setOpenPopup] = useState<'shortcuts' | 'about' | null>(null);
+  // Popups share a single active slot so opening one closes the others.
+  const [openPopup, setOpenPopup] = useState<'shortcuts' | 'about' | 'settings' | null>(null);
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
   const [detail, setDetail] = useState<DetailPayload | null>(null);
   const slides = useMemo(() => activeDoc.slides ?? [], [activeDoc]);
@@ -563,8 +536,6 @@ function DiagramWorkspace({
         .join('. ')
     : '';
   const returnTitle = returnTo ? getDiagramTitle(returnTo) : null;
-  const homeDoc = REGISTERED_DIAGRAMS[0];
-  const isHome = activeDoc.id === homeDoc.id;
 
   return (
     <InteractionContext.Provider value={contextValue}>
@@ -581,8 +552,18 @@ function DiagramWorkspace({
 
         <header className="relative z-30 flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-slate-200 bg-white px-4 py-2 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex min-w-0 flex-1 basis-80 items-center gap-3">
-            <span className="font-mono text-xs font-bold tracking-tight text-slate-900 dark:text-slate-100">
-              PresentMyDiagrams
+            <span className="flex shrink-0 items-center gap-2">
+              <span
+                className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-2xs"
+                aria-hidden="true"
+              >
+                {BrandIcon}
+              </span>
+              <span className="text-sm font-bold tracking-tight">
+                <span className="text-slate-900 dark:text-slate-100">Present</span>
+                <span className="text-blue-600 dark:text-blue-400">My</span>
+                <span className="text-slate-900 dark:text-slate-100">Diagrams</span>
+              </span>
             </span>
             <span className="h-4 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
             <label
@@ -591,18 +572,6 @@ function DiagramWorkspace({
             >
               Diagrams
             </label>
-            {!isHome ? (
-              <button
-                type="button"
-                data-pmd-home="true"
-                title={`Return to ${homeDoc.title}`}
-                onClick={() => onOpenDiagram(homeDoc.id)}
-                className={`${HEADER_BUTTON} ${QUIET_BUTTON}`}
-              >
-                {HomeIcon}
-                <span>Home</span>
-              </button>
-            ) : null}
             <select
               id="pmd-diagram-select"
               aria-label="Select diagram"
@@ -628,43 +597,8 @@ function DiagramWorkspace({
             ) : null}
           </div>
 
-          <div className="flex max-w-full flex-wrap items-center gap-2">
+          <div className="flex max-w-full items-center">
             <NodeSearch key={activeDoc.id} nodes={activeDoc.nodes} inputRef={searchRef} />
-            <button
-              type="button"
-              data-pmd-theme="true"
-              title="Change the theme: system, light, or dark"
-              onClick={cyclePreference}
-              className={`${HEADER_BUTTON} ${QUIET_BUTTON}`}
-            >
-              {ThemeIcon}
-              <span>{THEME_LABELS[preference]}</span>
-            </button>
-            <button
-              type="button"
-              data-pmd-motion="true"
-              title={isMotionOn ? 'Stop moving dots and camera glides' : 'Start moving dots and camera glides'}
-              onClick={() => setMotionChoice(!isMotionOn)}
-              className={`${HEADER_BUTTON} ${
-                isMotionOn
-                  ? QUIET_BUTTON
-                  : 'border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:border-amber-400/60 dark:bg-amber-500/20 dark:text-amber-200 dark:hover:bg-amber-500/30'
-              }`}
-            >
-              {isMotionOn ? PauseIcon : PlayIcon}
-              <span>{isMotionOn ? 'Pause Motion' : 'Resume Motion'}</span>
-            </button>
-            <button
-              type="button"
-              data-pmd-devtools="true"
-              title="Drag cards, then copy their pinned positions for your AI agent"
-              aria-pressed={showDevTools}
-              onClick={() => setShowDevTools((prev) => !prev)}
-              className={`${HEADER_BUTTON} font-mono ${showDevTools ? PRESSED_BUTTON : QUIET_BUTTON}`}
-            >
-              {LayoutIcon}
-              <span>Edit Layout</span>
-            </button>
           </div>
         </header>
 
@@ -718,7 +652,7 @@ function DiagramWorkspace({
                     if (data.kind === 'labeledGroup') return 'var(--pmd-minimap-group)';
                     return getToneStyle(data.tone).stroke;
                   }}
-                  className="!border !border-slate-200 !bg-white/90 dark:!border-slate-700 dark:!bg-slate-900/90"
+                  className="!mb-[72px] !border !border-slate-200 !bg-white/90 dark:!border-slate-700 dark:!bg-slate-900/90"
                 />
               ) : null}
               {returnTitle ? (
@@ -738,7 +672,7 @@ function DiagramWorkspace({
               <Panel
                 position="bottom-left"
                 // An open popup must stay above the slide title and the slide bar in a low window.
-                className={`flex flex-col items-start gap-1.5 ${openPopup ? '!z-20' : ''}`}
+                className={`flex flex-col items-start gap-1.5 ${openPopup === 'about' || openPopup === 'shortcuts' ? '!z-20' : ''}`}
               >
                 {openPopup === 'about' ? <AboutPanel onClose={() => setOpenPopup(null)} /> : null}
                 {openPopup === 'shortcuts' ? <ShortcutsPanel onClose={() => setOpenPopup(null)} /> : null}
@@ -751,16 +685,6 @@ function DiagramWorkspace({
                   </div>
                   <ZoomSelect />
                   {BAR_DIVIDER}
-                  <button
-                    type="button"
-                    data-pmd-map="true"
-                    title={showMiniMap ? 'Hide the small map' : 'Show a small map of the whole diagram'}
-                    aria-pressed={showMiniMap}
-                    onClick={() => setMiniMapChoice(!showMiniMap)}
-                    className={`${BAR_BUTTON} ${showMiniMap ? PRESSED_BUTTON : QUIET_BUTTON}`}
-                  >
-                    Map
-                  </button>
                   <button
                     type="button"
                     aria-label="Toggle keyboard shortcuts"
@@ -780,6 +704,56 @@ function DiagramWorkspace({
                     className={`${BAR_BUTTON} ${openPopup === 'about' ? PRESSED_BUTTON : QUIET_BUTTON}`}
                   >
                     i
+                  </button>
+                </div>
+              </Panel>
+              <Panel
+                position="bottom-right"
+                // Sits above React Flow's attribution link; opens Settings right-aligned above the bar.
+                className={`flex flex-col items-end gap-1.5 !mb-6 ${openPopup === 'settings' ? '!z-20' : ''}`}
+              >
+                {openPopup === 'settings' ? (
+                  <SettingsPanel
+                    preference={preference}
+                    isMotionOn={isMotionOn}
+                    showDevTools={showDevTools}
+                    onCycleTheme={cyclePreference}
+                    onToggleMotion={() => setMotionChoice(!isMotionOn)}
+                    onToggleDevTools={() => setShowDevTools((prev) => !prev)}
+                    onClose={() => setOpenPopup(null)}
+                  />
+                ) : null}
+                <div
+                  data-pmd-right-bar="true"
+                  className="flex items-center gap-2 rounded-md border border-slate-200 bg-white/95 px-2 py-1.5 shadow-xs dark:border-slate-700 dark:bg-slate-900/95"
+                >
+                  <button
+                    type="button"
+                    data-pmd-map="true"
+                    title={showMiniMap ? 'Hide the small map' : 'Show a small map of the whole diagram'}
+                    aria-pressed={showMiniMap}
+                    onClick={() => setMiniMapChoice(!showMiniMap)}
+                    className={`${BAR_BUTTON} ${showMiniMap ? PRESSED_BUTTON : QUIET_BUTTON}`}
+                  >
+                    Map
+                  </button>
+                  {BAR_DIVIDER}
+                  <button
+                    type="button"
+                    data-pmd-settings="true"
+                    aria-label="Toggle viewer settings"
+                    title="Open theme, motion, and layout settings"
+                    aria-expanded={openPopup === 'settings'}
+                    onClick={() => setOpenPopup((prev) => (prev === 'settings' ? null : 'settings'))}
+                    className={`relative ${BAR_BUTTON} ${openPopup === 'settings' ? PRESSED_BUTTON : QUIET_BUTTON}`}
+                  >
+                    {SettingsIcon}
+                    {!isMotionOn || showDevTools ? (
+                      <span
+                        className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-white dark:ring-slate-900"
+                        aria-hidden="true"
+                      />
+                    ) : null}
                   </button>
                 </div>
               </Panel>

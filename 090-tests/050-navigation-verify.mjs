@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { MADE_WITH } from '../040-scripts/040-credits.mjs';
+import { MADE_WITH, TOOL_AUTHOR_URL } from '../040-scripts/040-credits.mjs';
 import { blockNetwork, launchChromium, launchWebKit } from '../040-scripts/030-browser.mjs';
 import { DIST_HTML, ROOT, assertFreshBuild, readDiagrams } from '../040-scripts/060-project-files.mjs';
 
@@ -41,9 +41,11 @@ const toggle = (page) => page.locator('[data-pmd-slide-toggle]');
 const counter = (page) => page.locator('[data-pmd-slide-counter]');
 const card = (page, id) => page.locator(`.react-flow__node[data-id="${id}"]`);
 const back = (page) => page.locator('[data-pmd-back="true"]');
-const home = (page) => page.locator('[data-pmd-home="true"]');
 const drawer = (page) => page.locator('[data-pmd-detail-drawer="true"]');
 const devTools = (page) => page.locator('aside[aria-label="Edit Layout panel"]');
+const settings = (page) => page.locator('[data-pmd-settings="true"]');
+const settingsPanel = (page) => page.locator('[data-pmd-settings-panel="true"]');
+const rightBar = (page) => page.locator('[data-pmd-right-bar="true"]');
 const search = (page) => page.locator('input[aria-label="Search cards"]');
 const results = (page) => page.locator('[data-pmd-search-result]');
 const presets = (page) => page.locator('select[aria-label="Zoom preset"]');
@@ -73,6 +75,15 @@ const settle = (page) =>
       last = camera();
     }
   });
+const openSettings = async (page) => {
+  if (!(await settingsPanel(page).count())) await settings(page).click();
+};
+const openDevTools = async (page) => {
+  if (!(await devTools(page).count())) {
+    await openSettings(page);
+    await page.locator('[data-pmd-devtools]').click();
+  }
+};
 const move = async (page, action) => {
   await action();
   await settle(page);
@@ -183,7 +194,6 @@ const NEEDS = {
   'bottom bars never overlap while the detail drawer narrows the canvas': [DECK_ID],
   'returning from a linked diagram restores the slide behind Overview': [DECK_ID, TICKETS],
   'a linked diagram keeps its Back button after a reload': [TOUR, TICKETS],
-  'Home button returns to the landing diagram from any page': [TOUR, CLOUD],
   'search finds every text of a card and centers the match': [CLOUD],
   'keyboard shortcuts work, and form fields and the browser keep their own keys': [DECK_ID],
   'Escape closes one layer at a time': [DECK_ID],
@@ -450,8 +460,8 @@ const SCENARIOS = {
     const links = await about(page).locator('a').evaluateAll((els) =>
       els.map((a) => ({ href: a.getAttribute('href'), target: a.target, rel: a.rel }))
     );
-    assert.deepEqual(links.map((l) => l.href), [MADE_WITH.website, MADE_WITH.repository]);
-    assert.ok(links.every((l) => l.target === '_blank' && l.rel.includes('noopener')));
+    assert.deepEqual(links.map((l) => l.href), [MADE_WITH.website, MADE_WITH.repository, TOOL_AUTHOR_URL]);
+    assert.ok(links.every((l) => l.target === '_blank' && l.rel.includes('noopener') && l.rel.includes('noreferrer')));
     await about(page).getByRole('button', { name: 'Show licenses' }).click();
     assert.match(await about(page).locator('[data-pmd-licenses="true"]').innerText(), /Permission is hereby granted/);
 
@@ -461,30 +471,54 @@ const SCENARIOS = {
     await page.keyboard.press('?');
     assert.equal(await about(page).count(), 0, 'shortcuts popup opened over the info popup');
     assert.equal(await shortcuts(page).count(), 1);
+    await settings(page).click();
+    assert.equal(await shortcuts(page).count(), 0, 'settings popup left shortcuts open');
+    assert.equal(await settingsPanel(page).count(), 1);
     await button(page, 'Toggle about panel').click();
-    assert.equal(await shortcuts(page).count(), 0);
+    assert.equal(await settingsPanel(page).count(), 0, 'about popup left settings open');
     await page.keyboard.press('Escape');
     assert.equal(await about(page).count(), 0, 'Escape left the info popup open');
+    await settings(page).click();
+    await page.keyboard.press('Escape');
+    assert.equal(await settingsPanel(page).count(), 0, 'Escape left the settings popup open');
+    await settings(page).click();
+    await page.locator('.react-flow__pane').click({ position: { x: 700, y: 20 } });
+    assert.equal(await settingsPanel(page).count(), 0, 'canvas click left the settings popup open');
   },
 
   'bottom bars never overlap while the detail drawer narrows the canvas': async (page) => {
     await page.locator('select[aria-label="Select diagram"]').selectOption(DECK_ID);
-    const readGap = () =>
+    const readLayout = () =>
       page.evaluate(() => {
-        const left = document.querySelector('.react-flow__panel.bottom.left').getBoundingClientRect();
-        const center = document.querySelector('[data-pmd-slide-controls="true"]').getBoundingClientRect();
-        // Bars may sit side by side or stack, so a gap on either axis is enough.
-        return Math.max(center.left - left.right, left.top - center.bottom);
+        const rect = (sel) => document.querySelector(sel)?.getBoundingClientRect() ?? null;
+        const left = rect('.react-flow__panel.bottom.left');
+        const center = rect('[data-pmd-slide-controls="true"]');
+        const right = rect('[data-pmd-right-bar="true"]');
+        const attrib = rect('.react-flow__attribution');
+        const overlaps = (a, b) =>
+          a && b && a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
+        return {
+          leftCenter: Math.max(center.left - left.right, left.top - center.bottom),
+          rightCenter: Math.max(right.left - center.right, right.top - center.bottom),
+          rightAttrib: overlaps(right, attrib),
+          leftRight: overlaps(left, right),
+        };
       });
     // Includes the widths just above and below each point where the bars change their layout.
     for (const width of [1440, 1280, 1180, 1179, 1024, 801, 799, 600, 390]) {
       await move(page, () => page.setViewportSize({ width, height: 900 }));
-      const plainGap = await readGap();
-      assert.ok(plainGap >= 0, `bottom bars overlap by ${-plainGap}px at ${width}px`);
+      const plain = await readLayout();
+      assert.ok(plain.leftCenter >= 0, `bottom-left and center overlap by ${-plain.leftCenter}px at ${width}px`);
+      assert.ok(plain.rightCenter >= 0, `bottom-right and center overlap by ${-plain.rightCenter}px at ${width}px`);
+      assert.equal(plain.rightAttrib, false, `bottom-right dock overlaps React Flow attribution at ${width}px`);
+      assert.equal(plain.leftRight, false, `bottom-left and bottom-right bars overlap at ${width}px`);
       await page.locator('[data-pmd-node="exec-summary"]').click({ position: { x: 40, y: 30 } });
       await page.locator('[data-pmd-detail-drawer="true"]').waitFor();
-      const gap = await readGap();
-      assert.ok(gap >= 0, `bottom bars overlap by ${-gap}px at ${width}px beside the drawer`);
+      const beside = await readLayout();
+      assert.ok(beside.leftCenter >= 0, `bottom-left and center overlap by ${-beside.leftCenter}px at ${width}px beside the drawer`);
+      assert.ok(beside.rightCenter >= 0, `bottom-right and center overlap by ${-beside.rightCenter}px at ${width}px beside the drawer`);
+      assert.equal(beside.rightAttrib, false, `bottom-right dock overlaps attribution at ${width}px beside the drawer`);
+      assert.equal(beside.leftRight, false, `bottom-left and bottom-right bars overlap at ${width}px beside the drawer`);
       const sideways = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert.ok(sideways <= 0, `the page scrolls sideways at ${width}px`);
       await page.keyboard.press('Escape');
@@ -506,18 +540,6 @@ const SCENARIOS = {
     await move(page, () => page.locator(`[data-pmd-diagram-link="${TICKETS}"]`).click());
     await move(page, () => page.reload());
     assert.match(await back(page).innerText(), /Back to Start Here: Diagram & Slide Hub/);
-  },
-
-  'Home button returns to the landing diagram from any page': async (page) => {
-    const landingId = DOCS[0].id;
-    await open(page, `#/${landingId}/overview`);
-    assert.equal(await home(page).count(), 0, 'Home button must stay hidden on the landing diagram');
-    await openDiagram(page, CLOUD);
-    assert.equal(await home(page).count(), 1, 'Home button must appear after leaving the landing diagram');
-    assert.ok((await home(page).getAttribute('title'))?.includes(DOCS[0].title));
-    await move(page, () => home(page).click());
-    assert.equal(await selected(page), landingId);
-    assert.equal(await home(page).count(), 0);
   },
 
   'search finds every text of a card and centers the match': async (page) => {
@@ -582,7 +604,7 @@ const SCENARIOS = {
 
   'Escape closes one layer at a time': async (page) => {
     await open(page, `${DECK}/slide/6`);
-    await page.locator('[data-pmd-devtools]').click();
+    await openDevTools(page);
     await card(page, 'template-guide').click({ position: { x: 60, y: 60 } });
     await page.keyboard.press('?');
     const listOpen = async () => [
@@ -627,11 +649,13 @@ const SCENARIOS = {
     assert.equal(await focusName(page), 'Close detail drawer');
     await page.keyboard.press('Enter');
     assert.equal(await focusName(page), 'alb');
+    await settings(page).focus();
+    await page.keyboard.press('Enter');
     await page.locator('[data-pmd-devtools]').focus();
     await page.keyboard.press('Enter');
     assert.equal(await focusName(page), 'Close Edit Layout');
     await page.keyboard.press('Enter');
-    assert.ok(await page.locator('[data-pmd-devtools]:focus').count(), 'closing DevTools must give focus back to its button');
+    assert.ok(await page.locator('[data-pmd-settings]:focus').count(), 'closing DevTools must give focus back to the Settings button');
     await page.locator('.react-flow__edge[data-id="e-alb-az2"]').focus();
     await page.keyboard.press('Enter');
     assert.match(await drawer(page).innerText(), /3 consecutive failed health checks/);
@@ -740,6 +764,8 @@ const SCENARIOS = {
     assert.equal(await map.count(), 0, 'the minimap must start hidden by default');
     await page.locator('[data-pmd-map]').click();
     assert.equal(await map.count(), 1);
+    const [mapBox, dockBox] = await Promise.all([map.boundingBox(), rightBar(page).boundingBox()]);
+    assert.ok(mapBox.y + mapBox.height <= dockBox.y + 1, 'the minimap must sit above the bottom-right dock');
     const before = await cameraOf(page);
     const box = await map.boundingBox();
     await page.mouse.move(box.x + 100, box.y + 70);
@@ -775,6 +801,7 @@ const SCENARIOS = {
 
   'the theme follows the system, cycles, and survives a reload': async (page) => {
     const isDark = () => page.evaluate(() => document.documentElement.classList.contains('dark'));
+    await openSettings(page);
     const theme = page.locator('[data-pmd-theme]');
     const surface = (selector) => page.evaluate((s) => getComputedStyle(document.querySelector(s)).backgroundColor, selector);
     assert.match(await theme.innerText(), /System/);
@@ -793,6 +820,7 @@ const SCENARIOS = {
     assert.ok(dark.every((color, index) => color !== light[index]), 'dark mode left a surface light');
     await page.reload();
     await settle(page);
+    await openSettings(page);
     assert.deepEqual([/Dark/.test(await theme.innerText()), await isDark()], [true, true], 'a reload lost the theme');
     await theme.click();
     assert.match(await theme.innerText(), /System/);
@@ -810,17 +838,21 @@ const SCENARIOS = {
       });
     assert.ok((await dots.count()) > 0);
     assert.equal(await pulse(), true, 'status lights never pulse');
+    await openSettings(page);
     const motion = page.locator('[data-pmd-motion]');
     await motion.click();
     assert.deepEqual([await dots.count(), await pulse(), await motion.innerText()], [0, false, 'Resume Motion']);
+    await page.keyboard.press('Escape');
     await presets(page).selectOption('2');
     await page.waitForTimeout(40);
     assert.ok(Math.abs((await zoomOf(page)) - 2) < 0.01, 'the camera still glides');
+    await openSettings(page);
     await motion.click();
     assert.ok((await dots.count()) > 0);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await open(page, `#/${TICKETS}/overview`);
     assert.deepEqual([await dots.count(), await pulse()], [0, false], 'the reduced-motion setting was ignored');
+    await openSettings(page);
     await motion.click();
     assert.deepEqual([(await dots.count()) > 0, await pulse()], [true, true], 'Resume Motion did nothing');
   },
@@ -833,7 +865,7 @@ const SCENARIOS = {
     });
     await open(page, `#/${CLOUD}/overview`);
     const doc = DOCS.find((entry) => entry.id === CLOUD);
-    await page.locator('[data-pmd-devtools]').click();
+    await openDevTools(page);
     assert.equal(await devTools(page).locator('tbody tr').count(), doc.nodes.length);
     const copy = devTools(page).getByRole('button', { name: 'Copy Positions' });
     await copy.click();
@@ -908,7 +940,9 @@ const SCENARIOS = {
     await move(page, () => page.keyboard.press('0'));
     assertSameView(reset, await viewOf(page), 'a double right-click ignored the new window size');
 
+    await openSettings(page);
     await page.locator('[data-pmd-motion]').click();
+    await page.keyboard.press('Escape');
     await dragTo(page, [300, 200], [600, 420], 'right');
     await page.mouse.up({ button: 'right' });
     await page.waitForTimeout(60);
@@ -971,6 +1005,8 @@ const SCENARIOS = {
     await open(page, `#/${TOUR}/overview`);
     await look();
     await page.locator('[data-pmd-node="hub-er"]').click({ position: { x: 60, y: 40 } });
+    await look();
+    await openSettings(page);
     await look();
     await page.locator('[data-pmd-devtools]').click();
     await button(page, 'Toggle about panel').click();
@@ -1058,7 +1094,7 @@ const SCENARIOS = {
 
   'the browser menu opens in text boxes only': async (page) => {
     await open(page, `#/${CLOUD}/overview`);
-    await page.locator('[data-pmd-devtools]').click();
+    await openDevTools(page);
     await button(page, 'Toggle about panel').click();
     const spot = await emptySpot(page);
     await page.evaluate(() => {
@@ -1252,6 +1288,8 @@ const SCENARIOS = {
     await open(page, `#/${TOUR}/overview`);
     await look();
     await page.locator('[data-pmd-node="hub-er"]').click({ position: { x: 60, y: 40 } });
+    await look();
+    await openSettings(page);
     await look();
     await page.locator('[data-pmd-devtools]').click();
     await button(page, 'Toggle about panel').click();

@@ -15,7 +15,7 @@ import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
-import { MADE_WITH, TOOL_LICENSE, TOOL_VERSION } from './040-scripts/040-credits.mjs';
+import { MADE_WITH, TOOL_AUTHOR_URL, TOOL_LICENSE, TOOL_VERSION } from './040-scripts/040-credits.mjs';
 
 // Matches the innermost package folder of a bundled module.
 const PACKAGE_DIR_RE = /^(.*\/node_modules\/(?:@[^/]+\/)?[^/]+)\//;
@@ -95,7 +95,7 @@ function provenance(): Plugin {
 export default defineConfig({
   base: './',
   define: {
-    __PMD_ABOUT__: JSON.stringify({ ...MADE_WITH, version: TOOL_VERSION, license: TOOL_LICENSE }),
+    __PMD_ABOUT__: JSON.stringify({ ...MADE_WITH, authorUrl: TOOL_AUTHOR_URL, version: TOOL_VERSION, license: TOOL_LICENSE }),
   },
   plugins: [
     react(),

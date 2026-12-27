@@ -32,7 +32,7 @@ export const SLIDE_MAX_ZOOM = 1.75;
  */
 export const NARROW_CANVAS_PX = 800;
 
-const MINIMAP_CLEARANCE = { right: 232, bottom: 184 };
+const MINIMAP_CLEARANCE = { right: 232, bottom: 240 };
 
 interface Size {
   width: number;

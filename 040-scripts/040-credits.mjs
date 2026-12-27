@@ -22,9 +22,10 @@ export const MADE_WITH = Object.freeze({
   repository: pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, ''),
 });
 
-/** Tool version and license shown beside the credit in the viewer. */
+/** Tool version, license, and creator website shown beside the credit in the viewer and site. */
 export const TOOL_VERSION = pkg.version;
 export const TOOL_LICENSE = pkg.license;
+export const TOOL_AUTHOR_URL = pkg.author.url;
 
 /**
  * Returns a copy of a diagram with the current tool credit near the top of the file.

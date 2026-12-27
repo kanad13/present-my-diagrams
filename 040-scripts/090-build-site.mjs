@@ -16,7 +16,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { MADE_WITH } from './040-credits.mjs';
+import { MADE_WITH, TOOL_AUTHOR_URL } from './040-credits.mjs';
 import { DIST_HTML, ROOT, assertFreshBuild, isCommand } from './060-project-files.mjs';
 
 export const SITE_ORIGIN = 'https://presentmydiagrams.com';
@@ -48,7 +48,7 @@ const VIDEOS = {
   'ai-update': { poster: '140-video-ai-update.jpg', label: 'Asking an AI assistant to change a diagram' },
 };
 
-const AUTHOR_URL = 'https://www.kunal-pathak.com/';
+const AUTHOR_URL = TOOL_AUTHOR_URL;
 const ISSUES_URL = `${MADE_WITH.repository}/issues`;
 
 /** Published name of each committed asset. */

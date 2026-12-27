@@ -23,7 +23,6 @@ PresentMyDiagrams keeps architecture diagrams and walkthrough decks current. You
   - On Linux, run `npx playwright install --with-deps chromium` instead. It also installs system libraries.
 - **Switch between diagrams:**
   - Use the **Diagrams** dropdown at the top left.
-  - Select **Home** beside the dropdown to return to the landing diagram from any page.
   - The viewer opens the diagram with the lowest file number first. In a fresh clone, that is **Start Here: Diagram & Slide Hub**.
 - **See your changes:**
   - Run `npm run verify` after a diagram changes. It checks everything and rebuilds the file.
@@ -44,7 +43,7 @@ Say what you want in your own words. You never need to name a feature or a file 
 | **Diagram plus deck** | *"Draw our order system. I also want to present it."* | The full canvas, with slides ready | Select **Present Slides** | Any template, after you select **Overview** |
 | **Deck** | *"Make slides that walk the team through our plan."* | A presentation that opens on slide 1 | Select **Next** or press `ArrowRight` | Presentation Slide Layouts |
 | **Revealing deck** | *"Explain the flow one piece at a time."* | Slides that show cards step by step | Select **Next** to reveal, **Prev** to undo | Presentation Slide Layouts, slide 3 |
-| **Linked diagrams** | *"Start simple, and let people click into payments for detail."* | A card that opens a second diagram | Select **Open**, then **Back to** or **Home** | Start Here: Diagram & Slide Hub, Orders Data Model |
+| **Linked diagrams** | *"Start simple, and let people click into payments for detail."* | A card that opens a second diagram | Select **Open**, then **Back to** or the **Diagrams** dropdown | Start Here: Diagram & Slide Hub, Orders Data Model |
 
 - **Combine outcomes:**
   - Ask for several at once: *"Present checkout step by step, and let people click into payments."*
@@ -64,7 +63,7 @@ Say what you want in your own words. You never need to name a feature or a file 
 - **Ask in plain English:**
   - Create a diagram: *"Draw our incident process: alert, triage, root cause, a table of action items, and a timeline we plan to add later."*
   - Follow a code change: *"Update the C4 Container diagram: add a Cache card connected to API Service."*
-  - Add a deck: *"Let me present the multi-cloud diagram in four slides."*
+  - Add a deck: *"Let me present the Multi-AZ VPC diagram in four slides."*
   - Add a reveal: *"On the AWS slide, show one card at a time."*
   - Delay a reply: *"Show the bank's answer only after the request."*
   - Add a link: *"Let people click the database card to see its replication setup."*
@@ -95,13 +94,13 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
   - [Drag a box](#5-explore-and-inspect-diagrams) with the right mouse button. The slide stays open.
   - Double-click the right mouse button to frame the slide again. The next slide, the next step, or a resized window also frames it.
 
-![Incident timeline at step 2 of 3, with the third card still hidden](010-assets/080-reveal-steps.png)
+![Stacked split slide at step 2 of 3, with the delayed receipt line still hidden](010-assets/080-reveal-steps.png)
 
 - **What the audience sees:**
   - The camera frames the cards of the slide.
   - All other cards and lines fade and cannot be selected.
 
-![Incident Walkthrough Deck in Slide View](010-assets/050-slide-walkthrough.png)
+![Presentation Slide Layouts Slide 3 fully revealed in Slide View](010-assets/050-slide-walkthrough.png)
 
 - **Export a PDF:**
   - Ask your agent, or run `npm run export:pdf -- 110-presentation-slide-layouts`.
@@ -117,7 +116,7 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
 - **Move around the canvas:**
   - Drag the empty canvas to move it.
   - Press `0` or choose **Fit View** to see the whole diagram. Both leave Slide View.
-  - Select **Map** to show or hide the small map. It starts hidden by default so the canvas stays uncluttered. Drag inside it to move around.
+  - Select **Map** at the bottom right to show or hide the small map. It starts hidden by default and opens above the bottom-right dock. Drag inside it to move around.
 - **Zoom in and out:**
   - Scroll or pinch to zoom.
   - Press `+` or `-` to zoom on the center of the canvas.
@@ -136,7 +135,7 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
   - One right-click does nothing.
   - The browser's right-click menu opens in text boxes only.
 
-![Drawing a box around part of the Multi-Cloud diagram to zoom into it](010-assets/120-zoom-to-area.png)
+![Drawing a box around part of the Multi-AZ High-Availability VPC diagram to zoom into it](010-assets/120-zoom-to-area.png)
 
 - **Find a card:**
   - Press `/` and type a title, tag, subtitle, or ID.
@@ -153,21 +152,21 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
 
 - **Open a linked diagram:**
   - Select **Open** on a card, or **Open diagram** in the detail drawer.
-  - Select **Back to** at the top left, select **Home** in the header, or use your browser's Back button. **Back to** and the browser's Back button return you to the same slide and step.
+  - Select **Back to** at the top left, use your browser's Back button, or choose a diagram from **Diagrams**. **Back to** and the browser's Back button return you to the same slide and step.
   - Try `Orders Data Model` in **Start Here: Diagram & Slide Hub**.
 
-![Linked diagram with the Back to pill and Home button](010-assets/090-linked-diagram.png)
+![Linked diagram with the high-contrast Back to pill](010-assets/090-linked-diagram.png)
 
 - **Share or bookmark a position:**
   - The page address names the diagram, slide, and step. Copy it to reopen the same position.
   - Another person needs their own copy of the file.
 - **Change the theme:**
-  - Select the theme button in the top bar. It moves through `System`, `Light`, and `Dark`.
-  - The viewer remembers your choice if your browser allows storage for local files.
+  - Select the gear button (`Toggle viewer settings`) at the bottom right, then select the theme button. It moves through `System`, `Light`, and `Dark`.
+  - The viewer follows your system theme by default and remembers your choice if your browser allows storage for local files.
 
 - **Stop the motion:**
   - Moving dots mark live traffic. Status dots pulse on **Active**, **Warning**, and **Error** cards.
-  - Select **Pause Motion** to stop both and to make the camera jump instead of glide.
+  - Open **Settings** at the bottom right and select **Pause Motion** to stop both and to make the camera jump instead of glide.
   - Motion starts paused when your system asks for reduced motion.
 - **Use the keyboard:**
   - Press `Tab` to move between cards and lines, and `Enter` to open one.
@@ -195,7 +194,7 @@ A diagram with slides shows a bar at the bottom center. Slide View shows one sli
 You can drag any card in the browser. The file on disk does not change, so save a new position like this:
 
 1. Drag the cards that you want to move. To move several at once, hold `Shift` and drag a box around them, then drag the box.
-2. Select **Edit Layout** in the top bar, then **Copy Positions**. It copies only the cards that you moved.
+2. Select the gear button at the bottom right to open **Settings**, then select **Edit Layout** and **Copy Positions**. It copies only the cards that you moved.
 3. If the browser blocks the clipboard, copy the text from the box that appears.
 4. Paste the text to your agent and say: *"Apply these positions and verify."*
 
