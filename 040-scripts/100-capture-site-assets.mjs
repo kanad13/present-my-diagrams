@@ -149,8 +149,8 @@ async function renderOgImage(browser, heroPath, outPath) {
         <div class="badge"><svg viewBox="0 -960 960 960"><path d="${ACCOUNT_TREE_PATH}"/></svg></div>
         <div class="brand">Present<span>My</span>Diagrams</div>
       </div>
-      <h1>Interactive diagrams and slide decks, drawn by your AI agent</h1>
-      <div class="sub">10 ready-to-adapt templates. One offline HTML file. Free and MIT-licensed.</div>
+      <h1>Type one sentence. Present the picture.</h1>
+      <div class="sub">Your AI assistant draws the diagram and slides. One offline HTML file. Free.</div>
     </div>
     <div class="frame">
       <img src="${heroDataUri}" alt="" />
