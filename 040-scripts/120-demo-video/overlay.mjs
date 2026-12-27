@@ -45,6 +45,7 @@ export const THEMES = {
 
 /** Builds the overlay in the page and exposes it as `window.tour`. */
 export function overlay(t) {
+  document.getElementById("tour")?.remove();
   const host = document.createElement("div");
   host.id = "tour";
   host.style.cssText = "position:fixed;inset:0;z-index:2147483647;pointer-events:none";
@@ -101,7 +102,7 @@ export function overlay(t) {
         c.style.opacity = 0;
         return null;
       }
-      c.innerHTML = `<div class="top"><span>${o.label}</span><span class="dots">${Array.from({ length: o.n }, (_, i) => `<i class="${i === o.i ? "on" : ""}"></i>`).join("")}</span></div><div class="say"></div>`;
+      c.innerHTML = `<div class="top"><span>${o.label}</span><span class="dots">${Array.from({ length: o.n > 1 ? o.n : 0 }, (_, i) => `<i class="${i === o.i ? "on" : ""}"></i>`).join("")}</span></div><div class="say"></div>`;
       c.querySelector(".say").textContent = o.say;
       for (const k of o.keys || []) {
         const key = document.createElement("kbd");
@@ -129,7 +130,9 @@ export function overlay(t) {
         [W - w - M, M],
         [M, M],
       ].map(([x, y]) => ({ x: cl(x, M, innerWidth - w - M), y: cl(y, M, innerHeight - h - M) }));
-      const soft = [...document.querySelectorAll("button,input,select,a,h1,h2,h3,[draggable],p")]
+      const soft = [
+        ...document.querySelectorAll("button,input,select,a,h1,h2,h3,p,li,img,table,article,[draggable],[data-id]"),
+      ]
         .map((e) => e.getBoundingClientRect())
         .filter((r) => r.width && r.height);
       const cand = spots.slice();

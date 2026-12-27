@@ -35,15 +35,23 @@ const escape = (text) =>
 const readMs = (text) => Math.max(2200, 900 + text.split(/\s+/).length * 290);
 
 /** Steps a viewer performs. Notes and page changes are not numbered. */
-const isAction = (step) => !["note", "open", "wait"].includes(step.do);
+const isAction = (step) => !["note", "open", "wait", "move"].includes(step.do);
 
 /** Drives one page: the overlay, the pointer, and the checks. */
-async function director(page, theme, size, problems) {
+async function director(page, size, problems) {
   const { width, height } = size;
   const pause = (ms) => page.waitForTimeout(ms);
+  let theme = await page.evaluate(isDark);
+  let at = null;
+  const moments = [];
+  let started = 0;
+  const build = async () => {
+    await page.evaluate(overlay, THEMES[theme ? "dark" : "light"]);
+    if (at) await page.evaluate(([x, y]) => window.tour.cursor(x, y), at);
+  };
   const ui = async (name, ...args) => {
     // A full page load removes the overlay, so it is rebuilt on demand.
-    if (!(await page.evaluate(() => Boolean(window.tour)))) await page.evaluate(overlay, theme);
+    if (!(await page.evaluate(() => Boolean(window.tour)))) await build();
     return page.evaluate(([f, a]) => window.tour[f](...a), [name, args]);
   };
 
@@ -91,8 +99,35 @@ async function director(page, theme, size, problems) {
       })
       .catch(() => null);
 
+  /** Follows an app that switches between light and dark during a tour. */
+  const retheme = async () => {
+    const dark = await page.evaluate(isDark);
+    if (dark === theme) return;
+    theme = dark;
+    await build();
+  };
+
+  /** Notes a moment to show on the contact sheet. */
+  const mark = () => moments.push((Date.now() - started) / 1000);
+  const start = () => (started = Date.now());
+
+  /** Fails a step whose click would land on a banner, tooltip, or dialog over the target. */
+  const uncovered = async (selector, [x, y], where) => {
+    const free = await page
+      .locator(selector)
+      .first()
+      .evaluate(
+        (element, [x, y]) => {
+          const hit = element.getRootNode().elementFromPoint(x, y);
+          return Boolean(hit) && (element.contains(hit) || hit.closest("label")?.control === element);
+        },
+        [x, y]
+      );
+    if (!free)
+      problems.push(`${where}: something covers ${selector}. Close it first, or move the pointer with a "move" step.`);
+  };
+
   const center = (b) => [b.x + b.width / 2, b.y + b.height / 2];
-  let at = null;
   const move = async (x, y) => {
     await page.mouse.move(x, y);
     await ui("cursor", x, y);
@@ -118,21 +153,28 @@ async function director(page, theme, size, problems) {
       problems.push(`${where}: the caption runs off screen. Shorten "say".`);
   };
 
-  return { page, pause, ui, box, around, center, glide, move, caption };
+  return { page, pause, ui, box, around, center, glide, move, caption, retheme, mark, start, moments, uncovered };
 }
 
 /** Performs one step: show the control, say what to do, do it, then show the result. */
 async function playStep(stage, step, index, total, base) {
-  const { page, pause, ui, box, around, center, glide, move, caption } = stage;
+  const { page, pause, ui, box, around, center, glide, move, caption, retheme, mark, uncovered } = stage;
   const where = `step ${index + 1}`;
   if (step.do === "wait") return pause(Number(step.value ?? 1000));
   if (step.do === "open") {
     await page.goto(new URL(step.value, base).href);
     return pause(1200);
   }
+  await retheme();
+  if (step.do === "move") {
+    await glide(step.at ?? center(await box(step.target, where)));
+    return pause(600);
+  }
   if (step.do === "note") {
     await ui("card", `<div class="eye">${escape(step.label ?? "NOTE")}</div><h1>${escape(step.say)}</h1>`);
-    await pause(readMs(step.say) + 600);
+    await pause(readMs(step.say) + 600 - 500);
+    mark();
+    await pause(500);
     await ui("card", "");
     return pause(500);
   }
@@ -154,7 +196,9 @@ async function playStep(stage, step, index, total, base) {
     box: target ?? { x: page.viewportSize().width / 2, y: page.viewportSize().height - 40, width: 0, height: 0 },
     avoid: [destination, step.target && !step.at ? await around(step.target) : null].filter(Boolean),
   });
-  await pause(readMs(step.say));
+  await pause(readMs(step.say) - 500);
+  mark();
+  await pause(500);
 
   const point = target && center(target);
   const button = step.button ?? "left";
@@ -171,10 +215,12 @@ async function playStep(stage, step, index, total, base) {
     await page.mouse.down({ button });
     await glide([target.x + target.width + PAD, target.y + target.height + PAD]);
     await pause(400);
+    mark();
     await page.mouse.up({ button });
   } else {
     await glide(point);
     await pause(250);
+    if (step.target && !step.at) await uncovered(step.target, point, where);
     await ui("undim");
     if (step.do === "drag") {
       const drop = destination
@@ -193,6 +239,7 @@ async function playStep(stage, step, index, total, base) {
       } else await ui("spot", null);
       await glide(drop);
       await pause(350);
+      mark();
       await page.mouse.up({ button });
       await ui("drop");
     } else if (step.do === "hover") {
@@ -206,11 +253,13 @@ async function playStep(stage, step, index, total, base) {
         await page.mouse.up({ button, clickCount: count });
         await pause(100);
       }
-      if (step.do === "click") {
+      // These change the screen at once, so the caption must not linger over the new one.
+      if (step.do === "click" || step.do === "select") {
         await ui("call", null);
         await ui("spot", null);
       }
       if (step.do === "type") await page.keyboard.type(step.value, { delay: 90 });
+      if (step.do === "select") await pause(300);
       if (step.do === "select") await page.locator(step.target).first().selectOption(step.value);
     }
   }
@@ -218,6 +267,8 @@ async function playStep(stage, step, index, total, base) {
   await ui("spot", null);
   await ui("call", null);
   await pause(step.settle ?? 900);
+  mark();
+  await retheme();
 
   if (step.result) {
     const shown = await box(step.result.target, `${where} result`);
@@ -231,7 +282,9 @@ async function playStep(stage, step, index, total, base) {
       box: shown,
       avoid: [await around(step.result.target)].filter(Boolean),
     });
-    await pause(readMs(step.result.say));
+    await pause(readMs(step.result.say) - 500);
+    mark();
+    await pause(500);
     await ui("spot", null);
     await ui("call", null);
     await pause(400);
@@ -371,7 +424,46 @@ async function launch(root) {
   }
 }
 
-/** Records one clip, converts it, writes contact sheets, and returns the failed checks. */
+/** Writes the poster and a contact sheet with one frame for each moment worth checking. */
+function review(video, moments, out, name) {
+  const frames = fs.mkdtempSync(path.join(out, `${name}-frames-`));
+  try {
+    const length = Number(
+      execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video], {
+        encoding: "utf8",
+      })
+    );
+    // The screencast starts a moment after the clock does.
+    const times = [0, ...moments.map((time) => time - 0.3), length - 0.5];
+    times.forEach((time, i) => {
+      execFileSync("ffmpeg", [
+        ...["-v", "error", "-y", "-ss", String(Math.max(0, Math.min(time, length - 0.2))), "-i", video],
+        ...["-frames:v", "1", "-vf", "scale=960:-2", path.join(frames, `${String(i).padStart(3, "0")}.png`)],
+      ]);
+    });
+    execFileSync("ffmpeg", [
+      ...["-v", "error", "-y", "-framerate", "1", "-i", path.join(frames, "%03d.png")],
+      ...["-vf", `tile=3x${Math.min(4, Math.ceil(times.length / 3))}:padding=8:color=0x808080`],
+      path.join(out, `${name}-sheet-%02d.png`),
+    ]);
+    execFileSync("ffmpeg", [
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      video,
+      "-frames:v",
+      "1",
+      "-q:v",
+      "3",
+      path.join(out, `${name}.jpg`),
+    ]);
+  } finally {
+    fs.rmSync(frames, { recursive: true, force: true });
+  }
+}
+
+/** Records one clip, converts it, writes its poster and contact sheets, and returns the failed checks. */
 async function recordClip(browser, config, name, root) {
   const clip = config.clips[name];
   const out = path.join(root, config.outDir);
@@ -407,9 +499,8 @@ async function recordClip(browser, config, name, root) {
   if (!page.screencast)
     throw new Error("This Playwright has no page.screencast. Update it: npm install -D playwright@latest");
 
-  const theme = THEMES[(await page.evaluate(isDark)) ? "dark" : "light"];
   const problems = [];
-  const stage = await director(page, theme, config.window, problems);
+  const stage = await director(page, config.window, problems);
   const actions = clip.steps.filter(isAction);
   const eyebrow = actions.length === 1 ? "QUICK TIP" : `QUICK TOUR · ${actions.length} STEPS`;
 
@@ -420,7 +511,9 @@ async function recordClip(browser, config, name, root) {
   try {
     // The title card is up before recording starts, so it is the frame a paused player shows.
     await stage.ui("card", titleCard(eyebrow, clip, actions));
+    await stage.pause(400); // Let the card paint, or the first frame shows the app.
     await page.screencast.start({ path: raw, size, quality: 100 });
+    stage.start();
     await stage.pause(2200 + Math.min(actions.length, 5) * 700);
     await stage.ui("card", "");
     await stage.pause(700);
@@ -441,16 +534,7 @@ async function recordClip(browser, config, name, root) {
     fs.rmSync(raw, { force: true });
   }
   assertFillsFrame(video);
-  execFileSync("ffmpeg", [
-    "-v",
-    "error",
-    "-y",
-    "-i",
-    video,
-    "-vf",
-    "fps=2/3,scale=960:-1,tile=3x3",
-    path.join(out, `${name}-sheet-%02d.png`),
-  ]);
+  review(video, stage.moments, out, name);
   return problems;
 }
 
@@ -477,12 +561,13 @@ async function main(argv) {
     for (const name of words.length > 0 ? words : Object.keys(config.clips)) {
       // A failed run must not leave an earlier video that looks current.
       // Exact names only, so a clip never removes the files of a clip with a longer name.
-      const own = new RegExp(`^${name}(\\.json|\\.mp4|-sheet-\\d+\\.png)$`);
+      const own = new RegExp(`^${name}(\\.json|\\.mp4|\\.jpg|-sheet-\\d+\\.png)$`);
       for (const file of fs.readdirSync(out)) {
         if (own.test(file)) fs.rmSync(path.join(out, file));
       }
       const sources = fingerprint(config, name, root);
-      const problems = await recordClip(browser, config, name, root);
+      // One broken selector must not stop the other videos.
+      const problems = await recordClip(browser, config, name, root).catch((error) => [error.message]);
       // Only a clean recording gets a stamp, and the publisher refuses a video without one.
       if (problems.length === 0) {
         fs.writeFileSync(path.join(out, `${name}.json`), JSON.stringify({ sources }));

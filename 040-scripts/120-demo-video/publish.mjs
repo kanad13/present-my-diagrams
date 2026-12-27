@@ -55,7 +55,7 @@ function parse(words) {
 }
 
 /** Lists shown clips whose sources changed, or whose address a document lacks. */
-function listStale(config, root) {
+export function listStale(config, root) {
   const { clips } = readManifest(config, root);
   return [...findBlocks(config, root)]
     .filter(

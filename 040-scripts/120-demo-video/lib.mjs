@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export const DENSITY = 2;
-const ACTIONS = ["click", "type", "select", "drag", "box", "key", "hover", "note", "open", "wait"];
+const ACTIONS = ["click", "type", "select", "drag", "box", "key", "hover", "move", "note", "open", "wait"];
 const SKIPPED = new Set([".git", "node_modules", ".DS_Store"]);
 
 /**
@@ -59,10 +59,10 @@ function checkSteps(name, clip) {
       throw new Error(`Clip "${name}", step ${i + 1}: ${what}.`);
     };
     if (!ACTIONS.includes(step.do)) fail(`"do" must be one of ${ACTIONS.join(", ")}`);
-    if (!["wait", "open"].includes(step.do) && !step.say) fail('"say" is missing');
+    if (!["wait", "open", "move"].includes(step.do) && !step.say) fail('"say" is missing');
     if (step.do !== "note" && step.say?.split(/\s+/).length > 14) fail('"say" is over 14 words');
-    if (["click", "type", "select", "drag", "box", "hover"].includes(step.do) && !step.target)
-      fail('"target" is missing');
+    if (["type", "select", "drag", "box"].includes(step.do) && !step.target) fail('"target" is missing');
+    if (["click", "hover", "move"].includes(step.do) && !step.target && !step.at) fail('"target" or "at" is missing');
     if (["type", "select", "key", "open"].includes(step.do) && !step.value) fail('"value" is missing');
     if (step.do === "drag" && !step.to && !step.by) fail('a drag needs "to" or "by"');
     if (step.result && !(step.result.target && step.result.say)) fail('"result" needs "target" and "say"');

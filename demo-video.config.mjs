@@ -159,12 +159,11 @@ export default {
           say: 'Right-drag a box to zoom in',
           settle: 2000,
         },
-        // The recorder demands a target; `at` replaces it with a point on empty canvas.
+        { do: 'move', at: [120, 520] },
         {
           do: 'click',
           button: 'right',
           count: 2,
-          target: 'body',
           at: [120, 520],
           say: 'Double right-click empty space to reset the zoom',
           settle: 2000,
