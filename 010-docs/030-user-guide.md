@@ -4,7 +4,7 @@ PresentMyDiagrams lets your AI assistant draw diagrams and slides. You describe 
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/1e68f70d-c131-473a-a971-bced29a0ef57
+https://github.com/user-attachments/assets/9ae08c5b-a658-4a11-b77a-ac02c2246370
 
 <!-- /video:hero -->
 
@@ -31,7 +31,7 @@ Give your assistant this sentence, and change the last words to what you want dr
 Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.
 ```
 
-There is nothing to install first. The command prints the steps and the drawing rules for your assistant. The assistant reads your project, writes the diagram, builds the page, and tells you where it is.
+The tool itself needs no install step. The command prints the steps and the drawing rules for your assistant. The assistant reads your project, writes the diagram, builds the page, and tells you where it is.
 
 ### What you get
 
@@ -48,7 +48,8 @@ your-project/
 
 - **Your content only:**
   - The page holds your diagrams. It holds no example.
-  - Each new request adds to the same folder or changes a file in it.
+  - Each new diagram gets its own file and joins the same page. A list at the top switches between diagrams.
+  - A change request edits the file of that diagram.
 - **Version control:**
   - Commit the `.json` files to Git, so changes show in pull requests.
   - Build again on another computer to get the page back.
@@ -58,6 +59,8 @@ your-project/
 The examples are finished diagrams that ship with the tool. Browse them in the [live demo](https://presentmydiagrams.com/demo/). The demo opens on **Start Here**. Press **Next** for links to the other examples and the building-block reference. Use **Diagrams** at the top left to switch.
 
 <!-- video:pick-an-example -->
+
+https://github.com/user-attachments/assets/36740f41-1e57-40b3-9cb7-44e4028a18a9
 
 <!-- /video:pick-an-example -->
 
@@ -81,7 +84,7 @@ Your assistant runs these, and you can too. Each one starts with `npx -y present
 | `--dir <path>` | Use the diagrams of another project folder. |
 | `--version` / `--help` | Print the version or the command usage. |
 
-The picture check and the PDF export use the Chrome or Edge that is already on your computer.
+The picture check and the PDF export use a Chrome, Edge, or Chromium that is already on your computer.
 
 ### Change the viewer
 
@@ -100,7 +103,9 @@ Clone this repository when you want to change how diagrams look or work:
 
 Describe what you want in plain words. Your assistant picks the matching format and confirms the choice in one line before editing.
 
-| You say | Result | Example to look at |
+In a new chat, start each request with `Run npx -y present-my-diagrams@latest and follow its instructions to`, then your goal. In the same chat, plain words are enough.
+
+| Your goal, in your words | Result | Example to look at |
 | :--- | :--- | :--- |
 | *"Draw how our order system fits together."* | Interactive diagram | Multi-AZ High-Availability VPC |
 | *"Draw our order system. I also want to present it."* | Diagram plus slides | Multi-AZ High-Availability VPC |
@@ -121,18 +126,18 @@ Open your project in Claude Code, Codex, or Cursor and describe your system or y
 
 <!-- video:ai-update -->
 
-https://github.com/user-attachments/assets/e37c52dc-e2e2-482f-a285-0a65ee8f6c8b
+https://github.com/user-attachments/assets/350afa1b-b57e-4b60-8656-1c2f6358e1dd
 
 <!-- /video:ai-update -->
 
-- **Example prompts:**
+- **Example requests in the same chat:**
   - Create: *"Draw our checkout process: cart, payment API, orders database, and a planned fraud service."*
   - Update: *"Add a Loyalty Program card connected to API Service."*
   - Slides: *"Let me present Multi-AZ VPC in four slides."*
   - Links: *"Let readers click the database card to open its schema."*
 - **Privacy and enterprise hosting:**
-  - Diagrams stay as plain-text JSON on your computer or internal server with zero uploads or tracking.
-  - Pair with a local or approved AI model to keep every file inside your organization.
+  - Diagrams stay as plain-text JSON on your computer or internal server. The tool uploads nothing and tracks nothing.
+  - A cloud AI assistant sends what it reads to its provider, so use one that your organization approves.
   - A cloud AI assistant still sends what it reads to its provider.
 
 ## 4. Present Walkthroughs with Slide View
@@ -143,7 +148,7 @@ A diagram with slides displays a slide bar at the bottom center. Slide View fram
 
 <!-- video:present-and-reveal -->
 
-https://github.com/user-attachments/assets/b7be24b0-ba5e-4e33-8bbc-3d9177c00b68
+https://github.com/user-attachments/assets/4f4e8eb4-179d-4915-ae75-2e07ba8179ae
 
 <!-- /video:present-and-reveal -->
 
@@ -181,7 +186,7 @@ Rest the pointer on any control to read its tooltip and shortcut key.
 
 <!-- video:find-a-card -->
 
-https://github.com/user-attachments/assets/4b98fb4d-528c-4e3a-898d-3cfc09a43063
+https://github.com/user-attachments/assets/59b2e90e-a2c3-40fc-a28a-0f838fd8dfd5
 
 <!-- /video:find-a-card -->
 
@@ -207,7 +212,7 @@ https://github.com/user-attachments/assets/4b98fb4d-528c-4e3a-898d-3cfc09a43063
 
 <!-- video:line-details -->
 
-https://github.com/user-attachments/assets/f9c8834f-e7dc-4fb9-b431-26e02222fd9f
+https://github.com/user-attachments/assets/2b253601-d804-409b-9e37-613f321114e0
 
 <!-- /video:line-details -->
 
@@ -223,7 +228,7 @@ https://github.com/user-attachments/assets/f9c8834f-e7dc-4fb9-b431-26e02222fd9f
 
 <!-- video:drill-and-zoom -->
 
-https://github.com/user-attachments/assets/ab89b39a-358c-487b-b023-fc546996bdb1
+https://github.com/user-attachments/assets/e83dd88b-9cbb-46c4-a6b9-64fd8765cdf8
 
 <!-- /video:drill-and-zoom -->
 
@@ -239,7 +244,7 @@ https://github.com/user-attachments/assets/ab89b39a-358c-487b-b023-fc546996bdb1
 
 <!-- video:dark-theme -->
 
-https://github.com/user-attachments/assets/4ca6e888-1503-4e1e-b1d9-5cba1d88eab6
+https://github.com/user-attachments/assets/48000787-1c4c-4d5e-8c44-7242e52feaea
 
 <!-- /video:dark-theme -->
 
@@ -254,7 +259,7 @@ https://github.com/user-attachments/assets/4ca6e888-1503-4e1e-b1d9-5cba1d88eab6
 
 <!-- video:shortcuts-help -->
 
-https://github.com/user-attachments/assets/2515e3c0-e794-4348-a9b6-5a87b5dcc20c
+https://github.com/user-attachments/assets/5dfa557d-bee3-4fee-8323-c3117a64bff5
 
 <!-- /video:shortcuts-help -->
 
@@ -281,7 +286,7 @@ Dragging a card in the browser leaves the JSON file unchanged. Copy moved coordi
 
 <!-- video:pin-positions -->
 
-https://github.com/user-attachments/assets/5a7cfb1e-986e-47e3-ba08-702ed37f05c4
+https://github.com/user-attachments/assets/b3c1925a-2284-407c-8bb9-a8ac046ca31f
 
 <!-- /video:pin-positions -->
 

@@ -146,7 +146,7 @@ function DiagramWorkspace({
 
   const [nodes, setNodes, onNodesChange] = useNodesState<AppNode>(initial.nodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState<AppEdge>(initial.edges);
-  // `null` follows the system setting or the window width until the reader chooses.
+  // `null` means the reader has not chosen: motion follows the system setting, and the map stays hidden.
   const [motionChoice, setMotionChoice] = useState<boolean | null>(null);
   const [miniMapChoice, setMiniMapChoice] = useState<boolean | null>(null);
   const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');

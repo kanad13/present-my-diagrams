@@ -134,9 +134,9 @@ jobs:
   # package: after the publish job succeeds, or when there is nothing to publish.
   # "check-publish" runs only on a push or a manual run of main, after "verify".
   deploy:
-    needs: [verify, check-publish, publish-package]
+    needs: [verify, package-platforms, check-publish, publish-package]
     if: >-
-      !cancelled() && needs.check-publish.result == 'success' &&
+      !cancelled() && needs.check-publish.result == 'success' && needs.package-platforms.result == 'success' &&
       (needs.publish-package.result == 'success' || needs.check-publish.outputs.should_publish == 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 10

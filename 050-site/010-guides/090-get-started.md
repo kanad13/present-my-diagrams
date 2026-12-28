@@ -79,4 +79,4 @@ Open `dist/index.html` to see the examples.
 
 ## Your data
 
-PresentMyDiagrams sends your diagrams nowhere and needs no account. Your computer arranges, draws, and checks them. A cloud AI assistant still sends what it reads to its provider. Pair the tool with a local or approved AI model to keep every file inside your organization.
+PresentMyDiagrams sends your diagrams nowhere and needs no account. Your computer arranges, draws, and checks them. A cloud AI assistant sends what it reads to its provider. Use a local model, or a service that your organization approves.

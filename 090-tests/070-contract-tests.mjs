@@ -568,6 +568,8 @@ jobs:
     ['a deploy that skips the checks', (text) => `${text}  deploy:\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`, '"deploy" does not wait'],
     ['a deploy that skips the release', (text) => `${text}  deploy:\n    needs: verify\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`, 'wait for the "release"'],
     ['a deploy that ignores a failed release', (text) => `${text}  deploy:\n    needs: [verify, release]\n    if: \${'{'}{ !cancelled() }}\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`, 'after a failed release'],
+    ['a release that only a comment waits for', (text) => `${text}  deploy:\n    needs: [verify, package-platforms] # not release\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`, 'wait for the "release"'],
+    ['a deploy that admits a failed release', (text) => `${text}  deploy:\n    needs: [verify, package-platforms, release]\n    if: needs.release.result == 'success' || needs.release.result == 'failure'\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`, 'after a failed release'],
     ['a risky trigger', (text) => text.replace('jobs:', 'on: pull_request_target\njobs:'), 'pull_request_target'],
     ['event text in a command', (text) => text.replace('npm publish', 'echo ${{ github.event.head_commit.message }}'), 'reaches a command'],
     ['an unpinned wrangler', (text) => text.replace('npm publish', `x\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0`), 'wrangler version'],
@@ -581,7 +583,7 @@ jobs:
 
   for (const [name, change] of [
     ['a release that names its jobs as a block list', (text) => text.replace('[verify, package-platforms]', '\n      - verify\n      - package-platforms')],
-    ['a deploy with a pinned wrangler', (text) => `${text}  deploy:\n    needs: [verify, release]\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`],
+    ['a deploy with a pinned wrangler', (text) => `${text}  deploy:\n    needs: [verify, package-platforms, release]\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`],
     ['an audit that stops at moderate', (text) => text.replace('=high', '=moderate')],
     ['an audit that stops at low', (text) => text.replace('=high', '=low')],
     ['a comment that names a risky trigger', (text) => `# never pull_request_target\n${text}`],

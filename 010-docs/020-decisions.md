@@ -260,7 +260,7 @@ This file holds the fixed project context and the active architectural decision 
 - `Button or key that lets the left button draw one box`: Zooms in without a matching way out, and repeats what the zoom buttons do.
 - `Glides of 500 ms or less`: Feel abrupt when a small box fills the canvas.
 - `Key that returns to the previous view`: Repeats what the double right-click and `0` already do well enough.
-- `Minimap removed to free the corner`: Loses navigation at high zoom when a reader wants it. Instead, hide it by default and let **Map** in the bottom-right dock open it above the dock.
+- `Removing the minimap`: Loses navigation at high zoom when a reader wants it. Instead, hide it by default and let **Map** in the bottom-right dock open it above the dock.
 
 ### Revisit when
 
@@ -330,7 +330,7 @@ This file holds the fixed project context and the active architectural decision 
 - Serve two short silent clips on the home page from the site itself: the intro loop, which starts on its own, and the tour below it. A first-time visitor sees what the tool does without pressing play, and no third party learns of the visit. The intro loop is an animation, and the page says so.
 - Play each task video from its GitHub attachment address and load nothing until a reader plays it. Take each video label from [demo-video.config.mjs](../demo-video.config.mjs) and each still from [050-site/040-video-posters/](../050-site/040-video-posters/README.md).
 - Write short legal notices about the website that name no person and give GitHub issues as the only contact. The owner accepts that they leave out items that EU and German law list.
-- Deploy `dist-site/` through `.github/workflows/verify.yml` (`deploy` job gated on `needs: verify`) using `cloudflare/wrangler-action` on push to `main` and manual `workflow_dispatch`, authenticating with a scoped Account API token instead of the Cloudflare GitHub App so tests stay blocking and GitHub permissions stay minimal.
+- Deploy `dist-site/` through `.github/workflows/verify.yml` (the `deploy` job waits for every test job, and for the package release when a new version exists) using `cloudflare/wrangler-action` on push to `main` and manual `workflow_dispatch`, authenticating with a scoped Account API token instead of the Cloudflare GitHub App so tests stay blocking and GitHub permissions stay minimal.
 - Omit `immutable` caching on unhashed `/assets/*` files so Cloudflare's default `must-revalidate` + `ETag` keeps edits fresh, and detach `Content-Security-Policy` on `/demo/*` with `! Content-Security-Policy` so the single-file viewer runs while marketing pages keep `script-src 'self'`. See [050-site/README.md](../050-site/README.md#hosting-and-deployment) for configuration and primary Cloudflare and GitHub citations.
 - Keep user authoring, layout, verification, PDF export, and personal diagrams 100% local and offline.
 
@@ -354,7 +354,7 @@ This file holds the fixed project context and the active architectural decision 
 
 - Ship the examples in [030-diagrams/](../030-diagrams/README.md) (`020`–`110`), with [990-building-blocks.json](../030-diagrams/990-building-blocks.json) last as the reference for every card and line kind.
 - Call them "examples" wherever a person reads, and call a person's own files "your diagrams". A user's page holds only their diagrams.
-- Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), whose Slide 1 shows an orientation card plus all 10 examples and reference diagrams (`030`–`990`) via `opensDiagram` links, with Slides 2 and 3 holding universal quality drivers and scope boundaries.
+- Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), whose Slide 1 draws an everyday pizza order. Slide 2 links the 10 examples (`030`–`990`) through `opensDiagram` cards, and Slide 3 shows how to draw your own.
 - Give each pattern example (`030`–`110`) a dedicated `About this example` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained at a glance without side-panel text.
 - Require a landing hub only when a folder holds two or more diagrams. Single-diagram workspaces open directly on that diagram and rely on the viewer's built-in `i` and `?` popups for how-to videos, docs, GitHub, and shortcuts.
 - Keep schema limits, port rules, and the choice between diagram, deck, and reveal in [030-diagrams/120-authoring-rules.md](../030-diagrams/120-authoring-rules.md). Contributors read that file, and `present-my-diagrams guide` prints it to a user's assistant.

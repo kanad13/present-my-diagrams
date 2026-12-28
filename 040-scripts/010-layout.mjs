@@ -237,7 +237,7 @@ function buildElkGraph(doc, nodesByParent, sizes) {
   const isDown = doc.direction === 'TB';
   const layerGap = isDown ? LAYER_GAP : getLayerGap(doc.edges);
   // ELK reads spacing options per container, so nested groups repeat them.
-  // The two edge gaps are half and a quarter of the card gaps, so a line never hugs a card.
+  // The two edge gaps keep a line clear of the cards that it passes.
   const spacing = {
     'elk.algorithm': 'layered',
     'elk.direction': isDown ? 'DOWN' : 'RIGHT',
@@ -472,7 +472,7 @@ async function layoutSlideRow(doc, blocks) {
  * Sizes a pinned node so its content still fits after an edit.
  *
  * @param {object} node Pinned node.
- * @returns {{ width: number, height: number }} Hand-made size, or the needed size when that is larger.
+ * @returns {{ width: number, height: number }} Hand-made size. A card grows when its content needs more.
  */
 function growToFit(node) {
   const needed = estimateNodeSize(node);

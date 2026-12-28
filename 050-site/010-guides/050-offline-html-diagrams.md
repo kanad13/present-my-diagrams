@@ -23,7 +23,7 @@ lead: Every diagram, slide deck, and license notice ships inside one HTML file (
 
 ## Viewing versus creating
 
-Viewing requires only `index.html` and works offline. Creating requires Node.js 22.12 or newer, and an AI assistant on your machine. Pair with a local or approved AI model to keep every file inside your organization. A cloud AI assistant still sends what it reads to its provider.
+Viewing requires only `index.html` and works offline. Creating requires Node.js 22.12 or newer, and an AI assistant on your machine. A cloud AI assistant sends what it reads to its provider. Use a local model, or a service that your organization approves.
 
 ## Sharing sensitivity
 

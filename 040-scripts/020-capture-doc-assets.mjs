@@ -8,7 +8,7 @@
  * Approach & Invariants:
  *   Captures with `reducedMotion: 'no-preference'` and freezes CSS animations via
  *   an injected style tag, so screenshots stay deterministic without turning the
- *   top-bar motion button into an amber `Resume Motion` alert. Each picture starts
+ *   motion button in Settings into an amber `Resume Motion` alert. Each picture starts
  *   from a fresh page, so no picture depends on the one before. Files are replaced
  *   together after every capture succeeds. A list of source fingerprints goes beside
  *   the pictures, so `080-docs-check.mjs` can tell when the viewer changed after

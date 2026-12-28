@@ -16,12 +16,13 @@ You need [Node.js 22.12 or newer](https://nodejs.org) and Claude Code, Codex, or
 Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.
 ```
 
-Change the last words to what you want drawn. There is nothing to install first.
+Change the last words to what you want drawn. The tool itself needs no install step.
 
 - **What you get:**
   - Your assistant reads your project and writes the diagram into `presentmydiagrams/`.
   - It builds `presentmydiagrams/index.html`, which holds your diagrams only.
   - Open that file to click through, present, or send it to someone.
+  - Each new diagram gets its own file and joins the same page.
   - Commit the `.json` files to Git to keep diagram versions beside your work.
 - **If something goes wrong:**
   - Keep the whole sentence. The command in it gives your assistant the steps and the drawing rules.
@@ -33,7 +34,7 @@ Open a detail, reveal steps, and open an example.
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/1e68f70d-c131-473a-a971-bced29a0ef57
+https://github.com/user-attachments/assets/9ae08c5b-a658-4a11-b77a-ac02c2246370
 
 <!-- /video:hero -->
 
@@ -43,7 +44,7 @@ Ask for a change in one sentence. Your assistant edits the diagram file and buil
 
 <!-- video:ai-update -->
 
-https://github.com/user-attachments/assets/e37c52dc-e2e2-482f-a285-0a65ee8f6c8b
+https://github.com/user-attachments/assets/350afa1b-b57e-4b60-8656-1c2f6358e1dd
 
 <!-- /video:ai-update -->
 
@@ -53,15 +54,17 @@ Reveal one step at a time, jump to any slide, and see all slides at once.
 
 <!-- video:present-and-reveal -->
 
-https://github.com/user-attachments/assets/b7be24b0-ba5e-4e33-8bbc-3d9177c00b68
+https://github.com/user-attachments/assets/4f4e8eb4-179d-4915-ae75-2e07ba8179ae
 
 <!-- /video:present-and-reveal -->
 
 ## What you can ask for
 
+In a new chat, start each request with `Run npx -y present-my-diagrams@latest and follow its instructions to`, then your goal. In the same chat, plain words are enough.
+
 | You want to | Say or do this | Guide |
 | :--- | :--- | :--- |
-| Draw part of your code | *"Map src/checkout/ as slides with PresentMyDiagrams."* | [Create with your assistant](010-docs/030-user-guide.md#3-create-and-update-diagrams-with-an-ai-agent) |
+| Draw part of your code | *"Map src/checkout/ as slides."* | [Create with your assistant](010-docs/030-user-guide.md#3-create-and-update-diagrams-with-an-ai-agent) |
 | Explain something to new people | *"Make slides that show new hires how checkout works."* | [Present](010-docs/030-user-guide.md#4-present-walkthroughs-with-slide-view) |
 | Search, zoom, and read details | Press `/`, right-drag, or click | [Explore](010-docs/030-user-guide.md#5-explore-and-inspect-diagrams) |
 | Lock where a card sits | Drag the card and copy the positions | [Arrange cards](010-docs/030-user-guide.md#6-adjust-and-pin-layouts-with-edit-layout) |
@@ -75,7 +78,7 @@ The tool runs on your own computer.
   - The tool has no vendor server, account, cloud upload, or tracking cookie.
   - A Content Security Policy inside the built page makes the browser block background network requests.
   - A cloud AI assistant still sends what it reads to its provider.
-  - A local or approved AI model keeps every diagram inside your organization.
+  - A local AI model keeps every diagram on your computer.
 - **Sharing inside your organization:**
   - Host the built `index.html` on an intranet, SharePoint, a Confluence attachment, or an air-gapped network.
   - The page is one file that opens in Chrome or Safari without plugins.

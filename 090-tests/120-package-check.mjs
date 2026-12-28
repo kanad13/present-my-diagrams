@@ -24,7 +24,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { blockNetwork, launchChromium } from '../040-scripts/030-browser.mjs';
-import { ROOT, USER_COMMAND, isCommand, listDiagramIds, readDiagram } from '../040-scripts/060-project-files.mjs';
+import { ROOT, START_SENTENCE, USER_COMMAND, isCommand, listDiagramIds, readDiagram } from '../040-scripts/060-project-files.mjs';
 
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const FOLDER = 'presentmydiagrams';
@@ -55,11 +55,13 @@ function writeFixture(folder) {
   ];
   writeDiagram(folder, '010-checkout', 'LR', fan);
   writeDiagram(folder, '020-checkout-downward', 'TB', fan);
-  writeDiagram(folder, '030-writers', 'LR', [
+  const writers = [
     ['web-shop', 'ledger', 'write order'],
     ['payments', 'ledger', 'write payment'],
     ['warehouse', 'ledger', 'write stock'],
-  ]);
+  ];
+  writeDiagram(folder, '030-writers', 'LR', writers);
+  writeDiagram(folder, '040-writers-downward', 'TB', writers);
 }
 
 /** Lists every file below a folder, relative to it. */
@@ -72,6 +74,12 @@ const listFiles = (dir) =>
 
 /** Reads the content of every file in a folder, to prove that a command left it alone. */
 const snapshot = (dir) => Object.fromEntries(listFiles(dir).map((name) => [name, fs.readFileSync(path.join(dir, name), 'base64')]));
+
+/** Reads every file and folder of a project, apart from the diagram folder. */
+const outside = (project) => ({
+  entries: fs.readdirSync(project, { recursive: true }).filter((name) => !name.startsWith(FOLDER)).sort(),
+  files: Object.entries(snapshot(project)).filter(([name]) => !name.startsWith(`${FOLDER}/`)),
+});
 
 /**
  * Runs npm through its JavaScript entry point, which works on every system.
@@ -151,7 +159,10 @@ function assertInstructions(pmd) {
   for (const part of ['guide', 'example 990-building-blocks', 'build']) {
     assert.ok(steps.includes(`${USER_COMMAND} ${part}`), `The steps do not name "${part}".`);
   }
-  assert.ok(steps.includes('follow its instructions'), 'The steps do not repeat the sentence that starts them.');
+  for (const [name, text] of [['the steps', steps], ['--help', help]]) {
+    assert.ok(text.includes(START_SENTENCE), `${name} does not repeat the sentence that the website gives.`);
+  }
+  assert.ok(steps.includes('Never replace one diagram with'), 'The steps let a new diagram overwrite another.');
   assert.ok(rules.includes('## Choose the Outcome') && rules.includes('Never drop a fact'), 'The guide lost a rule.');
   assert.ok(!rules.includes('npm run'), 'The guide names a repository command.');
   // A user has none of the repository files that a relative link could reach.
@@ -175,15 +186,22 @@ function assertBuild(run, project) {
   const folder = path.join(project, FOLDER);
   writeFixture(folder);
   fs.writeFileSync(path.join(project, 'notes.md'), 'My project.\n');
+  const before = outside(project);
   const first = run([ 'build' ], { cwd: project });
   assert.equal(first.status, 0, `build failed:\n${first.stdout}${first.stderr}`);
   assert.ok(first.stdout.includes('Picture check passed'), `build did not check the picture:\n${first.stdout}`);
   assert.deepEqual(
     listFiles(project),
-    ['notes.md', ...['.gitignore', '010-checkout.json', '020-checkout-downward.json', '030-writers.json', 'README.md', 'index.html'].map((name) => `${FOLDER}/${name}`)].sort(),
+    ['notes.md', ...['.gitignore', '010-checkout.json', '020-checkout-downward.json', '030-writers.json', '040-writers-downward.json', 'README.md', 'index.html'].map((name) => `${FOLDER}/${name}`)].sort(),
     'build wrote something unexpected.'
   );
   const built = snapshot(project);
+  // No command may touch the rest of the project, whether it reads, prints, or writes.
+  for (const args of [[], ['--help'], ['guide'], ['example'], ['layout'], ['check'], ['export-pdf', '030-writers']]) {
+    run(args, { cwd: project });
+  }
+  fs.rmSync(path.join(folder, '030-writers.pdf'), { force: true });
+  assert.deepEqual(outside(project), before, 'A command changed the project outside the diagram folder.');
   assert.equal(run(['build'], { cwd: project }).status, 0);
   assert.deepEqual(snapshot(project), built, 'A second build changed a file.');
   // From inside the folder and from above the project, the same folder is used.
@@ -222,6 +240,25 @@ function assertCautious(run, project) {
   const unreadable = run(['build'], { cwd: project });
   assert.equal(unreadable.status, 1, 'build passed cards that cover each other.');
   assert.match(unreadable.stderr, /hard to read[\s\S]*overlaps[\s\S]*Never remove or merge/);
+  fs.writeFileSync(file, good);
+
+  // Two lines of unrelated cards in one row share a stretch. That is the only fault, so one is enough to fail.
+  const row = ['first', 'second', 'third', 'fourth'].map((id, index) => ({
+    id,
+    kind: 'baseCard',
+    title: id,
+    position: { x: index * 420, y: 0 },
+    pinned: true,
+  }));
+  const crossing = [
+    { id: 'first-to-third', source: 'first', target: 'third' },
+    { id: 'second-to-fourth', source: 'second', target: 'fourth' },
+  ];
+  fs.writeFileSync(file, JSON.stringify({ ...doc, nodes: row, edges: crossing }));
+  const shared = run(['build'], { cwd: project });
+  assert.equal(shared.status, 1, 'build passed two lines that run on top of each other.');
+  assert.match(shared.stderr, /run on top of each other/);
+  assert.equal(shared.stderr.split('\n').filter((line) => line.startsWith('  - ')).length, 1, shared.stderr);
   fs.writeFileSync(file, good);
 
   fs.writeFileSync(page, '<!doctype html><title>My own page</title>');

@@ -11,7 +11,7 @@ lead: The tool is free, runs on your own computers, and needs no account or vend
 
 | Step                      | Where it runs        | What it connects to                             |
 | :------------------------ | :------------------- | :---------------------------------------------- |
-| Start                     | Your computer        | The npm package registry or your company mirror |
+| Get the package (`npx`)   | Your computer        | The npm package registry or your company mirror |
 | Edit with an AI assistant | Your AI assistant    | Whatever your AI provider uses                  |
 | Arrange, check, and build | Your computer        | Nothing                                         |
 | Export a PDF              | Your computer        | Nothing                                         |
@@ -21,7 +21,7 @@ PresentMyDiagrams collects no usage data.
 
 ## The diagram file blocks outside requests
 
-The build writes one HTML file, `presentmydiagrams/index.html`. This page calls it the diagram file. The file carries a rule that the reader's browser enforces.
+The build writes one HTML file, `presentmydiagrams/index.html`. This page calls it the diagram file. The file carries a Content Security Policy, a rule that the reader's browser enforces.
 
 - **What the rule stops:**
   - The file cannot contact other servers in the background.
@@ -48,9 +48,11 @@ You choose the AI assistant, and it is not part of the package. A cloud assistan
 
 A maintainer approves each release. GitHub Actions publishes it with a provenance record. That record is a signed statement of the source code and build behind the package. The release process stores no npm password or token.
 
-To check the signatures of your installed copy, run this command:
+To check the signatures of the package, run these commands in an empty folder:
 
 ```
+npm init -y
+npm install present-my-diagrams
 npm audit signatures
 ```
 
@@ -65,9 +67,9 @@ PresentMyDiagrams uses the [MIT license](https://github.com/kanad13/present-my-d
 | Build tool to check with your legal team | `elkjs`, which arranges the boxes                         | EPL-2.0                                                                 |
 | Build tool to check with your legal team | `lightningcss`, which processes styles                    | MPL-2.0                                                                 |
 
-The **i** panel in the diagram file shows every license text.
+The **i** panel in the diagram file shows the license text of each part inside the file.
 
-To list the parts of your installed copy, run this command. It writes a software parts list in the CycloneDX format. Your `package.json` file needs a `version` field first.
+To list all parts, run this command in the same folder. It writes a software parts list in the CycloneDX format.
 
 ```
 npm sbom --sbom-format cyclonedx
@@ -78,6 +80,8 @@ npm sbom --sbom-format cyclonedx
 - **To create diagrams:**
   - Install Node.js 22.12 or newer.
   - Allow `npx` to get the package from npm or your mirror.
+  - Allow the build to load native Node.js modules and to start a browser without a window.
+  - The build uses your temp folder, and keeps pictures of each view there for its check.
   - The project does not test the pnpm or Yarn installers.
 - **To read diagrams:**
   - Use a current browser.
@@ -85,17 +89,18 @@ npm sbom --sbom-format cyclonedx
   - The maintainer also tests the Safari engine on a Mac.
   - No release test runs in Firefox or Edge.
 - **For PDF files and the picture check:**
-  - Both use the Chrome or Edge that is already installed.
+  - Both use a Chrome, Edge, or Chromium that is already on the computer.
   - They download no browser.
 
 ## Behind a firewall
 
 - **Installing:**
   - Point npm at your company mirror.
-  - Without a mirror, install the package on a connected computer and copy its `node_modules` folder.
+  - Without a mirror, run `npm install present-my-diagrams` in a folder on a connected computer. Copy that folder.
   - That computer needs the same operating system and processor.
 - **Working offline:**
-  - Building and reading need no internet connection.
+  - In the copied folder, run `npx present-my-diagrams`, without `@latest`. Tell your assistant to do the same.
+  - Reading a built page needs no internet connection.
 
 ## Hosting and sharing
 
@@ -114,7 +119,7 @@ Send the file by email or chat, or put it on a file share. You can also upload i
   - The viewer has no user accounts, access control, or activity log.
   - Use the permissions of your file share and your Git history.
 - **Continuity:**
-  - You can stay on one version.
+  - To stay on one version, write its number in place of `latest`.
   - You can maintain your own copy of the code.
 
 ## Report a security problem

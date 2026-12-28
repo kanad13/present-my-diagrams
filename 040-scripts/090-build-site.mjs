@@ -277,7 +277,9 @@ function renderMarkdown(markdown) {
         i += 1;
       }
       i += 1;
-      out.push(`<pre><code>${escapeHtml(buf.join('\n'))}</code></pre>`);
+      // A request is a sentence to read and copy, so it wraps. Commands and folder trees keep their lines.
+      const wraps = buf.join('\n').startsWith('Run npx ') ? ' class="prompt-block"' : '';
+      out.push(`<pre${wraps}><code>${escapeHtml(buf.join('\n'))}</code></pre>`);
       continue;
     }
     const image = /^!\[([^\]]+)\]\(([^\s)]+)\s+"([^"]+)"\)$/.exec(line);
@@ -920,7 +922,7 @@ ${list(guides.filter((g) => !g.nav))}
     ].join('\n\n') + '\n'
   );
   // RFC 9116 tells researchers where to report a flaw, and requires an expiry date.
-  // Each deployment moves the date a year ahead.
+  // Each build moves the date a year ahead.
   const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
   write(
     '.well-known/security.txt',

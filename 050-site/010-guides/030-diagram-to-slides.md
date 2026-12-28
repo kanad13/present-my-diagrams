@@ -17,6 +17,8 @@ Each slide zooms smoothly to one part of the diagram and fades the rest. Your au
 
 ## Example prompts
 
+In a new chat, start each request with `Run npx -y present-my-diagrams@latest and follow its instructions to`, then your goal. In the same chat, plain words are enough.
+
 - *"Make slides that walk new hires through our checkout."*
 - *"Reveal the payment path one card at a time, and hold back the reply line."*
 - *"Keep Overview as the default view, and add slides for the design review."*

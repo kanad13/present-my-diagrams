@@ -2,8 +2,8 @@
  * Path and label position of a line.
  *
  * Architectural Purpose:
- *   Gives every line kind the same route, so a card that calls several others
- *   draws a readable tree instead of labels that cover each other.
+ *   Gives lines that share a port one route in every line kind, so a card that
+ *   calls several others draws a readable tree instead of labels that cover each other.
  *
  * Approach & Invariants:
  *   A line that shares a port turns close to that port, and carries its label on

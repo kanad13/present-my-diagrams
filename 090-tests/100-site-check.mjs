@@ -329,7 +329,9 @@ export async function runSiteCheck() {
 
   // Saved addresses of the former gallery keep working.
   const redirects = fs.readFileSync(path.join(SITE_DIR, '_redirects'), 'utf8');
-  assert.match(redirects, /^\/templates\/\* \/examples\/:splat 301$/m, '_redirects must send /templates/ to /examples/');
+  for (const rule of ['/templates /examples/ 301', '/templates/ /examples/ 301', '/templates/* /examples/:splat 301']) {
+    assert.ok(redirects.split('\n').includes(rule), `_redirects lacks the rule "${rule}"`);
+  }
 
   // The home page serves its own two clips, so a visitor sees them without a third party.
   const home = fs.readFileSync(path.join(SITE_DIR, 'index.html'), 'utf8');

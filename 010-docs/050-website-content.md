@@ -21,7 +21,7 @@ Top navigation displays five links (`Examples`, `How to`, `Features`, `Get start
 | :--- | :--- | :--- |
 | `/` | Offline AI diagram and slide tool | Show in seconds that one typed sentence becomes a presentable diagram, then give the sentence that starts your own. |
 | `/demo/` | Interactive diagram live demo | Serve a byte-identical online copy of `dist/index.html` with zero sign-up. |
-| `/examples/` | AI diagram and slide examples | Show all 10 examples, preview images, and the building-block reference in one gallery. |
+| `/examples/` | AI diagram and slide examples | Show all 10 examples, with preview images, in one gallery. |
 | `/examples/<slug>/` | One query per diagram pattern (C4, VPC, ER, RAG, swimlane, slides) | Provide a preview, a sentence to copy, layout rules, structure counts, and a deep link into `/demo/`. |
 | `/how-to/` | PresentMyDiagrams video tutorials | Present the 10-clip video catalog (4 tours and 6 feature clips) mapped to reader tasks. |
 | `/features/` | Interactive diagram viewer features | List viewer, authoring, navigation, sharing, and PDF export capabilities in one sheet. |

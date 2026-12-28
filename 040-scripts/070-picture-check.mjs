@@ -368,7 +368,8 @@ export async function checkPictures({ html, docs, artifactsDir }) {
   const browser = await launchChromium();
   // Old pictures of deleted diagrams would mislead a reviewer.
   fs.rmSync(artifactsDir, { recursive: true, force: true });
-  fs.mkdirSync(artifactsDir, { recursive: true });
+  // The pictures show a user's diagrams, so other accounts on a shared computer must not read them.
+  fs.mkdirSync(artifactsDir, { recursive: true, mode: 0o700 });
   const viewerUrl = pathToFileURL(html).toString();
   const queue = [...docs];
   const problems = [];

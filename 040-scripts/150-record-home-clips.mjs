@@ -4,7 +4,7 @@
  * Purpose: the home page plays these files from its own address, so a visitor
  * sees the product without a request to another host.
  *
- * Approach: the loop types the sentence that starts a new user, then builds a
+ * Approach: the loop types a start sentence like a new user's, then builds a
  * small diagram with the command line in an empty temporary project and records
  * that page. The loop therefore shows what a user's build looks like. The tour is
  * the recorded `hero` demo video.

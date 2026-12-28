@@ -12,7 +12,7 @@ lead: Ten short silent videos (four end-to-end tours and six focused tips) with 
 
 ### 60-second overview
 
-Ask your AI assistant to generate a diagram and slide deck. PresentMyDiagrams delivers policy drawers, step-by-step reveals, linked drill-downs, and finished examples in one offline HTML file.
+Ask your AI assistant to generate a diagram and slide deck. PresentMyDiagrams puts detail panels, step-by-step reveals, and linked diagrams into one offline HTML file.
 
 @video(hero "Type one sentence. Present the picture: a finished diagram, step reveals, examples, and the offline viewer.")
 

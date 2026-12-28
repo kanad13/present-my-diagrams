@@ -12,7 +12,7 @@ Record the videos, then run `node 040-scripts/140-copy-video-posters.mjs` from t
 
 - [AGENTS.md](AGENTS.md): Scope guard.
 - [010-hero.jpg](010-hero.jpg): Still of the `hero` video.
-- [020-pick-a-template.jpg](020-pick-a-template.jpg): Still of the `pick-a-template` video.
+- [020-pick-an-example.jpg](020-pick-an-example.jpg): Still of the `pick-an-example` video.
 - [030-ai-update.jpg](030-ai-update.jpg): Still of the `ai-update` video.
 - [040-present-and-reveal.jpg](040-present-and-reveal.jpg): Still of the `present-and-reveal` video.
 - [050-drill-and-zoom.jpg](050-drill-and-zoom.jpg): Still of the `drill-and-zoom` video.

@@ -154,15 +154,21 @@ export function findWorkflowProblems(text) {
     if (name === 'package-platforms' && !(/windows-latest/.test(job) && /22\.12\.0/.test(job) && runs(job, 'npm run check:package')))
       problems.push('The platform job no longer tests the package on Windows and on the oldest Node.js.');
     // Covers `needs: a`, `needs: [a, b]`, and a block list.
-    const needs = /^ {4}needs:(.*(?:\n {6}- .*)*)/m.exec(job)?.[1] ?? '';
+    const needs = (/^ {4}needs:(.*(?:\n {6}- .*)*)/m.exec(job)?.[1] ?? '').replace(/#.*$/gm, '');
     const waitsFor = (other) => new RegExp(`(?<![\\w-])${other}(?![\\w-])`).test(needs);
     const deploys = /wrangler-action@/.test(job);
-    const gates = publishes ? ['verify', 'package-platforms'] : deploys ? ['verify', publisherName].filter(Boolean) : [];
+    const testGates = ['verify', 'package-platforms'];
+    const gates = publishes ? testGates : deploys ? [...testGates, publisherName].filter(Boolean) : [];
     for (const gate of gates) {
       if (!waitsFor(gate)) problems.push(`Job "${name}" does not wait for the "${gate}" job.`);
     }
     // Either function lets a job run after a job that it needs has failed.
-    if (deploys && publisherName && /always\(\)|!\s*cancelled\(\)/.test(job) && !job.includes(`needs.${publisherName}.result == 'success'`))
+    const ungated = /always\(\)|!\s*cancelled\(\)/.test(job);
+    if (deploys && ungated && !job.includes("needs.package-platforms.result == 'success'"))
+      problems.push(`Job "${name}" can deploy after a failed platform test.`);
+    // Any comparison of the release result with another state admits a release that did not succeed.
+    const admitsFailure = publisherName && new RegExp(`needs\\.${publisherName}\\.result\\s*(?:!=|==\\s*'(?!success'))`).test(job);
+    if (deploys && publisherName && (admitsFailure || (ungated && !job.includes(`needs.${publisherName}.result == 'success'`))))
       problems.push(`Job "${name}" can deploy after a failed release.`);
   }
   return problems;

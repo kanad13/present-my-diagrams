@@ -8,7 +8,8 @@
  *   the steps that the assistant follows.
  *
  * Approach & Invariants:
- *   Every file it writes goes into the project's `presentmydiagrams/` folder.
+ *   Every file it writes into the project goes into `presentmydiagrams/`. Temporary
+ *   files and the pictures of each view go into the system temp folder.
  *   Layout, checks, and PDF export run the repository scripts with `PMD_WORKDIR`
  *   set to that folder. `build` bundles the installed viewer with those diagrams in
  *   a temporary folder and copies only the finished page back.
@@ -41,9 +42,10 @@ Instructions for the assistant that a person asked to draw:
 3. Read the project's files about the subject. Draw only what they and the person say.
    Write "to confirm" for a missing fact.
 4. Tell the person in one line what you will build (diagram or slides) and why.
-5. Write each diagram as ${FOLDER}/010-<name>.json, then 020, and so on. Set "id" to the
-   file name without ".json". Leave out positions and sizes. To change a diagram that
-   is already there, edit its file.
+5. List ${FOLDER}/ first. A new diagram is a new file, ${FOLDER}/<number>-<name>.json,
+   with the next free number: 010, then 020, and so on. Never replace one diagram with
+   another. The page shows every diagram in the folder. To change a diagram, edit its file.
+   Set "id" to the file name without ".json". Leave out positions and sizes.
 6. Build the page:          ${USER_COMMAND} build
    It writes index.html, README.md, and .gitignore into ${FOLDER}/.
 7. Fix each problem that build reports, and build again. Never remove or merge cards or
@@ -74,8 +76,8 @@ Commands (run as "${USER_COMMAND} <command>"):
 
 const FOLDER_README = `# Diagrams
 
-The \`.json\` files here are your diagrams. \`index.html\` is the page that shows them.
-Open it in a browser, or send it to someone.
+The \`.json\` files here are your diagrams. \`index.html\` is the page that shows all of them.
+Open it in a browser, or send it to someone. Each new diagram gets its own file and joins the page.
 
 To change a diagram, ask your AI assistant:
 
@@ -226,7 +228,7 @@ function build(folder) {
   console.log(`Built ${outFile} (${ids.length} diagram${ids.length === 1 ? '' : 's'}).`);
   // One stable place per project, outside the project, so pictures never reach Git.
   const key = createHash('sha256').update(folder).digest('hex').slice(0, 12);
-  const pictures = path.join(os.tmpdir(), 'present-my-diagrams-pictures', key);
+  const pictures = path.join(os.tmpdir(), `present-my-diagrams-pictures-${process.getuid?.() ?? 'user'}`, key);
   process.exitCode = runScript('040-scripts/070-picture-check.mjs', [pictures], folder).status ?? 1;
 }
 

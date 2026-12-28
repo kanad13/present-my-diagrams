@@ -1,5 +1,5 @@
 /**
- * React Flow `edgeTypes` registry mapping schema edge `kind` enums to components.
+ * React Flow `edgeTypes` registry: one component for each custom line type.
  */
 import type { EdgeTypes } from '@xyflow/react';
 import { EdgeWithButton } from './EdgeWithButton';

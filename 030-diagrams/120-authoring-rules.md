@@ -60,6 +60,8 @@ Decide what to build from the user's own words before you write any JSON. Users 
 
 ## Node Selection Matrix
 
+A node is one card or one group.
+
 | Node `kind` | Use When | Required Fields | Do Not Use For |
 | :--- | :--- | :--- | :--- |
 | `baseCard` | Concrete system, service, team step, queue, gateway, or decision point. | `id`, `kind`, `title` | Data table schemas, unbuilt future items, or outer containers. |
@@ -165,7 +167,7 @@ Set `opensDiagram` on a node to open another diagram file when a reader wants mo
 
 ## Utility Guidance
 
-- **`status`:** `none`, `idle`, `active`, `loading`, `success`, `warning`, or `error`. Use it only when a card shows the state of a running system, because the card prints words such as `Idle` and `Healthy`. Leave it out on business slides, process steps, and plans. Keep pulsing states (`active`, `warning`, `error`) to fewer than half of the cards.
+- **`status`:** `none`, `idle`, `active`, `loading`, `success`, `warning`, or `error`. Use it only when a card shows the state of a running system. The card prints words such as `Idle` and `Healthy`. Leave it out on business slides, process steps, and plans. Keep pulsing states (`active`, `warning`, `error`) to fewer than half of the cards.
 - **`appendix`:** A small label outside the card, `{ position, text }`. Prefer `"bottom"` inside a group, because the group label is usually at the top. Choose a side without a port, because a line must not run behind the note. Prefer `"top"` or `"bottom"` in an `LR` diagram, because lines use the sides.
 - **`tooltip`:** One short sentence that appears on hover.
 - **`details`:** Text or a list of texts for the detail drawer. Put owners, limits, and instructions here instead of on the card. Expand each abbreviation once.
@@ -277,4 +279,4 @@ All edges accept `tone`, `dashed`, `label`, and `details`. Selecting any line op
 ## Articulation
 
 - Write titles, labels, and details in plain words for the people who will read the diagram. Use the past tense only for events that happened, such as an incident.
-- **Multilingual support:** Users may prompt and request diagram titles, labels, slides, and details in any language (English, German, French, Spanish, Japanese, Chinese, Korean, and more), or ask to translate an existing diagram. Keep machine identifiers (`id`, `sourceHandle`, `targetHandle`, slide `id`, filename) lowercase ASCII kebab-case; write all reader-facing text in the requested language.
+- **Multilingual support:** Users may prompt and request diagram titles, labels, slides, and details in any language (English, German, French, Spanish, Japanese, Chinese, Korean, and more), or ask to translate an existing diagram. Keep machine identifiers (`id`, `sourceHandle`, `targetHandle`, slide `id`, filename) in lowercase English letters, digits, and hyphens. Write all reader-facing text in the requested language.

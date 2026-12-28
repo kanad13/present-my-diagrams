@@ -5,6 +5,8 @@
  * `--pmd-*` properties. Each property has one light and one dark value.
  */
 @import "tailwindcss";
+/* Diagram folders hold a user's own files. Tailwind must not read them for class names, or their words reach the page. */
+@source not "../030-diagrams";
 @custom-variant dark (&:where(.dark, .dark *));
 @import "@xyflow/react/dist/style.css";
 

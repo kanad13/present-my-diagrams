@@ -30,14 +30,14 @@ The build writes one HTML file, `presentmydiagrams/index.html`. This page calls 
 | Put web page markup into the diagram text                    | The markup shows as text                       |
 | Open the file from a folder, a web server, or an inner frame | The diagram shows                              |
 | Build in a project that holds an older Vite and React        | The build succeeds                             |
-| Build, then compare the diagrams and installed packages      | No diagram changes and no package disappears   |
+| Build, then compare the installed packages                   | No package disappears                          |
 | Search the built file for the folders of the build computer  | No folder path appears                         |
 | Build a second time                                          | No file changes                                |
 | Build where another tool already has a page                  | The command stops and keeps that page          |
 | Build with a broken diagram file                             | The command stops and keeps the old page       |
 | List the project folder after a build                        | Only the diagram folder has new files          |
 
-Each network attack also runs against a copy of the file with no policy. There, the attacks must reach the other server. This result shows that the policy causes the silence.
+Each network attack also runs against a copy of the file with no policy. There, at least ten of the attacks must reach the other server. This result shows that the policy causes the silence.
 
 ## Releases and dependencies
 
@@ -46,24 +46,26 @@ Each network attack also runs against a copy of the file with no policy. There, 
   - The release process stores no npm password or token.
   - The website upload uses one stored token for the hosting service, Cloudflare.
   - A maintainer approves each release.
-  - The website goes live only after the package release.
+  - For a new version, the website goes live only after the package release.
   - Each version carries a provenance record.
   - That record is a signed statement of the source code and build behind the version.
 - **Release pipeline:**
-  - Each outside build step is fixed to one exact version of its code.
+  - Each GitHub Action is pinned to one commit.
   - A high or critical known flaw in a dependency stops the release.
   - The tests install and build the package on Windows before a release.
   - The tests repeat this on Linux with the oldest supported Node.js.
 - **Dependencies:**
   - A dependency is a package that this package needs.
-  - The package installs with `--ignore-scripts`, which skips install scripts.
+  - The package works when installed with `--ignore-scripts`, which skips install scripts.
   - Users receive one dependency with an install script, `fsevents`.
   - `fsevents` is an optional file watcher on macOS.
-  - A new dependency with a license outside the allowed list stops the tests.
+  - A new dependency with a license outside the allowed list and its named exceptions stops the tests.
 
-To check the signatures of your installed copy, run this command:
+To check the signatures of the package, run these commands in an empty folder:
 
 ```
+npm init -y
+npm install present-my-diagrams
 npm audit signatures
 ```
 
