@@ -72,12 +72,8 @@ body,
   --xy-background-color: var(--pmd-canvas);
 }
 
-.react-flow__node,
-.react-flow__edge {
-  cursor: pointer;
-}
-
-/* React Flow removes the browser outline, so keyboard users need a visible replacement. */
+/* React Flow removes the browser outline, so keyboard users need a visible replacement.
+   React Flow keeps its styles in a CSS layer, so any unlayered rule here beats them. */
 .react-flow__node:focus-visible {
   outline: 3px solid var(--pmd-tone-blue-stroke);
   outline-offset: 3px;

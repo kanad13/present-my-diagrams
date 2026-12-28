@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Holds Node.js scripts that run on your machine and never enter `dist/index.html`.
+Holds Node.js scripts that run on your machine and never enter `dist/index.html`. Also holds a license text that the build copies into the page.
 
 ## Start Here
 

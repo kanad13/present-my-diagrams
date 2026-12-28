@@ -30,6 +30,7 @@ const HUB = '020-start-here-hub';
 const ORDERS = '080-orders-data-model';
 const VPC = '040-multi-az-vpc';
 const MICROSERVICES = '060-microservices-event-driven';
+const BLOCKS = '990-building-blocks';
 const SLIDES_ID = '110-presentation-slide-layouts';
 const SLIDES = `#/${SLIDES_ID}`;
 // Slide 3 of Presentation Slide Layouts reveals these nodes and reply line step by step.
@@ -204,6 +205,10 @@ const NEEDS = {
   'the minimap hides, moves the canvas, and stays closed on narrow windows': [VPC],
   'hovering a card keeps only its own lines and neighbors clear': [VPC],
   'pausing motion stops dots, status lights, and camera moves': [MICROSERVICES, ORDERS],
+  'a Light or Dark choice beats the computer theme on the canvas': [VPC],
+  'a clicked line stays at its height': [VPC],
+  'a card shows a hand to drag it and a ring for the keyboard': [VPC],
+  'screen readers hear what the arrow keys do in each kind of diagram': [VPC, BLOCKS],
   'Edit Layout lists every card and copies only moved ones': [VPC],
   'a right-button box fills the canvas, and a double right-click frames the view again': [VPC],
   'a box on a slide keeps the slide, and the next step frames it again': [SLIDES_ID],
@@ -839,6 +844,72 @@ const SCENARIOS = {
     assert.deepEqual([/Dark/.test(await theme.innerText()), await isDark()], [true, true], 'a reload lost the theme');
     await theme.click();
     assert.match(await theme.innerText(), /System/);
+  },
+
+  'a Light or Dark choice beats the computer theme on the canvas': async (page) => {
+    // React Flow colors its own parts from a class on the canvas, apart from the class on the page.
+    const canvasTheme = () =>
+      page.evaluate(() => ['light', 'dark'].filter((name) => document.querySelector('.react-flow').classList.contains(name)));
+    await openSettings(page);
+    const theme = page.locator('[data-pmd-theme]');
+    for (const [computer, clicks, choice] of [['dark', 1, 'light'], ['light', 1, 'dark']]) {
+      await page.emulateMedia({ colorScheme: computer });
+      for (let i = 0; i < clicks; i += 1) await theme.click();
+      await page.waitForTimeout(200);
+      assert.deepEqual(await canvasTheme(), [choice], `the canvas ignored the ${choice} choice on a ${computer} computer`);
+    }
+  },
+
+  'a clicked line stays at its height': async (page) => {
+    await open(page, `#/${VPC}/overview`);
+    const heights = () =>
+      page.evaluate(() =>
+        Object.fromEntries(
+          [...document.querySelectorAll('.react-flow__edge')].map((edge) => [edge.dataset.id, getComputedStyle(edge.closest('svg')).zIndex])
+        )
+      );
+    const before = await heights();
+    // Cards and group boxes cover parts of some lines, so click a spot where a line is on top.
+    const spot = await page.evaluate(() => {
+      for (const edge of document.querySelectorAll('.react-flow__edge')) {
+        const path = edge.querySelector('path');
+        for (let part = 0.05; part < 1; part += 0.02) {
+          const at = path.getPointAtLength(path.getTotalLength() * part).matrixTransform(path.getScreenCTM());
+          if (document.elementFromPoint(at.x, at.y)?.closest('.react-flow__edge') === edge) return { x: at.x, y: at.y };
+        }
+      }
+      return null;
+    });
+    assert.ok(spot, 'no line is clickable');
+    await page.mouse.click(spot.x, spot.y);
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('.react-flow__edge.selected').count(), 1, 'the click did not select a line');
+    assert.deepEqual(await heights(), before, 'a clicked line rose above the others');
+  },
+
+  'a card shows a hand to drag it and a ring for the keyboard': async (page) => {
+    // A rule of the viewer now beats React Flow's own style, so a small edit can change either one.
+    await open(page, `#/${VPC}/overview`);
+    const style = (property) => card(page, 'app-az1').evaluate((element, name) => getComputedStyle(element)[name], property);
+    assert.equal(await style('cursor'), 'grab', 'a card must show the hand that says it can move');
+    await card(page, 'app-az1').focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    assert.equal(await focusName(page), 'app-az1', 'Tab did not return to the card');
+    assert.equal(await style('outlineStyle'), 'solid', 'a card focused from the keyboard shows no ring');
+  },
+
+  'screen readers hear what the arrow keys do in each kind of diagram': async (page) => {
+    // On a diagram with slides, cards point to no description, so read React Flow's own text element.
+    const description = () => page.locator('[id^="react-flow__node-desc"]').textContent();
+    await open(page, `#/${VPC}/overview`);
+    assert.match(await description(), /Arrow keys move through the slides/, 'a diagram with slides describes the wrong arrow keys');
+    await open(page, `#/${BLOCKS}`);
+    const heard = await page.evaluate(() => {
+      const node = document.querySelector('.react-flow__node[aria-describedby]');
+      return node && document.getElementById(node.getAttribute('aria-describedby'))?.textContent;
+    });
+    assert.match(heard ?? '', /Arrow keys then move the card/, 'a card on a diagram without slides describes the wrong arrow keys');
   },
 
   'pausing motion stops dots, status lights, and camera moves': async (page) => {

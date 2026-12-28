@@ -4,7 +4,7 @@ Extends [../AGENTS.md](../AGENTS.md) for files inside `040-scripts/`.
 
 ## Scope Guard
 
-- Keep only Node.js scripts for development here. The viewer never imports them. Tests belong in [../090-tests/README.md](../090-tests/README.md).
+- Keep only Node.js scripts for development here, and license copies that [vite.config.ts](../vite.config.ts) reads. The viewer never imports them. Tests belong in [../090-tests/README.md](../090-tests/README.md).
 
 ## Local Rules
 

@@ -24,9 +24,22 @@ function assertSingleFileBundle() {
   }
 }
 
+/**
+ * Proves that Tailwind's reset loses to React Flow's styles, and that utility classes beat them.
+ * No view shows a wrong order today, so only the order itself can be checked.
+ */
+function assertStyleOrder() {
+  const names = [...fs.readFileSync(DIST_HTML, 'utf8').matchAll(/@layer (theme|base|xyflow|components|utilities)\b/g)];
+  const order = [...new Set(names.map((match) => match[1]))].join(', ');
+  if (order !== 'theme, base, xyflow, components, utilities') {
+    throw new Error(`dist/index.html orders its CSS layers as "${order}". Restore the @layer line in 020-app/styles.css.`);
+  }
+}
+
 async function main() {
   assertFreshBuild();
   assertSingleFileBundle();
+  assertStyleOrder();
   const docs = readDiagrams();
   const problems = await checkPictures({ html: DIST_HTML, docs, artifactsDir: path.join(ROOT, '.verify-artifacts') });
   if (problems.length > 0) {

@@ -31,7 +31,7 @@ const PACKAGE_DIR_RE = /^(.*\/node_modules\/(?:@[^/]+\/)?[^/]+)\//;
  *
  * @param packageDir - Absolute package directory inside `node_modules`.
  * @returns Notice block for the embedded license list.
- * @throws {Error} When a bundled package ships no license file, so a release never omits a notice.
+ * @throws {Error} When a bundled package has no license file and no stored copy, so a release never omits a notice.
  */
 function readNotice(packageDir: string): string {
   const meta = JSON.parse(fs.readFileSync(path.join(packageDir, 'package.json'), 'utf8'));

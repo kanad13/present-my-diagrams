@@ -74,13 +74,12 @@ const BackArrowIcon = (
   </svg>
 );
 
-// React Flow reads `keyboardDisabled` while its arrow-key moves are on and `default` while they are
-// off, which is the reverse of what the names suggest.
+// A diagram with slides turns React Flow's arrow-key moves off, and React Flow then reads `keyboardDisabled`.
 const ARIA_LABEL_CONFIG = {
   'node.a11yDescription.default':
-    'Press Enter or Space to open the details. Arrow keys move through the slides.',
-  'node.a11yDescription.keyboardDisabled':
     'Press Enter or Space to open the details. Arrow keys then move the card. Press Escape to close the details.',
+  'node.a11yDescription.keyboardDisabled':
+    'Press Enter or Space to open the details. Arrow keys move through the slides.',
   'node.a11yDescription.ariaLiveMessage': ({
     direction,
     x,
@@ -619,7 +618,7 @@ function DiagramWorkspace({
             <ReactFlow
               // Without this, React Flow 13 follows the computer's theme when the reader picks light.
               forceColorMode={resolvedTheme}
-              // A selected card must not lift its lines above the other cards.
+              // React Flow 13 raises a clicked line above everything by default. This keeps it in place.
               elevateEdgesOnSelect={false}
               nodes={nodes}
               edges={edges}
