@@ -30,6 +30,7 @@ Read [AGENTS.md](AGENTS.md) and [types.ts](types.ts) before you change a compone
 - [useMediaQuery.ts](useMediaQuery.ts): Follows a system or window setting.
 - [useReturnFocus.ts](useReturnFocus.ts): Moves keyboard focus into a panel and back.
 - [styles.css](styles.css): Tailwind CSS, theme colors, and animations.
+- [050-brand-icon.svg](050-brand-icon.svg): The logo. The header, the About panel, and the website tab icon all draw this file.
 - [vite-env.d.ts](vite-env.d.ts): Types for values that the build injects.
 
 ## Architecture and How to Extend

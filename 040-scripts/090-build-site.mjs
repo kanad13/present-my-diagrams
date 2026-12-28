@@ -19,7 +19,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { MADE_WITH, TOOL_AUTHOR_URL } from './040-credits.mjs';
-import { DIST_HTML, ROOT, START_SENTENCE, USER_COMMAND, assertFreshBuild, isCommand } from './060-project-files.mjs';
+import { BRAND_ICON, DIST_HTML, ROOT, START_SENTENCE, USER_COMMAND, assertFreshBuild, isCommand } from './060-project-files.mjs';
 import DEMO from '../demo-video.config.mjs';
 
 export const SITE_ORIGIN = 'https://presentmydiagrams.com';
@@ -158,7 +158,6 @@ const ISSUES_URL = `${MADE_WITH.repository}/issues`;
 
 /** Published name of each committed asset. */
 const ASSETS = {
-  '010-favicon.svg': 'favicon.svg',
   '020-site.css': 'assets/site.css',
   '150-site.js': 'assets/site.js',
   '030-og-image.png': 'og-image.png',
@@ -696,6 +695,8 @@ export function buildSite() {
   write('demo/index.html', fs.readFileSync(DIST_HTML));
   // Addresses that people already saved keep working.
   write('_redirects', '/templates /examples/ 301\n/templates/ /examples/ 301\n/templates/* /examples/:splat 301\n');
+  // The tab icon is the viewer's own logo, so the two never differ.
+  write('favicon.svg', fs.readFileSync(BRAND_ICON));
   for (const [source, target] of Object.entries(ASSETS)) {
     write(target, fs.readFileSync(path.join(ASSETS_SRC, source)));
   }

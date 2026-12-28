@@ -20,6 +20,9 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const USER_DIR = process.env.PMD_WORKDIR ? path.resolve(process.env.PMD_WORKDIR) : undefined;
 export const WORKDIR = USER_DIR ?? ROOT;
 export const DIAGRAMS_DIR = USER_DIR ?? path.join(ROOT, '030-diagrams');
+/** The logo. The viewer, the website, and the marketing pictures all draw this one file. */
+export const BRAND_ICON = path.join(ROOT, '020-app', '050-brand-icon.svg');
+
 export const DIST_HTML = USER_DIR ? path.join(USER_DIR, 'index.html') : path.join(ROOT, 'dist', 'index.html');
 export const EXPORTS_DIR = USER_DIR ?? path.join(ROOT, 'exports');
 // The command that every message to a user names. `@latest` keeps `npx` off an older installed copy.

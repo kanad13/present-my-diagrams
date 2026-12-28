@@ -205,6 +205,7 @@ const NEEDS = {
   'the minimap hides, moves the canvas, and stays closed on narrow windows': [VPC],
   'hovering a card keeps only its own lines and neighbors clear': [VPC],
   'pausing motion stops dots, status lights, and camera moves': [MICROSERVICES, ORDERS],
+  'the header and the About panel show the logo': [VPC],
   'a Light or Dark choice beats the computer theme on the canvas': [VPC],
   'a clicked line stays at its height': [VPC],
   'a card shows a hand to drag it and a ring for the keyboard': [VPC],
@@ -885,6 +886,16 @@ const SCENARIOS = {
     await page.waitForTimeout(300);
     assert.equal(await page.locator('.react-flow__edge.selected').count(), 1, 'the click did not select a line');
     assert.deepEqual(await heights(), before, 'a clicked line rose above the others');
+  },
+
+  'the header and the About panel show the logo': async (page) => {
+    // The logo is a picture inside the page, so the page's security policy can block it without any other sign.
+    const loaded = (scope) => scope.locator('img').first().evaluate((img) => img.decode().then(() => img.naturalWidth > 0, () => false));
+    await open(page, `#/${VPC}/overview`);
+    assert.ok(await loaded(page.locator('header')), 'the header logo did not load');
+    await page.locator('button[aria-label="Toggle about panel"]').click();
+    await about(page).waitFor();
+    assert.ok(await loaded(about(page)), 'the About panel logo did not load');
   },
 
   'a card shows a hand to drag it and a ring for the keyboard': async (page) => {

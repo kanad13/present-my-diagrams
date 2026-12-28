@@ -69,7 +69,7 @@ This file holds the fixed project context and the active architectural decision 
 
 - Check every diagram against [010-schema.json](../030-diagrams/010-schema.json) itself. [020-schema-check.mjs](../090-tests/020-schema-check.mjs) evaluates the schema and adds only the rules that a schema cannot express, such as references between nodes.
 - Reject a field that has no effect on its node, port, or line kind.
-- Build every component in [020-app/](../020-app/README.md) with Tailwind CSS and inline SVG paths. Add no icon packs, external fonts, or components for one diagram.
+- Build every component in [020-app/](../020-app/README.md) with Tailwind CSS and inline SVG paths. Add no icon packs, external fonts, or components for one diagram. The logo is the one picture file, [050-brand-icon.svg](../020-app/050-brand-icon.svg), supplied by the owner.
 - Keep field limits and selection guidance in [030-diagrams/120-authoring-rules.md](../030-diagrams/120-authoring-rules.md).
 
 ### Rejected approaches

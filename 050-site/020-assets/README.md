@@ -7,7 +7,6 @@ Holds the stylesheet, icons, home page pictures, and social preview image copied
 ## Contents
 
 - [AGENTS.md](AGENTS.md): Rules for static site assets.
-- [010-favicon.svg](010-favicon.svg): Vector site icon served at `/favicon.svg`.
 - [020-site.css](020-site.css): Responsive light/dark stylesheet served at `/assets/site.css`.
 - [030-og-image.png](030-og-image.png): Social preview banner (`1200x630`) served at `/og-image.png`.
 - [040-apple-touch-icon.png](040-apple-touch-icon.png): Home-screen icon (`180x180`) served at `/apple-touch-icon.png`.
@@ -24,9 +23,9 @@ Holds the stylesheet, icons, home page pictures, and social preview image copied
 
 Run `npm run record:home` after recording the `hero` demo video. The script writes the four `hero-cut` and `hero-loop` files.
 
-## Icon Credit
+## Icons
 
-The site icon is `account_tree` from [Google Material Symbols](https://fonts.google.com/icons), under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+The logo is [050-brand-icon.svg](../../020-app/050-brand-icon.svg), supplied by the project owner. The build serves it as `/favicon.svg`. `npm run capture:site` draws `040-apple-touch-icon.png` and `070-favicon.ico` from it.
 
 ## Navigation
 

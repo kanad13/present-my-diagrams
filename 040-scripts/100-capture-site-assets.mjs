@@ -1,5 +1,5 @@
 /**
- * Captures website marketing PNGs, social preview (`030-og-image.png`), and per-example previews.
+ * Captures website marketing PNGs, social preview (`030-og-image.png`), touch and `.ico` icons, and per-example previews.
  *
  * Architectural Purpose:
  *   Keeps `050-site/020-assets/` and `050-site/030-example-previews/` synchronized with
@@ -7,7 +7,7 @@
  *
  * Approach & Invariants:
  *   Runs offline Playwright Chromium via `030-browser.mjs` with network blocking and
- *   frozen CSS animations for deterministic PNG output. Renders `030-og-image.png` from a
+ *   frozen CSS animations for deterministic PNG output. Draws both icons from the viewer's logo, and renders `030-og-image.png` from a
  *   self-contained HTML page embedding `050-hero-light.png` as a data URI. Leaves the home
  *   page videos, which `150-record-home-clips.mjs` writes, untouched.
  *
@@ -18,15 +18,17 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { blockNetwork, launchChromium } from './030-browser.mjs';
-import { DIST_HTML, ROOT, assertFreshBuild, isCommand } from './060-project-files.mjs';
+import { BRAND_ICON, DIST_HTML, ROOT, assertFreshBuild, isCommand } from './060-project-files.mjs';
 
 const SITE_ASSETS_DIR = path.join(ROOT, '050-site', '020-assets');
 const PREVIEWS_DIR = path.join(ROOT, '050-site', '030-example-previews');
 
 const FREEZE_CSS = '*, *::before, *::after { animation-play-state: paused !important; transition: none !important; }';
 
-const ACCOUNT_TREE_PATH =
-  'M604-180v-65h-94q-24.75 0-42.37-17.63Q450-280.25 450-305v-350h-93v70q0 24.75-17.62 42.37Q321.75-525 297-525H140q-24.75 0-42.37-17.63Q80-560.25 80-585v-195q0-24.75 17.63-42.38Q115.25-840 140-840h157q24.75 0 42.38 17.62Q357-804.75 357-780v65h247v-65q0-24.75 17.63-42.38Q639.25-840 664-840h156q24.75 0 42.38 17.62Q880-804.75 880-780v195q0 24.75-17.62 42.37Q844.75-525 820-525H664q-24.75 0-42.37-17.63Q604-560.25 604-585v-70h-94v350h94v-70q0-24.75 17.63-42.38Q639.25-435 664-435h156q24.75 0 42.38 17.62Q880-399.75 880-375v195q0 24.75-17.62 42.37Q844.75-120 820-120H664q-24.75 0-42.37-17.63Q604-155.25 604-180Z';
+const BRAND_ICON_URI = () => `data:image/svg+xml;base64,${fs.readFileSync(BRAND_ICON).toString('base64')}`;
+// Apple rounds the corners of a home screen icon. This white margin keeps the logo's border inside that curve.
+const APPLE_ICON = { size: 180, margin: 10 };
+const ICO_SIZES = [16, 32, 48];
 
 const MARKETING_SHOTS = [
   { file: '050-hero-light.png', address: '020-start-here-hub/slide/1', width: 1530, height: 870, colorScheme: 'light' },
@@ -100,17 +102,7 @@ async function renderOgImage(browser, heroPath, outPath) {
         align-items: center;
         gap: 14px;
       }
-      .badge {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
-      }
-      .badge svg { width: 26px; height: 26px; fill: #ffffff; }
+      .badge { width: 44px; height: 44px; }
       .brand { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
       .brand span { color: #2563eb; }
       h1 {
@@ -146,7 +138,7 @@ async function renderOgImage(browser, heroPath, outPath) {
   <body>
     <div>
       <div class="top">
-        <div class="badge"><svg viewBox="0 -960 960 960"><path d="${ACCOUNT_TREE_PATH}"/></svg></div>
+        <img class="badge" src="${BRAND_ICON_URI()}" alt="" />
         <div class="brand">Present<span>My</span>Diagrams</div>
       </div>
       <h1>Type one sentence. Present the picture.</h1>
@@ -171,6 +163,42 @@ async function renderOgImage(browser, heroPath, outPath) {
   }
 }
 
+/** Draws the logo as a PNG of `size` pixels, on white when `margin` is set and on nothing otherwise. */
+async function drawIcon(browser, size, margin = 0) {
+  const context = await browser.newContext({ viewport: { width: size, height: size }, deviceScaleFactor: 1 });
+  try {
+    const page = await context.newPage();
+    const inner = size - 2 * margin;
+    await page.setContent(
+      `<body style="margin:0;padding:${margin}px;background:${margin ? '#ffffff' : 'transparent'}">` +
+        `<img style="display:block" width="${inner}" height="${inner}" src="${BRAND_ICON_URI()}" alt="" /></body>`,
+      { waitUntil: 'load' }
+    );
+    return await page.screenshot({ omitBackground: margin === 0 });
+  } finally {
+    await context.close();
+  }
+}
+
+/** Packs PNG pictures into one `.ico` file: a 6-byte header, one 16-byte entry per picture, then the pictures. */
+function packIco(pictures) {
+  const header = Buffer.alloc(6 + 16 * pictures.length);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(pictures.length, 4);
+  let offset = header.length;
+  pictures.forEach(({ size, png }, index) => {
+    const entry = 6 + 16 * index;
+    header.writeUInt8(size, entry);
+    header.writeUInt8(size, entry + 1);
+    header.writeUInt16LE(1, entry + 4);
+    header.writeUInt16LE(32, entry + 6);
+    header.writeUInt32LE(png.length, entry + 8);
+    header.writeUInt32LE(offset, entry + 12);
+    offset += png.length;
+  });
+  return Buffer.concat([header, ...pictures.map((picture) => picture.png)]);
+}
+
 async function main() {
   assertFreshBuild();
   const draftDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-site-shots-'));
@@ -180,6 +208,10 @@ async function main() {
       await captureShot(browser, shot, path.join(draftDir, shot.file));
     }
     await renderOgImage(browser, path.join(draftDir, '050-hero-light.png'), path.join(draftDir, '030-og-image.png'));
+    fs.writeFileSync(path.join(draftDir, '040-apple-touch-icon.png'), await drawIcon(browser, APPLE_ICON.size, APPLE_ICON.margin));
+    const pictures = [];
+    for (const size of ICO_SIZES) pictures.push({ size, png: await drawIcon(browser, size) });
+    fs.writeFileSync(path.join(draftDir, '070-favicon.ico'), packIco(pictures));
 
     const previewDraft = path.join(draftDir, 'previews');
     fs.mkdirSync(previewDraft, { recursive: true });
@@ -192,7 +224,7 @@ async function main() {
     }
 
     fs.mkdirSync(SITE_ASSETS_DIR, { recursive: true });
-    for (const file of [...MARKETING_SHOTS.map((s) => s.file), '030-og-image.png']) {
+    for (const file of [...MARKETING_SHOTS.map((s) => s.file), '030-og-image.png', '040-apple-touch-icon.png', '070-favicon.ico']) {
       fs.copyFileSync(path.join(draftDir, file), path.join(SITE_ASSETS_DIR, file));
     }
     fs.mkdirSync(PREVIEWS_DIR, { recursive: true });
@@ -200,7 +232,7 @@ async function main() {
       fs.copyFileSync(path.join(previewDraft, `${preview.id}.png`), path.join(PREVIEWS_DIR, `${preview.id}.png`));
     }
     console.log(
-      `Captured ${MARKETING_SHOTS.length + 1} marketing assets and ${EXAMPLE_PREVIEWS.length} example previews.`
+      `Captured ${MARKETING_SHOTS.length + 3} marketing assets and ${EXAMPLE_PREVIEWS.length} example previews.`
     );
   } finally {
     await browser.close();

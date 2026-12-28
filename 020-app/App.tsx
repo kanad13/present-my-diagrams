@@ -47,6 +47,7 @@ import type { DeckPosition } from './slideNavigation';
 import { getToneStyle } from './tones';
 import { getDefaultLocation, readLocation, readReturnTo, writeLocation } from './viewerLocation';
 import type { ViewMode, ViewerLocation } from './viewerLocation';
+import brandIcon from './050-brand-icon.svg';
 import { useMediaQuery } from './useMediaQuery';
 import { useTheme } from './theme';
 import { CAMERA_MOVE_MS, MAX_ZOOM, MIN_ZOOM, SLIDE_MAX_ZOOM, ZOOM_STEP, ZOOM_STEP_MS, easeCamera, easeStep, getFitPadding } from './viewport';
@@ -56,11 +57,6 @@ const HOVER_DIMMED_OPACITY = 0.35; // Keeps softened text readable.
 const EDGE_LABEL_BG_OPACITY = 0.96; // Hides the line behind a label, but not a crossing one.
 
 const ICON_SVG = 'h-3.5 w-3.5 shrink-0';
-const BrandIcon = (
-  <svg className={ICON_SVG} viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
-    <path d="M604-180v-65h-94q-24.75 0-42.37-17.63Q450-280.25 450-305v-350h-93v70q0 24.75-17.62 42.37Q321.75-525 297-525H140q-24.75 0-42.37-17.63Q80-560.25 80-585v-195q0-24.75 17.63-42.38Q115.25-840 140-840h157q24.75 0 42.38 17.62Q357-804.75 357-780v65h247v-65q0-24.75 17.63-42.38Q639.25-840 664-840h156q24.75 0 42.38 17.62Q880-804.75 880-780v195q0 24.75-17.62 42.37Q844.75-525 820-525H664q-24.75 0-42.37-17.63Q604-560.25 604-585v-70h-94v350h94v-70q0-24.75 17.63-42.38Q639.25-435 664-435h156q24.75 0 42.38 17.62Q880-399.75 880-375v195q0 24.75-17.62 42.37Q844.75-120 820-120H664q-24.75 0-42.37-17.63Q604-155.25 604-180Z" />
-  </svg>
-);
 const SettingsIcon = (
   <svg className={ICON_SVG} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <circle cx="12" cy="12" r="3" />
@@ -558,12 +554,7 @@ function DiagramWorkspace({
         <header className="relative z-30 flex min-h-12 shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-slate-200 bg-white px-4 py-2 shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="flex min-w-0 flex-1 basis-80 items-center gap-3">
             <span className="flex shrink-0 items-center gap-2">
-              <span
-                className="flex h-6 w-6 items-center justify-center rounded-md bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-2xs"
-                aria-hidden="true"
-              >
-                {BrandIcon}
-              </span>
+              <img className="h-6 w-6 shrink-0" src={brandIcon} alt="" />
               <span className="text-sm font-bold tracking-tight">
                 <span className="text-slate-900 dark:text-slate-100">Present</span>
                 <span className="text-blue-600 dark:text-blue-400">My</span>

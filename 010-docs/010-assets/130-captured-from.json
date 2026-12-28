@@ -20,12 +20,13 @@
   "020-app/030-controls/ZoomSlider.tsx": "5f4df6dd55550e6a",
   "020-app/030-controls/index.ts": "b96b9ca72b3e2309",
   "020-app/030-controls/usePointerBlur.ts": "cd6d06b6b291020d",
-  "020-app/040-misc/AboutPanel.tsx": "3e709481f416e187",
+  "020-app/040-misc/AboutPanel.tsx": "9a8242ae0bf1f6a3",
   "020-app/040-misc/DetailDrawer.tsx": "dc42d9b5ff711504",
   "020-app/040-misc/EditLayoutPanel.tsx": "e4c878c1b3f88907",
   "020-app/040-misc/SettingsPanel.tsx": "c298d6f70b85ac94",
   "020-app/040-misc/ShortcutsPanel.tsx": "54657ae9d3632e2c",
-  "020-app/App.tsx": "b395fc09342b4490",
+  "020-app/050-brand-icon.svg": "3faf2ec7e20f0f31",
+  "020-app/App.tsx": "bc21c22f86fbca06",
   "020-app/cardMetrics.mjs": "153e3a55b0c74bac",
   "020-app/diagramRegistry.ts": "0329c3764ed9faff",
   "020-app/flowGraph.ts": "673250e573a2f412",
@@ -47,5 +48,5 @@
   "030-diagrams/990-building-blocks.json": "c756d35d8a1523b9",
   "040-scripts/020-capture-doc-assets.mjs": "cf797430800ef6c9",
   "index.html": "a9a13f94c14e8a4e",
-  "package.json (credit and version)": "d1f5267bfde1589c"
+  "package.json (credit and version)": "e956c6d6ff13157f"
 }
