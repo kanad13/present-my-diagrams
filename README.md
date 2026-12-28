@@ -22,7 +22,7 @@ Change the last words to what you want drawn. The tool itself needs no install s
   - Your assistant reads your project and writes the diagram into `presentmydiagrams/`.
   - It builds `presentmydiagrams/index.html`, which holds your diagrams only.
   - Open that file to click through, present, or send it to someone.
-  - Each new diagram gets its own file and joins the same page. A card on the first diagram opens it.
+  - Each new diagram gets its own file and joins the same page. The assistant adds a card on the first diagram that opens it.
   - Commit the `.json` files to Git to keep diagram versions beside your work.
 - **If something goes wrong:**
   - Keep the whole sentence. The command in it gives your assistant the steps and the drawing rules.

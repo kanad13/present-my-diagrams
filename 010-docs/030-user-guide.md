@@ -48,8 +48,9 @@ your-project/
 ```
 
 - **One folder, one page:**
-  - Each new diagram gets its own file and replaces none.
-  - The page opens on the first diagram. A card there opens each other diagram.
+  - Each new diagram gets its own file. No diagram replaces another.
+  - The page opens on the first diagram.
+  - The assistant adds a card to the first diagram that opens each later one.
   - The **Diagrams** list at the top also switches between them.
   - A change request edits the file of that diagram.
 - **Your content only:**
@@ -60,7 +61,7 @@ your-project/
 
 ### Examples
 
-The examples are finished diagrams that ship with the tool. Browse them in the [live demo](https://presentmydiagrams.com/demo/). The demo opens on **Start Here**. Press **Next** for links to the other examples and the building-block reference. Use **Diagrams** at the top left to switch.
+The examples are finished diagrams that ship with the tool. Browse them in the [live demo](https://presentmydiagrams.com/demo/). The demo opens on **Start Here**. Press **Next** for links to the other examples and the building-block reference. Use the **Diagrams** list at the top to switch.
 
 <!-- video:pick-an-example -->
 
@@ -126,7 +127,7 @@ In a new chat, start each request with `Run npx -y present-my-diagrams@latest an
 
 ## 3. Create and Update Diagrams with an AI Agent
 
-Open your project in Claude Code, Codex, or Cursor and describe your system or your change. Your assistant edits one JSON file in `presentmydiagrams/` and builds the page. The assistant marks missing facts as `to confirm`.
+Open your project in Claude Code, Codex, or Cursor and describe your system or your change. Your assistant writes or edits the diagram files in `presentmydiagrams/` and builds the page. The assistant marks missing facts as `to confirm`.
 
 <!-- video:ai-update -->
 
@@ -306,7 +307,7 @@ https://github.com/user-attachments/assets/b3c1925a-2284-407c-8bb9-a8ac046ca31f
 
 ## 7. Visual Building Blocks
 
-Diagrams use text, borders, and six semantic tones. Select Building Block Reference at the bottom of the dropdown to view all elements together.
+Diagrams use text, borders, and six semantic tones. Select Building Block Reference at the bottom of the **Diagrams** list to view all elements together.
 
 ![One of every card, port, and line kind in the Building Block Reference diagram](010-assets/110-building-blocks.png)
 
@@ -322,7 +323,7 @@ Diagrams use text, borders, and six semantic tones. Select Building Block Refere
 
 ## 8. Troubleshooting
 
-- **Diagram missing from the dropdown:**
+- **Diagram missing from the list:**
   - Run `npx -y present-my-diagrams@latest build` and reload the page.
   - Confirm the file sits directly inside `presentmydiagrams/` and ends in `.json`.
 - **Schema error reported:**

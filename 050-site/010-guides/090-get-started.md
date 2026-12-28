@@ -30,11 +30,12 @@ your-project/
 
 - **Your diagrams:**
   - Each `.json` file is one diagram. Commit these files to Git, so changes show in pull requests.
-  - Ask for another diagram the same way. It gets its own file and replaces none.
+  - Ask for another diagram the same way. It gets its own file, so no diagram replaces another.
 - **The page:**
   - Open `index.html` in Chrome or Safari, present from it, or send it to someone.
   - It holds your diagrams only.
-  - It opens on the first one. A card there and the **Diagrams** list open the others.
+  - It opens on the first one. The assistant adds a card there for each later diagram.
+  - A card or the **Diagrams** list at the top opens the others.
   - Git ignores it, because a build writes it again.
 
 ## More things to ask

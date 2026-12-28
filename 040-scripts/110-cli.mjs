@@ -81,7 +81,7 @@ Commands (run as "${USER_COMMAND} <command>"):
 const FOLDER_README = `# Diagrams
 
 The \`.json\` files here are your diagrams. \`index.html\` is the page that shows all of them.
-Open it in a browser, or send it to someone. Pick a diagram in the list at the top.
+Open it in a browser, or send it to someone. Pick a diagram in the "Diagrams" list at the top.
 
 Each diagram has its own file, and a new one joins the same page. To add or change a
 diagram, ask your AI assistant:

@@ -13,7 +13,7 @@ lead: Describe your system or process to Claude Code, Codex, or Cursor, then ask
 2. Say: `Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.`
 3. The assistant reads your files, writes a diagram file, and builds the page.
 4. Open `presentmydiagrams/index.html`. To change it, say the same sentence with your change.
-5. Ask for another diagram the same way. It gets its own file, joins the same page, and a card on the first diagram opens it.
+5. Ask for another diagram the same way. It gets its own file and joins the same page. The assistant adds a card on the first diagram that opens it.
 
 ![Search results and Edit Layout panel with Copy Positions](../../010-docs/010-assets/040-edit-layout-and-search.png "Drag cards manually and hand their pinned coordinates back to your assistant")
 
