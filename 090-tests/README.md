@@ -73,12 +73,10 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 - **After a release:**
   - Open the [npm page](https://www.npmjs.com/package/present-my-diagrams).
   - Confirm that the Readme tab shows the README.
-- **After a change to the security policy or the build:**
-  - Upload a built page to SharePoint and attach it in Confluence.
-  - Confirm that the diagram shows in both.
 
 ## What the Checks Cannot See
 
+- **Touch devices:** No check or manual gate uses one, by the owner's choice.
 - **Label and line:** A label can sit closer to another line than to its own. Look at the pictures in `.verify-artifacts/` after every diagram change.
 - **Sentences in the guide:** The navigation check compares names and keys, not what a sentence says about them. Read the affected section when a control changes its behavior.
 - **Pictures:** The docs check proves that a picture is current, not that it looks right. Open each changed picture.
