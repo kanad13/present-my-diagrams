@@ -6,7 +6,7 @@ Stores the PNG screenshots in the root README and the user guide, a record of th
 
 ## Start Here
 
-Run `npm run build && npm run capture:docs` after the viewer or a bundled sample changes. The script needs every bundled sample, so skip it after you delete one. `npm run check:docs` fails while the pictures are older than the viewer.
+Run `npm run build && npm run capture:docs` after the viewer or an example changes. The script needs every example, so skip it after you delete one. `npm run check:docs` fails while the pictures are older than the viewer.
 
 ## Contents
 
@@ -21,7 +21,7 @@ Run `npm run build && npm run capture:docs` after the viewer or a bundled sample
 - [090-linked-diagram.png](090-linked-diagram.png): Orders Data Model entity-relationship schema opened from Start Here: Diagram & Slide Hub, showing the high-contrast `Back to` pill.
 - [110-building-blocks.png](110-building-blocks.png): Overview of the Building Block Reference diagram (`990-building-blocks.json`).
 - [120-zoom-to-area.png](120-zoom-to-area.png): Multi-AZ High-Availability VPC overview while a reader draws a zoom box around AZ 1.
-- [130-captured-from.json](130-captured-from.json): Fingerprint of each viewer source and sample at the last capture. The capture script writes it.
+- [130-captured-from.json](130-captured-from.json): Fingerprint of each viewer source and example at the last capture. The capture script writes it.
 - [140-videos.json](140-videos.json): The address and source fingerprint of each published demo video. The publish script writes it.
 
 ## Navigation

@@ -7,7 +7,7 @@ This plan defines what [presentmydiagrams.com](https://presentmydiagrams.com) pu
 - **People explaining systems or processes:**
   - Need clear visual output, zero cost, privacy assurance, and a browser demo with zero setup.
 - **Developers using AI coding assistants:**
-  - Need standalone clone commands, existing-repository CLI commands, and schema reliability.
+  - Need one sentence that works in their own project, commands, and schema reliability.
 - **Tool evaluators:**
   - Need honest comparisons against draw.io, Excalidraw, Mermaid, D2, and tldraw.
 - **IT, security, and legal reviewers:**
@@ -15,17 +15,17 @@ This plan defines what [presentmydiagrams.com](https://presentmydiagrams.com) pu
 
 ## Information Architecture
 
-Top navigation displays five links (`Templates`, `How to`, `Features`, `Get started`, `Compare`), plus `GitHub` outside the home page. `/templates/` serves as the single catalog for all templates, previews, and prompts.
+Top navigation displays five links (`Examples`, `How to`, `Features`, `Get started`, `Compare`), plus `GitHub` outside the home page. `/examples/` serves as the single catalog for all examples, previews, and sentences to copy. `/templates/` addresses redirect to it.
 
 | Page | Search Intent Target | Unique Job |
 | :--- | :--- | :--- |
-| `/` | Offline AI diagram and slide tool | Show in seconds that one typed sentence becomes a presentable diagram, then give the two setup steps. |
+| `/` | Offline AI diagram and slide tool | Show in seconds that one typed sentence becomes a presentable diagram, then give the sentence that starts your own. |
 | `/demo/` | Interactive diagram live demo | Serve a byte-identical online copy of `dist/index.html` with zero sign-up. |
-| `/templates/` | AI diagram and slide templates | Consolidate all 10 reusable templates, preview images, and the building-block reference in one gallery. |
-| `/templates/<slug>/` | One query per diagram pattern (C4, VPC, ER, RAG, swimlane, slides) | Provide a preview, copyable AI prompt, layout rules, structure counts, and deep link into `/demo/`. |
+| `/examples/` | AI diagram and slide examples | Show all 10 examples, preview images, and the building-block reference in one gallery. |
+| `/examples/<slug>/` | One query per diagram pattern (C4, VPC, ER, RAG, swimlane, slides) | Provide a preview, a sentence to copy, layout rules, structure counts, and a deep link into `/demo/`. |
 | `/how-to/` | PresentMyDiagrams video tutorials | Present the 10-clip video catalog (4 tours and 6 feature clips) mapped to reader tasks. |
 | `/features/` | Interactive diagram viewer features | List viewer, authoring, navigation, sharing, and PDF export capabilities in one sheet. |
-| `/get-started/` | Install PresentMyDiagrams CLI or clone | Document the public npm command (`npx -y present-my-diagrams`, `--dir`, folder layout, upgrades, PDF), zero-terminal AI setup, and source clone. |
+| `/get-started/` | Get started with AI diagrams | Give the sentence, the folder it creates, more things to ask, the commands, and the source clone. |
 | `/compare/` | AI diagram tool comparison | Compare PresentMyDiagrams honestly with Mermaid, D2, draw.io, Excalidraw, and tldraw. |
 | `/vs-mermaid/` | Mermaid alternative with slides | Compare inline Markdown charts with clickable diagrams and slides. |
 | `/vs-drawio/` | draw.io alternative with AI | Compare manual shape placement and vendor icons with AI-edited JSON and pinned layout. |
@@ -34,26 +34,26 @@ Top navigation displays five links (`Templates`, `How to`, `Features`, `Get star
 | `/offline-html-diagrams/` | Offline HTML architecture diagrams | Explain zero-network viewing, enterprise self-hosting, Git-native JSON, and cloud AI boundaries. |
 | `/enterprise/` | Is this diagram tool safe for company use | State network use, shared-file contents, AI data flow, licenses, requirements, hosting, and adoption limits. |
 | `/security/` | Is this diagram tool secure and tested | State each protection, the automated attack that proves it, release safeguards, and the limits of the testing. |
-| `/diagram-to-pdf/` | Export diagrams to PDF locally | Explain Playwright setup and local PDF export (one landscape page per slide). |
+| `/diagram-to-pdf/` | Export diagrams to PDF locally | Explain local PDF export (one landscape page per slide). |
 | `/privacy/` | Privacy Notice | Disclose zero cookies/analytics, Cloudflare hosting, local display preferences, and on-play GitHub/AWS video fetches. |
 | `/legal/` | Legal Notice | State non-commercial status, warranty disclaimer, MIT license, and GitHub issues contact. |
 
 ## Home Page Structure
 
-A first-time visitor learns four facts on `/` within seconds. This is a free add-on for an AI coding assistant. The assistant draws the diagram. The visitor installs one package and asks in one sentence. The result is a picture to click through and present.
+A first-time visitor learns four facts on `/` within seconds. This is a free add-on for an AI coding assistant. The assistant draws the diagram. The visitor asks in one sentence and installs nothing first. The result is a picture to click through and present.
 
 The page uses one centered column. It leaves file paths, folder setup, and troubleshooting to the README and the user guide.
 
 1. **Hero:** Headline (*"Type one sentence. Present the picture."*), a two-sentence lead, the live example and GitHub buttons, and a looping animation of a pizza order request becoming slides.
-2. **Two steps:** Install the package, then ask the assistant to draw diagrams or slides with PresentMyDiagrams. The page gives no exact prompt. It keeps the name, because an assistant that is not told draws something else.
+2. **One sentence:** The sentence that runs the command, with a copy button, and the file that it creates. The command gives the assistant its steps, so the sentence needs no other setup.
 3. **Click through a finished diagram:** A tour of finished diagrams. It shows navigation, so its heading does not promise a diagram being made.
-4. **Pick a template by job:** A whole-diagram preview per template, with links to try it or see its prompt.
+4. **See an example by job:** A whole-diagram preview per example, with links to try it or see its sentence.
 5. **Your diagrams stay with you:** Data handling in two sentences, then links to the company-use page, security tests, two guides, the user guide, and the license.
 
 ## Demo Video Catalog (10 Clips)
 
 - **Tours (4):**
-  - `hero`, `pick-a-template`, `ai-update`, and `present-and-reveal`.
+  - `hero`, `pick-an-example`, `ai-update`, and `present-and-reveal`.
 - **Feature clips (6):**
   - `drill-and-zoom`, `line-details`, `find-a-card`, `pin-positions`, `dark-theme`, and `shortcuts-help`.
 

@@ -9,10 +9,10 @@ lead: Describe your system or process to Claude Code, Codex, or Cursor, then ask
 
 ## How the loop works
 
-1. Open your workspace folder in your AI coding assistant.
-2. Describe the system, workflow, or change in plain words.
-3. The assistant edits one diagram file, lays out the cards, and checks the file.
-4. Reload `dist/index.html` to explore or present the updated result.
+1. Open your project in your AI coding assistant.
+2. Say: `Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.`
+3. The assistant reads your files, writes one diagram file, and builds the page.
+4. Open `presentmydiagrams/index.html`. To change it, say the same sentence with your change.
 
 ![Search results and Edit Layout panel with Copy Positions](../../010-docs/010-assets/040-edit-layout-and-search.png "Drag cards manually and hand their pinned coordinates back to your assistant")
 
@@ -20,7 +20,7 @@ lead: Describe your system or process to Claude Code, Codex, or Cursor, then ask
 
 ## Why smaller models stay reliable
 
-The repository ships a strict JSON schema, reusable templates, and a building-block reference. Your assistant writes structure and text while the layout engine calculates sizes and positions. The file check catches broken links and wrong structure before you open the page. The source code checkout also checks for cut-off text and overlapping cards in a real browser.
+The command gives your assistant the drawing rules, a strict file format, and finished examples. Your assistant writes structure and text, and the layout engine sets sizes and positions. The file check catches broken links and wrong structure. A picture check then opens the page in your browser and reports cut-off text, crossed lines, and overlapping cards, so the assistant can fix them.
 
 ## Verify the facts yourself
 

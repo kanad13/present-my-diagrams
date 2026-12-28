@@ -46,11 +46,11 @@
       ]
     },
     {
-      "id": "template-guide-slide",
-      "title": "5. Template Guide & Adaptation",
+      "id": "example-guide-slide",
+      "title": "5. About This Example",
       "caption": "Open the card details for plane-separation rationale and adaptation steps.",
       "targetIds": [
-        "template-guide"
+        "example-guide"
       ]
     }
   ],
@@ -474,15 +474,15 @@
       "height": 102
     },
     {
-      "id": "template-guide",
+      "id": "example-guide",
       "kind": "textCard",
       "title": "Draw your own deployment diagram",
-      "subtitle": "This diagram is an example. Two steps draw a new one.",
+      "subtitle": "This diagram is an example. One sentence draws yours.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Install once: npm install -g present-my-diagrams",
-        "Ask your AI assistant: “Use PresentMyDiagrams to draw how we deploy, how requests run, and where analytics go.”"
+        "Open your own project in your AI assistant and ask:",
+        "“Run npx -y present-my-diagrams@latest and follow its instructions to draw how we deploy and run.”"
       ],
       "details": [
         "Split control/build, sync requests, and async pipelines into 3 horizontal labeledGroup bands.",
@@ -491,7 +491,7 @@
         "Add one slide per plane so presenters isolate one workflow without losing overall context.",
         "Drivers: Mixing CI/CD, auth, static hosting, API traffic, and async enrichment without planes causes crossing wires and unclear execution order.",
         "Layout rationale: Dedicated bands eliminate crossing edges across planes, while placing Cognito above and S3 below Client clears the horizontal API Gateway -> Fargate -> DynamoDB path and vertical API Gateway -> Kinesis path.",
-        "How to adapt: Rename AWS services to your stack (e.g., GitHub Actions, Cloud Run, Kafka, GCS). For larger systems, move CI/CD to its own file via opensDiagram. Replace or remove this Template Guide slide."
+        "How to adapt: Rename AWS services to your stack (e.g., GitHub Actions, Cloud Run, Kafka, GCS). For larger systems, move CI/CD to its own file via opensDiagram. Leave this slide out of your diagram."
       ],
       "pinned": true,
       "position": {

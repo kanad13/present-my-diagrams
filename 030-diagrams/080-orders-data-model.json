@@ -23,11 +23,11 @@
       ]
     },
     {
-      "id": "template-guide-slide",
-      "title": "2. Template Guide & Adaptation",
+      "id": "example-guide-slide",
+      "title": "2. About This Example",
       "caption": "Open the card details for schema modeling rules and adaptation steps.",
       "targetIds": [
-        "template-guide"
+        "example-guide"
       ]
     }
   ],
@@ -193,15 +193,15 @@
       "height": 192
     },
     {
-      "id": "template-guide",
+      "id": "example-guide",
       "kind": "textCard",
       "title": "Draw your own data diagram",
-      "subtitle": "This diagram is an example. Two steps draw a new one.",
+      "subtitle": "This diagram is an example. One sentence draws yours.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Install once: npm install -g present-my-diagrams",
-        "Ask your AI assistant: “Use PresentMyDiagrams to draw our billing tables and how they connect.”"
+        "Open your own project in your AI assistant and ask:",
+        "“Run npx -y present-my-diagrams@latest and follow its instructions to draw our billing tables.”"
       ],
       "details": [
         "Use databaseSchema nodes only when field names are known; write 'to confirm' for unknown types.",
@@ -209,7 +209,7 @@
         "Use edgeWithButton for cascade, retention, or soft-delete rules between tables.",
         "Keep central hub tables in the middle column so foreign-key arrows stay short and clean.",
         "Drivers: Readers must trace exact foreign-key links, cardinality (1 : N), and deletion rules directly on Slide 1.",
-        "How to adapt: Replace tables and columns with real SQL/ORM definitions, preserve 'to confirm' for unverified fields, and replace or remove this Template Guide slide."
+        "How to adapt: Replace tables and columns with real SQL/ORM definitions, preserve 'to confirm' for unverified fields, and leave this slide out of your diagram."
       ],
       "pinned": true,
       "position": {

@@ -9,7 +9,7 @@ lead: Automated tests attack the diagram file and check the release setup on eve
 
 ## The diagram file
 
-The build writes one HTML file, `dist/index.html`. This page calls it the diagram file. The file carries a Content Security Policy, which is a rule that the reader's browser enforces.
+The build writes one HTML file, `presentmydiagrams/index.html`. This page calls it the diagram file. The file carries a Content Security Policy, which is a rule that the reader's browser enforces.
 
 - **Network:**
   - The browser refuses the file's background requests to other servers.
@@ -32,10 +32,10 @@ The build writes one HTML file, `dist/index.html`. This page calls it the diagra
 | Build in a project that holds an older Vite and React        | The build succeeds                             |
 | Build, then compare the diagrams and installed packages      | No diagram changes and no package disappears   |
 | Search the built file for the folders of the build computer  | No folder path appears                         |
-| Run `pmd init` a second time on the same folder              | The command stops and changes no diagram       |
-| Run `pmd build` where another app already has a page         | The command stops and keeps that page          |
-
-`pmd` is the command that the package installs.
+| Build a second time                                          | No file changes                                |
+| Build where another tool already has a page                  | The command stops and keeps that page          |
+| Build with a broken diagram file                             | The command stops and keeps the old page       |
+| List the project folder after a build                        | Only the diagram folder has new files          |
 
 Each network attack also runs against a copy of the file with no policy. There, the attacks must reach the other server. This result shows that the policy causes the silence.
 
@@ -46,6 +46,7 @@ Each network attack also runs against a copy of the file with no policy. There, 
   - The release process stores no npm password or token.
   - The website upload uses one stored token for the hosting service, Cloudflare.
   - A maintainer approves each release.
+  - The website goes live only after the package release.
   - Each version carries a provenance record.
   - That record is a signed statement of the source code and build behind the version.
 - **Release pipeline:**

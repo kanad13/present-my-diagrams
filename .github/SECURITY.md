@@ -15,8 +15,8 @@ Only the latest version of [`present-my-diagrams` on npm](https://www.npmjs.com/
 ## Scope
 
 - **In scope:**
-  - The `pmd` command-line tool and the files in the npm package.
-  - The viewer inside `dist/index.html`, including its Content Security Policy.
+  - The `present-my-diagrams` command and the files in the npm package.
+  - The viewer inside the built page, including its Content Security Policy.
   - The website `presentmydiagrams.com`.
   - The workflow in this repository that releases and deploys.
 - **Out of scope:**
@@ -42,10 +42,10 @@ Each protection has an automated check. The check fails when the protection brea
 | Each dependency license is on an allowed list.                   | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
 | Users receive no install script except `fsevents`.               | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
 | The package itself runs no script during installation.           | [140-security-check.mjs](../090-tests/140-security-check.mjs) |
-| `pmd build` keeps the user's diagrams and packages.              | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
-| `pmd build` writes no local folder into the page.                | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
-| `pmd build` replaces only a page that it built.                  | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
-| `pmd init` does not write into a folder that holds diagrams.     | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+| `build` keeps the user's diagrams and packages.                  | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+| `build` writes no local folder into the page.                    | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+| `build` replaces only a page that it built.                      | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
+| `build` writes only into the `presentmydiagrams/` folder.        | [120-package-check.mjs](../090-tests/120-package-check.mjs)   |
 
 The [verify workflow](workflows/verify.yml) runs these checks on each push and pull request. [Security and testing](https://presentmydiagrams.com/security/) explains the checks in plain words, with their limits.
 

@@ -165,7 +165,7 @@
     {
       "id": "fixture-notes",
       "kind": "textCard",
-      "title": "About These Samples",
+      "title": "About These Examples",
       "tag": "TEXT",
       "tone": "neutral",
       "items": [

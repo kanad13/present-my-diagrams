@@ -130,9 +130,14 @@ jobs:
       - name: Publish new package version via OIDC
         run: npm publish --access public
 
+  # The website names the newest package, so it goes live only when npm serves that
+  # package: after the publish job succeeds, or when there is nothing to publish.
+  # "check-publish" runs only on a push or a manual run of main, after "verify".
   deploy:
-    needs: verify
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    needs: [verify, check-publish, publish-package]
+    if: >-
+      !cancelled() && needs.check-publish.result == 'success' &&
+      (needs.publish-package.result == 'success' || needs.check-publish.outputs.should_publish == 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:

@@ -493,7 +493,7 @@ describe('screenshot checker', () => {
     ['a changed component', write('020-app/App.tsx', 'three'), 'older than 020-app/App.tsx'],
     ['a new component', write('020-app/New.tsx', 'x'), 'older than 020-app/New.tsx'],
     ['a deleted component', (at) => fs.rmSync(at('020-app/App.tsx')), 'older than 020-app/App.tsx'],
-    ['a changed sample', write(`030-diagrams/${samples[0]}.json`, '{"a":1}'), `older than 030-diagrams/${samples[0]}.json`],
+    ['a changed example', write(`030-diagrams/${samples[0]}.json`, '{"a":1}'), `older than 030-diagrams/${samples[0]}.json`],
     ['a new diagram of the user', write('030-diagrams/060-mine.json', '{}'), null],
     ['a changed index file', write('020-app/README.md', '# New'), null],
     ['Windows line endings', write('020-app/App.tsx', 'one\r\ntwo\r\n'), null],
@@ -510,7 +510,7 @@ describe('screenshot checker', () => {
     });
   }
 
-  it('skips a workspace without the samples, and says so', () => {
+  it('skips a checkout without the examples, and says so', () => {
     const { errors, skipped } = checkTree((at) => fs.rmSync(at(`030-diagrams/${samples[0]}.json`)), false);
     assert.deepEqual(errors, []);
     assert.match(skipped, new RegExp(samples[0]));
@@ -566,6 +566,8 @@ jobs:
     ['a release that skips the platform tests', (text) => text.replace(', package-platforms', ''), 'wait for the "package-platforms"'],
     ['a release that skips the checks', (text) => text.replace('[verify, ', '['), 'wait for the "verify"'],
     ['a deploy that skips the checks', (text) => `${text}  deploy:\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`, '"deploy" does not wait'],
+    ['a deploy that skips the release', (text) => `${text}  deploy:\n    needs: verify\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`, 'wait for the "release"'],
+    ['a deploy that ignores a failed release', (text) => `${text}  deploy:\n    needs: [verify, release]\n    if: \${'{'}{ !cancelled() }}\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`, 'after a failed release'],
     ['a risky trigger', (text) => text.replace('jobs:', 'on: pull_request_target\njobs:'), 'pull_request_target'],
     ['event text in a command', (text) => text.replace('npm publish', 'echo ${{ github.event.head_commit.message }}'), 'reaches a command'],
     ['an unpinned wrangler', (text) => text.replace('npm publish', `x\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0`), 'wrangler version'],
@@ -579,7 +581,7 @@ jobs:
 
   for (const [name, change] of [
     ['a release that names its jobs as a block list', (text) => text.replace('[verify, package-platforms]', '\n      - verify\n      - package-platforms')],
-    ['a deploy with a pinned wrangler', (text) => `${text}  deploy:\n    needs: verify\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`],
+    ['a deploy with a pinned wrangler', (text) => `${text}  deploy:\n    needs: [verify, release]\n    steps:\n      - uses: cloudflare/wrangler-action@${'b'.repeat(40)} # v4.0.0\n        with:\n          wranglerVersion: '4.0.0'\n`],
     ['an audit that stops at moderate', (text) => text.replace('=high', '=moderate')],
     ['an audit that stops at low', (text) => text.replace('=high', '=low')],
     ['a comment that names a risky trigger', (text) => `# never pull_request_target\n${text}`],

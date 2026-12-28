@@ -11,17 +11,17 @@ lead: The tool is free, runs on your own computers, and needs no account or vend
 
 | Step                      | Where it runs        | What it connects to                             |
 | :------------------------ | :------------------- | :---------------------------------------------- |
-| Install                   | Your computer        | The npm package registry or your company mirror |
+| Start                     | Your computer        | The npm package registry or your company mirror |
 | Edit with an AI assistant | Your AI assistant    | Whatever your AI provider uses                  |
 | Arrange, check, and build | Your computer        | Nothing                                         |
-| Export a PDF              | Your computer        | Nothing, after a one-time browser download      |
+| Export a PDF              | Your computer        | Nothing                                         |
 | Read a diagram            | The reader's browser | Nothing, unless the reader selects a link       |
 
 PresentMyDiagrams collects no usage data.
 
 ## The diagram file blocks outside requests
 
-The build writes one HTML file, `dist/index.html`. This page calls it the diagram file. The file carries a rule that the reader's browser enforces.
+The build writes one HTML file, `presentmydiagrams/index.html`. This page calls it the diagram file. The file carries a rule that the reader's browser enforces.
 
 - **What the rule stops:**
   - The file cannot contact other servers in the background.
@@ -61,7 +61,7 @@ PresentMyDiagrams uses the [MIT license](https://github.com/kanad13/present-my-d
 | Part                                     | What it holds                                             | Licenses                                                                |
 | :--------------------------------------- | :-------------------------------------------------------- | :---------------------------------------------------------------------- |
 | The diagram file                         | React, React Flow, parts of D3, Zustand, and Tailwind CSS | MIT, ISC, BSD-3-Clause                                                  |
-| Build tools on the computer that builds  | Vite and related tools                                    | Mostly MIT, also ISC, BSD-3-Clause, Apache-2.0, BlueOak-1.0.0, and 0BSD |
+| Build tools on the computer that builds  | Vite, `playwright-core`, and related tools                | Mostly MIT, also ISC, BSD-3-Clause, Apache-2.0, BlueOak-1.0.0, and 0BSD |
 | Build tool to check with your legal team | `elkjs`, which arranges the boxes                         | EPL-2.0                                                                 |
 | Build tool to check with your legal team | `lightningcss`, which processes styles                    | MPL-2.0                                                                 |
 
@@ -77,23 +77,22 @@ npm sbom --sbom-format cyclonedx
 
 - **To create diagrams:**
   - Install Node.js 22.12 or newer.
-  - Install the package with npm.
+  - Allow `npx` to get the package from npm or your mirror.
   - The project does not test the pnpm or Yarn installers.
 - **To read diagrams:**
   - Use a current browser.
   - Release tests run in Chromium, the open-source base of Chrome.
   - The maintainer also tests the Safari engine on a Mac.
   - No release test runs in Firefox or Edge.
-- **To export a PDF:**
-  - Add the `playwright` package.
-  - Playwright downloads a browser from its own server.
-  - Playwright can use an installed Chrome or Edge when your network blocks that download.
+- **For PDF files and the picture check:**
+  - Both use the Chrome or Edge that is already installed.
+  - They download no browser.
 
 ## Behind a firewall
 
 - **Installing:**
   - Point npm at your company mirror.
-  - Without a mirror, copy the installed `node_modules` folder from a connected computer.
+  - Without a mirror, install the package on a connected computer and copy its `node_modules` folder.
   - That computer needs the same operating system and processor.
 - **Working offline:**
   - Building and reading need no internet connection.

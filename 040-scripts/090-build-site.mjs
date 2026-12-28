@@ -2,12 +2,14 @@
  * Builds the static website for presentmydiagrams.com into `dist-site/`.
  *
  * Purpose:
- *   Publishes a plain-language home page, short guides, the website's privacy and
- *   legal notices, and a byte-identical copy of the offline viewer at `/demo/`.
+ *   Publishes a plain-language home page, short guides, one page per example, the
+ *   website's privacy and legal notices, and a byte-identical copy of the offline
+ *   viewer at `/demo/`.
  *
  * Invariants:
  *   - Every link opens in a new tab and sends no referrer.
  *   - A page links to each destination once.
+ *   - Every sentence that a reader copies runs the command of the published package.
  *   - Pages stay readable with scripts disabled; `assets/site.js` adds theme toggle and copy buttons. Only videos load from another host, and only when a reader plays one.
  *   - Guide Markdown uses absolute site URLs, which the build makes root-relative.
  *
@@ -17,7 +19,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { MADE_WITH, TOOL_AUTHOR_URL } from './040-credits.mjs';
-import { DIST_HTML, ROOT, assertFreshBuild, isCommand } from './060-project-files.mjs';
+import { DIST_HTML, ROOT, START_SENTENCE, USER_COMMAND, assertFreshBuild, isCommand } from './060-project-files.mjs';
 import DEMO from '../demo-video.config.mjs';
 
 export const SITE_ORIGIN = 'https://presentmydiagrams.com';
@@ -25,12 +27,12 @@ export const SITE_DIR = path.join(ROOT, 'dist-site');
 const SITE_SRC = path.join(ROOT, '050-site');
 const GUIDES_SRC = path.join(SITE_SRC, '010-guides');
 const ASSETS_SRC = path.join(SITE_SRC, '020-assets');
-const PREVIEWS_SRC = path.join(SITE_SRC, '030-template-previews');
+const PREVIEWS_SRC = path.join(SITE_SRC, '030-example-previews');
 const DIAGRAMS_SRC = path.join(ROOT, '030-diagrams');
 const SHOTS_SRC = path.join(ROOT, '010-docs', '010-assets');
 
-/** Metadata for every reusable template page rendered under `/templates/<slug>/`. */
-const TEMPLATE_META = {
+/** Metadata for every example page under `/examples/<slug>/`. `prompt` completes the sentence that a reader copies. */
+const EXAMPLE_META = {
   '030-c4-container': {
     slug: 'c4-container',
     category: 'Architecture',
@@ -39,7 +41,7 @@ const TEMPLATE_META = {
     h1: 'Draw C4 container diagrams with AI',
     seoDescription: 'Use AI to draw interactive C4 Level 2 container architecture diagrams with system boundaries, actors, and protocol labels in one offline HTML file.',
     summary: 'Level 2 runtime boundary separating people, external systems, owned containers, and protocol labels.',
-    prompt: 'Use 030-c4-container as a template. Replace Status Dashboard with our Analytics Platform: React web app, Go API, Redis cache, and Postgres DB.',
+    prompt: 'draw our analytics platform: a React web app, a Go API, a Redis cache, and a Postgres database',
   },
   '040-multi-az-vpc': {
     slug: 'multi-az-vpc',
@@ -49,7 +51,7 @@ const TEMPLATE_META = {
     h1: 'Draw Multi-AZ VPC diagrams with AI',
     seoDescription: 'Use AI to draw active-standby cloud VPC architecture diagrams across availability zones with subnet tiers, replication, and failover rules.',
     summary: 'Active-standby VPC spanning two availability zones with DMZ/private tiers, sync replication, and failover policy.',
-    prompt: 'Adapt 040-multi-az-vpc for our production VPC (10.20.0.0/16) in eu-central-1a and eu-central-1b with RDS Postgres Multi-AZ.',
+    prompt: 'draw our production VPC (10.20.0.0/16) in eu-central-1a and eu-central-1b with RDS Postgres Multi-AZ',
   },
   '050-multi-plane-cloud-app': {
     slug: 'multi-plane-cloud-app',
@@ -59,7 +61,7 @@ const TEMPLATE_META = {
     h1: 'Draw multi-plane cloud system diagrams with AI',
     seoDescription: 'Use AI to separate CI/CD build pipelines, live API requests, and async telemetry streams into clean horizontal planes.',
     summary: 'Separates CI/CD build pipelines, synchronous API traffic, and async telemetry enrichment into three horizontal bands.',
-    prompt: 'Adapt 050-multi-plane-cloud-app for GitHub Actions deploys, Cloud Run API traffic, and Pub/Sub analytics streaming.',
+    prompt: 'draw our GitHub Actions deploys, Cloud Run API traffic, and Pub/Sub analytics stream',
   },
   '060-microservices-event-driven': {
     slug: 'microservices-event-driven',
@@ -69,7 +71,7 @@ const TEMPLATE_META = {
     h1: 'Draw event-driven microservices diagrams with AI',
     seoDescription: 'Use AI to draw event-driven microservices architectures with async queues, database-per-service ownership, and observability boundaries.',
     summary: 'Async queue ingress, workflow fan-out, database-per-service stores, and a side Platform & Observability group.',
-    prompt: 'Use 060-microservices-event-driven to map our checkout service: SQS queue, OrderOrchestrator, Inventory, Billing, and Shipping services.',
+    prompt: 'draw our checkout services: an SQS queue, an order orchestrator, inventory, billing, and shipping',
   },
   '070-dual-path-rag-pipeline': {
     slug: 'dual-path-rag-pipeline',
@@ -79,7 +81,7 @@ const TEMPLATE_META = {
     h1: 'Draw RAG pipeline architecture diagrams with AI',
     seoDescription: 'Use AI to compare managed and custom RAG ingestion pipelines converging on multimodal retrieval in one interactive diagram.',
     summary: 'Compares managed ingestion (Path A) and custom indexing (Path B) converging on shared multimodal retrieval.',
-    prompt: 'Adapt 070-dual-path-rag-pipeline to compare AWS Bedrock Knowledge Bases against a custom OpenSearch + Lambda ingestion pipeline.',
+    prompt: 'compare AWS Bedrock Knowledge Bases with our own OpenSearch and Lambda pipeline',
   },
   '080-orders-data-model': {
     slug: 'orders-data-model',
@@ -89,7 +91,7 @@ const TEMPLATE_META = {
     h1: 'Draw entity-relationship (ER) diagrams with AI',
     seoDescription: 'Use AI to draw interactive entity-relationship (ER) database diagrams with field-to-field primary and foreign key links and cascade rules.',
     summary: 'Entity-relationship schema connecting primary and foreign key ports directly with cascade policy rules.',
-    prompt: 'Adapt 080-orders-data-model for our billing schema: accounts, subscriptions, invoices, and payment_events. Mark unknown types to confirm.',
+    prompt: 'draw our billing tables: accounts, subscriptions, invoices, and payment events',
   },
   '090-cross-functional-swimlane': {
     slug: 'cross-functional-swimlane',
@@ -99,7 +101,7 @@ const TEMPLATE_META = {
     h1: 'Draw cross-functional swimlane flowcharts with AI',
     seoDescription: 'Use AI to draw swimlane process flowcharts showing team ownership, approval gates, and rework loops without crossing lines.',
     summary: 'Four horizontal team lanes with decision gates, clear upward corridors, and a bottom rework loop.',
-    prompt: 'Use 090-cross-functional-swimlane to map vendor onboarding across Requester, Procurement, Security, and Finance with a remediation loop.',
+    prompt: 'draw our vendor onboarding across Requester, Procurement, Security, and Finance',
   },
   '100-release-promotion-policy': {
     slug: 'release-promotion-policy',
@@ -109,7 +111,7 @@ const TEMPLATE_META = {
     h1: 'Draw Git branching and release workflow diagrams with AI',
     seoDescription: 'Use AI to draw release promotion policy diagrams with merge gates, hotfix paths, and dashed backport return flows.',
     summary: 'Six-card Git promotion state flow with merge gate buttons, hotfix path, and dashed backport return.',
-    prompt: 'Adapt 100-release-promotion-policy for our trunk-based repo: main, canary, prod, hotfix branch, and required CI/QA gates.',
+    prompt: 'draw how our changes get from a branch to production, with the CI and QA gates',
   },
   '110-presentation-slide-layouts': {
     slug: 'presentation-slide-layouts',
@@ -119,7 +121,7 @@ const TEMPLATE_META = {
     h1: 'Build technical presentation slide decks with AI',
     seoDescription: 'Use AI to build interactive presentation slide decks featuring executive summaries, comparisons, split diagrams, reveals, and roadmaps.',
     summary: 'Five presentation slide layouts: summary, two-column comparison, stacked split flow, progressive reveal, and roadmap.',
-    prompt: 'Copy Slides 1, 2, and 3 from 110-presentation-slide-layouts to build a 3-slide RFC deck comparing our caching options.',
+    prompt: 'make three slides that compare our caching options',
   },
   '990-building-blocks': {
     slug: 'building-block-reference',
@@ -129,7 +131,7 @@ const TEMPLATE_META = {
     h1: 'Diagram building blocks: cards, tables, groups, and ports',
     seoDescription: 'Explore every supported node kind, handle kind, edge kind, and semantic tone inside PresentMyDiagrams.',
     summary: 'Visual reference showing every supported node kind, handle kind, edge kind, and tone in one compact file.',
-    prompt: 'Inspect 990-building-blocks before adding custom diagrams so every card, port, and animated edge follows the closed schema.',
+    prompt: 'draw our system with the card and line types that fit it',
   },
 };
 
@@ -365,9 +367,9 @@ function renderPage({ title, description, route, ogType = 'website', graph, body
       const active = route === `/${p.slug}/`;
       return link(`/${p.slug}/`, escapeHtml(p.nav), active ? 'nav-active' : '', active);
     });
-  const templatesActive = route.startsWith('/templates/');
+  const examplesActive = route.startsWith('/examples/');
   const nav = [
-    link('/templates/', 'Templates', templatesActive ? 'nav-active' : '', templatesActive),
+    link('/examples/', 'Examples', examplesActive ? 'nav-active' : '', examplesActive),
     ...guideNav,
   ];
   if (route !== '/') nav.push(link(MADE_WITH.repository, 'GitHub'));
@@ -428,18 +430,19 @@ export function loadGuides() {
     .sort((a, b) => a.order - b.order);
 }
 
-/** Loads the templates that `TEMPLATE_META` lists from `030-diagrams/`. */
-export function loadTemplates() {
-  return Object.entries(TEMPLATE_META).map(([id, meta]) => {
+/** Loads the examples that `EXAMPLE_META` lists from `030-diagrams/`. */
+export function loadExamples() {
+  return Object.entries(EXAMPLE_META).map(([id, meta]) => {
     const file = `${id}.json`;
     const doc = JSON.parse(fs.readFileSync(path.join(DIAGRAMS_SRC, file), 'utf8'));
-    const guideNode = doc.nodes.find((n) => n.id === 'template-guide');
+    const guideNode = doc.nodes.find((n) => n.id === 'example-guide');
+    // The card's bullets repeat the sentence that the page already shows, so only its notes are rules.
     const rules = guideNode
-      ? [...(guideNode.items ?? []), ...(guideNode.details ?? [])]
+      ? [...(guideNode.details ?? [])]
       : [
           'Includes all five node kinds: baseCard, databaseSchema, placeholder, labeledGroup, and textCard.',
           'Includes all three handle kinds (base, labeled, button) and all four edge kinds.',
-          'Keep this reference file when deleting sample diagrams so AI agents have a live contract example.',
+          'Your AI assistant can print this file as a complete reference before it draws.',
         ];
     return {
       id,
@@ -448,25 +451,25 @@ export function loadTemplates() {
       title: doc.title,
       subtitle: doc.subtitle || meta.summary,
       slidesCount: doc.slides?.length ?? 0,
-      nodesCount: doc.nodes.filter((n) => n.id !== 'template-guide').length,
+      nodesCount: doc.nodes.filter((n) => n.id !== 'example-guide').length,
       edgesCount: doc.edges.length,
       rules,
     };
   });
 }
 
-function templateGrid(templates) {
-  return `<div id="all-templates" class="template-grid">${templates
+function exampleGrid(examples) {
+  return `<div id="all-examples" class="example-grid">${examples
     .map(
-      (t) => `<article class="template-card">
-        <img class="template-thumb" src="/assets/templates/${escapeHtml(t.slug)}.png" alt="${escapeHtml(t.title)} diagram preview" width="1280" height="720" loading="lazy" />
-        <div class="template-body">
-          <span class="template-tag">${escapeHtml(t.category)}</span>
+      (t) => `<article class="example-card">
+        <img class="example-thumb" src="/assets/examples/${escapeHtml(t.slug)}.png" alt="${escapeHtml(t.title)} diagram preview" width="1280" height="720" loading="lazy" />
+        <div class="example-body">
+          <span class="example-tag">${escapeHtml(t.category)}</span>
           <h2>${escapeHtml(t.title)}</h2>
           <p>${escapeHtml(t.summary)}</p>
-          <div class="template-actions">
-            ${link(`/templates/${t.slug}/`, 'Template guide', 'template-link')}
-            ${link(`/demo/#/${t.demoAddress}`, 'Open in demo', 'template-link secondary')}
+          <div class="example-actions">
+            ${link(`/examples/${t.slug}/`, 'About this example', 'example-link')}
+            ${link(`/demo/#/${t.demoAddress}`, 'Open in demo', 'example-link secondary')}
           </div>
         </div>
       </article>`
@@ -474,49 +477,49 @@ function templateGrid(templates) {
     .join('')}</div>`;
 }
 
-function templatesIndexBody(templates) {
+function examplesIndexBody(examples) {
   return `
     <article class="article-wide">
-      <h1>Diagram and slide templates</h1>
-      <p class="lead">Every template ships inside the offline viewer. Open one in the live demo, then copy its prompt so your AI assistant adapts it to your system.</p>
-      ${templateGrid(templates)}
+      <h1>Example diagrams and slides</h1>
+      <p class="lead">Each example is finished and clickable. Open one in the live demo, then copy its sentence to get one about your own subject.</p>
+      ${exampleGrid(examples)}
     </article>`;
 }
 
-function templateDetailBody(template, allTemplates) {
-  const related = allTemplates.filter((t) => t.id !== template.id).slice(0, 4);
+function exampleDetailBody(example, allExamples) {
+  const related = allExamples.filter((t) => t.id !== example.id).slice(0, 4);
   return `
     <article class="article">
-      <p class="template-tag">${escapeHtml(template.category)}</p>
-      <h1>${escapeHtml(template.h1)}</h1>
-      <p class="lead">${escapeHtml(template.seoDescription)}</p>
-      <p>${link(`/demo/#/${template.demoAddress}`, 'Open in live demo', 'button')}</p>
+      <p class="example-tag">${escapeHtml(example.category)}</p>
+      <h1>${escapeHtml(example.h1)}</h1>
+      <p class="lead">${escapeHtml(example.seoDescription)}</p>
+      <p>${link(`/demo/#/${example.demoAddress}`, 'Open in live demo', 'button')}</p>
       <figure>
-        <img class="shot" src="/assets/templates/${escapeHtml(template.slug)}.png" alt="${escapeHtml(template.h1)} preview in PresentMyDiagrams" width="1280" height="720" />
-        <figcaption>${escapeHtml(template.subtitle)}</figcaption>
+        <img class="shot" src="/assets/examples/${escapeHtml(example.slug)}.png" alt="${escapeHtml(example.h1)} preview in PresentMyDiagrams" width="1280" height="720" />
+        <figcaption>${escapeHtml(example.subtitle)}</figcaption>
       </figure>
-      <h2>Prompt to adapt this template</h2>
-      <p>Run <code>npm install -g present-my-diagrams</code> once. Then give this to your AI assistant.</p>
-      <pre class="prompt-block"><code>${escapeHtml(templatePrompt(template))}</code></pre>
+      <h2>Ask for one like it</h2>
+      <p>Open your project in your AI assistant and give it this sentence.</p>
+      <pre class="prompt-block"><code>${escapeHtml(examplePrompt(example))}</code></pre>
       <h2>Design and layout rules</h2>
-      <ul class="points">${template.rules.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
+      <ul class="points">${example.rules.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
       <h2>Structure at a glance</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Property</th><th>Value</th></tr></thead>
           <tbody>
-            <tr><td>Slides</td><td>${template.slidesCount > 0 ? template.slidesCount : 'Overview canvas'}</td></tr>
-            <tr><td>Cards and groups</td><td>${template.nodesCount}</td></tr>
-            <tr><td>Connections</td><td>${template.edgesCount}</td></tr>
-            <tr><td>Source file</td><td><code>030-diagrams/${escapeHtml(template.file)}</code></td></tr>
+            <tr><td>Slides</td><td>${example.slidesCount > 0 ? example.slidesCount : 'Overview canvas'}</td></tr>
+            <tr><td>Cards and groups</td><td>${example.nodesCount}</td></tr>
+            <tr><td>Connections</td><td>${example.edgesCount}</td></tr>
+            <tr><td>Print the file</td><td><code>${USER_COMMAND} example ${escapeHtml(example.id)}</code></td></tr>
           </tbody>
         </table>
       </div>
     </article>
     <section class="narrow">
-      <h2>More templates</h2>
+      <h2>More examples</h2>
       <ul class="guide-list">${related
-        .map((r) => `<li>${link(`/templates/${r.slug}/`, escapeHtml(r.h1))}<span>${escapeHtml(r.summary)}</span></li>`)
+        .map((r) => `<li>${link(`/examples/${r.slug}/`, escapeHtml(r.h1))}<span>${escapeHtml(r.summary)}</span></li>`)
         .join('')}</ul>
     </section>`;
 }
@@ -538,11 +541,12 @@ const HOME_FEATURES = [
   ['Share or print', 'Send the file, or export a PDF with one page per slide.'],
 ];
 
-/** The prompt a reader copies. It names the tool, because an assistant that is not told draws something else. */
-const templatePrompt = (template) => `Use PresentMyDiagrams. ${template.prompt}`;
+/** The sentence a reader copies. It names the command, so the assistant reads the drawing rules first. */
+const examplePrompt = (example) =>
+  `Run ${USER_COMMAND} and follow its instructions to ${example.prompt}, like its ${example.id} example.`;
 
-/** Templates on the home page, named by the job a visitor has. */
-const HOME_TEMPLATES = [
+/** Examples on the home page, named by the job a visitor has. */
+const HOME_EXAMPLES = [
   ['040-multi-az-vpc', 'Show where your system runs'],
   ['080-orders-data-model', 'Explain how your data fits together'],
   ['110-presentation-slide-layouts', 'Pitch a proposal as slides'],
@@ -556,6 +560,7 @@ const HOME_TEMPLATES = [
 
 /** Short answers for readers that take the site as text, in `llms-full.txt`. */
 const COMMON_QUESTIONS = [
+  ['How do I draw my own diagram?', `Open your project in an AI coding assistant and say: "${START_SENTENCE}" The page it builds holds only your diagrams.`],
   ['Is it really free?', 'Yes. PresentMyDiagrams uses the MIT license for personal and work use. Your AI assistant may charge its own fee.'],
   ['What do I need?', 'Node.js 22.12 or newer and an AI coding assistant such as Claude Code, Codex, or Cursor.'],
   ['Where do my diagrams go?', 'Nowhere unless you move them. Diagrams stay on your computer as JSON files and one offline HTML file. A cloud AI assistant still sends what it reads to its provider.'],
@@ -567,18 +572,18 @@ function localVideo(name, label, extra = 'controls preload="none"') {
   return `<figure><video class="shot" ${extra} muted playsinline width="1280" height="720" poster="/assets/${name}.jpg" aria-label="${escapeHtml(label)}" src="/assets/${name}.mp4"></video></figure>`;
 }
 
-function homeBody(templates) {
+function homeBody(examples) {
   const card = ([id, job]) => {
-    const t = templates.find((each) => each.id === id);
+    const t = examples.find((each) => each.id === id);
     return `<li class="pick">
-      <div class="pick-shot"><img src="/assets/templates/${t.slug}.png" alt="${escapeHtml(t.title)} template" width="1280" height="720" /></div>
+      <div class="pick-shot"><img src="/assets/examples/${t.slug}.png" alt="${escapeHtml(t.title)} example" width="1280" height="720" /></div>
       <h3>${escapeHtml(job)}</h3>
-      <p>${link(`/demo/#/${t.demoAddress}`, 'Try it', 'pick-try')} ${link(`/templates/${t.slug}/`, 'See the prompt')}</p>
+      <p>${link(`/demo/#/${t.demoAddress}`, 'Try it', 'pick-try')} ${link(`/examples/${t.slug}/`, 'See the sentence')}</p>
     </li>`;
   };
   return `
     <section class="hero">
-      <p class="eyebrow">Free add-on for Claude Code, Codex, and Cursor</p>
+      <p class="eyebrow">Free tool for Claude Code, Codex, and Cursor</p>
       <h1>Type one sentence. Present the picture.</h1>
       <p class="lead">Your AI coding assistant draws the diagram. You get one file to open in your browser, click through, and present.</p>
       <p class="actions">${link('/demo/', 'Try the live example', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
@@ -587,11 +592,10 @@ function homeBody(templates) {
     </section>
 
     <section class="col" id="quickstart">
-      <h2>Draw your own diagram in two steps</h2>
-      <ol class="duo">
-        <li><h3>1. Install the package</h3><pre><code>npm install -g present-my-diagrams</code></pre><p>You need Node.js 22.12 or newer.</p></li>
-        <li><h3>2. Ask your AI assistant</h3><p class="ask">Ask it to draw diagrams or slides with PresentMyDiagrams.</p><p>Works in Claude Code, Codex, and Cursor.</p></li>
-      </ol>
+      <h2>Draw your own in one sentence</h2>
+      <p>Open your project in your AI assistant and give it this. Change the last words to what you want drawn.</p>
+      <pre class="prompt-block"><code>${escapeHtml(START_SENTENCE)}</code></pre>
+      <p>You get <code>presentmydiagrams/index.html</code> in your project, with your diagrams only. There is nothing to install first. You need Node.js 22.12 or newer.</p>
     </section>
 
     <section class="col">
@@ -600,8 +604,8 @@ function homeBody(templates) {
     </section>
 
     <section class="col">
-      <h2>Start from what you need to explain</h2>
-      <ul class="picks">${HOME_TEMPLATES.map(card).join('')}</ul>
+      <h2>See an example of what you need to explain</h2>
+      <ul class="picks">${HOME_EXAMPLES.map(card).join('')}</ul>
     </section>
 
     <section class="col">
@@ -688,17 +692,19 @@ export function buildSite() {
   };
 
   write('demo/index.html', fs.readFileSync(DIST_HTML));
+  // Addresses that people already saved keep working.
+  write('_redirects', '/templates /examples/ 301\n/templates/ /examples/ 301\n/templates/* /examples/:splat 301\n');
   for (const [source, target] of Object.entries(ASSETS)) {
     write(target, fs.readFileSync(path.join(ASSETS_SRC, source)));
   }
 
   const guides = loadGuides();
-  const templates = loadTemplates();
+  const examples = loadExamples();
   for (const [source, name] of Object.entries(SHOTS)) {
     write(`assets/${name}`, fs.readFileSync(path.join(SHOTS_SRC, source)));
   }
-  for (const t of templates) {
-    write(`assets/templates/${t.slug}.png`, fs.readFileSync(path.join(PREVIEWS_SRC, `${t.id}.png`)));
+  for (const t of examples) {
+    write(`assets/examples/${t.slug}.png`, fs.readFileSync(path.join(PREVIEWS_SRC, `${t.id}.png`)));
   }
 
   const author = { '@type': 'Person', name: MADE_WITH.creator, url: AUTHOR_URL };
@@ -726,38 +732,38 @@ export function buildSite() {
           author,
         },
       ],
-      body: homeBody(templates),
+      body: homeBody(examples),
     })
   );
 
   write(
-    'templates/index.html',
+    'examples/index.html',
     renderPage({
-      title: `Diagram and slide templates | ${MADE_WITH.tool}`,
-      description: 'Browse all 10 reusable diagram, cloud, AI, data model, workflow, and presentation slide templates included in PresentMyDiagrams.',
-      route: '/templates/',
+      title: `Example diagrams and slides | ${MADE_WITH.tool}`,
+      description: 'See 10 finished examples of cloud, AI, data model, workflow, and slide diagrams drawn with PresentMyDiagrams.',
+      route: '/examples/',
       graph: [
-        { '@type': 'CollectionPage', name: 'Diagram and slide templates', url: `${SITE_ORIGIN}/templates/` },
+        { '@type': 'CollectionPage', name: 'Example diagrams and slides', url: `${SITE_ORIGIN}/examples/` },
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Templates', item: `${SITE_ORIGIN}/templates/` },
+            { '@type': 'ListItem', position: 2, name: 'Examples', item: `${SITE_ORIGIN}/examples/` },
           ],
         },
       ],
-      body: templatesIndexBody(templates),
+      body: examplesIndexBody(examples),
     })
   );
 
-  for (const t of templates) {
-    const url = `${SITE_ORIGIN}/templates/${t.slug}/`;
+  for (const t of examples) {
+    const url = `${SITE_ORIGIN}/examples/${t.slug}/`;
     write(
-      `templates/${t.slug}/index.html`,
+      `examples/${t.slug}/index.html`,
       renderPage({
         title: `${t.seoTitle} | ${MADE_WITH.tool}`,
         description: t.seoDescription,
-        route: `/templates/${t.slug}/`,
+        route: `/examples/${t.slug}/`,
         ogType: 'article',
         graph: [
           { '@type': 'TechArticle', headline: t.h1, description: t.seoDescription, url, author },
@@ -765,12 +771,12 @@ export function buildSite() {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
-              { '@type': 'ListItem', position: 2, name: 'Templates', item: `${SITE_ORIGIN}/templates/` },
+              { '@type': 'ListItem', position: 2, name: 'Examples', item: `${SITE_ORIGIN}/examples/` },
               { '@type': 'ListItem', position: 3, name: t.title, item: url },
             ],
           },
         ],
-        body: templateDetailBody(t, templates),
+        body: exampleDetailBody(t, examples),
       })
     );
   }
@@ -840,8 +846,8 @@ export function buildSite() {
   const pages = [
     ['/', [script, '050-site']],
     ['/demo/', ['020-app', '030-diagrams', 'index.html']],
-    ['/templates/', [script, '030-diagrams', '050-site/030-template-previews']],
-    ...templates.map((t) => [`/templates/${t.slug}/`, [`030-diagrams/${t.file}`]]),
+    ['/examples/', [script, '030-diagrams', '050-site/030-example-previews']],
+    ...examples.map((t) => [`/examples/${t.slug}/`, [`030-diagrams/${t.file}`]]),
     ...guides.map((g) => [`/${g.slug}/`, [`050-site/010-guides/${g.file}`]]),
     ...notices.map((n) => [`/${n.slug}/`, [script]]),
   ];
@@ -867,21 +873,25 @@ ${pages
   for (const name of played) write(`assets/video-${name}.jpg`, fs.readFileSync(poster(name)));
   const list = (entries) => entries.map((g) => `- [${g.h1}](${SITE_ORIGIN}/${g.slug}/): ${g.description}`).join('\n');
   const raw = `${MADE_WITH.repository.replace('github.com', 'raw.githubusercontent.com')}/main`;
-  const templateList = templates.map((t) => `- [${t.h1}](${SITE_ORIGIN}/templates/${t.slug}/): ${t.seoDescription}`).join('\n');
+  const exampleList = examples.map((t) => `- [${t.h1}](${SITE_ORIGIN}/examples/${t.slug}/): ${t.seoDescription}`).join('\n');
   write(
     'llms.txt',
     `# ${MADE_WITH.tool}
 
 > ${homeDescription}
 
+## Start
+
+Open a project in an AI coding assistant and say: "${START_SENTENCE}"
+
 ## Pages
 
-- [Diagram and slide templates](${SITE_ORIGIN}/templates/): All 10 bundled templates with live demo links and AI prompts.
+- [Example diagrams and slides](${SITE_ORIGIN}/examples/): All 10 examples with live demo links and the sentence to copy.
 ${list(guides.filter((g) => g.nav))}
 
-## Templates
+## Examples
 
-${templateList}
+${exampleList}
 
 ## Guides
 
@@ -892,7 +902,7 @@ ${list(guides.filter((g) => !g.nav))}
 - [Text of every page in one file](${SITE_ORIGIN}/llms-full.txt)
 - [README](${raw}/README.md)
 - [User guide](${raw}/010-docs/030-user-guide.md)
-- [Rules for AI agents that create diagrams](${raw}/030-diagrams/AGENTS.md)
+- [Rules for AI agents that create diagrams](${raw}/030-diagrams/120-authoring-rules.md)
 - [Source code, MIT license](${MADE_WITH.repository})
 - [Live demo](${SITE_ORIGIN}/demo/): needs JavaScript.
 `
@@ -905,7 +915,7 @@ ${list(guides.filter((g) => !g.nav))}
       `# ${MADE_WITH.tool}\n\n${homeDescription}`,
       `## Features\n\n${HOME_FEATURES.map(([h, t]) => `- ${h}: ${t}`).join('\n')}`,
       `## Common questions\n\n${COMMON_QUESTIONS.map(([q, a]) => `${q}\n${a}`).join('\n\n')}`,
-      `# Diagram and slide templates\n\nURL: ${SITE_ORIGIN}/templates/\n\n${templates.map((t) => `## ${t.h1}\nURL: ${SITE_ORIGIN}/templates/${t.slug}/\n${t.seoDescription}\nPrompt: ${templatePrompt(t)}\n${t.rules.map((r) => `- ${r}`).join('\n')}`).join('\n\n')}`,
+      `# Example diagrams and slides\n\nURL: ${SITE_ORIGIN}/examples/\n\n${examples.map((t) => `## ${t.h1}\nURL: ${SITE_ORIGIN}/examples/${t.slug}/\n${t.seoDescription}\nSentence: ${examplePrompt(t)}\n${t.rules.map((r) => `- ${r}`).join('\n')}`).join('\n\n')}`,
       ...guides.map((g) => `# ${g.h1}\n\nURL: ${SITE_ORIGIN}/${g.slug}/\n\n${g.lead}\n\n${plain(g.body)}`),
     ].join('\n\n') + '\n'
   );

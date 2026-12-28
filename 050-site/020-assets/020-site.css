@@ -157,16 +157,16 @@ th, td { border-bottom: 1px solid var(--line); padding: 0.6rem 0.75rem; text-ali
 .article-wide { margin: 3rem auto 0; }
 .article-wide h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); }
 .article-wide .lead { margin-left: 0; }
-.template-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1.5rem; margin-top: 2rem; }
-.template-card { display: flex; flex-direction: column; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-radius: 0.9rem; }
-.template-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--bg); }
-.template-body { display: flex; flex-direction: column; flex: 1; padding: 1.15rem 1.25rem; }
-.template-tag { display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 0.2rem 0.55rem; border-radius: 999px; margin-bottom: 0.55rem; }
-.template-card h2 { font-size: 1.15rem; margin: 0 0 0.4rem; }
-.template-card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.93rem; line-height: 1.5; flex: 1; }
-.template-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.template-link { display: inline-block; font-size: 0.88rem; font-weight: 600; text-decoration: none; padding: 0.42rem 0.9rem; border-radius: 0.45rem; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
-.template-link.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+.example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.example-card { display: flex; flex-direction: column; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-radius: 0.9rem; }
+.example-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--bg); }
+.example-body { display: flex; flex-direction: column; flex: 1; padding: 1.15rem 1.25rem; }
+.example-tag { display: inline-block; align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 0.2rem 0.55rem; border-radius: 999px; margin-bottom: 0.55rem; }
+.example-card h2 { font-size: 1.15rem; margin: 0 0 0.4rem; }
+.example-card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.93rem; line-height: 1.5; flex: 1; }
+.example-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.example-link { display: inline-block; font-size: 0.88rem; font-weight: 600; text-decoration: none; padding: 0.42rem 0.9rem; border-radius: 0.45rem; background: var(--accent); color: var(--on-accent); white-space: nowrap; }
+.example-link.secondary { background: var(--bg); color: var(--text); border: 1px solid var(--line); }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-top: 6rem; padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 .footer-links { display: flex; gap: 1.25rem; }
 

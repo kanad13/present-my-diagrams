@@ -19,11 +19,17 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { build } from 'esbuild';
-import { computeDiagramLayout, estimateGroupLabelMinWidth, estimateNodeSize, findLoopEdges } from '../040-scripts/010-layout.mjs';
+import {
+  computeDiagramLayout,
+  estimateGroupLabelMinWidth,
+  estimateNodeSize,
+  findLoopEdges,
+  getLayerGap,
+} from '../040-scripts/010-layout.mjs';
 import { blockNetwork, launchChromium, listCachedChromium } from '../040-scripts/030-browser.mjs';
 import { MADE_WITH, stampCredit } from '../040-scripts/040-credits.mjs';
-import { ROOT, SCHEMA_FILE, assertFreshBuild, listDiagramIds, readDiagrams } from '../040-scripts/060-project-files.mjs';
-import { countColumns, getAppendixSpace, getPillPadding, getPillRowWidth } from '../020-app/cardMetrics.mjs';
+import { ROOT, SCHEMA_FILE, assertFreshBuild, assertFreshBuildForWorkdir, listDiagramIds, readDiagrams } from '../040-scripts/060-project-files.mjs';
+import { countColumns, findFanEdges, getAppendixSpace, getPillPadding, getPillRowWidth } from '../020-app/cardMetrics.mjs';
 
 const card = (id, extra = {}) => ({ id, kind: 'baseCard', title: id, ...extra });
 const group = (id, extra = {}) => ({ id, kind: 'labeledGroup', title: id, ...extra });
@@ -290,6 +296,25 @@ async function importViewerModule(name) {
   return import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].contents).toString('base64')}`);
 }
 
+describe('lines that share a port', () => {
+  it('marks a fan-out, a join, and nothing else', () => {
+    const fans = findFanEdges([line('a', 'b'), line('a', 'c'), line('d', 'e'), line('f', 'e'), line('g', 'h')]);
+    assert.deepEqual(Object.fromEntries(fans), { 'a-b': 'out', 'a-c': 'out', 'd-e': 'in', 'f-e': 'in' });
+  });
+
+  it('keeps lines on their own ports apart', () => {
+    const edges = [{ ...line('a', 'b'), sourceHandle: 'top' }, { ...line('a', 'c'), sourceHandle: 'bottom' }];
+    assert.equal(findFanEdges(edges).size, 0);
+  });
+
+  it('widens the column gap only for a long label on a shared line', () => {
+    const long = 'x'.repeat(28);
+    const fan = [{ ...line('a', 'b'), label: long }, { ...line('a', 'c'), label: 'ok' }];
+    assert.ok(getLayerGap(fan) > getLayerGap([{ ...line('a', 'b'), label: long }]));
+    assert.equal(getLayerGap(fan.map((edge) => ({ ...edge, label: 'ok' }))), getLayerGap([]));
+  });
+});
+
 describe('deck rules', () => {
   let deck;
   before(async () => { deck = await importViewerModule('slideNavigation.ts'); });
@@ -479,6 +504,22 @@ describe('shared helpers', () => {
       assert.throws(() => assertFreshBuild(root), /is older than/, `${file} is newer than the build`);
       setTime(path.join(root, file), 1000);
     }
+  });
+
+  it('compares only the diagram files with the page of a user folder', () => {
+    const folder = path.join(dir, 'user');
+    fs.mkdirSync(folder);
+    const at = (name, seconds) => {
+      fs.writeFileSync(path.join(folder, name), '');
+      fs.utimesSync(path.join(folder, name), seconds, seconds);
+    };
+    at('010-a.json', 1000);
+    assert.throws(() => assertFreshBuildForWorkdir(folder), /present-my-diagrams@latest build/);
+    at('index.html', 2000);
+    at('010-a.pdf', 3000);
+    assert.doesNotThrow(() => assertFreshBuildForWorkdir(folder));
+    at('010-a.json', 3000);
+    assert.throws(() => assertFreshBuildForWorkdir(folder), /older than 010-a/);
   });
 
   it('does not list the schema as a diagram', () => {

@@ -1,5 +1,5 @@
 /**
- * Exports one diagram or deck from `dist/index.html` to a PDF file.
+ * Exports one diagram or deck from a built page to a PDF file.
  *
  * Architectural Purpose:
  *   Gives readers a printable copy without adding an export button or a PDF
@@ -16,7 +16,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { blockNetwork, launchChromium } from './030-browser.mjs';
-import { DIST_HTML, ROOT, WORKDIR, assertFreshBuildForWorkdir, isCommand, listDiagramIds, readDiagram } from './060-project-files.mjs';
+import {
+  DIAGRAMS_DIR,
+  DIST_HTML,
+  EXPORTS_DIR,
+  ROOT,
+  USER_COMMAND,
+  WORKDIR,
+  assertFreshBuildForWorkdir,
+  isCommand,
+  listDiagramIds,
+  readDiagram,
+} from './060-project-files.mjs';
 
 const SCREEN = { width: 1440, height: 900 };
 
@@ -92,7 +103,7 @@ function copyCanvas(viewer) {
 export async function exportPdf(browser, diagramId, outFile, htmlFile = DIST_HTML) {
   const available = listDiagramIds();
   if (!available.includes(diagramId)) {
-    throw new Error(`No diagram "${diagramId}" in 030-diagrams/. Available: ${available.join(', ') || 'none'}`);
+    throw new Error(`No diagram "${diagramId}" in ${path.basename(DIAGRAMS_DIR)}/. Available: ${available.join(', ') || 'none'}`);
   }
   const doc = readDiagram(diagramId);
 
@@ -124,7 +135,7 @@ export async function exportPdf(browser, diagramId, outFile, htmlFile = DIST_HTM
       await viewer.waitForTimeout(500);
       const shown = await viewer.evaluate(() => window.location.hash);
       if (shown !== address) {
-        const rebuild = path.resolve(WORKDIR) === path.resolve(ROOT) ? 'npm run build' : 'pmd build';
+        const rebuild = WORKDIR === ROOT ? 'npm run build' : `${USER_COMMAND} build`;
         throw new Error(`The viewer opened "${shown}" instead of "${address}". Run "${rebuild}" again.`);
       }
       canvases.push(await copyCanvas(viewer));
@@ -164,15 +175,16 @@ export async function exportPdf(browser, diagramId, outFile, htmlFile = DIST_HTM
 async function main() {
   const [name, ...extra] = process.argv.slice(2);
   if (!name || extra.length > 0) {
-    throw new Error('Name exactly one diagram: npm run export:pdf -- 110-presentation-slide-layouts');
+    const command = WORKDIR === ROOT ? 'npm run export:pdf --' : `${USER_COMMAND} export-pdf`;
+    throw new Error(`Name exactly one diagram, such as: ${command} ${listDiagramIds()[0] ?? '010-checkout'}`);
   }
   assertFreshBuildForWorkdir(WORKDIR);
   const diagramId = name.replace(/\.json$/, '');
-  const outFile = path.join(WORKDIR, 'exports', `${diagramId}.pdf`);
+  const outFile = path.join(EXPORTS_DIR, `${diagramId}.pdf`);
   const browser = await launchChromium();
   try {
     const pages = await exportPdf(browser, diagramId, outFile);
-    console.log(`Wrote ${path.relative(WORKDIR, outFile)} (${pages.length} page${pages.length === 1 ? '' : 's'}).`);
+    console.log(`Wrote ${WORKDIR === ROOT ? path.relative(ROOT, outFile) : outFile} (${pages.length} page${pages.length === 1 ? '' : 's'}).`);
   } finally {
     await browser.close();
   }

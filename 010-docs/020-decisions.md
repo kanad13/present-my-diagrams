@@ -6,7 +6,7 @@ This file holds the fixed project context and the active architectural decision 
 
 - **Locality:** Diagrams stay on the user's computer. The scripts and the built HTML send no data anywhere and need no website. A cloud AI agent still sends its provider what it reads.
 - **Licensing:** PresentMyDiagrams uses the [MIT license](../LICENSE). Every package inside `dist/index.html` uses MIT, ISC, or BSD-3-Clause. Build and test tools also use free licenses, such as Apache-2.0, EPL-2.0, and MPL-2.0. Tools that need a paid license stay excluded.
-- **Delivery:** One offline file, `dist/index.html`, holds every diagram behind a dropdown and opens over `file://` without a web server.
+- **Delivery:** One offline file holds every diagram behind a dropdown and opens over `file://` without a web server. A user gets `presentmydiagrams/index.html`, and this repository builds `dist/index.html`.
 - **Authoring:** AI agents, including smaller models, write diagram JSON from prompts in any language. Machine IDs stay ASCII kebab-case; display text accepts full UTF-8. The closed contract and the automated checks keep their results valid.
 
 **Revisit context when:** Diagrams need multi-user hosting over HTTP, or policy approves external assets or paid tools.
@@ -21,6 +21,7 @@ This file holds the fixed project context and the active architectural decision 
 - Bundle every diagram in `030-diagrams/` at build time with `import.meta.glob`, so the page never calls `fetch()`.
 - Set `base: './'` and `cssCodeSplit: false`, so `dist/index.html` opens over `file://`.
 - Show the React Flow attribution link. Its authors ask that only paying subscribers hide it.
+- Branch lines that share a port close to that port, and put each label on the part of its line that no other line uses. A card that calls several others then stays readable without hand placement.
 - Put a Content Security Policy in the built page, as [ADR-160](#adr-160---security-and-supply-chain-posture) describes.
 
 ### Rejected approaches
@@ -69,7 +70,7 @@ This file holds the fixed project context and the active architectural decision 
 - Check every diagram against [010-schema.json](../030-diagrams/010-schema.json) itself. [020-schema-check.mjs](../090-tests/020-schema-check.mjs) evaluates the schema and adds only the rules that a schema cannot express, such as references between nodes.
 - Reject a field that has no effect on its node, port, or line kind.
 - Build every component in [020-app/](../020-app/README.md) with Tailwind CSS and inline SVG paths. Add no icon packs, external fonts, or components for one diagram.
-- Keep field limits and selection guidance in [030-diagrams/AGENTS.md](../030-diagrams/AGENTS.md).
+- Keep field limits and selection guidance in [030-diagrams/120-authoring-rules.md](../030-diagrams/120-authoring-rules.md).
 
 ### Rejected approaches
 
@@ -117,7 +118,9 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Use local Playwright (Apache-2.0) for every browser check. Keep it a development dependency that never enters `dist/index.html`.
+- Use local Playwright (Apache-2.0) for every browser check. It never enters a built page.
+- Ship `playwright-core` with the npm package, so a user gets the picture check and PDF export with an installed Chrome or Edge and no browser download. This repository uses `playwright`, which adds the test browsers.
+- Keep one picture check in [070-picture-check.mjs](../040-scripts/070-picture-check.mjs), which both `build` and the repository checks use.
 - Test the built file over `file://`, never a development server. Fail on any network request or console error.
 - Refuse a build that is older than its source files.
 - Derive the expected result of each visual check from the diagram JSON, so the check also covers diagrams that users add.
@@ -270,8 +273,8 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Compare the guide with the running viewer: every control that it names, every row of its shortcut table, and every key that the viewer answers.
-- Record a fingerprint of the viewer sources and samples when `npm run capture:docs` takes the screenshots. Fail [080-docs-check.mjs](../090-tests/080-docs-check.mjs) when the sources no longer match it.
-- Skip the fingerprint in a workspace whose samples were deleted, and print that it was skipped.
+- Record a fingerprint of the viewer sources and examples when `npm run capture:docs` takes the screenshots. Fail [080-docs-check.mjs](../090-tests/080-docs-check.mjs) when the sources no longer match it.
+- Skip the fingerprint in a checkout whose examples were deleted, and print that it was skipped.
 
 ### Rejected approaches
 
@@ -323,7 +326,7 @@ This file holds the fixed project context and the active architectural decision 
 - Write the website for readers who are not programmers. Keep implementation detail in the repository documents.
 - Open every link in a new tab without a referrer, and link to each destination once per page.
 - Serve pages with a strict Content Security Policy (`script-src 'self'`, `frame-ancestors 'none'`) and a minimal self-hosted progressive-enhancement script (`assets/site.js`) for theme toggling and code-block copy buttons.
-- Organize the site around pain-point contrast, search-intent titles, a consolidated `/templates/` gallery (no separate `/examples/` route), and dual-track onboarding (zero-terminal AI prompt, standalone clone, and Node CLI).
+- Organize the site around pain-point contrast, search-intent titles, one `/examples/` gallery, and one way to start: a sentence that the reader gives to their AI assistant. Redirect the `/templates/` addresses to it.
 - Serve two short silent clips on the home page from the site itself: the intro loop, which starts on its own, and the tour below it. A first-time visitor sees what the tool does without pressing play, and no third party learns of the visit. The intro loop is an animation, and the page says so.
 - Play each task video from its GitHub attachment address and load nothing until a reader plays it. Take each video label from [demo-video.config.mjs](../demo-video.config.mjs) and each still from [050-site/040-video-posters/](../050-site/040-video-posters/README.md).
 - Write short legal notices about the website that name no person and give GitHub issues as the only contact. The owner accepts that they leave out items that EU and German law list.
@@ -345,26 +348,27 @@ This file holds the fixed project context and the active architectural decision 
 
 ---
 
-## ADR-140 - Unified template-first diagram catalog and Hub navigation
+## ADR-140 - Example catalog and Hub navigation
 
 ### Selected approach
 
-- Ship reusable diagram and presentation templates directly in [030-diagrams/](../030-diagrams/README.md) (`020`–`110`), with [990-building-blocks.json](../030-diagrams/990-building-blocks.json) last as the agent building-block reference.
-- Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), whose Slide 1 shows an orientation card plus all 10 templates and reference diagrams (`030`–`990`) via `opensDiagram` links, with Slides 2 and 3 holding universal quality drivers and scope boundaries.
-- Give each pattern template (`030`–`110`) a dedicated `Template Guide` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained at a glance without side-panel text.
-- Require a landing hub only when a workspace holds two or more diagrams. Single-diagram workspaces open directly on that diagram and rely on the viewer's built-in `i` and `?` popups for how-to videos, docs, GitHub, and shortcuts.
-- Keep raw schema limits and port-spreading rules centralized in [030-diagrams/AGENTS.md](../030-diagrams/AGENTS.md) so template notes never drift from the contract.
+- Ship the examples in [030-diagrams/](../030-diagrams/README.md) (`020`–`110`), with [990-building-blocks.json](../030-diagrams/990-building-blocks.json) last as the reference for every card and line kind.
+- Call them "examples" wherever a person reads, and call a person's own files "your diagrams". A user's page holds only their diagrams.
+- Open `dist/index.html` (and the public `/demo/`) on [020-start-here-hub.json](../030-diagrams/020-start-here-hub.json), whose Slide 1 shows an orientation card plus all 10 examples and reference diagrams (`030`–`990`) via `opensDiagram` links, with Slides 2 and 3 holding universal quality drivers and scope boundaries.
+- Give each pattern example (`030`–`110`) a dedicated `About this example` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained at a glance without side-panel text.
+- Require a landing hub only when a folder holds two or more diagrams. Single-diagram workspaces open directly on that diagram and rely on the viewer's built-in `i` and `?` popups for how-to videos, docs, GitHub, and shortcuts.
+- Keep schema limits, port rules, and the choice between diagram, deck, and reveal in [030-diagrams/120-authoring-rules.md](../030-diagrams/120-authoring-rules.md). Contributors read that file, and `present-my-diagrams guide` prints it to a user's assistant.
 - Show a high-contrast `Back to` pill (`window.history.back()`) after following any diagram link; keep the top bar free of a separate `Home` button because the `Diagrams` selector already jumps to any file.
 
 ### Rejected approaches
 
-- `Separate templates folder and second HTML bundle`: Duplicates build scripts, checks, and HTML outputs while splitting the interactive gallery from the main viewer.
+- `Separate examples folder and second HTML bundle`: Duplicates build scripts, checks, and HTML outputs while splitting the interactive gallery from the main viewer.
 - `Custom metadata keys in 010-schema.json`: Adds viewer and schema churn when `textCard` and `details` already carry structured guidance.
 - `Persistent Home button in the top bar`: Crowds the diagram selector and subtitle while duplicating the `Diagrams` dropdown and `Back to` pill.
 
 ### Revisit when
 
-- `dist/index.html` approaches 5 MB or template authoring needs metadata fields that `textCard` and `details` cannot express.
+- `dist/index.html` approaches 5 MB or example authoring needs metadata fields that `textCard` and `details` cannot express.
 
 ---
 
@@ -372,10 +376,13 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Publish unscoped `present-my-diagrams` (binary names `present-my-diagrams` and `pmd`) to `https://registry.npmjs.org` with public access, with the command line in [040-scripts/110-cli.mjs](../040-scripts/110-cli.mjs). Consumers install with zero authentication tokens.
-- Run `layout`, `check`, `build`, and `export-pdf` against the caller's working directory or explicit `--dir <path>` via `PMD_WORKDIR` in [040-scripts/060-project-files.mjs](../040-scripts/060-project-files.mjs).
-- Generate a standalone consumer `030-diagrams/AGENTS.md` on `pmd init` using `npx -y present-my-diagrams` commands and zero links to internal repository folders.
-- Resolve optional Playwright lazily in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs) from the package tree or caller workspace, printing install guidance when absent.
+- Publish unscoped `present-my-diagrams` to `https://registry.npmjs.org` with public access, with one command name and the command line in [040-scripts/110-cli.mjs](../040-scripts/110-cli.mjs). Consumers need no token and no install step.
+- Start every user from one sentence: `Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.` Without `@latest`, `npx` runs an older global or project copy.
+- Print the steps for the assistant when the command has no arguments, and print the drawing rules with `guide`. The rules then always match the running version.
+- Create `presentmydiagrams/` in the project on the first `build`. It holds the user's diagrams, the page, a short `README.md`, and a `.gitignore` for the page. Write nothing outside it.
+- Make `build` check the files, lay them out, write the page, and check the picture in one run. A file error keeps the old page.
+- Run every command against the current directory or `--dir <path>`, through `PMD_WORKDIR`, which names that folder, in [040-scripts/060-project-files.mjs](../040-scripts/060-project-files.mjs).
+- Load the browser library in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs). When no Chrome or Edge exists, `build` still writes the page and says that the picture is unchecked.
 - Verify the packed `.tgz` in a temporary consumer folder on every run with [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`). [090-tests/README.md](../090-tests/README.md) lists what it proves.
 - Gate package releases in [verify.yml](../.github/workflows/verify.yml) with `check-publish` (skips already-published versions so routine pushes to `main` create zero approval prompts) followed by `publish-package` targeting GitHub Environment `kanad13` with [required reviewers](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) (`prevent_self_review: false` for solo-maintainer approval).
 - Publish new versions to `npmjs.org` with `npm publish --access public` on Node 24.
@@ -384,11 +391,10 @@ This file holds the fixed project context and the active architectural decision 
 - Look at the Readme tab of the [npm page](https://www.npmjs.com/package/present-my-diagrams) after publishing. The registry holds the README.
 - The website can omit the README of a package first published through staged publishing ([npm/cli#10570](https://github.com/npm/cli/issues/10570)). Only npm support can rebuild that page.
 - Link each runtime dependency on its own into the build folder, because npm places them in several folders when a project holds other versions.
-- Keep the packages that `pmd build` needs in `dependencies`.
+- Keep the packages that `build` needs in `dependencies`.
 - Load `@vitejs/plugin-react` only in the development server. Under `legacy-peer-deps`, its import of Vite reaches an older Vite in the user's project.
-- Replace `dist/index.html` only when its generator tag names PresentMyDiagrams, because a user's web app can build into the same folder.
-- Reject unknown arguments to `init` and `build` before writing any file.
-- Keep Playwright out of `dependencies`. A user adds it for `export-pdf`.
+- Replace `presentmydiagrams/index.html` only when its generator tag names PresentMyDiagrams, because a user can keep their own page there.
+- Reject unknown arguments before writing any file.
 
 ### Rejected approaches
 
@@ -397,7 +403,9 @@ This file holds the fixed project context and the active architectural decision 
 - `Static NPM_TOKEN secret in GitHub Actions`: Fails with `EOTP` under 2FA enforcement and creates a long-lived credential risk.
 - `Scoped GitHub Packages release`: Forces every consumer to configure `~/.npmrc` and a GitHub Personal Access Token (`read:packages`) even for public installs.
 - `Python package on PyPI`: Doubles dependency and support surface while still requiring Node.js to run the viewer, layout engine, and bundler.
-- `Container image as primary delivery`: Adds Docker overhead for local desktop users who already run Node.js and want to open `dist/index.html` locally.
+- `A global install and an init command`: Add two steps before the first diagram, and copy the examples into the user's page.
+- `A second short command name`: The name `pmd` belongs to another package on npm.
+- `Container image as primary delivery`: Adds Docker overhead for local desktop users who already run Node.js and want to open the page locally.
 - `Testing source files instead of a packed tarball`: Misses broken `files` allowlist entries, missing runtime dependencies, and `bin` path errors.
 
 ### Revisit when
@@ -418,6 +426,7 @@ This file holds the fixed project context and the active architectural decision 
 - Require Node.js 22.12 or newer, the oldest 22 release that Vite 8 supports.
 - Stay on a Vite release that receives [regular patches](https://vite.dev/releases).
 - Keep the npm package installable with `--ignore-scripts`.
+- Deploy the website only after the package job succeeds or finds nothing to publish, so the site never shows a command that npm cannot run yet.
 - Pin every GitHub action to a commit, and pin the `wrangler` version.
 - Let [Dependabot](../.github/dependabot.yml) propose updates after seven days.
 - Stop a deployment or release when `npm audit` reports a high or critical finding, or a registry signature fails.

@@ -95,7 +95,7 @@ export const SHOTS = [
 ];
 
 /**
- * Lists the samples that the pictures show.
+ * Lists the examples that the pictures show.
  *
  * @returns {string[]} Diagram IDs.
  */
@@ -127,7 +127,7 @@ async function main() {
   assertFreshBuild();
   const available = listDiagramIds();
   const missing = listSampleIds().filter((id) => !available.includes(id));
-  if (missing.length > 0) throw new Error(`The screenshots need the sample diagrams ${missing.join(', ')}.`);
+  if (missing.length > 0) throw new Error(`The screenshots need the example diagrams ${missing.join(', ')}.`);
 
   const draftDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-assets-'));
   const browser = await launchChromium();

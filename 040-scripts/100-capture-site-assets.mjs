@@ -1,15 +1,15 @@
 /**
- * Captures website marketing PNGs, social preview (`030-og-image.png`), and per-template previews.
+ * Captures website marketing PNGs, social preview (`030-og-image.png`), and per-example previews.
  *
  * Architectural Purpose:
- *   Keeps `050-site/020-assets/` and `050-site/030-template-previews/` synchronized with
+ *   Keeps `050-site/020-assets/` and `050-site/030-example-previews/` synchronized with
  *   `dist/index.html` without hand-cropped screenshots.
  *
  * Approach & Invariants:
  *   Runs offline Playwright Chromium via `030-browser.mjs` with network blocking and
  *   frozen CSS animations for deterministic PNG output. Renders `030-og-image.png` from a
- *   self-contained HTML page embedding `050-hero-light.png` as a data URI. Leaves video
- *   poster JPGs (`120-video-*.jpg`) untouched.
+ *   self-contained HTML page embedding `050-hero-light.png` as a data URI. Leaves the home
+ *   page videos, which `150-record-home-clips.mjs` writes, untouched.
  *
  * Usage: npm run capture:site
  */
@@ -21,7 +21,7 @@ import { blockNetwork, launchChromium } from './030-browser.mjs';
 import { DIST_HTML, ROOT, assertFreshBuild, isCommand } from './060-project-files.mjs';
 
 const SITE_ASSETS_DIR = path.join(ROOT, '050-site', '020-assets');
-const PREVIEWS_DIR = path.join(ROOT, '050-site', '030-template-previews');
+const PREVIEWS_DIR = path.join(ROOT, '050-site', '030-example-previews');
 
 const FREEZE_CSS = '*, *::before, *::after { animation-play-state: paused !important; transition: none !important; }';
 
@@ -33,7 +33,7 @@ const MARKETING_SHOTS = [
   { file: '060-hero-dark.png', address: '020-start-here-hub/slide/1', width: 1530, height: 870, colorScheme: 'dark' },
 ];
 
-export const TEMPLATE_PREVIEWS = [
+export const EXAMPLE_PREVIEWS = [
   { id: '030-c4-container', address: '030-c4-container/slide/1' },
   { id: '040-multi-az-vpc', address: '040-multi-az-vpc/slide/1' },
   { id: '050-multi-plane-cloud-app', address: '050-multi-plane-cloud-app/slide/1' },
@@ -183,7 +183,7 @@ async function main() {
 
     const previewDraft = path.join(draftDir, 'previews');
     fs.mkdirSync(previewDraft, { recursive: true });
-    for (const preview of TEMPLATE_PREVIEWS) {
+    for (const preview of EXAMPLE_PREVIEWS) {
       await captureShot(
         browser,
         { address: preview.address, width: 1280, height: 720, colorScheme: 'light', bare: true },
@@ -196,11 +196,11 @@ async function main() {
       fs.copyFileSync(path.join(draftDir, file), path.join(SITE_ASSETS_DIR, file));
     }
     fs.mkdirSync(PREVIEWS_DIR, { recursive: true });
-    for (const preview of TEMPLATE_PREVIEWS) {
+    for (const preview of EXAMPLE_PREVIEWS) {
       fs.copyFileSync(path.join(previewDraft, `${preview.id}.png`), path.join(PREVIEWS_DIR, `${preview.id}.png`));
     }
     console.log(
-      `Captured ${MARKETING_SHOTS.length + 1} marketing assets and ${TEMPLATE_PREVIEWS.length} template previews.`
+      `Captured ${MARKETING_SHOTS.length + 1} marketing assets and ${EXAMPLE_PREVIEWS.length} example previews.`
     );
   } finally {
     await browser.close();

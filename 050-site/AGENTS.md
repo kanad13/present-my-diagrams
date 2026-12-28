@@ -7,7 +7,7 @@
 - Inventory and rank the content in the plan before a redesign. Name every feature, picture, or page that a change removes, and why.
 - Keep the GitHub repository and the open-source license visible on the home page.
 - Show pictures that stay readable at their displayed size. Crop to a few boxes instead of shrinking the whole window.
-- Recapture the pictures in `020-assets/` after the viewer or a sample changes. No check detects stale ones.
+- Recapture the pictures in `020-assets/` after the viewer or an example changes. No check detects stale ones.
 - Read the search engine sources in the content plan again before changing how pages are found.
 - **Articulation:** Write for non-programmers in plain present-tense sentences per root [AGENTS.md](../AGENTS.md).
 - In Markdown guides under `010-guides/`, use full `https://presentmydiagrams.com/...` URLs for internal site routes. The site build converts them to root-relative paths in rendered HTML so `npm run check:structure` passes without false broken-link errors.

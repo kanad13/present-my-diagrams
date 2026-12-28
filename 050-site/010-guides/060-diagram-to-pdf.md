@@ -4,43 +4,46 @@ order: 6
 title: Export diagrams to PDF locally | PresentMyDiagrams
 description: Turn interactive diagrams and slide decks into landscape PDF files on your own computer.
 h1: Save a diagram as PDF
-lead: Generate printable PDF handouts on your computer without uploading diagrams to any converter service.
+lead: Make printable PDF handouts on your own computer. No diagram goes to a converter service.
 ---
+
+## Ask for it
+
+```
+Run npx -y present-my-diagrams@latest and follow its instructions to export our checkout slides as a PDF.
+```
+
+## Or run it yourself
+
+Build first, then name the diagram file without `.json`:
+
+```bash
+npx -y present-my-diagrams@latest build
+```
+
+```bash
+npx -y present-my-diagrams@latest export-pdf 010-checkout
+```
+
+The PDF is at `presentmydiagrams/010-checkout.pdf`. Your installed Chrome or Edge prints it.
 
 ## What each PDF contains
 
 - **Decks with slides:**
-  - Prints one landscape page per slide with every reveal step visible.
+  - One landscape page per slide, with every reveal step visible.
 - **Diagrams without slides:**
-  - Prints one landscape page.
+  - One landscape page.
 - **Linked diagrams:**
-  - Export each linked diagram separately by its file name without `.json`.
-
-## From an existing repository (recommended)
-
-Playwright stays optional so routine CLI installs stay fast. Install Playwright and Chromium once, then run `pmd export-pdf`:
-
-```bash
-npm install -D playwright
-npx playwright install chromium
-npx -y present-my-diagrams export-pdf 020-start-here-hub --dir ./diagrams
-```
-
-Find the output at `diagrams/exports/020-start-here-hub.pdf`.
+  - Export each linked diagram on its own.
 
 ## From a source clone
 
-Install Playwright Chromium once for your platform:
-
-| Platform | Command |
-| :--- | :--- |
-| macOS or Windows | `npm run setup:browser` |
-| Linux | `npx playwright install --with-deps chromium` |
-
-Export any diagram by ID:
+```bash
+npm run setup:browser
+```
 
 ```bash
 npm run export:pdf -- 020-start-here-hub
 ```
 
-Find the output at `exports/020-start-here-hub.pdf`.
+The PDF is at `exports/020-start-here-hub.pdf`. On Linux, run `npx playwright install --with-deps chromium` in place of the first command.

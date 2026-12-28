@@ -5,9 +5,10 @@
  * while motion is paused or a slide fades the line. Hover softening keeps it, because
  * its opacity stays above the `0.25` limit.
  */
-import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath } from '@xyflow/react';
+import { BaseEdge, EdgeLabelRenderer } from '@xyflow/react';
 import type { EdgeProps } from '@xyflow/react';
 import type { AppEdge } from './EdgeWithButton';
+import { getEdgeRoute } from './edgeRoute';
 import { getToneStyle } from '../tones';
 import { useInteraction } from '../interactionContext';
 
@@ -33,15 +34,10 @@ export function AnimatedSvgEdge({
   const opacity = style?.opacity !== undefined ? Number(style.opacity) : 1;
   const slideDimmed = Boolean(data?.slideDimmed) || opacity <= 0.25;
 
-  const [edgePath, labelX, labelY] = getSmoothStepPath({
-    sourceX,
-    sourceY,
-    sourcePosition,
-    targetX,
-    targetY,
-    targetPosition,
-    borderRadius: 10,
-  });
+  const [edgePath, labelX, labelY] = getEdgeRoute(
+    { sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition },
+    data?.fan
+  );
 
   const dur = `${data?.durationSec ?? 2.4}s`;
 

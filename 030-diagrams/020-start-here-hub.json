@@ -232,9 +232,8 @@
       "tag": "ABOUT",
       "tone": "violet",
       "items": [
-        "Install once: npm install -g present-my-diagrams",
-        "Ask your AI assistant: “Use PresentMyDiagrams to draw how a pizza order gets to my door, as slides. Then open it.”",
-        "The assistant can be Claude Code, Codex, or Cursor.",
+        "Open your project in an AI assistant such as Claude Code, Codex, or Cursor.",
+        "Ask: “Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.”",
         "You get one file like this one, to click through and present.",
         "Works for anything with steps: a clinic visit, a job form, a party plan, a software system."
       ],
@@ -260,7 +259,7 @@
         "Press Next to draw your own diagram."
       ],
       "details": [
-        "This single HTML file bundles the viewer, every template, and all license notices with zero servers or tracking.",
+        "This single HTML file bundles the viewer, every example, and all license notices with zero servers or tracking.",
         "Use the Diagrams dropdown (top-left) to switch files, Search (/) to jump to a card, and Settings (bottom-right) for theme, motion, and layout tools."
       ],
       "pinned": true,
@@ -300,8 +299,8 @@
       "tone": "neutral",
       "opensDiagram": "990-building-blocks",
       "details": [
-        "Shows one example of every node kind, port kind, and edge kind supported by 030-diagrams/010-schema.json.",
-        "Keep this reference file when deleting bundled samples to start a clean workspace."
+        "Shows one example of every node kind, port kind, and edge kind that the diagram format supports.",
+        "In your own project, print it with npx -y present-my-diagrams@latest example 990-building-blocks."
       ],
       "pinned": true,
       "position": {
@@ -321,7 +320,7 @@
       "opensDiagram": "030-c4-container",
       "details": [
         "Use for Level 2 runtime boundaries showing people, external systems, owned containers, and protocol labels.",
-        "Includes a Template Guide slide with design rationale and adaptation steps."
+        "Ends with a slide about the example: its design and how to adapt it."
       ],
       "pinned": true,
       "position": {
@@ -475,17 +474,18 @@
       "id": "guide-drivers",
       "kind": "textCard",
       "title": "Draw your own diagram",
-      "subtitle": "Two steps",
+      "subtitle": "One sentence",
       "tag": "YOUR TURN",
       "tone": "blue",
       "items": [
-        "1. Install once: npm install -g present-my-diagrams",
-        "2. In Claude Code, Codex, or Cursor, ask: “Use PresentMyDiagrams to draw how our checkout works. Then open it.”",
+        "Open your project in Claude Code, Codex, or Cursor.",
+        "Ask: “Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.”",
+        "You get presentmydiagrams/index.html, which holds only your diagrams.",
         "You need Node.js 22.12 or newer."
       ],
       "details": [
-        "Keep the name PresentMyDiagrams in the sentence. Without the name, the assistant draws something else.",
-        "To set up a folder by hand: pmd init ./diagrams, then pmd build --dir ./diagrams."
+        "Keep the whole sentence. It tells the assistant which tool draws.",
+        "To build again after you edit a file, run npx -y present-my-diagrams@latest build."
       ],
       "pinned": true,
       "position": {

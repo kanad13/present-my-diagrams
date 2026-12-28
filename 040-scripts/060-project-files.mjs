@@ -6,6 +6,9 @@
  *   so the layout, the exporter, and the checks never disagree.
  *
  * Approach & Invariants:
+ *   A repository checkout keeps diagrams in `030-diagrams/` and builds into
+ *   `dist/`. The command line sets `PMD_WORKDIR` to a user's
+ *   `presentmydiagrams/` folder, which holds diagrams, page, and PDF files together.
  *   Compares file times, because reading them is instant and needs no manifest. A
  *   copied or checked-out build can look stale; a new build always clears that.
  */
@@ -14,10 +17,17 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-// CLI runs pass PMD_WORKDIR so layout, schema checks, and PDF exports operate on the caller's folder.
-export const WORKDIR = process.env.PMD_WORKDIR ? path.resolve(process.env.PMD_WORKDIR) : ROOT;
-export const DIAGRAMS_DIR = path.join(WORKDIR, '030-diagrams');
-export const DIST_HTML = path.join(WORKDIR, 'dist', 'index.html');
+const USER_DIR = process.env.PMD_WORKDIR ? path.resolve(process.env.PMD_WORKDIR) : undefined;
+export const WORKDIR = USER_DIR ?? ROOT;
+export const DIAGRAMS_DIR = USER_DIR ?? path.join(ROOT, '030-diagrams');
+export const DIST_HTML = USER_DIR ? path.join(USER_DIR, 'index.html') : path.join(ROOT, 'dist', 'index.html');
+export const EXPORTS_DIR = USER_DIR ?? path.join(ROOT, 'exports');
+// The command that every message to a user names. `@latest` keeps `npx` off an older installed copy.
+export const USER_COMMAND = 'npx -y present-my-diagrams@latest';
+/** The one sentence that starts every new user. The command line, the website, and the README share it. */
+export const START_SENTENCE = `Run ${USER_COMMAND} and follow its instructions to draw how our checkout works.`;
+/** How a reader of an error message recomputes positions. */
+export const LAYOUT_HINT = USER_DIR ? 'run the build command again' : 'run npm run layout';
 export const SCHEMA_FILE = '010-schema.json';
 
 const BUILD_INPUTS = [
@@ -95,28 +105,26 @@ export function assertFreshBuild(root = ROOT) {
 }
 
 /**
- * Checks freshness for either this repository or an external CLI workspace.
+ * Checks freshness for this repository or for a user's diagram folder.
  *
- * Consumer workspaces hold only `030-diagrams/` and `dist/index.html` (the viewer
- * lives inside `node_modules`), so checking `BUILD_INPUTS` against `WORKDIR` would
- * fail with ENOENT.
+ * A user's folder holds no viewer source, so only the diagram files count. The page
+ * and the PDF files sit in the same folder and must not count as changes.
  *
- * @param {string} [workdir] Active workspace directory.
+ * @param {string} [workdir] Repository root, or a user's diagram folder.
  * @param {string} [packageRoot] Installed package or repository root.
- * @throws {Error} When `dist/index.html` is missing or older than its inputs.
+ * @throws {Error} When the page is missing or older than its inputs.
  */
 export function assertFreshBuildForWorkdir(workdir = WORKDIR, packageRoot = ROOT) {
   if (path.resolve(workdir) === path.resolve(packageRoot)) {
     assertFreshBuild(packageRoot);
     return;
   }
-  const html = path.join(workdir, 'dist', 'index.html');
-  if (!fs.existsSync(html)) throw new Error('No dist/index.html. Run "pmd build" first.');
+  const html = path.join(workdir, 'index.html');
+  const rebuild = `Run "${USER_COMMAND} build" first.`;
+  if (!fs.existsSync(html)) throw new Error(`No ${html}. ${rebuild}`);
   const built = fs.statSync(html).mtimeMs;
-  const diagramsDir = path.join(workdir, '030-diagrams');
-  if (fs.existsSync(diagramsDir) && newestTime(diagramsDir) > built) {
-    throw new Error('dist/index.html is older than 030-diagrams. Run "pmd build" first.');
-  }
+  const changed = listDiagramIds(workdir).filter((id) => fs.statSync(path.join(workdir, `${id}.json`)).mtimeMs > built);
+  if (changed.length > 0) throw new Error(`The page is older than ${changed.join(', ')}. ${rebuild}`);
 }
 
 /**

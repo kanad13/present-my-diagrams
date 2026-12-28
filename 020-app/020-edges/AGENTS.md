@@ -8,6 +8,7 @@ Extends [../AGENTS.md](../AGENTS.md) for files inside `020-app/020-edges/`.
 
 ## Local Rules
 
+- **Route:** Take every path and label position from [edgeRoute.ts](edgeRoute.ts), so all line kinds branch the same way.
 - **Pause:** Draw a moving dot only while `animationsEnabled` from `useInteraction()` is true.
 - **Colors:** Take line and arrow colors from [../tones.ts](../tones.ts).
 - **Faded by a slide:** Treat an opacity of `0.25` or less as faded by a slide. Only then remove the dot, ignore the pointer, and leave the Tab order. Hover softening uses a higher opacity and must keep all three.

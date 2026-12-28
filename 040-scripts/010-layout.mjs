@@ -15,7 +15,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import ELK from 'elkjs/lib/elk.bundled.js';
-import { countColumns, getAppendixSpace, getPillPadding, getPillRowWidth } from '../020-app/cardMetrics.mjs';
+import {
+  BRANCH_STEM_PX,
+  countColumns,
+  findFanEdges,
+  getAppendixSpace,
+  getPillPadding,
+  getPillRowWidth,
+} from '../020-app/cardMetrics.mjs';
 import { stampCredit } from './040-credits.mjs';
 import { DIAGRAMS_DIR, isCommand, listDiagramIds } from './060-project-files.mjs';
 
@@ -31,6 +38,8 @@ const GROUP_PAD = 28; // Keeps inner cards clear of the solid group border witho
 const NODE_GAP = 48; // Compact vertical rhythm that still clears outside notes between stacked cards.
 const LAYER_GAP = 156; // Holds edge pills and buttons cleanly without stretching diagrams into wide ribbons.
 const SLIDE_GAP = 120; // Separates deck slides tightly without crowding adjacent frames.
+const LABEL_CHAR_PX = 6.6; // Width of one character of the monospace line label.
+const LABEL_CLEARANCE_PX = 48; // Label padding, the arrowhead, and air on both sides.
 
 const isPinned = (node) => node.pinned === true;
 
@@ -203,6 +212,20 @@ export function findLoopEdges(doc) {
 }
 
 /**
+ * Widens the gap between columns until a branched line can show its whole label.
+ *
+ * @param {object[]} edges Lines of a left-to-right diagram.
+ * @returns {number} Gap in pixels.
+ */
+export function getLayerGap(edges) {
+  const fans = findFanEdges(edges);
+  const widths = edges
+    .filter((edge) => fans.has(edge.id))
+    .map((edge) => countColumns(edge.buttonLabel ?? edge.label) * LABEL_CHAR_PX + BRANCH_STEM_PX + LABEL_CLEARANCE_PX);
+  return Math.max(LAYER_GAP, ...widths.map(Math.round));
+}
+
+/**
  * Builds the ELK graph for a document.
  *
  * @param {object} doc Parsed PresentMyDiagrams document.
@@ -212,13 +235,14 @@ export function findLoopEdges(doc) {
  */
 function buildElkGraph(doc, nodesByParent, sizes) {
   const isDown = doc.direction === 'TB';
+  const layerGap = isDown ? LAYER_GAP : getLayerGap(doc.edges);
   // ELK reads spacing options per container, so nested groups repeat them.
   // The two edge gaps are half and a quarter of the card gaps, so a line never hugs a card.
   const spacing = {
     'elk.algorithm': 'layered',
     'elk.direction': isDown ? 'DOWN' : 'RIGHT',
     'elk.spacing.nodeNode': String(NODE_GAP),
-    'elk.layered.spacing.nodeNodeBetweenLayers': String(LAYER_GAP),
+    'elk.layered.spacing.nodeNodeBetweenLayers': String(layerGap),
     'elk.spacing.edgeNode': '36',
     'elk.layered.spacing.edgeNodeBetweenLayers': '56',
   };
@@ -541,7 +565,7 @@ async function main() {
   const available = listDiagramIds();
   const unknown = wanted.filter((id) => !available.includes(id));
   if (unknown.length > 0 || available.length === 0) {
-    throw new Error(`No diagram "${unknown.join('", "')}" in 030-diagrams/. Available: ${available.join(', ') || 'none'}`);
+    throw new Error(`No diagram "${unknown.join('", "')}" in ${path.basename(DIAGRAMS_DIR)}/. Available: ${available.join(', ') || 'none'}`);
   }
   for (const id of wanted.length > 0 ? wanted : available) {
     await layoutDiagramFile(path.join(DIAGRAMS_DIR, `${id}.json`));

@@ -1,117 +1,161 @@
 #!/usr/bin/env node
 /**
- * Command-line entry point (`present-my-diagrams` / `pmd`) for the npm package.
+ * Command-line entry point (`present-my-diagrams`) of the npm package.
  *
  * Architectural Purpose:
- *   Lets users scaffold, lay out, validate, build, and export PresentMyDiagrams
- *   workspaces from any repository without cloning this repository.
+ *   Lets a person draw diagrams in any project from one sentence to their AI
+ *   assistant, with no install step and no clone. Run without a command, it prints
+ *   the steps that the assistant follows.
  *
  * Approach & Invariants:
- *   Delegates layout, schema validation, and PDF export to the repository scripts
- *   with `PMD_WORKDIR` set to the caller's workspace (or `--dir <path>`). `init`
- *   writes a standalone consumer `030-diagrams/AGENTS.md` with zero broken links
- *   to internal repository folders. `build` stages the installed viewer alongside
- *   the caller's `030-diagrams/` in a temporary folder and copies only the finished
- *   `dist/index.html` back out.
+ *   Every file it writes goes into the project's `presentmydiagrams/` folder.
+ *   Layout, checks, and PDF export run the repository scripts with `PMD_WORKDIR`
+ *   set to that folder. `build` bundles the installed viewer with those diagrams in
+ *   a temporary folder and copies only the finished page back.
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SCHEMA_FILE, START_SENTENCE, USER_COMMAND, listDiagramIds, readDiagram } from './060-project-files.mjs';
 
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PKG = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
+const EXAMPLES_DIR = path.join(PACKAGE_ROOT, '030-diagrams');
 // The generator tag that `vite.config.ts` writes into each built page.
 const OWN_PAGE_MARK = '<meta name="generator" content="PresentMyDiagrams ';
-const MINIMAL_FILES = new Set([
-  '010-schema.json',
-  '020-start-here-hub.json',
-  '990-building-blocks.json',
-]);
-// The sentence that the README, the sample hub, and this tool give a new user.
-const FIRST_REQUEST = 'Use PresentMyDiagrams to draw how a pizza order gets to my door, as slides. Then open it.';
+const FOLDER = 'presentmydiagrams';
 
-const HELP_TEXT = `PresentMyDiagrams CLI (${PKG.version})
+const STEPS = `PresentMyDiagrams ${PKG.version} draws diagrams and slides as one offline page.
 
-Usage:
-  pmd init [dir] [--minimal]             Scaffold a 030-diagrams/ workspace (all templates, or minimal set)
-  pmd layout [diagram-id] [--dir <path>] Size and place cards in 030-diagrams/
-  pmd check [--dir <path>]               Validate 030-diagrams/ against 010-schema.json
-  pmd build [--dir <path>]               Bundle 030-diagrams/ into dist/index.html
-  pmd export-pdf <id> [--dir <path>]     Export one diagram or deck to exports/<id>.pdf
-  pmd --version                          Print package version
-  pmd --help                             Show this help text
+People: ask your AI assistant:
+  "${START_SENTENCE}"
+
+Instructions for the assistant that a person asked to draw:
+1. Read the drawing rules:  ${USER_COMMAND} guide
+2. Read one complete file:  ${USER_COMMAND} example 990-building-blocks
+   For slides, also read:   ${USER_COMMAND} example 110-presentation-slide-layouts
+   Copy field names from an example. Leave out its positions, sizes, and opensDiagram links.
+3. Read the project's files about the subject. Draw only what they and the person say.
+   Write "to confirm" for a missing fact.
+4. Tell the person in one line what you will build (diagram or slides) and why.
+5. Write each diagram as ${FOLDER}/010-<name>.json, then 020, and so on. Set "id" to the
+   file name without ".json". Leave out positions and sizes. To change a diagram that
+   is already there, edit its file.
+6. Build the page:          ${USER_COMMAND} build
+   It writes index.html, README.md, and .gitignore into ${FOLDER}/.
+7. Fix each problem that build reports, and build again. Never remove or merge cards or
+   facts to pass. After three tries, tell the person what is left.
+8. Open the pictures that build names. When the cards look small because one row is very
+   long, pin the cards in two rows, as the rules describe, and build again.
+9. Give the person the full path of ${FOLDER}/index.html.
+
+Add --dir <path> to a command when the project is not the current folder.
+`;
+
+const HELP_TEXT = `PresentMyDiagrams ${PKG.version}
 
 Ask your AI assistant:
-  "${FIRST_REQUEST}"
+  "${START_SENTENCE}"
 
-AI assistants: run "pmd init diagrams", then read diagrams/030-diagrams/AGENTS.md before you draw.
+Commands (run as "${USER_COMMAND} <command>"):
+  (no command)       Print the steps for an AI assistant
+  guide              Print the drawing rules
+  example [name]     List the examples, or print one
+  build              Check and arrange ${FOLDER}/, then write its index.html
+  export-pdf <id>    Write one diagram or deck to ${FOLDER}/<id>.pdf
+  layout [id]        Arrange the cards without building
+  check              Check the diagram files without building
+  --dir <path>       Use the ${FOLDER}/ folder of another project
+  --version          Print the version
+`;
+
+const FOLDER_README = `# Diagrams
+
+The \`.json\` files here are your diagrams. \`index.html\` is the page that shows them.
+Open it in a browser, or send it to someone.
+
+To change a diagram, ask your AI assistant:
+
+> Run ${USER_COMMAND} and follow its instructions to change our diagram.
+
+To build the page again after you edit a file:
+
+\`\`\`bash
+${USER_COMMAND} build
+\`\`\`
 `;
 
 /**
- * Formats ` --dir <path>` for the generated commands, quoted when a shell would split the path.
+ * Finds the diagram folder of a project.
  *
- * @returns {string} The flag with a leading space, or an empty string.
+ * @param {string[]} args Command-line arguments that may hold `--dir <path>` or `--dir=<path>`.
+ * @param {string} cwd Current folder.
+ * @returns {{ folder: string, rest: string[] }} Diagram folder, and the other arguments.
+ * @throws {Error} When `--dir` has no path.
  */
-function dirFlag(dirHint) {
-  if (!dirHint) return '';
-  return /^[\w./\\-]+$/.test(dirHint) ? ` --dir ${dirHint}` : ` --dir "${dirHint}"`;
+function parseDirArg(args, cwd) {
+  const rest = [];
+  let project = cwd;
+  for (let i = 0; i < args.length; i += 1) {
+    const inline = args[i].startsWith('--dir=') ? args[i].slice('--dir='.length) : undefined;
+    if (args[i] !== '--dir' && inline === undefined) {
+      rest.push(args[i]);
+      continue;
+    }
+    const value = inline ?? args[(i += 1)];
+    if (!value || value.startsWith('-')) throw new Error('--dir requires a directory path.');
+    project = path.resolve(cwd, value);
+  }
+  // A command that runs inside the diagram folder must not nest a second one.
+  return { folder: path.basename(project) === FOLDER ? project : path.join(project, FOLDER), rest };
+}
+
+/** Runs one of this package's scripts against a diagram folder. */
+function runScript(relScript, args, folder, stdio = 'inherit') {
+  return spawnSync(process.execPath, [path.join(PACKAGE_ROOT, relScript), ...args], {
+    env: { ...process.env, PMD_WORKDIR: folder },
+    stdio,
+    encoding: 'utf8',
+  });
 }
 
 /**
- * Builds standalone AI-assistant authoring rules with zero links outside the consumer workspace.
+ * Lists the diagrams of a folder, and stops a command that has nothing to work on.
  *
- * @returns {string} Markdown for the `AGENTS.md` of a new diagram folder.
+ * @param {string} folder Diagram folder.
+ * @returns {string[]} Diagram IDs.
+ * @throws {Error} When the folder holds no diagram file.
  */
-function buildConsumerAgentsMd(suffix) {
-  return `# Diagrams Authoring Rules (\`030-diagrams/\`)
+function requireDiagrams(folder) {
+  const ids = fs.existsSync(folder) ? listDiagramIds(folder) : [];
+  if (ids.length === 0) {
+    throw new Error(`No diagram files in ${folder}. Write ${path.join(folder, '010-<name>.json')} first. Run "${USER_COMMAND}" for the steps.`);
+  }
+  return ids;
+}
 
-This folder holds every diagram and presentation deck built into \`dist/index.html\`. Read this file and [010-schema.json](010-schema.json) before creating or editing any diagram JSON file.
-
-## Commands
-
-Run from your repository root (or inside the diagrams workspace without \`--dir\`):
-
-\`\`\`bash
-npx -y present-my-diagrams layout${suffix}
-npx -y present-my-diagrams check${suffix}
-npx -y present-my-diagrams build${suffix}
-npx -y present-my-diagrams export-pdf <diagram-id>${suffix}
-\`\`\`
-
-## Authoring Workflow
-
-1. Name the user's diagrams \`011-<kebab-name>.json\` to \`019-<kebab-name>.json\`. These sort before the samples, so the user's first diagram opens first. Set \`"id"\` to the filename without \`.json\`.
-2. Add or update its one-line entry in [README.md](README.md).
-3. Run \`npx -y present-my-diagrams layout <diagram-id>${suffix}\`. It computes card sizes, positions, and the tool credit.
-4. Run \`npx -y present-my-diagrams check${suffix}\` and fix any schema or reference error.
-5. Run \`npx -y present-my-diagrams build${suffix}\` and open \`dist/index.html\` in your browser.
-
-## Landing Hub and Help Links
-
-- **One diagram:** Open directly on that diagram. The viewer's built-in **\`i\`** button provides the website, how-to videos, GitHub repository, and licenses, and **\`?\`** lists shortcuts.
-- **Samples:** Files \`020-\` to \`990-\` are samples. Delete the ones the user no longer wants, and keep \`990-building-blocks.json\` as a reference.
-- **A menu of several diagrams:** Give the first diagram one \`opensDiagram\` card per other diagram.
-
-## Building Blocks and Limits
-
-- **Nodes:** \`baseCard\`, \`databaseSchema\`, \`placeholder\`, \`labeledGroup\` (max 2 nested levels; never connect edges directly to a group), and \`textCard\` (1–6 bullets, <= 120 chars each).
-- **Handles:** \`base\`, \`labeled\` (required \`label\`), and \`button\` (required \`actionNote\`). Spread branches onto distinct sides so lines never share a path.
-- **Edges:** \`standard\`, \`animatedSvg\` (keep 20–45% animated), \`edgeWithButton\` (requires \`details\` + \`buttonLabel\` or \`label\`), and \`edgeWithNodeData\` (requires \`metric\` or non-\`none\` \`status\` on both endpoints).
-- **Tones:** \`neutral\`, \`blue\`, \`emerald\`, \`amber\`, \`rose\`, \`violet\`.
-- **Slides and reveals:** Add optional \`slides[]\` (\`{ id, title, targetIds, caption?, steps? }\`) and \`"initialView": "slides"\` to open as a presentation. Start \`steps[0].show\` with at least 2 connected nodes and put delayed replies in a final \`showEdges\` step.
-- **Links between diagrams:** Add \`"opensDiagram": "<target-id>"\` on any node. The viewer automatically shows a **Back to** button.
-- **Pinning:** Leave out \`position\`, \`width\`, and \`height\` on new nodes. Set \`"pinned": true\` with a \`position\` to lock a card where a reader dragged it.
-
-## Layout Guidance
-
-- Keep overview aspect ratios compact (\`1.4:1\` to \`1.9:1\`) and avoid stretching more than 3–4 cards in one row.
-- Leave \`status\` off prose, planned, and non-runtime cards.
-- Mark missing details that the user did not supply as \`to confirm\` instead of inventing facts.
-- **Language:** Write titles, labels, slides, and details in the language the user writes in. Keep machine \`id\`s lowercase ASCII kebab-case.
-- Reference [990-building-blocks.json](990-building-blocks.json) for one valid example of every node, port, and edge kind.
-`;
+/**
+ * Arranges and checks the diagram files before anything reads them.
+ *
+ * The layout runs first, because the check rejects a file without positions. A
+ * file too broken to arrange gets the check's message, which names the fault.
+ *
+ * @param {string} folder Diagram folder.
+ * @throws {Error} With one line per problem.
+ */
+function arrangeAndCheck(folder) {
+  const layout = runScript('040-scripts/010-layout.mjs', [], folder, 'pipe');
+  const check = runScript('090-tests/020-schema-check.mjs', [], folder, 'pipe');
+  if (layout.status === 0 && check.status === 0) return;
+  // A file that the layout skipped has no positions, which is not the author's mistake.
+  const found = check.stderr
+    .split('\n')
+    .filter((line) => line.startsWith('  - ') && !(layout.status !== 0 && / has no (position|width|height);/.test(line)));
+  const problems = found.length > 0 ? found.join('\n') : `${layout.stderr}${check.stderr}`.trim();
+  throw new Error(`The diagram files have errors, so the page did not change:\n${problems}`);
 }
 
 /**
@@ -130,161 +174,18 @@ function findPackageDir(name) {
     const candidate = path.join(dir, 'node_modules', name);
     if (fs.existsSync(path.join(candidate, 'package.json'))) return fs.realpathSync(candidate);
     const parent = path.dirname(dir);
-    if (parent === dir) throw new Error(`Could not find the installed dependency "${name}". Run "npm install" again.`);
+    if (parent === dir) throw new Error(`Could not find the installed dependency "${name}". Install the package again.`);
     dir = parent;
   }
 }
 
-/**
- * Extracts an optional `--dir <path>` or `--dir=<path>` flag from CLI args.
- *
- * @returns {{ workdir: string, rest: string[] }} Diagram workspace, and the arguments that are left.
- */
-function parseDirArg(args, defaultCwd) {
-  const rest = [];
-  let dir = defaultCwd;
-  for (let i = 0; i < args.length; i += 1) {
-    const arg = args[i];
-    if (arg === '--dir') {
-      const value = args[i + 1];
-      if (!value || value.startsWith('-')) {
-        throw new Error('--dir requires a directory path.');
-      }
-      dir = path.resolve(defaultCwd, value);
-      i += 1;
-    } else if (arg.startsWith('--dir=')) {
-      const value = arg.slice('--dir='.length);
-      if (!value) throw new Error('--dir requires a directory path.');
-      dir = path.resolve(defaultCwd, value);
-    } else {
-      rest.push(arg);
-    }
-  }
-  return { workdir: dir, rest };
-}
-
-/** Runs one of this package's scripts against the workspace, and exits with its status on failure. */
-function runScript(relScript, args, workdir) {
-  execFileSync(process.execPath, [path.join(PACKAGE_ROOT, relScript), ...args], {
-    cwd: workdir,
-    env: { ...process.env, PMD_WORKDIR: workdir },
-    stdio: 'inherit',
-  });
-}
-
-/**
- * Removes links to diagrams that the minimal set leaves out, so `pmd check` passes.
- *
- * The sample hub also loses each card whose only job is to open a missing diagram,
- * because a card without its Open button reads as broken.
- *
- * @param {string} folder The new `030-diagrams/` folder.
- */
-function dropMissingLinks(folder) {
-  const files = fs.readdirSync(folder).filter((name) => name.endsWith('.json') && name !== '010-schema.json');
-  for (const name of files) {
-    const file = path.join(folder, name);
-    const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const missing = (node) => node.opensDiagram && !files.includes(`${node.opensDiagram}.json`);
-    if (name === '020-start-here-hub.json') {
-      const gone = new Set(doc.nodes.filter(missing).map((node) => node.id));
-      doc.nodes = doc.nodes.filter((node) => !gone.has(node.id));
-      for (const slide of doc.slides ?? []) slide.targetIds = slide.targetIds.filter((id) => !gone.has(id));
-    }
-    for (const node of doc.nodes) {
-      if (missing(node)) delete node.opensDiagram;
-    }
-    fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
-  }
-}
-
-/**
- * Lists the new folder for its reader. The source folder's index links to files that users do not get.
- *
- * @param {string} folder The new `030-diagrams/` folder.
- * @returns {string} Markdown for its `README.md`.
- */
-function buildConsumerReadme(folder) {
-  const samples = fs
-    .readdirSync(folder)
-    .filter((name) => name.endsWith('.json') && name !== '010-schema.json')
-    .sort()
-    .map((name) => `- [${name}](${name}): Sample. ${JSON.parse(fs.readFileSync(path.join(folder, name), 'utf8')).title}.`);
-  return `# Diagrams (\`030-diagrams/\`)
-
-Holds the diagram files that the build turns into one page, \`dist/index.html\`.
-
-## Contents
-
-- [AGENTS.md](AGENTS.md): Rules your AI assistant follows to draw and edit a diagram.
-- [010-schema.json](010-schema.json): The shape that every diagram file follows.
-${samples.join('\n')}
-`;
-}
-
-/** Copies the templates into a new `030-diagrams/` folder. It stops if that folder already holds files. */
-function initWorkspace(args, cwd) {
-  const minimal = args.includes('--minimal');
-  const positional = args.filter((a) => !a.startsWith('-'));
-  const unknown = [...args.filter((a) => a.startsWith('-') && a !== '--minimal'), ...positional.slice(1)];
-  if (unknown.length > 0) throw new Error(`Unknown argument "${unknown[0]}". Usage: pmd init [dir] [--minimal]`);
-  const rawTarget = positional[0] ?? '.';
-  const targetDir = path.resolve(cwd, rawTarget);
-  const relHint = path.resolve(targetDir) === path.resolve(cwd) ? '' : rawTarget;
-  const targetDiagrams = path.join(targetDir, '030-diagrams');
-
-  if (fs.existsSync(targetDiagrams) && fs.readdirSync(targetDiagrams).length > 0) {
-    throw new Error(`${targetDiagrams} already exists and is not empty.`);
-  }
-
-  fs.mkdirSync(targetDiagrams, { recursive: true });
-  const sourceDiagrams = path.join(PACKAGE_ROOT, '030-diagrams');
-  for (const entry of fs.readdirSync(sourceDiagrams)) {
-    if (entry === 'AGENTS.md') continue;
-    if (minimal && !MINIMAL_FILES.has(entry)) continue;
-    fs.copyFileSync(path.join(sourceDiagrams, entry), path.join(targetDiagrams, entry));
-  }
-  if (minimal) dropMissingLinks(targetDiagrams);
-  // Write standalone consumer rules instead of copying repo-internal links and npm scripts.
-  const flag = dirFlag(relHint);
-  fs.writeFileSync(path.join(targetDiagrams, 'AGENTS.md'), buildConsumerAgentsMd(flag));
-  fs.writeFileSync(path.join(targetDiagrams, 'README.md'), buildConsumerReadme(targetDiagrams));
-
-  const readmePath = path.join(targetDir, 'README.md');
-  if (!fs.existsSync(readmePath)) {
-    fs.writeFileSync(
-      readmePath,
-      `# Diagrams Workspace\n\nEdit or add diagram JSON files in \`030-diagrams/\`, then run:\n\n\`\`\`bash\nnpx -y present-my-diagrams layout${flag}\nnpx -y present-my-diagrams check${flag}\nnpx -y present-my-diagrams build${flag}\n\`\`\`\n\nOpen \`dist/index.html\` in your browser. To export a PDF (requires Playwright):\n\n\`\`\`bash\nnpx -y present-my-diagrams export-pdf <diagram-id>${flag}\n\`\`\`\n`
-    );
-  }
-  const agentsPath = path.join(targetDir, 'AGENTS.md');
-  if (!fs.existsSync(agentsPath)) {
-    fs.writeFileSync(
-      agentsPath,
-      `# Workspace Instructions\n\nRead [030-diagrams/AGENTS.md](030-diagrams/AGENTS.md) before creating or editing any diagram JSON.\n\nRun \`npx -y present-my-diagrams layout${flag} && npx -y present-my-diagrams check${flag} && npx -y present-my-diagrams build${flag}\` after every diagram change.\n`
-    );
-  }
-
-  console.log(`Initialized PresentMyDiagrams workspace in ${targetDir} (${minimal ? 'minimal' : 'all templates'}).`);
-  console.log(`Next, ask your AI assistant: "${FIRST_REQUEST}"`);
-}
-
-/** Builds the viewer in a temporary folder, then copies the one finished page into the workspace. */
-function buildWorkspace(workdir) {
-  const callerDiagrams = path.join(workdir, '030-diagrams');
-  if (!fs.existsSync(callerDiagrams)) {
-    throw new Error(`No 030-diagrams/ directory in ${workdir}. Run "pmd init" or pass "--dir <path>".`);
-  }
-  // A user's own web app can build into the same folder, so only a page from this tool is replaced.
-  const outFile = path.join(workdir, 'dist', 'index.html');
-  if (fs.existsSync(outFile) && !fs.readFileSync(outFile, 'utf8').includes(OWN_PAGE_MARK)) {
-    throw new Error(`${outFile} was not built by PresentMyDiagrams. Move it, or choose another folder with --dir.`);
-  }
+/** Bundles the installed viewer with the folder's diagrams into its `index.html`. */
+function bundlePage(folder, outFile) {
   const viteBin = path.join(findPackageDir('vite'), 'bin', 'vite.js');
   if (viteBin.includes('?')) {
     throw new Error(`Cannot build from a folder whose path holds "?": ${viteBin}. Rename that folder.`);
   }
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-cli-build-'));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'present-my-diagrams-build-'));
   try {
     // A junction needs no administrator rights on Windows; other systems ignore the type.
     for (const name of Object.keys(PKG.dependencies)) {
@@ -298,61 +199,94 @@ function buildWorkspace(workdir) {
     for (const name of ['index.html', 'LICENSE', 'package.json', 'tsconfig.json', 'vite.config.ts']) {
       fs.copyFileSync(path.join(PACKAGE_ROOT, name), path.join(tmpDir, name));
     }
-    fs.symlinkSync(callerDiagrams, path.join(tmpDir, '030-diagrams'), 'junction');
+    fs.symlinkSync(folder, path.join(tmpDir, '030-diagrams'), 'junction');
     // A NODE_ENV of "development" in the shell would ship the development build of React.
     const env = { ...process.env, NODE_ENV: 'production' };
-    execFileSync(process.execPath, [viteBin, 'build'], { cwd: tmpDir, env, stdio: 'inherit' });
-    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    execFileSync(process.execPath, [viteBin, 'build'], { cwd: tmpDir, env, stdio: 'pipe' });
     fs.copyFileSync(path.join(tmpDir, 'dist', 'index.html'), outFile);
-    console.log(`Built ${outFile}.`);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 }
 
+/** Checks, arranges, and builds one folder, then checks how the page looks. */
+function build(folder) {
+  const ids = requireDiagrams(folder);
+  // A person can keep their own page in the folder, so only a page from this tool is replaced.
+  const outFile = path.join(folder, 'index.html');
+  if (fs.existsSync(outFile) && !fs.readFileSync(outFile, 'utf8').includes(OWN_PAGE_MARK)) {
+    throw new Error(`${outFile} was not built by PresentMyDiagrams. Move it, then build again.`);
+  }
+  arrangeAndCheck(folder);
+  bundlePage(folder, outFile);
+  for (const [name, text] of [['README.md', FOLDER_README], ['.gitignore', 'index.html\n']]) {
+    const file = path.join(folder, name);
+    if (!fs.existsSync(file)) fs.writeFileSync(file, text);
+  }
+  console.log(`Built ${outFile} (${ids.length} diagram${ids.length === 1 ? '' : 's'}).`);
+  // One stable place per project, outside the project, so pictures never reach Git.
+  const key = createHash('sha256').update(folder).digest('hex').slice(0, 12);
+  const pictures = path.join(os.tmpdir(), 'present-my-diagrams-pictures', key);
+  process.exitCode = runScript('040-scripts/070-picture-check.mjs', [pictures], folder).status ?? 1;
+}
+
+/** Lists the examples that ship with the package, or prints one of them. */
+function showExample(name) {
+  const ids = listDiagramIds(EXAMPLES_DIR);
+  if (!name) {
+    const lines = ids.map((id) => `  ${id}  ${readDiagram(id, EXAMPLES_DIR).title}`);
+    console.log(`Examples. Print one with "${USER_COMMAND} example <name>":\n${lines.join('\n')}`);
+    return;
+  }
+  const id = path.basename(name, '.json');
+  if (!ids.includes(id)) throw new Error(`No example "${name}". Available: ${ids.join(', ')}`);
+  process.stdout.write(fs.readFileSync(path.join(EXAMPLES_DIR, `${id}.json`), 'utf8'));
+}
+
+/** Rejects arguments that a command would otherwise ignore. */
+function expectArguments(command, rest, max) {
+  if (rest.length > max) throw new Error(`Unknown argument "${rest[max]}" for ${command}. Run "${USER_COMMAND} --help".`);
+}
+
 /** Routes one command line to its command, and rejects what it does not know. */
 function main(argv) {
-  const [command, ...args] = argv;
-  const cwd = process.cwd();
+  // Help never runs a command, also in "build --help".
+  if (argv.some((arg) => arg === '--help' || arg === '-h')) return void process.stdout.write(HELP_TEXT);
+  if (argv[0] === '--version' || argv[0] === '-v') return void console.log(PKG.version);
 
-  // Help never runs a command, also in "pmd build --help".
-  if (!command || [command, ...args].some((arg) => arg === '--help' || arg === '-h')) {
-    process.stdout.write(HELP_TEXT);
-    return;
-  }
-  if (command === '--version' || command === '-v') {
-    console.log(PKG.version);
-    return;
-  }
-  if (command === 'init') {
-    initWorkspace(args, cwd);
-    return;
-  }
+  const { folder, rest: [command, ...rest] } = parseDirArg(argv, process.cwd());
+  if (!command) return void process.stdout.write(STEPS);
 
-  const { workdir, rest } = parseDirArg(args, cwd);
-  if (command === 'layout') {
-    runScript('040-scripts/010-layout.mjs', rest, workdir);
+  if (command === 'guide') {
+    expectArguments(command, rest, 0);
+    process.stdout.write(fs.readFileSync(path.join(EXAMPLES_DIR, '120-authoring-rules.md'), 'utf8'));
+    process.stdout.write(`\n## Full Schema\n\nRead ${path.join(EXAMPLES_DIR, SCHEMA_FILE)} when you need an exact field or limit.\n`);
     return;
   }
-  if (command === 'check') {
-    runScript('090-tests/020-schema-check.mjs', rest, workdir);
-    return;
+  if (command === 'example') {
+    expectArguments(command, rest, 1);
+    return showExample(rest[0]);
   }
   if (command === 'build') {
-    if (rest.length > 0) throw new Error(`Unknown argument "${rest[0]}". Usage: pmd build [--dir <path>]`);
-    buildWorkspace(workdir);
-    return;
+    expectArguments(command, rest, 0);
+    return build(folder);
   }
-  if (command === 'export-pdf') {
-    runScript('040-scripts/050-export-pdf.mjs', rest, workdir);
-    return;
-  }
-  throw new Error(`Unknown command "${command}". Run "pmd --help" for usage.`);
+
+  const scripts = {
+    layout: ['040-scripts/010-layout.mjs', Infinity],
+    check: ['090-tests/020-schema-check.mjs', 0],
+    'export-pdf': ['040-scripts/050-export-pdf.mjs', 1],
+  };
+  if (!Object.hasOwn(scripts, command)) throw new Error(`Unknown command "${command}". Run "${USER_COMMAND} --help".`);
+  const [script, max] = scripts[command];
+  expectArguments(command, rest, max);
+  requireDiagrams(folder);
+  process.exitCode = runScript(script, rest, folder).status ?? 1;
 }
 
 try {
   main(process.argv.slice(2));
 } catch (err) {
-  console.error(`pmd failed: ${err.message}`);
+  console.error(`present-my-diagrams: ${err.message}`);
   process.exit(1);
 }

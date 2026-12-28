@@ -22,11 +22,11 @@
       ]
     },
     {
-      "id": "template-guide-slide",
-      "title": "2. Template Guide & Adaptation",
+      "id": "example-guide-slide",
+      "title": "2. About This Example",
       "caption": "Open the card details for nesting rules, color encoding, and adaptation steps.",
       "targetIds": [
-        "template-guide"
+        "example-guide"
       ]
     }
   ],
@@ -315,15 +315,15 @@
       "height": 102
     },
     {
-      "id": "template-guide",
+      "id": "example-guide",
       "kind": "textCard",
       "title": "Draw your own cloud diagram",
-      "subtitle": "This diagram is an example. Two steps draw a new one.",
+      "subtitle": "This diagram is an example. One sentence draws yours.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Install once: npm install -g present-my-diagrams",
-        "Ask your AI assistant: “Use PresentMyDiagrams to draw our cloud setup, with what happens when one zone fails.”"
+        "Open your own project in your AI assistant and ask:",
+        "“Run npx -y present-my-diagrams@latest and follow its instructions to draw our cloud setup.”"
       ],
       "details": [
         "Place AZ 1 and AZ 2 inner groups inside one VPC outer group so nesting stays within two levels.",
@@ -332,7 +332,7 @@
         "Keep pulsing statuses (active) on primary runtime nodes only, under half of all cards.",
         "Drivers: Readers must distinguish public DMZ ingress from private compute/DB tiers, trace synchronous replication, and read the failover trigger directly from Slide 1.",
         "Layout rationale: Collapsing Org -> Account -> VPC -> AZ -> Subnet -> ASG into 2 labeledGroup levels avoids cramped boxes while keeping the VPC CIDR boundary explicit.",
-        "How to adapt: Rename VPC CIDR, AZ names, proxy/app clusters, and DB engines. Update the failover rule edge details with real health-check thresholds. Replace or remove this Template Guide slide with cluster-specific rationale."
+        "How to adapt: Rename VPC CIDR, AZ names, proxy/app clusters, and DB engines. Update the failover rule edge details with real health-check thresholds. Write your own reasons in place of this slide."
       ],
       "pinned": true,
       "position": {

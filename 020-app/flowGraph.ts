@@ -5,6 +5,7 @@
  * never on the camera, the slides, or the open panels.
  */
 import { MarkerType } from '@xyflow/react';
+import { findFanEdges } from './cardMetrics.mjs';
 import type { AppNode } from './010-nodes/BaseCardNode';
 import type { AppEdge } from './020-edges/EdgeWithButton';
 import { KIND_LABELS, describeEdgeRoute } from './interactionContext';
@@ -109,17 +110,20 @@ export function buildFlowGraph(doc: DiagramDocument): { nodes: AppNode[]; edges:
     };
   });
 
+  const fans = findFanEdges(doc.edges);
+
   const edges: AppEdge[] = doc.edges.map((spec) => {
     const toneStyle = getToneStyle(spec.tone);
     const kind = spec.kind ?? 'standard';
     const isStandard = kind === 'standard';
+    const fan = fans.get(spec.id);
     return {
       id: spec.id,
       source: spec.source,
       target: spec.target,
       sourceHandle: spec.sourceHandle,
       targetHandle: spec.targetHandle,
-      type: isStandard ? 'smoothstep' : kind,
+      type: isStandard ? (fan ? 'branch' : 'smoothstep') : kind,
       ariaLabel: [spec.label, describeEdgeRoute(spec, doc.nodes)].filter(Boolean).join(': '),
       label: isStandard ? spec.label : undefined,
       labelStyle: isStandard
@@ -143,7 +147,7 @@ export function buildFlowGraph(doc: DiagramDocument): { nodes: AppNode[]; edges:
         height: 14,
         color: toneStyle.stroke,
       },
-      data: { ...spec },
+      data: { ...spec, fan },
     };
   });
 

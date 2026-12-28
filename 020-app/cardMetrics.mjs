@@ -17,6 +17,34 @@ const APPENDIX_CHAR_PX = 6.6;
 const APPENDIX_FRAME_PX = 22; // Pill padding and the gap to the card.
 const APPENDIX_HEIGHT_PX = 34;
 
+/** Length of the stem that lines from one port share before they branch. */
+export const BRANCH_STEM_PX = 24;
+
+/**
+ * Finds the lines that share a port with another line.
+ *
+ * Shared lines run together, so their midpoints and labels would fall on each
+ * other. The viewer branches them early and labels each on its own part, and the
+ * layout leaves room for that label. A shared source port wins over a shared
+ * target port, because the fan-out is the common case.
+ *
+ * @param {{ id: string, source: string, target: string, sourceHandle?: string, targetHandle?: string }[]} edges Lines of one diagram.
+ * @returns {Map<string, 'out' | 'in'>} The shared end of each affected line, by line ID.
+ */
+export function findFanEdges(edges) {
+  const ends = [
+    ['in', (edge) => `${edge.target} ${edge.targetHandle ?? ''}`],
+    ['out', (edge) => `${edge.source} ${edge.sourceHandle ?? ''}`],
+  ];
+  const fans = new Map();
+  for (const [end, portOf] of ends) {
+    const counts = new Map();
+    for (const edge of edges) counts.set(portOf(edge), (counts.get(portOf(edge)) ?? 0) + 1);
+    for (const edge of edges) if (counts.get(portOf(edge)) > 1) fans.set(edge.id, end);
+  }
+  return fans;
+}
+
 /** How far the link button hangs below the bottom border of its card. */
 export const LINK_OVERHANG_PX = 14;
 

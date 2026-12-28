@@ -1,6 +1,6 @@
 {
   "name": "present-my-diagrams",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "Type one sentence. Your AI coding assistant draws clickable diagrams and slides in one offline HTML file.",
   "license": "MIT",
   "author": {
@@ -32,17 +32,18 @@
     "access": "public"
   },
   "bin": {
-    "present-my-diagrams": "040-scripts/110-cli.mjs",
-    "pmd": "040-scripts/110-cli.mjs"
+    "present-my-diagrams": "040-scripts/110-cli.mjs"
   },
   "files": [
     "020-app/",
     "030-diagrams/",
+    "!030-diagrams/AGENTS.md",
     "040-scripts/010-layout.mjs",
     "040-scripts/030-browser.mjs",
     "040-scripts/040-credits.mjs",
     "040-scripts/050-export-pdf.mjs",
     "040-scripts/060-project-files.mjs",
+    "040-scripts/070-picture-check.mjs",
     "040-scripts/110-cli.mjs",
     "090-tests/020-schema-check.mjs",
     "index.html",
@@ -61,6 +62,7 @@
     "layout": "node 040-scripts/010-layout.mjs",
     "capture:docs": "node 040-scripts/020-capture-doc-assets.mjs",
     "capture:site": "npm run build && node 040-scripts/100-capture-site-assets.mjs",
+    "record:home": "node 040-scripts/150-record-home-clips.mjs",
     "export:pdf": "npm run build && node 040-scripts/050-export-pdf.mjs",
     "build": "tsc --noEmit && vite build",
     "build:site": "npm run build && node 040-scripts/090-build-site.mjs",
@@ -84,6 +86,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@xyflow/react": "^12.6.0",
     "elkjs": "^0.10.0",
+    "playwright-core": "^1.66.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^4.3.5",
@@ -95,7 +98,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.4.0",
     "esbuild": "^0.28.2",
-    "playwright": "^1.52.0",
+    "playwright": "^1.66.1",
     "typescript": "^5.8.0"
   }
 }

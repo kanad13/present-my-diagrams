@@ -10,7 +10,7 @@
  *   Runs each scenario on its own page over `file://`, several at a time. On a Mac it
  *   runs all of them twice: in Chromium for Chrome, and in WebKit for Safari. Every
  *   scenario fails on a page error, a console error, or any network request. The
- *   scenarios drive the bundled samples; a scenario whose sample was deleted is
+ *   scenarios drive the examples; a scenario whose example was deleted is
  *   skipped, and the last line reports how many.
  */
 import assert from 'node:assert/strict';
@@ -140,7 +140,7 @@ const assertSameView = (actual, expected, message) => {
   const off = ['x', 'y', 'zoom'].filter((key) => Math.abs(actual[key] - expected[key]) > (key === 'zoom' ? 0.001 : 1.5));
   assert.deepEqual(off, [], `${message}: ${JSON.stringify(actual)} instead of ${JSON.stringify(expected)}`);
 };
-/** Finds a spot of bare canvas, so a check never depends on where a sample puts its cards. */
+/** Finds a spot of bare canvas, so a check never depends on where an example puts its cards. */
 const emptySpot = (page) =>
   page.evaluate(() => {
     const canvas = document.querySelector('.react-flow').getBoundingClientRect();
@@ -181,7 +181,7 @@ const readDeck = (page) =>
     };
   });
 
-/** Bundled samples that each scenario drives. */
+/** Examples that each scenario drives. */
 const NEEDS = {
   'reveal steps move forward and back without moving the camera': [SLIDES_ID],
   'a reply line waits for its own step': [SLIDES_ID],
@@ -620,7 +620,7 @@ const SCENARIOS = {
   'Escape closes one layer at a time': async (page) => {
     await open(page, `${SLIDES}/slide/6`);
     await openEditLayout(page);
-    await card(page, 'template-guide').click({ position: { x: 60, y: 60 } });
+    await card(page, 'example-guide').click({ position: { x: 60, y: 60 } });
     await page.keyboard.press('?');
     const listOpen = async () => [
       await shortcuts(page).count(),
@@ -1361,10 +1361,10 @@ const SCENARIOS = {
     await look();
     await open(page, `#/${MICROSERVICES}/overview`);
     await look();
-    // No sample shows every status, so take their words from the source.
+    // No example shows every status, so take their words from the source.
     const statuses = fs.readFileSync(path.join(ROOT, '020-app', 'interactionContext.tsx'), 'utf8').split('STATUS_LABELS')[1].split('};')[0];
     for (const [, word] of statuses.matchAll(/: '(.+?)'/g)) seen.add(word);
-    // Home replaces All examples only when a user's own diagram comes first, so no sample shows it.
+    // Home replaces All examples only when a user's own diagram comes first, so no example shows it.
     assert.ok(fs.readFileSync(path.join(ROOT, '020-app', 'App.tsx'), 'utf8').includes(": 'Home'}"), 'the viewer has no Home button');
     seen.add('Home');
     // A control may add a name, as in `Back to Start Here: Diagram & Slide Hub` or `Open diagram: Orders Data Model`.
@@ -1433,11 +1433,11 @@ async function main() {
   assertFreshBuild();
   const orphans = Object.keys(NEEDS).filter((name) => !SCENARIOS[name]);
   assert.deepEqual(orphans, [], 'NEEDS lists a scenario that does not exist');
-  // Users may delete the bundled samples, so a scenario runs only when its samples exist.
+  // A checkout may delete examples, so a scenario runs only when its examples exist.
   const bundled = new Set(DOCS.map((doc) => doc.id));
   const names = Object.keys(SCENARIOS).filter((name) => {
     const missing = (NEEDS[name] ?? []).filter((id) => !bundled.has(id));
-    if (missing.length > 0) console.log(`Skipped "${name}": bundled sample ${missing.join(', ')} is not here.`);
+    if (missing.length > 0) console.log(`Skipped "${name}": example ${missing.join(', ')} is not here.`);
     return missing.length === 0;
   });
   // Safari exists only on a Mac, and WebKit on other systems draws and handles input differently.
@@ -1466,7 +1466,7 @@ async function main() {
     process.exit(1);
   }
   const skipped = Object.keys(SCENARIOS).length - names.length;
-  console.log(`Navigation verification passed (${names.length} scenarios in ${Object.keys(engines).join(' and ')}${skipped ? `, ${skipped} skipped because samples are missing` : ''}).`);
+  console.log(`Navigation verification passed (${names.length} scenarios in ${Object.keys(engines).join(' and ')}${skipped ? `, ${skipped} skipped because examples are missing` : ''}).`);
 }
 
 main().catch((err) => {

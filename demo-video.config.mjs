@@ -34,20 +34,15 @@ const SHORTCUTS_BTN = 'button[aria-label="Toggle keyboard shortcuts"]';
 const ABOUT_BTN = 'button[aria-label="Toggle about panel"]';
 const ABOUT_PANEL = '[data-pmd-about="true"]';
 
-const FREE_NOTE = {
-  do: 'note',
-  label: 'FREE · OPEN SOURCE · OFFLINE',
-  say: 'Free and offline. Describe your system; AI draws it.',
-};
 const REQUEST = {
   do: 'note',
   label: 'YOU TELL YOUR AI ASSISTANT',
-  say: '“Add a Loyalty Program card connected to API Service.”',
+  say: '“In our PresentMyDiagrams, add a Loyalty Program connected to API Service.”',
 };
 const AGENT_WORK = {
   do: 'note',
   label: 'YOUR AI ASSISTANT',
-  say: 'Edits the diagram file, lays out the cards, and checks the file.',
+  say: 'Edits the diagram file, then builds and checks the page.',
 };
 const ZOOM_TO_NEW = {
   do: 'box',
@@ -94,8 +89,8 @@ export default {
         { do: 'open', value: viewer(HUB, 'slide/2') },
         {
           do: 'note',
-          label: '10 READY TEMPLATES INCLUDED',
-          say: 'Start from cloud, data, workflow, or slide templates.',
+          label: 'FINISHED EXAMPLES',
+          say: 'See cloud, data, workflow, and slide examples. Yours holds only yours.',
         },
         { do: 'click', target: OPEN_ER, say: 'Click “Open” to drill into Orders Data Model', settle: 2000 },
         { do: 'click', target: BACK, say: 'Click “Back to” to return to your slide', settle: 1800 },
@@ -103,14 +98,14 @@ export default {
           do: 'click',
           target: ABOUT_BTN,
           say: 'Click “i” for videos, GitHub, and MIT licenses',
-          result: { target: ABOUT_PANEL, say: 'Free, open source, offline. Install via npm.' },
+          result: { target: ABOUT_PANEL, say: 'Free, open source, and offline.' },
         },
       ],
     },
 
-    'pick-a-template': {
-      title: 'Browse 10 ready-to-adapt templates',
-      outcome: 'Explore architecture, cloud, data, workflow, and slide templates in one file',
+    'pick-an-example': {
+      title: 'Browse the finished examples',
+      outcome: 'Explore architecture, cloud, data, workflow, and slide examples in one file',
       sources: diagrams(HUB, C4, ER),
       path: at(HUB, 'slide/2'),
       ready: OPEN_C4,

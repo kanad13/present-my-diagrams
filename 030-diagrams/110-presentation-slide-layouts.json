@@ -7,7 +7,7 @@
     "repository": "https://github.com/kanad13/present-my-diagrams"
   },
   "title": "Presentation Slide Layouts",
-  "subtitle": "Five Google-Slides-inspired templates: summary, comparison, split, reveal, and roadmap",
+  "subtitle": "Five slide layouts: summary, comparison, split, reveal, and roadmap",
   "direction": "LR",
   "initialView": "slides",
   "slides": [
@@ -101,11 +101,11 @@
       ]
     },
     {
-      "id": "template-guide-slide",
-      "title": "6. Template Guide & Adaptation",
+      "id": "example-guide-slide",
+      "title": "6. About This Example",
       "caption": "Open the card details for layout rules and how to copy slides into a deck.",
       "targetIds": [
-        "template-guide"
+        "example-guide"
       ]
     }
   ],
@@ -446,15 +446,15 @@
       "height": 102
     },
     {
-      "id": "template-guide",
+      "id": "example-guide",
       "kind": "textCard",
       "title": "Draw your own slide deck",
-      "subtitle": "This diagram is an example. Two steps draw a new one.",
+      "subtitle": "This diagram is an example. One sentence draws yours.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Install once: npm install -g present-my-diagrams",
-        "Ask your AI assistant: “Use PresentMyDiagrams to make slides that show where our checkout gets stuck.”"
+        "Open your own project in your AI assistant and ask:",
+        "“Run npx -y present-my-diagrams@latest and follow its instructions to make slides about our checkout.”"
       ],
       "details": [
         "5 reusable slide patterns: summary, comparison, stacked split, progressive reveal, and roadmap.",
@@ -462,7 +462,7 @@
         "Keep steps[0].show at 2+ connected cards and reserve final showEdges steps for delayed replies.",
         "Avoid photo heroes, pie/bar charts, wide data tables, and chevron lists; use cards and textCard bullets.",
         "Drivers: Every slide fits inside one screen with crisp >= 75% readability and zero overlapping bars.",
-        "How to adapt: Copy any single slide plus its target nodes into your deck in 030-diagrams/, delete unused layouts, and remove this Template Guide slide."
+        "How to adapt: Copy any single slide plus its target nodes into your deck, delete unused layouts, and leave this slide out."
       ],
       "pinned": true,
       "position": {

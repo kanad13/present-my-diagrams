@@ -3,7 +3,7 @@ slug: how-to
 order: 6.5
 nav: How to
 title: PresentMyDiagrams video tutorials (10 short clips) | PresentMyDiagrams
-description: Watch 10 short silent videos covering templates, AI edits, slide reveals, linked diagrams, search, pinning, dark mode, and shortcuts.
+description: Watch 10 short silent videos covering examples, AI edits, slide reveals, linked diagrams, search, pinning, dark mode, and shortcuts.
 h1: How-to video tutorials
 lead: Ten short silent videos (four end-to-end tours and six focused tips) with on-screen step captions.
 ---
@@ -12,15 +12,15 @@ lead: Ten short silent videos (four end-to-end tours and six focused tips) with 
 
 ### 60-second overview
 
-Ask your AI assistant to generate a diagram and slide deck. PresentMyDiagrams delivers policy drawers, step-by-step reveals, linked drill-downs, and ready templates in one offline HTML file.
+Ask your AI assistant to generate a diagram and slide deck. PresentMyDiagrams delivers policy drawers, step-by-step reveals, linked drill-downs, and finished examples in one offline HTML file.
 
-@video(hero "Type one sentence. Present the picture: a finished diagram, step reveals, templates, and the offline viewer.")
+@video(hero "Type one sentence. Present the picture: a finished diagram, step reveals, examples, and the offline viewer.")
 
-### Browse the templates
+### Browse the examples
 
-Open architecture, cloud, data, workflow, and slide templates from the Start Here hub and return in one click.
+Open architecture, cloud, data, workflow, and slide examples from the Start Here hub and return in one click.
 
-@video(pick-a-template "Open C4 Container and Orders Data Model from the hub, then return.")
+@video(pick-an-example "Open C4 Container and Orders Data Model from the hub, then return.")
 
 ### Describe a change
 

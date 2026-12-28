@@ -2,105 +2,71 @@
 slug: get-started
 order: 9
 nav: Get started
-title: Install present-my-diagrams CLI or clone | PresentMyDiagrams
-description: Install present-my-diagrams, ask your AI assistant for a diagram, upgrade the viewer, and export PDFs.
+title: Get started with one sentence | PresentMyDiagrams
+description: Give your AI assistant one sentence and get a diagram you can click through and present, in one offline HTML file.
 h1: Make your first diagram
-lead: Install Node.js 22.12 or newer and open Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
+lead: Open your project in Claude Code, Codex, or Cursor and give it one sentence. You need Node.js 22.12 or newer.
 ---
 
-## Quickest: install, then ask
+## Ask your assistant
 
 ```
-npm install -g present-my-diagrams
+Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.
 ```
 
-Open Claude Code, Codex, or Cursor in your folder and ask: *"Use PresentMyDiagrams to draw how a pizza order gets to my door, as slides. Then open it."*
+Change the last words to what you want drawn. There is nothing to install first. The assistant reads your project, writes the diagram, builds the page, and tells you where it is.
 
-## Option 1: Set up a folder by hand
-
-`present-my-diagrams` runs from public npm with no account. Your diagrams live beside your files. This adds only a `diagrams/` folder. In a JavaScript project, `npm install -D present-my-diagrams` also pins the version.
+## What you get
 
 ```
-npx -y present-my-diagrams init ./diagrams
-npx -y present-my-diagrams layout --dir ./diagrams
-npx -y present-my-diagrams check --dir ./diagrams
-npx -y present-my-diagrams build --dir ./diagrams
+your-project/
+└── presentmydiagrams/
+    ├── 010-checkout.json
+    ├── index.html
+    ├── README.md
+    └── .gitignore
 ```
 
-Open `diagrams/dist/index.html` in Chrome or Safari to browse nine templates and a building-block reference.
+- **Your diagrams:**
+  - Each `.json` file is one diagram. Commit these files to Git, so changes show in pull requests.
+- **The page:**
+  - Open `index.html` in Chrome or Safari, present from it, or send it to someone.
+  - It holds your diagrams only.
+  - Git ignores it, because a build writes it again.
 
-### What `init` creates
+## More things to ask
 
-- **AI instruction files:**
-  - `diagrams/AGENTS.md` and `diagrams/README.md` show Claude Code, Codex, and Cursor the exact `pmd` commands.
-  - `diagrams/030-diagrams/AGENTS.md` provides standalone authoring rules with zero external repository links.
-- **Diagrams and schema:**
-  - `diagrams/030-diagrams/010-schema.json` enforces valid structure.
-  - Nine templates and the reference ship by default; pass `--minimal` for only the schema, hub, and building-block reference.
-  - Run `npx -y present-my-diagrams init .` to place the workspace at your repository root.
+Start each request with `Run npx -y present-my-diagrams@latest and follow its instructions to`.
 
-### Prompt your AI assistant
+| Goal                   | End the sentence with                                                    |
+| :--------------------- | :----------------------------------------------------------------------- |
+| Explain existing code  | *map our sign-in flow from src/auth/ as slides.*                         |
+| Reveal step by step    | *walk through our release process one step at a time.*                   |
+| Follow an example      | *draw our cloud setup, like its 040-multi-az-vpc example.*               |
+| Change a diagram       | *add a loyalty service to our checkout diagram.*                         |
+| Add a level of detail  | *let readers click the database card to see its tables.*                 |
+| Make a PDF             | *export our checkout slides as a PDF.*                                   |
 
-Open your folder in Claude Code, Codex, or Cursor and ask:
+@video(ai-update "Ask in plain words. Your assistant updates the diagram, arranges it, and opens the new card.")
 
-| Goal | Example prompt |
-| :--- | :--- |
-| Map existing code | *"Use PresentMyDiagrams to map our auth flow from src/auth/ as slides."* |
-| Adapt a template | *"Adapt 040-multi-az-vpc for our production VPC in eu-central-1 and rebuild."* |
-| Add a linked detail view | *"Let readers click the database card to open its table schema."* |
+## Commands
 
-@video(ai-update "Ask in plain words; your assistant updates the diagram, lays it out, and opens the new card.")
+Your assistant runs these. You can run them too. Each one starts with `npx -y present-my-diagrams@latest`.
 
-### CLI command reference
+| Command             | What it does                                                             |
+| :------------------ | :----------------------------------------------------------------------- |
+| (nothing)           | Prints the steps for an assistant                                        |
+| `guide`             | Prints the drawing rules                                                 |
+| `example [name]`    | Lists the examples, or prints one                                        |
+| `build`             | Checks and arranges your diagrams, writes the page, and checks how it looks |
+| `export-pdf <id>`   | Writes one diagram or deck to `presentmydiagrams/<id>.pdf`               |
+| `layout [id]`       | Arranges the cards without building                                      |
+| `check`             | Checks your files without building                                       |
+| `--dir <path>`      | Uses the diagrams of another project folder                              |
 
-| Command | Action |
-| :--- | :--- |
-| `npx -y present-my-diagrams init [dir] [--minimal]` | Scaffold a `030-diagrams/` workspace. |
-| `npx -y present-my-diagrams layout [id] [--dir <path>]` | Size cards and place unpinned nodes without moving pinned cards. |
-| `npx -y present-my-diagrams check [--dir <path>]` | Validate JSON files, ports, and cross-diagram links. |
-| `npx -y present-my-diagrams build [--dir <path>]` | Bundle `030-diagrams/` into `dist/index.html`. |
-| `npx -y present-my-diagrams export-pdf <id> [--dir <path>]` | Print one landscape PDF page per slide (requires Playwright). |
-| `npx -y present-my-diagrams --version` / `--help` | Show installed version or usage. |
+## Change the viewer
 
-Omit `--dir` when running commands directly inside `./diagrams`.
-
-### Automate and upgrade
-
-Add one script to your repository's `package.json`:
-
-```
-"diagrams": "pmd layout --dir ./diagrams && pmd check --dir ./diagrams && pmd build --dir ./diagrams"
-```
-
-- **Version control:**
-  - Commit `diagrams/030-diagrams/*.json` to Git so changes diff cleanly in pull requests.
-- **Upgrade anytime:**
-  - Run `npx -y present-my-diagrams@latest build --dir ./diagrams`.
-  - Upgrades refresh the viewer and CLI without touching your diagram files.
-
-### Optional PDF export
-
-Install Playwright and Chromium once in your repository to print local PDFs:
-
-```
-npm install -D playwright
-npx playwright install chromium
-npx -y present-my-diagrams export-pdf 020-start-here-hub --dir ./diagrams
-```
-
-On Linux, add `--with-deps` to `npx playwright install`.
-
-## Option 2: No terminal (AI-assisted setup)
-
-Paste this prompt into Claude Code, Codex, or Cursor:
-
-```
-Run npx -y present-my-diagrams init ./diagrams and npx -y present-my-diagrams build --dir ./diagrams, and tell me when diagrams/dist/index.html is ready.
-```
-
-## Option 3: Clone the source repository
-
-Clone the source repository when you want to edit viewer components or run the full browser verification suite:
+Clone the source repository when you want to change how diagrams look or work.
 
 ```
 git clone https://github.com/kanad13/present-my-diagrams.git
@@ -109,8 +75,8 @@ npm install
 npm run build
 ```
 
-Double-click `dist/index.html` to explore the templates.
+Open `dist/index.html` to see the examples.
 
-## Privacy and enterprise note
+## Your data
 
-PresentMyDiagrams sends zero data anywhere and needs no account. Host `dist/index.html` on internal servers or air-gapped networks. Pair with a local or approved AI model to keep every file inside your organization. A cloud AI assistant still sends what it reads to its provider.
+PresentMyDiagrams sends your diagrams nowhere and needs no account. Your computer arranges, draws, and checks them. A cloud AI assistant still sends what it reads to its provider. Pair the tool with a local or approved AI model to keep every file inside your organization.

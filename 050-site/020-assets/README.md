@@ -16,9 +16,13 @@ Holds the stylesheet, icons, home page pictures, and social preview image copied
 - [070-favicon.ico](070-favicon.ico): Icon served at `/favicon.ico`, which also covers `/demo/`.
 - [150-site.js](150-site.js): Progressive-enhancement script adding a light/dark theme toggle and copy buttons on code blocks, served at `/assets/site.js`.
 - [160-hero-cut.jpg](160-hero-cut.jpg): Still shown before the tour video plays.
-- [170-hero-cut.mp4](170-hero-cut.mp4): Home page tour video, without its opening caption cards.
-- [190-hero-loop.mp4](190-hero-loop.mp4): Home page intro loop, an animation of one sentence becoming a presented diagram.
+- [170-hero-cut.mp4](170-hero-cut.mp4): Home page tour video, a smaller copy of the `hero` demo video.
+- [190-hero-loop.mp4](190-hero-loop.mp4): Home page intro loop: the start sentence, then the diagram that `build` makes, presented step by step.
 - [200-hero-loop.jpg](200-hero-loop.jpg): Still shown before the intro loop plays.
+
+## Videos
+
+Run `npm run record:home` after recording the `hero` demo video. The script writes the four `hero-cut` and `hero-loop` files.
 
 ## Icon Credit
 

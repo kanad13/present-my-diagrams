@@ -7,7 +7,7 @@
 | [README.md](README.md)                                 | Project overview, scope boundaries, map, and setup/run entrypoints. |
 | [010-docs/010-plan.md](010-docs/010-plan.md)           | Active milestone, observable acceptance checks, and next action.    |
 | [010-docs/020-decisions.md](010-docs/020-decisions.md) | Project baseline context and active architectural decisions.        |
-| [030-diagrams/AGENTS.md](030-diagrams/AGENTS.md)       | Closed authoring rules for creating and editing diagrams.           |
+| [030-diagrams/120-authoring-rules.md](030-diagrams/120-authoring-rules.md) | Drawing rules for every diagram. The package prints them to users. |
 | [090-tests/README.md](090-tests/README.md)             | Every check, what it proves, and when to run it.                    |
 
 ## Instruction Hierarchy
@@ -18,7 +18,7 @@
 
 ## Drawing Requests
 
-When a user asks for a diagram, slides, or a presentation, start with [Choose the Outcome](030-diagrams/AGENTS.md#choose-the-outcome). It maps everyday words to a diagram, a deck, a step-by-step reveal, or linked diagrams.
+When a user asks for a diagram, slides, or a presentation, start with [Choose the Outcome](030-diagrams/120-authoring-rules.md#choose-the-outcome). It maps everyday words to a diagram, a deck, a step-by-step reveal, or linked diagrams.
 
 ## Working Agreements
 

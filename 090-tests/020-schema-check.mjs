@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
-import { DIAGRAMS_DIR, ROOT, SCHEMA_FILE, isCommand, listDiagramIds } from '../040-scripts/060-project-files.mjs';
+import { DIAGRAMS_DIR, LAYOUT_HINT, ROOT, SCHEMA_FILE, isCommand, listDiagramIds } from '../040-scripts/060-project-files.mjs';
 
 const localSchema = path.join(DIAGRAMS_DIR, SCHEMA_FILE);
 const schemaPath = fs.existsSync(localSchema) ? localSchema : path.join(ROOT, '030-diagrams', SCHEMA_FILE);
@@ -165,7 +165,7 @@ function checkNode(node, doc, nodeMap, report) {
   const ctx = `node "${node.id}"`;
   if (node.kind !== 'labeledGroup' && node.title.trim().split(/\s+/).length > 8) report(ctx, 'title exceeds 8 words');
   for (const key of ['position', 'width', 'height']) {
-    if (node[key] === undefined) report(ctx, `has no ${key}; run npm run layout`);
+    if (node[key] === undefined) report(ctx, `has no ${key}; ${LAYOUT_HINT}`);
   }
   if (node.opensDiagram === doc.id) report(ctx, 'opensDiagram must name another diagram, not its own');
 
@@ -194,7 +194,7 @@ function checkNode(node, doc, nodeMap, report) {
   // The viewer silently moves a child that leaves its group, so the file must be right.
   const isPlaced = [node, parent].every((n) => n.position && n.width !== undefined && n.height !== undefined);
   if (isPlaced && (node.position.x + node.width > parent.width + 1 || node.position.y + node.height > parent.height + 1)) {
-    report(ctx, `leaves its group "${parent.id}"; run npm run layout, or remove "pinned" if that does not help`);
+    report(ctx, `leaves its group "${parent.id}"; ${LAYOUT_HINT}, or remove "pinned" if that does not help`);
   }
 }
 
@@ -285,7 +285,7 @@ export function validateDiagramObject(doc, fileName) {
   const stem = path.basename(fileName, '.json');
   const errors = problems.map(({ at, message }) =>
     at[0] === 'madeWith'
-      ? `${fileName}: madeWith must match the tool credit in ${SCHEMA_FILE}; run "npm run layout -- ${stem}" to rewrite it`
+      ? `${fileName}: madeWith must match the tool credit in ${SCHEMA_FILE}; ${LAYOUT_HINT} to rewrite it`
       : `${fileName}${describePath(doc, at)}: ${message}`
   );
   // The rules below read nested values, so they wait until every value has the right type.

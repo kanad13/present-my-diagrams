@@ -51,11 +51,11 @@
       ]
     },
     {
-      "id": "template-guide-slide",
-      "title": "5. Template Guide & Adaptation",
+      "id": "example-guide-slide",
+      "title": "5. About This Example",
       "caption": "Open the card details for comparison-diagram guidance and adaptation steps.",
       "targetIds": [
-        "template-guide"
+        "example-guide"
       ]
     }
   ],
@@ -418,15 +418,15 @@
       "height": 102
     },
     {
-      "id": "template-guide",
+      "id": "example-guide",
       "kind": "textCard",
       "title": "Draw your own comparison diagram",
-      "subtitle": "This diagram is an example. Two steps draw a new one.",
+      "subtitle": "This diagram is an example. One sentence draws yours.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Install once: npm install -g present-my-diagrams",
-        "Ask your AI assistant: “Use PresentMyDiagrams to compare our two ways of loading documents into search.”"
+        "Open your own project in your AI assistant and ask:",
+        "“Run npx -y present-my-diagrams@latest and follow its instructions to compare our two search setups.”"
       ],
       "details": [
         "Compare managed ingestion (Path A) and custom indexing (Path B) alongside shared multimodal retrieval.",
@@ -434,7 +434,7 @@
         "Route extracted images cleanly through Asset Blob Store rather than overlapping group borders.",
         "Use edgeWithButton on path convergence edges to document exact selection criteria.",
         "Drivers: Readers must tell Path A apart from Path B, see where both converge, and trace how images reach both the Knowledge Base and the calling App without opening the drawer.",
-        "How to adapt: Replace source names, search service, and VLM provider (e.g., S3, OpenSearch, Bedrock/Vertex). Update the edgeWithButton details with real selection trade-offs. Replace or remove this Template Guide slide."
+        "How to adapt: Replace source names, search service, and VLM provider (e.g., S3, OpenSearch, Bedrock/Vertex). Update the edgeWithButton details with real selection trade-offs. Leave this slide out of your diagram."
       ],
       "pinned": true,
       "position": {

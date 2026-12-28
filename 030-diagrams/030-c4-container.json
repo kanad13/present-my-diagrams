@@ -24,11 +24,11 @@
       ]
     },
     {
-      "id": "template-guide-slide",
-      "title": "2. Template Guide & Adaptation",
+      "id": "example-guide-slide",
+      "title": "2. About This Example",
       "caption": "Open the card details for drivers, layout rationale, and exact adaptation steps.",
       "targetIds": [
-        "template-guide"
+        "example-guide"
       ]
     }
   ],
@@ -273,15 +273,15 @@
       "height": 102
     },
     {
-      "id": "template-guide",
+      "id": "example-guide",
       "kind": "textCard",
       "title": "Draw your own app diagram",
-      "subtitle": "This diagram is an example. Two steps draw a new one.",
+      "subtitle": "This diagram is an example. One sentence draws yours.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Install once: npm install -g present-my-diagrams",
-        "Ask your AI assistant: “Use PresentMyDiagrams to draw our app: the web app, the API, the cache and the database.”"
+        "Open your own project in your AI assistant and ask:",
+        "“Run npx -y present-my-diagrams@latest and follow its instructions to draw how our app is built.”"
       ],
       "details": [
         "Use for Level 2 runtime boundaries: people and external systems outside, containers inside.",
@@ -290,8 +290,8 @@
         "Drill deeper into any complex container with opensDiagram instead of crowding this canvas.",
         "Drivers: Keep Slide 1 self-contained with explicit actor entry arrows and directional protocol labels (HTTPS, JSON, REST API, HTML).",
         "Layout rationale: Draw Support Staff -> Web Application directly, keep Visualization -> Web Application inside the boundary, and use tags plus protocol labels instead of a separate legend box.",
-        "Constraints: Follow 030-diagrams/AGENTS.md for schema caps, aspect ratio, and handle spacing.",
-        "How to adapt: Replace every Status Dashboard node and InfluxDB label with the target system's real actors, containers, technologies, and protocols. Remove or rewrite this Template Guide card and slide with target-system rationale."
+        "Constraints: Follow the drawing rules for field limits, aspect ratio, and port spacing.",
+        "How to adapt: Replace every Status Dashboard node and InfluxDB label with the target system's real actors, containers, technologies, and protocols. Write your own reasons in place of this slide."
       ],
       "pinned": true,
       "position": {

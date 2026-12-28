@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Draws the lines that need more than React Flow's standard edge.
+Draws the lines that need more than React Flow's standard edge, including lines that share a port.
 
 ## Start Here
 
@@ -15,6 +15,8 @@ Read [index.ts](index.ts) for the registered edge kinds.
 - [AnimatedSvgEdge.tsx](AnimatedSvgEdge.tsx): Line with a moving dot.
 - [EdgeWithButton.tsx](EdgeWithButton.tsx): Line with a button that opens its details.
 - [EdgeWithNodeData.tsx](EdgeWithNodeData.tsx): Line with a value from each of its two cards.
+- [BranchEdge.tsx](BranchEdge.tsx): Standard line that shares a port with another line.
+- [edgeRoute.ts](edgeRoute.ts): Path and label position that every line kind uses.
 
 ## Navigation
 

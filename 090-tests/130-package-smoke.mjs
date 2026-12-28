@@ -2,10 +2,11 @@
  * Post-publish smoke check against the live `present-my-diagrams` package on npmjs.org.
  *
  * Architectural Purpose:
- *   Proves that a real user with zero `.npmrc` config and zero tokens can install
- *   `present-my-diagrams` from `https://registry.npmjs.org`, scaffold a workspace,
- *   lay out, validate, build, and open `dist/index.html` offline in Chromium.
- *   Also proves that the registry holds a provenance record for the version.
+ *   Proves that a user with zero `.npmrc` config and zero tokens can run
+ *   `present-my-diagrams@latest` from `https://registry.npmjs.org` with nothing
+ *   installed first, read the steps, build a diagram, export a PDF, and open the
+ *   page offline in Chromium. Also proves that the registry holds a provenance
+ *   record for the version.
  *
  * Approach & Invariants:
  *   Excluded from offline `npm run verify`. Uses a temporary directory and passes
@@ -26,7 +27,26 @@ import { ROOT, isCommand } from '../040-scripts/060-project-files.mjs';
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const SPEC = `${PKG.name}@${PKG.version}`;
 
-/** Installs the live published package into an isolated temp folder and verifies end-to-end use. */
+/** The smallest diagram with a line, so the live build also arranges and draws one. */
+const SAMPLE = {
+  id: '010-checkout',
+  title: 'Checkout',
+  direction: 'LR',
+  initialView: 'overview',
+  nodes: ['cart', 'pay'].map((id) => ({
+    id,
+    kind: 'baseCard',
+    title: id,
+    handles: [{ id: 'io', type: id === 'cart' ? 'source' : 'target', position: id === 'cart' ? 'right' : 'left', kind: 'base' }],
+  })),
+  edges: [{ id: 'cart-pay', kind: 'standard', source: 'cart', target: 'pay', sourceHandle: 'io', targetHandle: 'io' }],
+};
+
+/**
+ * Runs the live published package as a new user does and verifies end-to-end use.
+ *
+ * @returns {Promise<{ spec: string, sizeBytes: number }>} The version tested and the page size.
+ */
 export async function runPackageSmoke() {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-live-npm-'));
   try {
@@ -38,26 +58,31 @@ export async function runPackageSmoke() {
     ).trim();
     assert.match(predicate, /^https:\/\/slsa\.dev\/provenance\//, `${SPEC} has no provenance record on the registry.`);
 
-    fs.writeFileSync(path.join(tmpDir, 'package.json'), JSON.stringify({ name: 'pmd-live-smoke', private: true }));
-    execFileSync(
-      'npm',
-      ['install', '-D', '--no-audit', '--no-fund', '--registry=https://registry.npmjs.org', SPEC],
-      { cwd: tmpDir, stdio: 'inherit' }
-    );
+    // An empty cache and no user config make npx behave as on a computer that never ran the package.
+    const env = {
+      ...process.env,
+      npm_config_cache: path.join(tmpDir, 'npm-cache'),
+      npm_config_userconfig: path.join(tmpDir, 'no-npmrc'),
+      npm_config_registry: 'https://registry.npmjs.org',
+    };
+    const project = path.join(tmpDir, 'project');
+    fs.mkdirSync(project);
+    const run = (...args) =>
+      execFileSync('npx', ['-y', `${PKG.name}@latest`, ...args], { cwd: project, env, encoding: 'utf8' });
 
-    const pmdBin = path.join(tmpDir, 'node_modules', '.bin', 'pmd');
-    assert.ok(fs.existsSync(pmdBin), 'Live npm package is missing the pmd binary.');
+    assert.equal(run('--version').trim(), PKG.version, '"@latest" does not run the version of this repository.');
+    assert.match(run(), /presentmydiagrams\//, 'The command without arguments does not print the steps.');
 
-    const installedVersion = execFileSync(pmdBin, ['--version'], { cwd: tmpDir, encoding: 'utf8' }).trim();
-    assert.equal(installedVersion, PKG.version, `pmd --version returned ${installedVersion}, expected ${PKG.version}`);
+    const folder = path.join(project, 'presentmydiagrams');
+    fs.mkdirSync(folder);
+    fs.writeFileSync(path.join(folder, '010-checkout.json'), JSON.stringify(SAMPLE, null, 2));
+    run('build');
+    run('export-pdf', SAMPLE.id);
+    assert.deepEqual(fs.readdirSync(project), ['presentmydiagrams'], 'The package wrote outside its folder.');
 
-    execFileSync(pmdBin, ['init', './diagrams'], { cwd: tmpDir, stdio: 'pipe' });
-    execFileSync(pmdBin, ['layout', '--dir', './diagrams'], { cwd: tmpDir, stdio: 'pipe' });
-    execFileSync(pmdBin, ['check', '--dir', './diagrams'], { cwd: tmpDir, stdio: 'pipe' });
-    execFileSync(pmdBin, ['build', '--dir', './diagrams'], { cwd: tmpDir, stdio: 'pipe' });
-
-    const builtHtml = path.join(tmpDir, 'diagrams', 'dist', 'index.html');
-    assert.ok(fs.existsSync(builtHtml) && fs.statSync(builtHtml).size > 100000, 'Live pmd build did not produce dist/index.html');
+    const builtHtml = path.join(folder, 'index.html');
+    assert.ok(fs.statSync(builtHtml).size > 100000, 'The live build wrote no complete page.');
+    assert.ok(fs.statSync(path.join(folder, `${SAMPLE.id}.pdf`)).size > 1000, 'The live export wrote no PDF.');
 
     const browser = await launchChromium();
     const errors = [];
@@ -72,7 +97,8 @@ export async function runPackageSmoke() {
       await page.goto(pathToFileURL(builtHtml).toString(), { waitUntil: 'load' });
       await page.locator('.react-flow__node').first().waitFor({ timeout: 10000 });
       assert.equal(await page.title(), 'PresentMyDiagrams');
-      assert.ok((await page.locator('.react-flow__node').count()) >= 10, 'Hub Slide 1 rendered fewer than 10 cards');
+      // The user's page holds the user's cards only, never an example.
+      assert.equal(await page.locator('.react-flow__node').count(), SAMPLE.nodes.length);
       await ctx.close();
     } finally {
       await browser.close();
@@ -86,5 +112,5 @@ export async function runPackageSmoke() {
 
 if (isCommand(import.meta.url)) {
   const { spec, sizeBytes } = await runPackageSmoke();
-  console.log(`Live npm smoke passed (${spec} -> diagrams/dist/index.html ${(sizeBytes / 1024).toFixed(1)} kB).`);
+  console.log(`Live npm smoke passed (${spec} -> presentmydiagrams/index.html ${(sizeBytes / 1024).toFixed(1)} kB).`);
 }

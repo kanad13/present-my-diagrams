@@ -5,8 +5,8 @@
  *   Ensures every landing page, guide page, legal/privacy page, `404.html`,
  *   metadata tag, structured-data block, internal link, external link safety
  *   attribute, sitemap entry with `<lastmod>`, `robots.txt`, `llms.txt`,
- *   `_headers`, and `wrangler.jsonc` is valid before deploying to Cloudflare
- *   Workers Static Assets. Also serves `dist-site/` with parsed `_headers`
+ *   `_headers`, `_redirects`, the start sentence, and `wrangler.jsonc` is valid
+ *   before deploying to Cloudflare Workers Static Assets. Also serves `dist-site/` with parsed `_headers`
  *   rules and verifies light, dark, mobile viewports and `/demo/` CSP execution
  *   in Chromium.
  *
@@ -27,8 +27,8 @@ import http from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { blockNetwork, launchChromium } from '../040-scripts/030-browser.mjs';
-import { DIST_HTML, ROOT, assertFreshBuild, isCommand } from '../040-scripts/060-project-files.mjs';
-import { SITE_DIR, SITE_ORIGIN, loadGuides, loadTemplates } from '../040-scripts/090-build-site.mjs';
+import { DIST_HTML, ROOT, START_SENTENCE, assertFreshBuild, isCommand } from '../040-scripts/060-project-files.mjs';
+import { SITE_DIR, SITE_ORIGIN, loadGuides, loadExamples } from '../040-scripts/090-build-site.mjs';
 import DEMO from '../demo-video.config.mjs';
 
 const ARTIFACTS_DIR = path.join(ROOT, '.verify-artifacts');
@@ -213,12 +213,12 @@ export async function runSiteCheck() {
   assert.ok(fs.existsSync(SITE_DIR), 'Missing dist-site/. Run "npm run build:site" first.');
 
   const guides = loadGuides();
-  const templates = loadTemplates();
+  const examples = loadExamples();
   const expectedRequired = [
     ...REQUIRED_FILES,
-    'templates/index.html',
-    ...templates.map((t) => `templates/${t.slug}/index.html`),
-    ...templates.map((t) => `assets/templates/${t.slug}.png`),
+    'examples/index.html',
+    ...examples.map((t) => `examples/${t.slug}/index.html`),
+    ...examples.map((t) => `assets/examples/${t.slug}.png`),
     ...guides.map((g) => `${g.slug}/index.html`),
   ];
   for (const rel of expectedRequired) {
@@ -270,8 +270,8 @@ export async function runSiteCheck() {
   const expectedRoutes = [
     `${SITE_ORIGIN}/`,
     `${SITE_ORIGIN}/demo/`,
-    `${SITE_ORIGIN}/templates/`,
-    ...templates.map((t) => `${SITE_ORIGIN}/templates/${t.slug}/`),
+    `${SITE_ORIGIN}/examples/`,
+    ...examples.map((t) => `${SITE_ORIGIN}/examples/${t.slug}/`),
     ...guides.map((g) => `${SITE_ORIGIN}/${g.slug}/`),
     `${SITE_ORIGIN}/privacy/`,
     `${SITE_ORIGIN}/legal/`,
@@ -291,17 +291,17 @@ export async function runSiteCheck() {
     assert.ok(fullText.includes(`${SITE_ORIGIN}/${g.slug}/`), `llms-full.txt missing ${g.slug}`);
     assert.ok(llms.includes(`${SITE_ORIGIN}/${g.slug}/`), `llms.txt missing ${g.slug}`);
   }
-  assert.ok(llms.includes(`${SITE_ORIGIN}/templates/`), 'llms.txt missing /templates/');
-  for (const t of templates) {
-    assert.ok(llms.includes(`${SITE_ORIGIN}/templates/${t.slug}/`), `llms.txt missing ${t.slug}`);
-    assert.ok(fullText.includes(`${SITE_ORIGIN}/templates/${t.slug}/`), `llms-full.txt missing ${t.slug}`);
+  assert.ok(llms.includes(`${SITE_ORIGIN}/examples/`), 'llms.txt missing /examples/');
+  for (const t of examples) {
+    assert.ok(llms.includes(`${SITE_ORIGIN}/examples/${t.slug}/`), `llms.txt missing ${t.slug}`);
+    assert.ok(fullText.includes(`${SITE_ORIGIN}/examples/${t.slug}/`), `llms-full.txt missing ${t.slug}`);
   }
 
-  // Validate HTML pages (landing + templates + guides + privacy + legal + 404).
+  // Validate HTML pages (landing + examples + guides + privacy + legal + 404).
   const htmlPages = [
     'index.html',
-    'templates/index.html',
-    ...templates.map((t) => `templates/${t.slug}/index.html`),
+    'examples/index.html',
+    ...examples.map((t) => `examples/${t.slug}/index.html`),
     'privacy/index.html',
     'legal/index.html',
     ...guides.map((g) => `${g.slug}/index.html`),
@@ -320,6 +320,16 @@ export async function runSiteCheck() {
   const guide = fs.readFileSync(path.join(ROOT, '010-docs', '030-user-guide.md'), 'utf8');
   const unplayed = Object.keys(DEMO.clips).filter((name) => !new RegExp(`<!-- video:${name} -->\\s*https://`).test(guide));
   assert.deepEqual(unplayed, [], 'the user guide plays no video for these clips');
+
+  // The sentence that starts a new user must be the one that the command line prints.
+  for (const rel of ['index.html', 'get-started/index.html', 'llms.txt', 'llms-full.txt']) {
+    const text = fs.readFileSync(path.join(SITE_DIR, rel), 'utf8');
+    assert.ok(text.includes(START_SENTENCE), `${rel}: missing the sentence that starts a new user`);
+  }
+
+  // Saved addresses of the former gallery keep working.
+  const redirects = fs.readFileSync(path.join(SITE_DIR, '_redirects'), 'utf8');
+  assert.match(redirects, /^\/templates\/\* \/examples\/:splat 301$/m, '_redirects must send /templates/ to /examples/');
 
   // The home page serves its own two clips, so a visitor sees them without a third party.
   const home = fs.readFileSync(path.join(SITE_DIR, 'index.html'), 'utf8');
@@ -373,8 +383,8 @@ export async function runSiteCheck() {
       { name: 'site-light-desktop.png', url: `${baseUrl}/`, width: 1280, height: 800, colorScheme: 'light' },
       { name: 'site-dark-desktop.png', url: `${baseUrl}/`, width: 1280, height: 800, colorScheme: 'dark' },
       { name: 'site-light-mobile.png', url: `${baseUrl}/`, width: 390, height: 844, colorScheme: 'light' },
-      { name: 'site-templates-desktop.png', url: `${baseUrl}/templates/`, width: 1280, height: 800, colorScheme: 'light' },
-      { name: 'site-template-detail.png', url: `${baseUrl}/templates/orders-data-model/`, width: 1280, height: 800, colorScheme: 'light', checkPromptWrap: true },
+      { name: 'site-examples-desktop.png', url: `${baseUrl}/examples/`, width: 1280, height: 800, colorScheme: 'light' },
+      { name: 'site-example-detail.png', url: `${baseUrl}/examples/orders-data-model/`, width: 1280, height: 800, colorScheme: 'light', checkPromptWrap: true },
     ];
     for (const vp of viewports) {
       const ctx = await browser.newContext({

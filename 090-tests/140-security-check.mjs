@@ -15,7 +15,7 @@
  * Usage: npm run check:security
  */
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
@@ -139,6 +139,8 @@ export function findWorkflowProblems(text) {
   }
   // Jobs start at two spaces under `jobs:`.
   const jobs = code.split(/\n(?= {2}[\w-]+:\n)/);
+  const publisher = jobs.find((job) => /npm publish/.test(job));
+  const publisherName = /^ {2}([\w-]+):\n/.exec(publisher ?? '')?.[1];
   for (const job of jobs) {
     const name = /^ {2}([\w-]+):\n/.exec(job)?.[1];
     if (!name) continue;
@@ -154,10 +156,14 @@ export function findWorkflowProblems(text) {
     // Covers `needs: a`, `needs: [a, b]`, and a block list.
     const needs = /^ {4}needs:(.*(?:\n {6}- .*)*)/m.exec(job)?.[1] ?? '';
     const waitsFor = (other) => new RegExp(`(?<![\\w-])${other}(?![\\w-])`).test(needs);
-    const gates = publishes ? ['verify', 'package-platforms'] : /wrangler-action@/.test(job) ? ['verify'] : [];
+    const deploys = /wrangler-action@/.test(job);
+    const gates = publishes ? ['verify', 'package-platforms'] : deploys ? ['verify', publisherName].filter(Boolean) : [];
     for (const gate of gates) {
       if (!waitsFor(gate)) problems.push(`Job "${name}" does not wait for the "${gate}" job.`);
     }
+    // Either function lets a job run after a job that it needs has failed.
+    if (deploys && publisherName && /always\(\)|!\s*cancelled\(\)/.test(job) && !job.includes(`needs.${publisherName}.result == 'success'`))
+      problems.push(`Job "${name}" can deploy after a failed release.`);
   }
   return problems;
 }
@@ -522,14 +528,15 @@ function buildHostilePage(workspace) {
   doc.slides = [
     { id: 'one', title: SHORT_PAYLOAD, caption: LONG_PAYLOAD, targetIds: doc.nodes.map((node) => node.id) },
   ];
-  const folder = path.join(workspace, '030-diagrams');
+  const folder = path.join(workspace, 'presentmydiagrams');
   fs.mkdirSync(folder);
-  fs.copyFileSync(path.join(ROOT, '030-diagrams', '010-schema.json'), path.join(folder, '010-schema.json'));
   fs.writeFileSync(path.join(folder, '020-hostile.json'), JSON.stringify(doc));
   const cli = path.join(ROOT, '040-scripts', '110-cli.mjs');
-  for (const command of ['check', 'build'])
-    execFileSync(process.execPath, [cli, command, '--dir', workspace], { stdio: 'pipe' });
-  return path.join(workspace, 'dist', 'index.html');
+  const page = path.join(folder, 'index.html');
+  // Markup as text reads badly, so the picture check can fail the build after it wrote the page.
+  const built = spawnSync(process.execPath, [cli, 'build', '--dir', workspace], { encoding: 'utf8' });
+  assert.ok(fs.existsSync(page), `The command line built no page:\n${built.stderr}`);
+  return page;
 }
 
 /** Proves that markup in a diagram shows as text on the canvas, on slides, and in panels. */

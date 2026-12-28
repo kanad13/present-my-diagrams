@@ -26,11 +26,11 @@
       ]
     },
     {
-      "id": "template-guide-slide",
-      "title": "2. Template Guide & Adaptation",
+      "id": "example-guide-slide",
+      "title": "2. About This Example",
       "caption": "Open the card details for why platform services sit in a side group.",
       "targetIds": [
-        "template-guide"
+        "example-guide"
       ]
     }
   ],
@@ -402,15 +402,15 @@
       "height": 102
     },
     {
-      "id": "template-guide",
+      "id": "example-guide",
       "kind": "textCard",
       "title": "Draw your own services diagram",
-      "subtitle": "This diagram is an example. Two steps draw a new one.",
+      "subtitle": "This diagram is an example. One sentence draws yours.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Install once: npm install -g present-my-diagrams",
-        "Ask your AI assistant: “Use PresentMyDiagrams to draw our checkout services and the queue between them.”"
+        "Open your own project in your AI assistant and ask:",
+        "“Run npx -y present-my-diagrams@latest and follow its instructions to draw our services and queues.”"
       ],
       "details": [
         "Place observability, secrets, and the container registry in a side Platform group outside compute.",
@@ -418,7 +418,7 @@
         "Never attach telemetry arrows to a labeledGroup border; route one dashed edge from the orchestrator.",
         "Put queue retry and dead-letter rules on a button handle (retry / DLQ) beside the broker.",
         "Drivers: Slide 1 must show the async queue loop, each domain service's isolated data store, and where telemetry, secrets, and images live.",
-        "How to adapt: Rename cloud services (e.g., SQS/Kafka, ECS/Cloud Run, RDS/DynamoDB) and update the retry / DLQ actionNote with real backoff limits. Replace or remove this Template Guide slide."
+        "How to adapt: Rename cloud services (e.g., SQS/Kafka, ECS/Cloud Run, RDS/DynamoDB) and update the retry / DLQ actionNote with real backoff limits. Leave this slide out of your diagram."
       ],
       "pinned": true,
       "position": {

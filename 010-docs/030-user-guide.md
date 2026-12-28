@@ -1,6 +1,6 @@
 # PresentMyDiagrams User Guide
 
-PresentMyDiagrams lets your AI assistant draw diagrams and slides. You describe a process in one sentence, and you get one file that opens in your browser. This guide pairs short silent videos with steps you can run.
+PresentMyDiagrams lets your AI assistant draw diagrams and slides. You describe your subject in one sentence, and you get one file that opens in your browser. This guide pairs short silent videos with steps you can run.
 
 <!-- video:hero -->
 
@@ -12,7 +12,7 @@ https://github.com/user-attachments/assets/1e68f70d-c131-473a-a971-bced29a0ef57
 
 | Goal | Section |
 | :--- | :--- |
-| Install standalone or inside an existing repo | [1. Install and Open the Viewer](#1-install-and-open-the-viewer) |
+| Draw your first diagram | [1. Make Your First Diagram](#1-make-your-first-diagram) |
 | Pick between diagram, deck, reveal, or linked files | [2. Choose Your Outcome](#2-choose-your-outcome) |
 | Create or edit a diagram with an AI assistant | [3. Create and Update Diagrams with an AI Agent](#3-create-and-update-diagrams-with-an-ai-agent) |
 | Present slides or export a PDF | [4. Present Walkthroughs with Slide View](#4-present-walkthroughs-with-slide-view) |
@@ -21,91 +21,77 @@ https://github.com/user-attachments/assets/1e68f70d-c131-473a-a971-bced29a0ef57
 | Learn every card, table, group, port, and line kind | [7. Visual Building Blocks](#7-visual-building-blocks) |
 | Solve common problems | [8. Troubleshooting](#8-troubleshooting) |
 
-## 1. Install and Open the Viewer
+## 1. Make Your First Diagram
 
-Install [Node.js 22.12 or newer](https://nodejs.org) (which includes `npm`) and open an AI coding assistant such as Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
+Install [Node.js 22.12 or newer](https://nodejs.org) and open your project in an AI coding assistant such as Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
 
-### Quickest: install, then ask
+Give your assistant this sentence, and change the last words to what you want drawn:
 
-1. Run `npm install -g present-my-diagrams`.
-2. Open Claude Code, Codex, or Cursor in your folder and ask: *"Use PresentMyDiagrams to draw how a pizza order gets to my door, as slides. Then open it."*
-
-Keep the name PresentMyDiagrams in your sentence. Without the name, the assistant draws something else. If `npm install -g` reports `EACCES`, follow [npm's guide to permission errors](https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally).
-
-### Option A: Set up the folder by hand
-
-Run `present-my-diagrams` from public npm with zero tokens or account setup. The commands add only a `diagrams/` folder. In a JavaScript project, `npm install -D present-my-diagrams` also pins the version.
-
-```bash
-npx -y present-my-diagrams init ./diagrams
-npx -y present-my-diagrams layout --dir ./diagrams
-npx -y present-my-diagrams check --dir ./diagrams
-npx -y present-my-diagrams build --dir ./diagrams
+```text
+Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.
 ```
 
-Open `diagrams/dist/index.html` in Chrome or Safari. The viewer opens on **Start Here**, which shows an everyday example. Press **Next** for links to nine templates and the building-block reference. Use **Diagrams** at the top left to switch files anytime.
+There is nothing to install first. The command prints the steps and the drawing rules for your assistant. The assistant reads your project, writes the diagram, builds the page, and tells you where it is.
 
-<!-- video:pick-a-template -->
+### What you get
 
-https://github.com/user-attachments/assets/c4c6f0c1-652e-4739-8df5-2b5ca7716c09
+The work goes into one folder of your project:
 
-<!-- /video:pick-a-template -->
+```text
+your-project/
+└── presentmydiagrams/
+    ├── 010-checkout.json   your diagram
+    ├── index.html          the page that you open and present
+    ├── README.md           how to change these diagrams
+    └── .gitignore          keeps index.html out of Git
+```
+
+- **Your content only:**
+  - The page holds your diagrams. It holds no example.
+  - Each new request adds to the same folder or changes a file in it.
+- **Version control:**
+  - Commit the `.json` files to Git, so changes show in pull requests.
+  - Build again on another computer to get the page back.
+
+### Examples
+
+The examples are finished diagrams that ship with the tool. Browse them in the [live demo](https://presentmydiagrams.com/demo/). The demo opens on **Start Here**. Press **Next** for links to the other examples and the building-block reference. Use **Diagrams** at the top left to switch.
+
+<!-- video:pick-an-example -->
+
+<!-- /video:pick-an-example -->
 
 ![Start Here slide 1: a pizza order drawn as step cards](010-assets/010-start-here-slide.png)
 
-- **What `init` creates:**
-  - `diagrams/AGENTS.md` and `diagrams/README.md` tell Claude Code, Codex, and Cursor how to run `pmd`.
-  - `diagrams/030-diagrams/AGENTS.md` holds standalone authoring rules with zero external repository links.
-  - `diagrams/030-diagrams/010-schema.json` describes the diagram format, next to the bundled templates.
-  - Pass `--minimal` to get only the schema, the sample hub, and the building-block reference.
-  - Run `npx -y present-my-diagrams init .` to place the workspace at the repository root.
-- **CLI command reference:**
+To get one like an example, name it: *"Run npx -y present-my-diagrams@latest and follow its instructions to draw our cloud setup, like its 040-multi-az-vpc example."*
+
+### Commands
+
+Your assistant runs these, and you can too. Each one starts with `npx -y present-my-diagrams@latest`.
 
 | Command | Purpose |
 | :--- | :--- |
-| `npx -y present-my-diagrams init [dir] [--minimal]` | Scaffold a `030-diagrams/` workspace with all templates or the minimal starter set. |
-| `npx -y present-my-diagrams layout [id] [--dir <path>]` | Size cards from text and place unpinned nodes without moving pinned cards. |
-| `npx -y present-my-diagrams check [--dir <path>]` | Validate every file in `030-diagrams/` against `010-schema.json` and links. |
-| `npx -y present-my-diagrams build [--dir <path>]` | Bundle `030-diagrams/` into `dist/index.html` for offline viewing. It keeps a page that another tool built there. |
-| `npx -y present-my-diagrams export-pdf <id> [--dir <path>]` | Print one diagram or deck to `exports/<id>.pdf` (requires Playwright). |
-| `npx -y present-my-diagrams --version` / `--help` | Print the installed version or command usage. |
+| (nothing) | Print the steps for an assistant. |
+| `guide` | Print the drawing rules. |
+| `example [name]` | List the examples, or print one. |
+| `build` | Check and arrange your diagrams, write `presentmydiagrams/index.html`, and check how it looks. |
+| `export-pdf <id>` | Write one diagram or deck to `presentmydiagrams/<id>.pdf`. |
+| `layout [id]` | Size cards from their text and place unpinned cards. Pinned cards stay. |
+| `check` | Check the files and the links between diagrams. |
+| `--dir <path>` | Use the diagrams of another project folder. |
+| `--version` / `--help` | Print the version or the command usage. |
 
-- **Shortcut in `package.json`:**
+The picture check and the PDF export use the Chrome or Edge that is already on your computer.
 
-```json
-{
-  "scripts": {
-    "diagrams": "pmd layout --dir ./diagrams && pmd check --dir ./diagrams && pmd build --dir ./diagrams"
-  }
-}
-```
+### Change the viewer
 
-- **Diagrams from your existing repo:**
-  - *"Read diagrams/AGENTS.md. Map our authentication flow from src/auth/ with slides and build diagrams/dist/index.html."*
-  - *"Adapt 040-multi-az-vpc to our production setup, and rebuild."*
-  - Commit `diagrams/030-diagrams/*.json` to Git.
-  - Rebuild `diagrams/dist/index.html` when you need it, or ignore the file in Git.
-- **Upgrade the viewer later:**
-  - Run `npx -y present-my-diagrams@latest build --dir ./diagrams`.
-  - Upgrading updates the viewer and CLI without modifying your diagram JSON files.
-
-### Option B: No terminal
-
-Paste this prompt into Claude Code, Codex, or Cursor:
-
-> *"Run `npx -y present-my-diagrams init ./diagrams` and `npx -y present-my-diagrams build --dir ./diagrams`, and tell me when `diagrams/dist/index.html` is ready."*
-
-### Option C: Clone the source repository
-
-Clone this repository when you want to customize viewer components or run the full browser verification suite:
+Clone this repository when you want to change how diagrams look or work:
 
 1. Run `git clone https://github.com/kanad13/present-my-diagrams.git && cd present-my-diagrams`.
 2. Run `npm install && npm run build`.
-3. Double-click `dist/index.html`. It opens offline with zero server or account.
+3. Double-click `dist/index.html`. It shows the examples and opens offline.
 
-- **Browser checks and PDF setup:**
-
-| Platform | Command |
+| Platform | Browser setup for the checks |
 | :--- | :--- |
 | macOS or Windows | `npm run setup:browser` |
 | Linux | `npx playwright install --with-deps chromium` |
@@ -114,7 +100,7 @@ Clone this repository when you want to customize viewer components or run the fu
 
 Describe what you want in plain words. Your assistant picks the matching format and confirms the choice in one line before editing.
 
-| You say | Result | Sample to inspect |
+| You say | Result | Example to look at |
 | :--- | :--- | :--- |
 | *"Draw how our order system fits together."* | Interactive diagram | Multi-AZ High-Availability VPC |
 | *"Draw our order system. I also want to present it."* | Diagram plus slides | Multi-AZ High-Availability VPC |
@@ -125,13 +111,13 @@ Describe what you want in plain words. Your assistant picks the matching format 
 - **Adjusting the choice:**
   - Combine goals, such as presenting step by step with linked payment details.
   - Reply with a plain correction, such as *"no slides, only the diagram."*
-  - Change the default format in [the authoring rules](../030-diagrams/AGENTS.md#choose-the-outcome).
+  - [The authoring rules](../030-diagrams/120-authoring-rules.md#choose-the-outcome) list how the assistant picks a format.
 
 ![Start Here as one canvas: the pizza order, the examples, and the two setup steps](010-assets/020-start-here-overview.png)
 
 ## 3. Create and Update Diagrams with an AI Agent
 
-Open your workspace folder in Claude Code, Codex, or Cursor and describe your system or edit. Your assistant edits one JSON file in `030-diagrams/`, lays out the cards, checks the file, and builds the page. The assistant marks missing facts as `to confirm`.
+Open your project in Claude Code, Codex, or Cursor and describe your system or your change. Your assistant edits one JSON file in `presentmydiagrams/` and builds the page. The assistant marks missing facts as `to confirm`.
 
 <!-- video:ai-update -->
 
@@ -144,8 +130,6 @@ https://github.com/user-attachments/assets/e37c52dc-e2e2-482f-a285-0a65ee8f6c8b
   - Update: *"Add a Loyalty Program card connected to API Service."*
   - Slides: *"Let me present Multi-AZ VPC in four slides."*
   - Links: *"Let readers click the database card to open its schema."*
-- **Workspace hygiene:**
-  - Follow [Starting a Clean User Workspace](../030-diagrams/AGENTS.md#starting-a-clean-user-workspace) when removing bundled samples.
 - **Privacy and enterprise hosting:**
   - Diagrams stay as plain-text JSON on your computer or internal server with zero uploads or tracking.
   - Pair with a local or approved AI model to keep every file inside your organization.
@@ -179,12 +163,12 @@ https://github.com/user-attachments/assets/b7be24b0-ba5e-4e33-8bbc-3d9177c00b68
 
 ### Export a PDF
 
-- **Standalone clone:**
-  - Run `npm run export:pdf -- <id>`, such as `040-multi-az-vpc`.
-  - Find the output file at `exports/<id>.pdf`.
-- **Existing repository CLI:**
-  - Install Playwright and Chromium once with `npm install -D playwright && npx playwright install chromium`.
-  - Run `npx -y present-my-diagrams export-pdf <id> --dir ./diagrams`.
+- **Ask for it:**
+  - *"Export our checkout slides as a PDF."*
+- **Run it yourself:**
+  - Run `npx -y present-my-diagrams@latest export-pdf <id>`, where `<id>` is the diagram file name without `.json`.
+  - Find the output file at `presentmydiagrams/<id>.pdf`.
+  - In a source clone, run `npm run export:pdf -- <id>` and find the file at `exports/<id>.pdf`.
 - **PDF contents:**
   - Each slide prints as one landscape page with every reveal step visible.
   - Export each linked diagram separately.
@@ -330,16 +314,16 @@ Diagrams use text, borders, and six semantic tones. Select Building Block Refere
 ## 8. Troubleshooting
 
 - **Diagram missing from the dropdown:**
-  - Run `npm run build` (or `npx -y present-my-diagrams build --dir ./diagrams`) and reload.
-  - Confirm the file sits directly inside `030-diagrams/` and ends in `.json`.
+  - Run `npx -y present-my-diagrams@latest build` and reload the page.
+  - Confirm the file sits directly inside `presentmydiagrams/` and ends in `.json`.
 - **Schema error reported:**
-  - Run `npm run check:schema` (or `npx -y present-my-diagrams check --dir ./diagrams`).
+  - Run `npx -y present-my-diagrams@latest check`.
   - Read the message for the exact file, ID, and rule.
 - **Line crosses a card or label:**
   - Ask your assistant to move the port to `top` or `bottom`.
   - Pin cards farther apart using [section 6](#6-adjust-and-pin-layouts-with-edit-layout).
 - **Blank page:**
   - Open the file in Chrome or Safari.
-  - Run `npx vite preview` if company policy blocks local scripts.
+  - If company policy blocks scripts in local files, host the file on an intranet web server.
 - **Viewer customization:**
   - Follow [the extension steps](../020-app/README.md#architecture-and-how-to-extend).

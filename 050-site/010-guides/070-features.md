@@ -67,7 +67,7 @@ lead: Your AI assistant draws and maintains each diagram. You explore it, presen
 ## Share and keep
 
 - **One offline HTML file:**
-  - Email or host `dist/index.html` with zero accounts, tracking, or servers.
+  - Email or host the built `index.html` with zero accounts, tracking, or servers.
 - **Enterprise and air-gapped hosting:**
   - Save files on internal servers, intranets, SharePoint, or air-gapped networks.
 - **Git-native history:**

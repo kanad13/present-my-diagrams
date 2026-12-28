@@ -5,13 +5,16 @@
  * clicked or focused. Hover softening keeps the button live, because its opacity
  * stays above the `0.25` limit.
  */
-import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath } from '@xyflow/react';
+import { BaseEdge, EdgeLabelRenderer } from '@xyflow/react';
 import type { Edge, EdgeProps } from '@xyflow/react';
 import type { DiagramEdgeSpec } from '../types';
+import { getEdgeRoute, type Fan } from './edgeRoute';
 import { getToneStyle } from '../tones';
 import { useInteraction } from '../interactionContext';
 
 export type FlowEdgeData = DiagramEdgeSpec & {
+  /** The end of the line that other lines share, if any. */
+  fan?: Fan;
   [key: string]: unknown;
 };
 
@@ -39,15 +42,10 @@ export function EdgeWithButton({
   const opacity = style?.opacity !== undefined ? Number(style.opacity) : 1;
   const slideDimmed = Boolean(data?.slideDimmed) || opacity <= 0.25;
 
-  const [edgePath, labelX, labelY] = getSmoothStepPath({
-    sourceX,
-    sourceY,
-    sourcePosition,
-    targetX,
-    targetY,
-    targetPosition,
-    borderRadius: 10,
-  });
+  const [edgePath, labelX, labelY] = getEdgeRoute(
+    { sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition },
+    data?.fan
+  );
 
   const btnText = data?.buttonLabel || data?.label || 'Details';
 

@@ -36,11 +36,11 @@
       ]
     },
     {
-      "id": "template-guide-slide",
-      "title": "3. Template Guide & Adaptation",
+      "id": "example-guide-slide",
+      "title": "3. About This Example",
       "caption": "Open the card details for swimlane layout rationale and adaptation steps.",
       "targetIds": [
-        "template-guide"
+        "example-guide"
       ]
     }
   ],
@@ -450,15 +450,15 @@
       "height": 116
     },
     {
-      "id": "template-guide",
+      "id": "example-guide",
       "kind": "textCard",
       "title": "Draw your own process diagram",
-      "subtitle": "This diagram is an example. Two steps draw a new one.",
+      "subtitle": "This diagram is an example. One sentence draws yours.",
       "tag": "NEXT STEP",
       "tone": "neutral",
       "items": [
-        "Install once: npm install -g present-my-diagrams",
-        "Ask your AI assistant: “Use PresentMyDiagrams to draw our vendor approval process, one lane per team.”"
+        "Open your own project in your AI assistant and ask:",
+        "“Run npx -y present-my-diagrams@latest and follow its instructions to draw our approval process.”"
       ],
       "details": [
         "Pin four horizontal labeledGroup lanes so team ownership reads top-to-bottom in a compact aspect ratio.",
@@ -467,7 +467,7 @@
         "Route rework loops (like high AR balance) along the bottom edge back into the target decision card.",
         "Drivers: Readers must identify the owning department, every input to a decision gate, and where rework loops land without opening the drawer.",
         "Layout rationale: Horizontal swimlanes group ownership visually; keeping Approval left of Credit Check gives the red bad-credit edge an unobstructed straight-up corridor to Sale Not Approved. Folding passive documents onto labeled edges keeps the diagram compact enough to read comfortably at overview zoom.",
-        "How to adapt: Rename lanes for real teams, preserve empty vertical corridors for upward handoffs, and replace or remove this Template Guide slide with process-specific rationale."
+        "How to adapt: Rename lanes for real teams, preserve empty vertical corridors for upward handoffs, and write your own reasons in place of this slide."
       ],
       "pinned": true,
       "position": {

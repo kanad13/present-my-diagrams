@@ -1,6 +1,6 @@
-# Template Previews Scope Guard (`050-site/030-template-previews/`)
+# Example Previews Scope Guard (`050-site/030-example-previews/`)
 
-Extends [../AGENTS.md](../AGENTS.md) for preview PNGs inside `050-site/030-template-previews/`.
+Extends [../AGENTS.md](../AGENTS.md) for preview PNGs inside `050-site/030-example-previews/`.
 
 ## Local Rules
 

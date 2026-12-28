@@ -5,11 +5,12 @@
  * its metric, else its status, else its tag. The optional line label comes first.
  * React Flow draws the badge outside the path, so both get the same opacity.
  */
-import { BaseEdge, EdgeLabelRenderer, getSmoothStepPath, useNodesData } from '@xyflow/react';
+import { BaseEdge, EdgeLabelRenderer, useNodesData } from '@xyflow/react';
 import type { EdgeProps } from '@xyflow/react';
 import type { AppEdge } from './EdgeWithButton';
 import type { AppNode } from '../010-nodes/BaseCardNode';
 import { STATUS_LABELS } from '../interactionContext';
+import { getEdgeRoute } from './edgeRoute';
 import { getToneStyle } from '../tones';
 
 /**
@@ -37,15 +38,10 @@ export function EdgeWithNodeData({
   const sourceNode = nodesData.find((n) => n.id === source)?.data;
   const targetNode = nodesData.find((n) => n.id === target)?.data;
 
-  const [edgePath, labelX, labelY] = getSmoothStepPath({
-    sourceX,
-    sourceY,
-    sourcePosition,
-    targetX,
-    targetY,
-    targetPosition,
-    borderRadius: 10,
-  });
+  const [edgePath, labelX, labelY] = getEdgeRoute(
+    { sourceX, sourceY, sourcePosition, targetX, targetY, targetPosition },
+    data?.fan
+  );
 
   const describe = (node: AppNode['data'] | undefined) =>
     node?.metric ||

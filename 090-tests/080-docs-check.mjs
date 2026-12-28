@@ -30,8 +30,8 @@ const FIX = 'Run "npm run build && npm run capture:docs", then look at each chan
  */
 export function runDocsCheck(root = ROOT) {
   const gone = listSampleIds().filter((id) => !fs.existsSync(path.join(root, '030-diagrams', `${id}.json`)));
-  // Users may delete the samples, and the pictures cannot be taken again without them.
-  if (gone.length > 0) return { errors: [], skipped: `bundled sample ${gone.join(', ')} is not here` };
+  // A checkout may delete examples, and the pictures cannot be taken again without them.
+  if (gone.length > 0) return { errors: [], skipped: `example ${gone.join(', ')} is not here` };
 
   const errors = [];
   const present = fs.readdirSync(path.join(root, ASSETS));
