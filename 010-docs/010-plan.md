@@ -8,5 +8,5 @@ Acceptance:
 - A fresh assistant that gets the start sentence builds a page that keeps every fact, as the [manual gate](../090-tests/README.md#manual-verification-gates) describes.
 - Demo videos stay approved and uploaded via `node 040-scripts/120-demo-video/publish.mjs --yes` whenever visual behavior changes.
 
-Next action: Ask the owner whether to turn on dependency alerts. On a yes, run `gh api -X PUT repos/kanad13/present-my-diagrams/vulnerability-alerts`.
-Blockers: Enabling dependency alerts for the repository needs the owner's approval.
+Next action: Run `gh api 'repos/kanad13/present-my-diagrams/dependabot/alerts?state=open'` and fix any alert that it lists.
+Blockers: None.

@@ -30,6 +30,7 @@ When a user asks for a diagram, slides, or a presentation, start with [Choose th
 - **Consequential choices:** Record or update enduring scope, architectural, or policy decisions in [010-docs/020-decisions.md](010-docs/020-decisions.md) before implementing dependent changes.
 - **After an increment:** Keep [010-docs/010-plan.md](010-docs/010-plan.md) strictly forward-looking, update affected `README.md` indexes, and pass every check in [090-tests/README.md](090-tests/README.md).
 - **Website:** A push to `main` publishes [presentmydiagrams.com](https://presentmydiagrams.com). Show the owner a [local preview](050-site/README.md#start-here), and push only after their yes.
+- **Notes-only push:** A push can change only files that neither the website nor the npm package reads, such as the plan, decisions, test notes, and this file. End the newest commit subject of that push with `[skip ci]`. GitHub then runs no test, publish, or deploy job, so run `npm run verify` yourself first.
 - **End of turn:** Leave `Next action` in [010-docs/010-plan.md](010-docs/010-plan.md) concrete and runnable with zero prior context. Then commit verified changes locally, unless the active request explicitly defers commits or forbids pushing.
 
 ## Demo videos
