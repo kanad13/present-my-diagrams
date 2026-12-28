@@ -434,6 +434,7 @@ This file holds the fixed project context and the active architectural decision 
 - Stop a deployment or release when `npm audit` reports a high or critical finding, or a registry signature fails.
 - Pack, install, and build on Windows and on the oldest supported Node.js before a release.
 - Accept vulnerability reports through [private reporting](../.github/SECURITY.md), and name that address in `/.well-known/security.txt`.
+- Protect `main` on GitHub against force pushes and deletion, for administrators too. Require no pull request and no passing check before a push, so the maintainer pushes directly.
 - State protections and their tests on the [security page](../050-site/010-guides/120-security.md).
 - State adoption facts for companies on the [enterprise page](../050-site/010-guides/080-enterprise.md).
 - Name what the project does not offer on both pages.

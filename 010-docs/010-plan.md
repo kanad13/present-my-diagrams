@@ -9,4 +9,4 @@ Acceptance:
 - Demo videos stay approved and uploaded via `node 040-scripts/120-demo-video/publish.mjs --yes` whenever visual behavior changes.
 
 Next action: Run `npm run build`, upload `dist/index.html` to SharePoint and attach it in Confluence, and confirm that the diagram shows in both.
-Blockers: The repository settings that protect `main`, enable private vulnerability reporting, and enable dependency alerts need the owner's approval. `/.well-known/security.txt` and the security policy link to private reporting.
+Blockers: Enabling dependency alerts for the repository needs the owner's approval.
