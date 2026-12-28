@@ -604,7 +604,7 @@ jobs:
     ['a package inside another tarball', 'node_modules/a', { license: 'MIT', inBundle: true }, null],
     ['a copyleft package inside another tarball', 'node_modules/a', { license: 'GPL-3.0', inBundle: true }, 'license GPL-3.0'],
     ['a development tool with an install script', 'node_modules/a', { ...good, dev: true, hasInstallScript: true }, null],
-    ['a named license exception', 'node_modules/elkjs', { ...good, license: 'EPL-2.0' }, null],
+    ['a named license exception', 'node_modules/elkjs', { ...good, license: 'EPL-2.0 OR GPL-3.0-or-later' }, null],
     ['an install script', 'node_modules/a', { ...good, hasInstallScript: true }, 'a runs an install script'],
     ['a new copyleft package', 'node_modules/a', { ...good, license: 'GPL-3.0' }, 'license GPL-3.0'],
     ['a named license on another package', 'node_modules/a', { ...good, license: 'EPL-2.0' }, 'license EPL-2.0'],

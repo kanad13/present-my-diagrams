@@ -41,7 +41,7 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Run `elkjs` (EPL-2.0), a JavaScript build of the Eclipse Layout Kernel, only inside [010-layout.mjs](../040-scripts/010-layout.mjs).
+- Use `elkjs` under EPL-2.0, its alternative to GPL-3.0-or-later. Run this JavaScript build of the Eclipse Layout Kernel, only inside [010-layout.mjs](../040-scripts/010-layout.mjs).
 - Size every card from its content before the layout starts. Include port labels, outside notes, and group labels.
 - Share those measurements between the layout script and the viewer through [cardMetrics.mjs](../020-app/cardMetrics.mjs), so reserved space and drawn space stay equal.
 - Write `position`, `width`, and `height` back to the diagram file.
@@ -148,7 +148,7 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Selected approach
 
-- Drive both themes from one `.dark` class on `<html>`, React Flow's `colorMode`, and the `--pmd-*` CSS properties in [styles.css](../020-app/styles.css).
+- Drive both themes from one `.dark` class on `<html>`, React Flow's `forceColorMode`, and the `--pmd-*` CSS properties in [styles.css](../020-app/styles.css).
 - Follow the system theme by default. Group **Theme**, **Pause Motion**, and **Edit Layout** inside the bottom-right **Settings** popover so the top bar holds only brand, diagram selector, subtitle, and search. Save a reader's theme choice in `localStorage`, and ignore the error when `file://` blocks storage.
 - Allow only the six named tones in diagram JSON.
 - In dark mode, use opaque cards on a darker canvas, so grid dots and group fills never show through text.
@@ -183,6 +183,7 @@ This file holds the fixed project context and the active architectural decision 
 - Write the credit into the built HTML and the info popup (`AboutPanel`), with clickable links to the website, how-to videos (`/how-to/`), GitHub repository, and creator website.
 - Also link `/how-to/` from `ShortcutsPanel`, so readers pressing `?` reach the video tutorials in one click.
 - Embed the license text of every bundled package. Fail the build when a package has none.
+- When a package publishes no license file, keep a copy of its upstream text in `040-scripts/`, and name it in [vite.config.ts](../vite.config.ts).
 - Let `npm run layout` write the credit into the `madeWith` field of each diagram. The field names the tool's creator, never the author of a diagram.
 - Open links in the info and shortcuts popups only on click.
 

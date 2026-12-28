@@ -4,6 +4,8 @@
  * SVG lines and markers cannot use Tailwind classes, so their colors live here as
  * `--pmd-*` properties. Each property has one light and one dark value.
  */
+/* React Flow's styles must beat Tailwind's reset and lose to utility classes. */
+@layer theme, base, xyflow, components, utilities;
 @import "tailwindcss";
 /* Diagram folders hold a user's own files. Tailwind must not read them for class names, or their words reach the page. */
 @source not "../030-diagrams";

@@ -45,6 +45,7 @@
     "040-scripts/060-project-files.mjs",
     "040-scripts/070-picture-check.mjs",
     "040-scripts/110-cli.mjs",
+    "040-scripts/160-react-compiler-runtime-license.txt",
     "090-tests/020-schema-check.mjs",
     "index.html",
     "tsconfig.json",
@@ -84,8 +85,8 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@xyflow/react": "^12.6.0",
-    "elkjs": "^0.10.0",
+    "@xyflow/react": "^13.1.0",
+    "elkjs": "^0.12.2",
     "playwright-core": "^1.66.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

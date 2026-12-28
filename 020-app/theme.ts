@@ -60,7 +60,7 @@ function resolveTheme(pref: ThemePreference, systemDark: boolean): ResolvedTheme
  * Applies the resolved theme to `<html>` through the `.dark` class.
  *
  * The class switches the Tailwind `dark:` styles and the `--pmd-*` colors. React Flow
- * gets the same theme through its `colorMode` property in `App.tsx`.
+ * gets the same theme through its `forceColorMode` property in `App.tsx`.
  *
  * @param resolved - Active concrete theme (`'light'` or `'dark'`).
  */

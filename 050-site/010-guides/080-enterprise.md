@@ -62,9 +62,9 @@ PresentMyDiagrams uses the [MIT license](https://github.com/kanad13/present-my-d
 
 | Part                                     | What it holds                                             | Licenses                                                                |
 | :--------------------------------------- | :-------------------------------------------------------- | :---------------------------------------------------------------------- |
-| The diagram file                         | React, React Flow, parts of D3, Zustand, and Tailwind CSS | MIT, ISC, BSD-3-Clause                                                  |
+| The diagram file                         | React and its compiler runtime, React Flow, parts of D3, Zustand, Tailwind | MIT, ISC, BSD-3-Clause                                                  |
 | Build tools on the computer that builds  | Vite, `playwright-core`, and related tools                | Mostly MIT, also ISC, BSD-3-Clause, Apache-2.0, BlueOak-1.0.0, and 0BSD |
-| Build tool to check with your legal team | `elkjs`, which arranges the boxes                         | EPL-2.0                                                                 |
+| Build tool to check with your legal team | `elkjs`, which arranges the boxes                         | EPL-2.0 or GPL-3.0-or-later, at your choice. This project uses EPL-2.0. |
 | Build tool to check with your legal team | `lightningcss`, which processes styles                    | MPL-2.0                                                                 |
 
 The **i** panel in the diagram file shows the license text of each part inside the file.

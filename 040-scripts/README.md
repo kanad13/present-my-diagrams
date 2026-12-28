@@ -25,6 +25,7 @@ Read [AGENTS.md](AGENTS.md) before you change a script. [Documentation & Contrib
 - [130-build-video-variant.mjs](130-build-video-variant.mjs): Builds the changed viewer that the AI agent videos show.
 - [140-copy-video-posters.mjs](140-copy-video-posters.mjs): Copies a still of each recorded video into the website source.
 - [150-record-home-clips.mjs](150-record-home-clips.mjs): Records the intro loop and copies the tour video that the website home page serves.
+- [160-react-compiler-runtime-license.txt](160-react-compiler-runtime-license.txt): License of `react-compiler-runtime`, which publishes none. The build copies it into the page.
 
 ## Navigation
 

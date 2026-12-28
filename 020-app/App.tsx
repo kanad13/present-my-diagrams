@@ -617,7 +617,10 @@ function DiagramWorkspace({
             className="@container relative h-full min-w-0 flex-1 outline-none"
           >
             <ReactFlow
-              colorMode={resolvedTheme}
+              // Without this, React Flow 13 follows the computer's theme when the reader picks light.
+              forceColorMode={resolvedTheme}
+              // A selected card must not lift its lines above the other cards.
+              elevateEdgesOnSelect={false}
               nodes={nodes}
               edges={edges}
               nodeTypes={nodeTypes}

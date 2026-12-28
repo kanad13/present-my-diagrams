@@ -18,6 +18,11 @@ import tailwindcss from '@tailwindcss/vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { MADE_WITH, TOOL_AUTHOR_URL, TOOL_LICENSE, TOOL_VERSION } from './040-scripts/040-credits.mjs';
 
+// Packages that publish no license file. Each points to a copy of the upstream text.
+const LICENSE_COPIES: Record<string, string> = {
+  'react-compiler-runtime': './040-scripts/160-react-compiler-runtime-license.txt',
+};
+
 // Matches the innermost package folder of a bundled module.
 const PACKAGE_DIR_RE = /^(.*\/node_modules\/(?:@[^/]+\/)?[^/]+)\//;
 
@@ -31,8 +36,10 @@ const PACKAGE_DIR_RE = /^(.*\/node_modules\/(?:@[^/]+\/)?[^/]+)\//;
 function readNotice(packageDir: string): string {
   const meta = JSON.parse(fs.readFileSync(path.join(packageDir, 'package.json'), 'utf8'));
   const licenseFile = fs.readdirSync(packageDir).find((f) => /^licen[cs]e(\.|$)/i.test(f));
-  if (!licenseFile) throw new Error(`No license file found for bundled package ${meta.name}.`);
-  const text = fs.readFileSync(path.join(packageDir, licenseFile), 'utf8').trim();
+  const copy = LICENSE_COPIES[meta.name];
+  const source = licenseFile ? path.join(packageDir, licenseFile) : copy && new URL(copy, import.meta.url);
+  if (!source) throw new Error(`No license file found for bundled package ${meta.name}.`);
+  const text = fs.readFileSync(source, 'utf8').trim();
   return `${meta.name} ${meta.version} (${meta.license})\n\n${text}`;
 }
 

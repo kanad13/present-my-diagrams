@@ -28,7 +28,8 @@ import { ROOT, assertFreshBuild, isCommand } from '../040-scripts/060-project-fi
 const PERMISSIVE = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', '0BSD', 'BlueOak-1.0.0']);
 // The enterprise page names these, so a new name here needs a change there.
 const NAMED_EXCEPTIONS = [
-  { name: /^elkjs$/, license: 'EPL-2.0' },
+  // The project uses `elkjs` under EPL-2.0, the first of the two choices.
+  { name: /^elkjs$/, license: 'EPL-2.0 OR GPL-3.0-or-later' },
   { name: /^lightningcss(-[a-z0-9-]+)?$/, license: 'MPL-2.0' },
 ];
 // The licenses that the enterprise page names for the file that readers open.
