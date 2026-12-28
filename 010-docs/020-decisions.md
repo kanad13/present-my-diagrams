@@ -119,7 +119,7 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Use local Playwright (Apache-2.0) for every browser check. It never enters a built page.
-- Ship `playwright-core` with the npm package, so a user gets the picture check and PDF export with an installed Chrome or Edge and no browser download. This repository uses `playwright`, which adds the test browsers.
+- Ship `playwright-core` with the npm package, so a user gets the picture check and PDF export with an installed Chrome, Edge, or Chromium and no browser download. This repository uses `playwright`, which adds the test browsers.
 - Keep one picture check in [070-picture-check.mjs](../040-scripts/070-picture-check.mjs), which both `build` and the repository checks use.
 - Test the built file over `file://`, never a development server. Fail on any network request or console error.
 - Refuse a build that is older than its source files.
@@ -380,9 +380,11 @@ This file holds the fixed project context and the active architectural decision 
 - Start every user from one sentence: `Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.` Without `@latest`, `npx` runs an older global or project copy.
 - Print the steps for the assistant when the command has no arguments, and print the drawing rules with `guide`. The rules then always match the running version.
 - Create `presentmydiagrams/` in the project on the first `build`. It holds the user's diagrams, the page, a short `README.md`, and a `.gitignore` for the page. Write nothing outside it.
+- Give each new diagram its own numbered file in that folder, so one request never replaces the diagram of another. The page shows every file, and `build` names each one.
+- Link each later diagram from a card on the lowest-numbered one, which opens first. The **Diagrams** list at the top also shows them all.
 - Make `build` check the files, lay them out, write the page, and check the picture in one run. A file error keeps the old page.
 - Run every command against the current directory or `--dir <path>`, through `PMD_WORKDIR`, which names that folder, in [040-scripts/060-project-files.mjs](../040-scripts/060-project-files.mjs).
-- Load the browser library in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs). When no Chrome or Edge exists, `build` still writes the page and says that the picture is unchecked.
+- Load the browser library in [040-scripts/030-browser.mjs](../040-scripts/030-browser.mjs). When no Chrome, Edge, or Chromium exists, `build` still writes the page and says that the picture is unchecked.
 - Verify the packed `.tgz` in a temporary consumer folder on every run with [090-tests/120-package-check.mjs](../090-tests/120-package-check.mjs) (`npm run check:package`). [090-tests/README.md](../090-tests/README.md) lists what it proves.
 - Gate package releases in [verify.yml](../.github/workflows/verify.yml) with `check-publish` (skips already-published versions so routine pushes to `main` create zero approval prompts) followed by `publish-package` targeting GitHub Environment `kanad13` with [required reviewers](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) (`prevent_self_review: false` for solo-maintainer approval).
 - Publish new versions to `npmjs.org` with `npm publish --access public` on Node 24.

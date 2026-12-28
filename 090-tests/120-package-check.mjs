@@ -163,6 +163,7 @@ function assertInstructions(pmd) {
     assert.ok(text.includes(START_SENTENCE), `${name} does not repeat the sentence that the website gives.`);
   }
   assert.ok(steps.includes('Never replace one diagram with'), 'The steps let a new diagram overwrite another.');
+  assert.ok(steps.includes('"opensDiagram"'), 'The steps leave a new diagram without a card that opens it.');
   assert.ok(rules.includes('## Choose the Outcome') && rules.includes('Never drop a fact'), 'The guide lost a rule.');
   assert.ok(!rules.includes('npm run'), 'The guide names a repository command.');
   // A user has none of the repository files that a relative link could reach.
@@ -209,6 +210,19 @@ function assertBuild(run, project) {
   assert.equal(run(['build', '--dir', project], { cwd: os.tmpdir() }).status, 0, 'build --dir failed.');
   assert.deepEqual(snapshot(project), built, 'build from another folder changed a file.');
   assert.ok(!fs.existsSync(path.join(folder, FOLDER)), 'The command nested a second diagram folder.');
+  // A later request adds a file. Earlier files stay as they are, and one page holds every diagram.
+  writeDiagram(folder, '050-refunds', 'LR', [['support-agent', 'refund-desk', 'ask for a refund']]);
+  const later = run(['build'], { cwd: project });
+  assert.equal(later.status, 0, `build failed after a new diagram:\n${later.stdout}${later.stderr}`);
+  assert.ok(later.stdout.includes(`(5 diagrams: ${listDiagramIds(folder).join(', ')})`), `build did not name each diagram:\n${later.stdout}`);
+  const grown = snapshot(project);
+  for (const [name, content] of Object.entries(built)) {
+    if (name.endsWith('.json')) assert.deepEqual(grown[name], content, `Adding a diagram changed ${name}.`);
+  }
+  const ids = listDiagramIds(folder);
+  assert.equal(ids.length, 5);
+  const page = fs.readFileSync(path.join(folder, 'index.html'), 'utf8');
+  for (const id of ids) assert.ok(page.includes(id), `The page lost the diagram ${id}.`);
   return path.join(folder, 'index.html');
 }
 
@@ -242,23 +256,29 @@ function assertCautious(run, project) {
   assert.match(unreadable.stderr, /hard to read[\s\S]*overlaps[\s\S]*Never remove or merge/);
   fs.writeFileSync(file, good);
 
-  // Two lines of unrelated cards in one row share a stretch. That is the only fault, so one is enough to fail.
-  const row = ['first', 'second', 'third', 'fourth'].map((id, index) => ({
-    id,
-    kind: 'baseCard',
-    title: id,
-    position: { x: index * 420, y: 0 },
-    pinned: true,
-  }));
+  // Two lines that cross between two columns share their upright stretch. That is the only fault here.
+  const corners = [
+    ['first', 0, 0],
+    ['second', 0, 600],
+    ['third', 840, 0],
+    ['fourth', 840, 600],
+  ].map(([id, x, y]) => ({ id, kind: 'baseCard', title: id, position: { x, y }, pinned: true }));
   const crossing = [
-    { id: 'first-to-third', source: 'first', target: 'third' },
-    { id: 'second-to-fourth', source: 'second', target: 'fourth' },
+    { id: 'first-to-fourth', source: 'first', target: 'fourth' },
+    { id: 'second-to-third', source: 'second', target: 'third' },
   ];
-  fs.writeFileSync(file, JSON.stringify({ ...doc, nodes: row, edges: crossing }));
+  fs.writeFileSync(file, JSON.stringify({ ...doc, nodes: corners, edges: crossing }));
   const shared = run(['build'], { cwd: project });
   assert.equal(shared.status, 1, 'build passed two lines that run on top of each other.');
   assert.match(shared.stderr, /run on top of each other/);
   assert.equal(shared.stderr.split('\n').filter((line) => line.startsWith('  - ')).length, 1, shared.stderr);
+  // A card hides whatever passes under it, so a line from the first card to the third must not cross the second.
+  const row = ['first', 'second', 'third'].map((id, index) => ({ id, kind: 'baseCard', title: id, position: { x: index * 420, y: 0 }, pinned: true }));
+  fs.writeFileSync(file, JSON.stringify({ ...doc, nodes: row, edges: [{ id: 'past-second', source: 'first', target: 'third' }] }));
+  const under = run(['build'], { cwd: project });
+  assert.equal(under.status, 1, 'build passed a line that runs behind a card.');
+  assert.match(under.stderr, /runs behind the card "second"/);
+  assert.equal(under.stderr.split('\n').filter((line) => line.startsWith('  - ')).length, 1, under.stderr);
   fs.writeFileSync(file, good);
 
   fs.writeFileSync(page, '<!doctype html><title>My own page</title>');

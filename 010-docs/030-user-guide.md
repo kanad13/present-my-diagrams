@@ -40,16 +40,20 @@ The work goes into one folder of your project:
 ```text
 your-project/
 └── presentmydiagrams/
-    ├── 010-checkout.json   your diagram
+    ├── 010-checkout.json   your first diagram
+    ├── 020-refunds.json    the next one
     ├── index.html          the page that you open and present
     ├── README.md           how to change these diagrams
     └── .gitignore          keeps index.html out of Git
 ```
 
+- **One folder, one page:**
+  - Each new diagram gets its own file and replaces none.
+  - The page opens on the first diagram. A card there opens each other diagram.
+  - The **Diagrams** list at the top also switches between them.
+  - A change request edits the file of that diagram.
 - **Your content only:**
   - The page holds your diagrams. It holds no example.
-  - Each new diagram gets its own file and joins the same page. A list at the top switches between diagrams.
-  - A change request edits the file of that diagram.
 - **Version control:**
   - Commit the `.json` files to Git, so changes show in pull requests.
   - Build again on another computer to get the page back.

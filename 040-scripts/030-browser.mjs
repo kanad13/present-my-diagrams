@@ -7,9 +7,9 @@
  *
  * Approach & Invariants:
  *   Tries the Chromium build that the installed Playwright version expects, then
- *   the newest older build, then installed Chrome or Edge. The npm package ships
- *   `playwright-core`, which downloads no browser, so a user's computer normally
- *   ends at its own Chrome or Edge. A repository checkout warns on each fallback,
+ *   the newest older build, then installed Chrome, Edge, or Chromium. The npm
+ *   package ships `playwright-core`, which downloads no browser, so a user's
+ *   computer normally ends at its own browser. A repository checkout warns on each fallback,
  *   because a different engine can render or fail differently. WebKit, the engine
  *   of Safari, serves the navigation and security checks only.
  */
@@ -25,6 +25,13 @@ const IN_CHECKOUT = !ROOT.split(path.sep).includes('node_modules');
 const warnFallback = (what) => IN_CHECKOUT && console.warn(`Warning: using ${what}. ${SETUP_HINT}`);
 const EXECUTABLE_NAMES = new Set(['chrome-headless-shell', 'chrome-headless-shell.exe', 'chrome', 'chrome.exe', 'Google Chrome for Testing']);
 const LOCAL_URL_RE = /^(file|data|blob|about):/;
+// Playwright has no channel name for a Chromium that Linux or a person installed.
+const SYSTEM_CHROMIUM = [
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+  '/snap/bin/chromium',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+];
 
 function getCacheDir() {
   const custom = process.env.PLAYWRIGHT_BROWSERS_PATH;
@@ -92,7 +99,16 @@ export async function launchChromium(options = {}) {
       // Not installed, so try the next one.
     }
   }
-  throw new Error(IN_CHECKOUT ? `No Chromium found. ${SETUP_HINT}` : 'No Chrome or Edge found on this computer.');
+  for (const executablePath of SYSTEM_CHROMIUM.filter((file) => fs.existsSync(file))) {
+    try {
+      const browser = await chromium.launch({ ...options, executablePath });
+      warnFallback(`installed Chromium (${executablePath})`);
+      return browser;
+    } catch {
+      // A broken installation cannot start, so try the next one.
+    }
+  }
+  throw new Error(IN_CHECKOUT ? `No Chromium found. ${SETUP_HINT}` : 'No Chrome, Edge, or Chromium found on this computer.');
 }
 
 /**

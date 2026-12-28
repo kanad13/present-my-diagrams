@@ -3,7 +3,7 @@
  *
  * Architectural Purpose:
  *   Catches what the schema cannot see: hidden text, overlapping parts, lines that
- *   merge, and content that never renders. `build` runs it on a user's diagrams,
+ *   merge or pass behind a card, and content that never renders. `build` runs it on a user's diagrams,
  *   and the repository checks run it on the examples. It works for any diagram,
  *   because each expected value comes from the diagram's own JSON.
  *
@@ -160,6 +160,17 @@ function findDefects({ doc, layoutHint }) {
     const area = note && box(note);
     const hit = area && lines.find(({ path }) => path.some((p) => p.x > area.left && p.x < area.right && p.y > area.top && p.y < area.bottom));
     if (hit) found.push(`line "${hit.spec.id}" runs behind the note on "${id}"; move the note or the port to another side`);
+  }
+  // Cards sit above lines, so a card hides whatever passes under it. Groups are see-through.
+  const groups = new Set(doc.nodes.filter((node) => node.kind === 'labeledGroup').map((node) => node.id));
+  for (const [id, card] of cardOf) {
+    if (groups.has(id)) continue;
+    const area = box(card);
+    const inset = 4 * zoom;
+    const under = lines.find(({ spec, path }) =>
+      spec.source !== id && spec.target !== id &&
+      path.some((p) => p.x > area.left + inset && p.x < area.right - inset && p.y > area.top + inset && p.y < area.bottom - inset));
+    if (under) found.push(`line "${under.spec.id}" runs behind the card "${id}"; give it a port on another side or move the card`);
   }
   labels.forEach((label, index) => {
     const twin = labels.slice(index + 1).find((next) => overlap(box(label), box(next), 2 * zoom));

@@ -23,7 +23,7 @@ These rules apply to every diagram file.
 ## Several Diagrams
 
 - **One diagram:** It opens directly. The viewer's **`i`** button gives the website, how-to videos, and licenses, and **`?`** lists shortcuts.
-- **Two or more:** The lowest number opens first. Give that diagram one `opensDiagram` card for each of the others, so a reader can reach them.
+- **Two or more:** The lowest number opens first. Give that diagram one `opensDiagram` card for each of the others, so a reader can reach them. When you add a diagram, add its card there and keep everything else in that file.
 
 ## Choose the Outcome
 
@@ -274,7 +274,7 @@ All edges accept `tone`, `dashed`, `label`, and `details`. Selecting any line op
 - A pinned node never moves. It grows when its content no longer fits, and a pinned group grows when a card leaves it on the right or at the bottom. Unpinned nodes make room for it. The layout removes a pin that has no `position`.
 - To apply positions from Edit Layout, copy `position` and `pinned` from each entry into the node with the same `id`. Then build again.
 - When a line would pass behind other cards, start it at the `"bottom"` or `"top"` of its card.
-- When a line still crosses a label or runs on top of another, move one of its ends to a `"top"` or `"bottom"` port. If the problem stays, pin the cards that the two lines join farther apart.
+- When a line still crosses a label, runs on top of another, or passes behind a card, move one of its ends to a `"top"` or `"bottom"` port. If the problem stays, pin the cards that the two lines join farther apart.
 
 ## Articulation
 

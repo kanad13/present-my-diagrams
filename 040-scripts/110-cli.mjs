@@ -44,7 +44,10 @@ Instructions for the assistant that a person asked to draw:
 4. Tell the person in one line what you will build (diagram or slides) and why.
 5. List ${FOLDER}/ first. A new diagram is a new file, ${FOLDER}/<number>-<name>.json,
    with the next free number: 010, then 020, and so on. Never replace one diagram with
-   another. The page shows every diagram in the folder. To change a diagram, edit its file.
+   another. The page shows every diagram in the folder and opens on the lowest number.
+   In that lowest diagram, give each other diagram one card that has its title and
+   "opensDiagram": "<its id>". Add the card and keep everything else in that file.
+   To change a diagram, edit its file.
    Set "id" to the file name without ".json". Leave out positions and sizes.
 6. Build the page:          ${USER_COMMAND} build
    It writes index.html, README.md, and .gitignore into ${FOLDER}/.
@@ -52,7 +55,8 @@ Instructions for the assistant that a person asked to draw:
    facts to pass. After three tries, tell the person what is left.
 8. Open the pictures that build names. When the cards look small because one row is very
    long, pin the cards in two rows, as the rules describe, and build again.
-9. Give the person the full path of ${FOLDER}/index.html.
+9. Give the person the full path of ${FOLDER}/index.html. With more than one diagram,
+   name the one you drew: a card on the first diagram and the "Diagrams" list open it.
 
 Add --dir <path> to a command when the project is not the current folder.
 `;
@@ -77,11 +81,12 @@ Commands (run as "${USER_COMMAND} <command>"):
 const FOLDER_README = `# Diagrams
 
 The \`.json\` files here are your diagrams. \`index.html\` is the page that shows all of them.
-Open it in a browser, or send it to someone. Each new diagram gets its own file and joins the page.
+Open it in a browser, or send it to someone. Pick a diagram in the list at the top.
 
-To change a diagram, ask your AI assistant:
+Each diagram has its own file, and a new one joins the same page. To add or change a
+diagram, ask your AI assistant:
 
-> Run ${USER_COMMAND} and follow its instructions to change our diagram.
+> Run ${USER_COMMAND} and follow its instructions to add a diagram of how refunds work.
 
 To build the page again after you edit a file:
 
@@ -225,7 +230,7 @@ function build(folder) {
     const file = path.join(folder, name);
     if (!fs.existsSync(file)) fs.writeFileSync(file, text);
   }
-  console.log(`Built ${outFile} (${ids.length} diagram${ids.length === 1 ? '' : 's'}).`);
+  console.log(`Built ${outFile} (${ids.length} diagram${ids.length === 1 ? '' : 's'}: ${ids.join(', ')}).`);
   // One stable place per project, outside the project, so pictures never reach Git.
   const key = createHash('sha256').update(folder).digest('hex').slice(0, 12);
   const pictures = path.join(os.tmpdir(), `present-my-diagrams-pictures-${process.getuid?.() ?? 'user'}`, key);

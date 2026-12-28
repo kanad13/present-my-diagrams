@@ -22,6 +22,7 @@ Change the last words to what you want drawn. There is nothing to install first.
 your-project/
 └── presentmydiagrams/
     ├── 010-checkout.json
+    ├── 020-refunds.json
     ├── index.html
     ├── README.md
     └── .gitignore
@@ -29,9 +30,11 @@ your-project/
 
 - **Your diagrams:**
   - Each `.json` file is one diagram. Commit these files to Git, so changes show in pull requests.
+  - Ask for another diagram the same way. It gets its own file and replaces none.
 - **The page:**
   - Open `index.html` in Chrome or Safari, present from it, or send it to someone.
   - It holds your diagrams only.
+  - It opens on the first one. A card there and the **Diagrams** list open the others.
   - Git ignores it, because a build writes it again.
 
 ## More things to ask
@@ -44,6 +47,7 @@ Start each request with `Run npx -y present-my-diagrams@latest and follow its in
 | Reveal step by step    | *walk through our release process one step at a time.*                   |
 | Follow an example      | *draw our cloud setup, like its 040-multi-az-vpc example.*               |
 | Change a diagram       | *add a loyalty service to our checkout diagram.*                         |
+| Add another diagram    | *also draw how refunds work.*                                            |
 | Add a level of detail  | *let readers click the database card to see its tables.*                 |
 | Make a PDF             | *export our checkout slides as a PDF.*                                   |
 

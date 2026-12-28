@@ -597,7 +597,7 @@ function homeBody(examples) {
       <h2>Draw your own in one sentence</h2>
       <p>Open your project in your AI assistant and give it this. Change the last words to what you want drawn.</p>
       <pre class="prompt-block"><code>${escapeHtml(START_SENTENCE)}</code></pre>
-      <p>You get <code>presentmydiagrams/index.html</code> in your project, with your diagrams only. There is nothing to install first. You need Node.js 22.12 or newer.</p>
+      <p>You get <code>presentmydiagrams/index.html</code> in your project, with your diagrams only. Each new one joins the same page. There is nothing to install first. You need Node.js 22.12 or newer.</p>
     </section>
 
     <section class="col">

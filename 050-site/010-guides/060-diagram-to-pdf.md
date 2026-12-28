@@ -25,7 +25,7 @@ npx -y present-my-diagrams@latest build
 npx -y present-my-diagrams@latest export-pdf 010-checkout
 ```
 
-The PDF is at `presentmydiagrams/010-checkout.pdf`. Your installed Chrome or Edge prints it.
+The PDF is at `presentmydiagrams/010-checkout.pdf`. Your installed Chrome, Edge, or Chromium prints it.
 
 ## What each PDF contains
 

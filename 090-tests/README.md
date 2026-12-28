@@ -22,6 +22,7 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 | :--- | :--- | :--- | :--- |
 | A new user with an empty project | Run the command, read the steps, write a diagram, `build`, `export-pdf` | One offline page opens with the user's cards only, and only `presentmydiagrams/` is new | `check:package` each change, `smoke:package` after publishing |
 | An assistant that gets the start sentence | Follow the printed steps in a small real project | A page that states the project's facts, with no fact dropped to pass a check | Manual gate, after a change to the steps or the drawing rules |
+| A user who already has a diagram | Ask for another one, or ask for a change | A new file joins the page and replaces none, and a card on the first diagram opens it. A change edits only its own diagram. | `check:package` each change for the command; manual gate for the assistant |
 | A user whose project holds other Vite or React versions | Run `build` beside them | The build succeeds and the project keeps its own versions | `check:package`, each change |
 | A reader with a shared file | Open it from a folder, a web server, or an inner frame | The diagram shows and no other server receives a request | `check:security`, each change |
 | An author who receives hostile diagram text | Build and open it | The text shows as text and no code runs | `check:security`, each change |
@@ -42,7 +43,7 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 | `npm run check:navigation` | Changing the viewer | The controls, `Settings` and `About` popups, bottom-right `Map` dock, elevated minimap, tooltips, mouse gestures, shortcuts, hub completeness, and page addresses work without overlapping bars. The user guide names only controls that exist, and lists every shortcut. On a Mac, it runs in Chromium and WebKit. |
 | `npm run check:export` | Changing the viewer or the export | Each diagram prints to a PDF with the right pages, cards, lines, and text. A failed export writes no file. |
 | `npm run check:site` | Changing `050-site/`, `090-build-site.mjs`, or `wrangler.jsonc` | The user guide plays every video in `demo-video.config.mjs`. `dist-site/` has every required page, including `404.html`. It shows the start sentence and redirects `/templates/` to `/examples/`. It has valid SEO metadata, JSON-LD, and a sitemap with `<lastmod>`. It has `robots.txt`, `llms.txt`, `llms-full.txt`, `_headers`, `security.txt`, and a valid `wrangler.jsonc`. The Privacy Notice names Cloudflare hosting. Local links work, open in a new tab without a referrer, and appear once per page. `/` and `/demo/` carry their headers and policy. `/demo/index.html` matches the offline file and opens over HTTP and `file://`. |
-| `npm run check:package` | Changing `package.json`, `110-cli.mjs`, `vite.config.ts`, the drawing rules, or a build, layout, or picture script | The packed `.tgz` installs without install scripts. The command prints its steps, rules, and examples. `build` writes only `presentmydiagrams/`, changes nothing on a second run, and writes no local folder into the page. It reports a broken file and an overlap, keeps a page that another tool built, and rejects unknown arguments. `export-pdf` writes the file. It also works beside an older Vite and React. Users receive no install script except `fsevents`. `npm sbom` lists the package. |
+| `npm run check:package` | Changing `package.json`, `110-cli.mjs`, `vite.config.ts`, the drawing rules, or a build, layout, or picture script | The packed `.tgz` installs without install scripts. The command prints its steps, rules, and examples. `build` writes only `presentmydiagrams/`, changes nothing on a second run, and writes no local folder into the page. A new diagram file joins the page, `build` names each one, and the other files stay byte for byte. It reports a broken file, two lines on one path, and a line behind a card, keeps a page that another tool built, and rejects unknown arguments. `export-pdf` writes the file. It also works beside an older Vite and React. Users receive no install script except `fsevents`. `npm sbom` lists the package. |
 | `npm run check:security` | Changing the viewer, `vite.config.ts`, a workflow, or a dependency | The built page shows from a folder, a web server, and inner frames. Attacks reach no other server and run no code. A copy without the policy lets them through. Markup in diagram text stays text. Workflows, dependencies, licenses, and tracked files follow the rules on the [security page](../050-site/010-guides/120-security.md). |
 | `npm run smoke:site` | After deploying `presentmydiagrams.com` | The live site returns `200` with its security headers on `/` and `/demo/`. Its `security.txt` stays valid for 30 days. `/assets/site.css` has an `ETag` and no `immutable`. `/nonexistent` returns `404`. `www` redirects to the apex with `301`. `/demo/` renders in Chromium with zero errors. `npm run verify` skips this check. |
 | `npm run smoke:package` | After publishing to `npmjs.org` | Runs `present-my-diagrams@latest` with an empty cache and no auth tokens: it prints the steps, builds a diagram, and exports a PDF with nothing installed first. It requires a provenance record for the version, and opens the page offline in Chromium. Excluded from offline `npm run verify`. |
@@ -62,10 +63,13 @@ The [verify workflow](../.github/workflows/verify.yml) runs the same command on 
 
 - **Cold start:** Start at the [root README](../README.md). Reach the decisions, the main content, and this file in at most two clicks each.
 - **After a change to the printed steps or the drawing rules:**
-  - Make a temporary project with a few files that describe one process.
-  - Give a fresh assistant that project and the start sentence, with the local package in place of `@latest`.
-  - Use a small model, and run it at least three times with different projects.
-  - Confirm that each run builds a page, keeps every fact, and reports the page path.
+  - Start a clean Linux container with Node.js and Chromium, so no local setting helps the assistant.
+  - Serve the packed `.tgz` from a local registry, so the start sentence works unchanged. Add a few project files that describe two processes.
+  - Give a fresh assistant on a small model the start sentence for one process.
+  - Give other fresh assistants, in turn, the second process, a change to the first, and a plain request such as "add a diagram of refunds to our diagrams".
+  - Confirm from the files, not from the reports, that each run builds a page and keeps every fact.
+  - Confirm that a new diagram adds a file and a card, and that a change edits only its own diagram.
+  - Confirm that each report gives the page path and how to open the new diagram.
 - **After a release:**
   - Open the [npm page](https://www.npmjs.com/package/present-my-diagrams).
   - Confirm that the Readme tab shows the README.
