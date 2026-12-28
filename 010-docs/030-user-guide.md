@@ -4,7 +4,7 @@ PresentMyDiagrams lets your AI assistant draw diagrams and slides. You describe 
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/9ae08c5b-a658-4a11-b77a-ac02c2246370
+https://github.com/user-attachments/assets/a157dcc8-9ad1-475c-a26d-c6a787124276
 
 <!-- /video:hero -->
 
@@ -65,7 +65,7 @@ The examples are finished diagrams that ship with the tool. Browse them in the [
 
 <!-- video:pick-an-example -->
 
-https://github.com/user-attachments/assets/36740f41-1e57-40b3-9cb7-44e4028a18a9
+https://github.com/user-attachments/assets/8fa9f240-3fb8-4f2f-948f-8785d993726a
 
 <!-- /video:pick-an-example -->
 
@@ -131,7 +131,7 @@ Open your project in Claude Code, Codex, or Cursor and describe your system or y
 
 <!-- video:ai-update -->
 
-https://github.com/user-attachments/assets/350afa1b-b57e-4b60-8656-1c2f6358e1dd
+https://github.com/user-attachments/assets/68c81906-69a9-4b12-b273-49e3eecfb977
 
 <!-- /video:ai-update -->
 
@@ -153,7 +153,7 @@ A diagram with slides displays a slide bar at the bottom center. Slide View fram
 
 <!-- video:present-and-reveal -->
 
-https://github.com/user-attachments/assets/4f4e8eb4-179d-4915-ae75-2e07ba8179ae
+https://github.com/user-attachments/assets/6304c1a1-16e4-41e5-a0ad-52c55c026984
 
 <!-- /video:present-and-reveal -->
 
@@ -191,7 +191,7 @@ Rest the pointer on any control to read its tooltip and shortcut key.
 
 <!-- video:find-a-card -->
 
-https://github.com/user-attachments/assets/59b2e90e-a2c3-40fc-a28a-0f838fd8dfd5
+https://github.com/user-attachments/assets/fd04f019-433e-40ff-8e41-63df8ac5b285
 
 <!-- /video:find-a-card -->
 
@@ -217,7 +217,7 @@ https://github.com/user-attachments/assets/59b2e90e-a2c3-40fc-a28a-0f838fd8dfd5
 
 <!-- video:line-details -->
 
-https://github.com/user-attachments/assets/2b253601-d804-409b-9e37-613f321114e0
+https://github.com/user-attachments/assets/94c7fecd-8399-433d-9282-85a3983285cc
 
 <!-- /video:line-details -->
 
@@ -233,7 +233,7 @@ https://github.com/user-attachments/assets/2b253601-d804-409b-9e37-613f321114e0
 
 <!-- video:drill-and-zoom -->
 
-https://github.com/user-attachments/assets/e83dd88b-9cbb-46c4-a6b9-64fd8765cdf8
+https://github.com/user-attachments/assets/7dcc0630-814f-41ad-9775-25f81afa80da
 
 <!-- /video:drill-and-zoom -->
 
@@ -249,7 +249,7 @@ https://github.com/user-attachments/assets/e83dd88b-9cbb-46c4-a6b9-64fd8765cdf8
 
 <!-- video:dark-theme -->
 
-https://github.com/user-attachments/assets/48000787-1c4c-4d5e-8c44-7242e52feaea
+https://github.com/user-attachments/assets/0570c2ca-1a91-4ec6-9e65-1a4e1111206b
 
 <!-- /video:dark-theme -->
 
@@ -264,7 +264,7 @@ https://github.com/user-attachments/assets/48000787-1c4c-4d5e-8c44-7242e52feaea
 
 <!-- video:shortcuts-help -->
 
-https://github.com/user-attachments/assets/5dfa557d-bee3-4fee-8323-c3117a64bff5
+https://github.com/user-attachments/assets/d23fbecc-0c39-4f93-b3e4-8bebd56e714a
 
 <!-- /video:shortcuts-help -->
 
@@ -291,7 +291,7 @@ Dragging a card in the browser leaves the JSON file unchanged. Copy moved coordi
 
 <!-- video:pin-positions -->
 
-https://github.com/user-attachments/assets/b3c1925a-2284-407c-8bb9-a8ac046ca31f
+https://github.com/user-attachments/assets/8ed8afa4-bbe1-45a2-a65d-7fde2c15852e
 
 <!-- /video:pin-positions -->
 
