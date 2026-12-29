@@ -5,7 +5,7 @@ This file holds the fixed project context and the active architectural decision 
 ## Project Context
 
 - **Locality:** Diagrams stay on the user's computer. The scripts and the built HTML send no data anywhere and need no website.
-- **Licensing:** PresentMyDiagrams uses the [MIT license](../LICENSE). Every package inside `dist/index.html` uses MIT, ISC, or BSD-3-Clause. Build and test tools also use free licenses, such as Apache-2.0, EPL-2.0, and MPL-2.0. Tools that need a paid license stay excluded.
+- **Licensing:** PresentMyDiagrams uses the [MIT license](../LICENSE). Every package inside `dist/index.html` uses MIT, ISC, or BSD-3-Clause. Build and test tools also use free licenses, such as Apache-2.0, EPL-2.0, and MPL-2.0. The one exception is the optional CodeQL CLI, which [GitHub's terms](https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md) offer free of charge for open-source code. Tools that need a paid license stay excluded.
 - **Delivery:** One offline file holds every diagram behind a dropdown and opens over `file://` without a web server. A user gets `presentmydiagrams/index.html`, and this repository builds `dist/index.html`.
 - **Authoring:** AI agents, including smaller models, write diagram JSON from prompts in any language. Machine IDs stay ASCII kebab-case; display text accepts full UTF-8. The closed contract and the automated checks keep their results valid.
 
@@ -442,6 +442,7 @@ This file holds the fixed project context and the active architectural decision 
 - Protect `main` on GitHub against force pushes and deletion, for administrators too. Require no pull request and no passing check before a push, so the maintainer pushes directly.
 - State protections and their tests on the [security page](../050-site/010-guides/120-security.md).
 - State adoption facts for enterprises on the [enterprise page](../050-site/010-guides/080-enterprise.md).
+- Scan the code with CodeQL through the default setup on GitHub. A developer can run the same analysis with [150-codeql-check.mjs](../090-tests/150-codeql-check.mjs) before a push.
 - Name what the project does not offer on both pages.
 
 ### Rejected approaches
@@ -450,12 +451,14 @@ This file holds the fixed project context and the active architectural decision 
 - `Policy only in website headers`: Does not travel with a file that someone emails or copies.
 - `Exact dependency versions in package.json`: Pins only direct packages and keeps consumers from taking fixes, while their lockfiles already pin the whole tree.
 - `npm-shrinkwrap.json in the package`: Blocks consumers from patching a flaw without a new release here.
+- `CodeQL inside npm run verify`: Makes every contributor and CI job download 900 MB, while GitHub already scans each push to `main`.
 
 ### Revisit when
 
 - The viewer needs a network request, an external asset, `eval`, or a web worker.
 - An enterprise requires a certification, a formal accessibility report, or a support agreement.
 - A second maintainer joins, so releases can require a reviewer other than the author.
+- Code scanning on GitHub names another CodeQL version, or this repository stops being open source.
 
 ---
 

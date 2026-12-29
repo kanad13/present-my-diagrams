@@ -100,8 +100,9 @@ function provenance(): Plugin {
   };
 }
 
-// Matches each script element the way the HTML parser does: up to the first closing tag.
-const SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+// Matches each script element up to the first closing tag. The HTML parser ends a script at
+// `</script` plus a space, a slash, or `>`, so one such character completes the match.
+const SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script[\t\n\f\r />]/gi;
 
 /**
  * Builds the policy that the built page carries.
@@ -113,7 +114,7 @@ const SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
  * @param html - Final single-file page.
  * @returns Value of the `Content-Security-Policy` meta element.
  */
-function buildPolicy(html: string): string {
+export function buildPolicy(html: string): string {
   const hashes = [...html.matchAll(SCRIPT_RE)]
     // A `text/plain` element holds data, such as the license list, and never runs.
     .filter(([, attributes]) => !/type=["']text\/plain["']/i.test(attributes))
