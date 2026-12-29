@@ -703,6 +703,8 @@ jobs:
     ['a page without a policy', '<!doctype html>', 'no security policy'],
     ['a resource before the policy', securedPage(policy, '<link rel="stylesheet" href="https://a.example/x.css">'), 'comes before'],
     // A browser ends a comment at "<!-->", "<!--->", and "--!>", so what follows is live.
+    // "<htmlx>" is another element, which a browser creates in front of the policy.
+    ['an element whose name only starts with "html"', securedPage(policy).replace('<html lang="en">', '<htmlx>'), 'comes before'],
     ['a resource after an empty comment', securedPage(policy, '<!--><link href="x.css">-->'), 'comes before'],
     ['a resource after a one-dash comment', securedPage(policy, '<!---><link href="x.css">-->'), 'comes before'],
     ['a resource after a "--!>" comment', securedPage(policy, '<!-- a --!><link href="x.css">-->'), 'comes before'],
@@ -763,8 +765,9 @@ jobs:
 });
 
 describe('the CodeQL report reader', () => {
-  const result = (ruleId, uri) => ({
+  const result = (ruleId, uri, hash = 'aa:1') => ({
     ruleId,
+    partialFingerprints: { primaryLocationLineHash: hash },
     message: { text: 'Bad\ninput.' },
     locations: [{ physicalLocation: { artifactLocation: { uri }, region: { startLine: 7 } } }],
   });
@@ -773,8 +776,12 @@ describe('the CodeQL report reader', () => {
   it('lists each finding with its place and rule', () =>
     assert.deepEqual(listFindings(sarif, [])[0], 'x.mjs:7 js/a: Bad input.'));
   it('leaves out only the dismissed rule in the dismissed file', () =>
-    assert.deepEqual(listFindings(sarif, [{ rule: 'js/a', file: 'x.mjs' }]), [
+    assert.deepEqual(listFindings(sarif, [{ rule: 'js/a', file: 'x.mjs', hash: 'aa:1' }]), [
       'x.mjs:7 js/b: Bad input.',
       'y.mjs:7 js/a: Bad input.',
     ]));
+  it('reports a second flaw of a dismissed rule in the same file', () => {
+    const two = { runs: [{ results: [result('js/a', 'x.mjs'), result('js/a', 'x.mjs', 'bb:1')] }] };
+    assert.equal(listFindings(two, [{ rule: 'js/a', file: 'x.mjs', hash: 'aa:1' }]).length, 1);
+  });
 });

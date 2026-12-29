@@ -72,6 +72,9 @@ const settle = (page) =>
     let last = '';
     for (let still = 0; still < 3; ) {
       await new Promise((resolve) => setTimeout(resolve, 80));
+      // A glide advances only when a frame is drawn, and a busy computer can hold frames back
+      // while timers still fire. So each sample also waits for two drawn frames.
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       still = camera() === last ? still + 1 : 0;
       last = camera();
     }

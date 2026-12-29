@@ -25,16 +25,19 @@ const LANGUAGES = [
   ['javascript-typescript', 'javascript'],
   ['actions', 'actions'],
 ];
-// Findings that the owner dismissed on GitHub. Each entry is `{ rule, file, reason }`.
+// Findings that the owner dismissed on GitHub. `hash` is the report's `primaryLocationLineHash`, a
+// fingerprint of the flagged code, so another flaw of the same rule in the file still counts.
 const DISMISSED = [
   {
     rule: 'js/incomplete-url-substring-sanitization',
     file: '090-tests/100-site-check.mjs',
+    hash: '875932dbfbd7ae07:1',
     reason: 'A test asserts that the privacy page links to the Cloudflare policy. Nothing is trusted on the result.',
   },
   {
     rule: 'js/regex-injection',
     file: '040-scripts/120-demo-video/record.mjs',
+    hash: 'ba8ed46dde0d31fe:1',
     reason: 'The word must equal a clip name in the repository config, which can already run a shell command.',
   },
 ];
@@ -43,17 +46,18 @@ const DISMISSED = [
  * Lists the findings of one report that nobody dismissed.
  *
  * @param {{ runs: Array<{ results: object[] }> }} sarif Parsed SARIF report.
- * @param {Array<{ rule: string, file: string }>} dismissed Findings to leave out.
+ * @param {Array<{ rule: string, file: string, hash: string }>} dismissed Findings to leave out.
  * @returns {string[]} One line per finding: place, rule, and message.
  */
 export function listFindings(sarif, dismissed) {
   return sarif.runs
     .flatMap((run) => run.results)
-    .map(({ ruleId, message, locations }) => {
+    .map(({ ruleId, message, locations, partialFingerprints }) => {
       const { artifactLocation, region } = locations[0].physicalLocation;
-      return { rule: ruleId, file: artifactLocation.uri, line: region.startLine, text: message.text };
+      const hash = partialFingerprints.primaryLocationLineHash;
+      return { rule: ruleId, file: artifactLocation.uri, line: region.startLine, hash, text: message.text };
     })
-    .filter((found) => !dismissed.some((entry) => entry.rule === found.rule && entry.file === found.file))
+    .filter((found) => !dismissed.some((entry) => ['rule', 'file', 'hash'].every((key) => entry[key] === found[key])))
     .map((found) => `${found.file}:${found.line} ${found.rule}: ${found.text.replace(/\s+/g, ' ')}`);
 }
 
@@ -64,7 +68,8 @@ function copyCheckout(target) {
     encoding: 'utf8',
   });
   for (const file of list.split('\0')) {
-    if (!file || !fs.existsSync(path.join(ROOT, file))) continue;
+    // Git also lists a link to a folder, such as a shared `node_modules`, and a deleted file.
+    if (!file || !fs.statSync(path.join(ROOT, file), { throwIfNoEntry: false })?.isFile()) continue;
     fs.mkdirSync(path.join(target, path.dirname(file)), { recursive: true });
     fs.copyFileSync(path.join(ROOT, file), path.join(target, file));
   }
