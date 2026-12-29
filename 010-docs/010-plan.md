@@ -11,5 +11,5 @@ Acceptance:
 - The picture check and PDF export browsers reach no server.
 - Demo videos stay approved and uploaded via `node 040-scripts/120-demo-video/publish.mjs --yes` whenever visual behavior changes.
 
-Next action: Confirm the 2.2.1 release. Run `gh run list --branch main --limit 1` and check that every job passed. Then run `npm view present-my-diagrams version`, which must print `2.2.1`, followed by `npm run smoke:package` and `npm run smoke:site`. Finally run `gh api 'repos/kanad13/present-my-diagrams/code-scanning/alerts?state=open'` and confirm that it lists no alert.
+Next action: Run `gh api 'repos/kanad13/present-my-diagrams/code-scanning/alerts?state=open'` and `gh pr list --state open`. Fix or dismiss each alert that the first command lists, as [ADR-160](020-decisions.md#adr-160---security-and-supply-chain-posture) describes, and review each Dependabot pull request. Run `npm run check:codeql` before a push that changes code.
 Blockers: None.
