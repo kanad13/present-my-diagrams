@@ -8,7 +8,7 @@ Your AI assistant draws the diagram. You get one file that opens in your browser
 
 ![A pizza order drawn as six step cards, beside a card that says what the tool is](010-docs/010-assets/010-start-here-slide.png)
 
-**[Try the live demo](https://presentmydiagrams.com/demo/)** · **[Browse the examples](https://presentmydiagrams.com/examples/)** · **[User guide and videos](010-docs/030-user-guide.md)** · **[Website](https://presentmydiagrams.com)**
+**[Try the live demo](https://presentmydiagrams.com/demo/)** · **[Browse the examples](https://presentmydiagrams.com/examples/)** · **[User guide and videos](010-docs/030-user-guide.md)** · **[Website](https://presentmydiagrams.com)** · **[npm package](https://www.npmjs.com/package/present-my-diagrams)**
 
 ## Draw your own diagram in one sentence
 
