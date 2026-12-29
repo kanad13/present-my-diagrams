@@ -4,7 +4,7 @@ This file holds the fixed project context and the active architectural decision 
 
 ## Project Context
 
-- **Locality:** Diagrams stay on the user's computer. The scripts and the built HTML send no data anywhere and need no website. A cloud AI agent still sends its provider what it reads.
+- **Locality:** Diagrams stay on the user's computer. The scripts and the built HTML send no data anywhere and need no website.
 - **Licensing:** PresentMyDiagrams uses the [MIT license](../LICENSE). Every package inside `dist/index.html` uses MIT, ISC, or BSD-3-Clause. Build and test tools also use free licenses, such as Apache-2.0, EPL-2.0, and MPL-2.0. Tools that need a paid license stay excluded.
 - **Delivery:** One offline file holds every diagram behind a dropdown and opens over `file://` without a web server. A user gets `presentmydiagrams/index.html`, and this repository builds `dist/index.html`.
 - **Authoring:** AI agents, including smaller models, write diagram JSON from prompts in any language. Machine IDs stay ASCII kebab-case; display text accepts full UTF-8. The closed contract and the automated checks keep their results valid.
@@ -382,6 +382,7 @@ This file holds the fixed project context and the active architectural decision 
 - Publish unscoped `present-my-diagrams` to `https://registry.npmjs.org` with public access, with one command name and the command line in [040-scripts/110-cli.mjs](../040-scripts/110-cli.mjs). Consumers need no token and no install step.
 - Start every user from one sentence: `Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.` Without `@latest`, `npx` runs an older global or project copy.
 - Print the steps for the assistant when the command has no arguments, and print the drawing rules with `guide`. The rules then always match the running version.
+- Name the running version in every command that the tool prints for a follow-up. A person who writes a version number in the start sentence then stays on that version. The start sentence and the folder's `README.md` keep `@latest`, because both start new work.
 - Create `presentmydiagrams/` in the project on the first `build`. It holds the user's diagrams, the page, a short `README.md`, and a `.gitignore` for the page. Write nothing outside it.
 - Give each new diagram its own numbered file in that folder, so one request never replaces the diagram of another. The page shows every file, and `build` names each one.
 - Link each later diagram from a card on the lowest-numbered one, which opens first. The **Diagrams** list at the top also shows them all.
@@ -427,6 +428,7 @@ This file holds the fixed project context and the active architectural decision 
 - Write a Content Security Policy into `dist/index.html` at build time.
 - Start the policy from `default-src 'none'`, and name each inline script by its SHA-256 hash. The browser then blocks injected scripts and requests to other servers.
 - Allow inline styles, because React Flow positions cards with style attributes. Allow pictures from the hosting server and from `data:` addresses.
+- Block every host name in the browser that checks pictures and exports PDF files. It opens only local files, and an installed Chrome otherwise calls a Google server.
 - Back each public security claim with a check. [140-security-check.mjs](../090-tests/140-security-check.mjs) attacks the built page and audits the repository. [120-package-check.mjs](../090-tests/120-package-check.mjs) checks what a user installs.
 - Require Node.js 22.12 or newer, the oldest 22 release that Vite 8 supports.
 - Stay on a Vite release that receives [regular patches](https://vite.dev/releases).
@@ -439,7 +441,7 @@ This file holds the fixed project context and the active architectural decision 
 - Accept vulnerability reports through [private reporting](../.github/SECURITY.md), and name that address in `/.well-known/security.txt`.
 - Protect `main` on GitHub against force pushes and deletion, for administrators too. Require no pull request and no passing check before a push, so the maintainer pushes directly.
 - State protections and their tests on the [security page](../050-site/010-guides/120-security.md).
-- State adoption facts for companies on the [enterprise page](../050-site/010-guides/080-enterprise.md).
+- State adoption facts for enterprises on the [enterprise page](../050-site/010-guides/080-enterprise.md).
 - Name what the project does not offer on both pages.
 
 ### Rejected approaches
@@ -452,6 +454,29 @@ This file holds the fixed project context and the active architectural decision 
 ### Revisit when
 
 - The viewer needs a network request, an external asset, `eval`, or a web worker.
-- A company requires a certification, a formal accessibility report, or a support agreement.
+- An enterprise requires a certification, a formal accessibility report, or a support agreement.
 - A second maintainer joins, so releases can require a reviewer other than the author.
 
+---
+
+## ADR-170 - Public claims cover the tool only
+
+### Selected approach
+
+- Lead with three facts: free, open source under the MIT license, and it never calls home.
+- State what the tool does: it sends nothing out. Back each claim with a check.
+- Add no notes about software that the reader chooses, such as an AI assistant, a sync client, or a Git remote. Readers know that each handles data its own way.
+- Say that the tool works with Claude, ChatGPT, Gemini, Copilot, and local models and harnesses.
+- Call the adopting organization an enterprise.
+- State facts for EU reviews on the enterprise page, and never a compliance grade.
+
+### Rejected approaches
+
+- `Notes about AI providers`: Invite the same note for every sync client and remote.
+- `Claims about the whole setup, such as "nothing leaves your enterprise"`: Depend on software that the tool does not control.
+- `Cursor in the list of assistants`: The owner leaves it out.
+- `"EU-grade compliance"`: No such grade exists, and the project holds no certification.
+
+### Revisit when
+
+- The tool gains a feature that sends data, or the project starts to earn money, which changes its position under the Cyber Resilience Act.

@@ -11,7 +11,7 @@ lead: Your AI assistant draws and maintains each diagram. You explore it, presen
 ## Create and update with AI
 
 - **Natural-language edits:**
-  - Ask Claude Code, Codex, or Cursor to draw or revise diagrams without dragging shapes.
+  - Ask your assistant to draw or revise diagrams without dragging shapes.
 - **Automatic offline layout:**
   - The layout engine sizes cards from text and prevents overlapping boxes.
 - **Manual pinning:**

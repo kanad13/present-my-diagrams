@@ -21,10 +21,10 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { launchChromium, launchWebKit } from '../040-scripts/030-browser.mjs';
+import { launchChromium, launchOffline, launchWebKit } from '../040-scripts/030-browser.mjs';
 import { ROOT, assertFreshBuild, isCommand } from '../040-scripts/060-project-files.mjs';
 
-// Licenses that a company can use without a legal review.
+// Licenses that an enterprise can use without a legal review.
 const PERMISSIVE = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', '0BSD', 'BlueOak-1.0.0']);
 // The enterprise page names these, so a new name here needs a change there.
 const NAMED_EXCEPTIONS = [
@@ -492,6 +492,37 @@ async function probeViewer(browser, engine, html, builtFile) {
   }
 }
 
+/**
+ * Proves that the browser of the picture check and PDF export reaches no server,
+ * by name or by address. An ordinary browser must reach it, or the probe is broken.
+ */
+async function probeOfflineBrowser() {
+  const reached = [];
+  const target = await serve((request, response) => {
+    reached.push(request.url);
+    response.end('');
+  });
+  try {
+    for (const [launch, offline] of [[launchChromium, false], [launchOffline, true]]) {
+      const browser = await launch();
+      try {
+        const page = await browser.newPage();
+        for (const origin of [target.origin, target.origin.replace('127.0.0.1', 'localhost')]) {
+          await page.goto(origin).catch((err) => assert.ok(offline, `The control browser failed: ${err.message}`));
+        }
+      } finally {
+        await browser.close();
+      }
+      if (offline) assert.deepEqual(reached, [], 'The offline browser reached a server.');
+      else assert.ok(reached.length >= 2, 'The control browser reached no server, so the probe is broken.');
+      reached.length = 0;
+    }
+  } finally {
+    target.server.closeAllConnections();
+    target.server.close();
+  }
+}
+
 // Markup that runs code if a viewer ever treats diagram text as HTML.
 const LONG_PAYLOAD = '</script><script>window.__pmdOwned=1</script><img src=x>';
 const SHORT_PAYLOAD = '<img src=x>';
@@ -603,6 +634,7 @@ export async function runSecurityCheck() {
   assert.deepEqual(problems, [], problems.join('\n'));
 
   const engines = { Chromium: launchChromium, ...(process.platform === 'darwin' ? { WebKit: launchWebKit } : {}) };
+  await probeOfflineBrowser();
   const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-security-'));
   try {
     const hostile = buildHostilePage(workspace);
@@ -624,6 +656,6 @@ export async function runSecurityCheck() {
 if (isCommand(import.meta.url)) {
   const engines = await runSecurityCheck();
   console.log(
-    `Security check passed (file rules, hosting modes, network and code attacks, hostile diagram text in ${engines.join(' and ')}).`
+    `Security check passed (file rules, offline picture and PDF browser, hosting modes, network and code attacks, hostile diagram text in ${engines.join(' and ')}).`
   );
 }

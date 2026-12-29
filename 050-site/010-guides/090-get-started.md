@@ -5,7 +5,7 @@ nav: Get started
 title: Get started with one sentence | PresentMyDiagrams
 description: Give your AI assistant one sentence and get a diagram you can click through and present, in one offline HTML file.
 h1: Make your first diagram
-lead: Open your project in Claude Code, Codex, or Cursor and give it one sentence. You need Node.js 22.12 or newer.
+lead: Open your project in your AI assistant and give it one sentence. You need Node.js 22.12 or newer.
 ---
 
 ## Ask your assistant
@@ -15,6 +15,18 @@ Run npx -y present-my-diagrams@latest and follow its instructions to draw how ou
 ```
 
 Change the last words to what you want drawn. There is nothing to install first. The assistant reads your project, writes the diagram, builds the page, and tells you where it is.
+
+## Choose your assistant
+
+Works with Claude, ChatGPT, Gemini, Copilot, and local models and harnesses. The assistant must be able to run commands in your project folder.
+
+| You use       | Open your project in                                     |
+| :------------ | :------------------------------------------------------- |
+| Claude        | Claude Code                                              |
+| ChatGPT       | Codex                                                    |
+| Gemini        | Antigravity CLI                                          |
+| Copilot       | Copilot agent mode in your editor, or Copilot CLI        |
+| A local model | A coding harness that can run commands in your project   |
 
 ## What you get
 
@@ -84,4 +96,4 @@ Open `dist/index.html` to see the examples.
 
 ## Your data
 
-PresentMyDiagrams sends your diagrams nowhere and needs no account. Your computer arranges, draws, and checks them. A cloud AI assistant sends what it reads to its provider. Use a local model, or a service that your organization approves.
+PresentMyDiagrams sends your diagrams nowhere and needs no account. Your computer arranges, draws, and checks them.

@@ -46,7 +46,7 @@
     {
       "id": "quality-drivers",
       "title": "Draw your own diagram",
-      "caption": "You need an AI coding assistant such as Claude Code, Codex, or Cursor.",
+      "caption": "You need an AI assistant that can run commands in your project.",
       "targetIds": [
         "guide-drivers"
       ]
@@ -232,7 +232,7 @@
       "tag": "ABOUT",
       "tone": "violet",
       "items": [
-        "Open your project in an AI assistant such as Claude Code, Codex, or Cursor.",
+        "Open your project in an AI assistant: Claude, ChatGPT, Gemini, Copilot, or a local one.",
         "Ask: “Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.”",
         "You get one file like this one, to click through and present.",
         "Works for anything with steps: a clinic visit, a job form, a party plan, a software system."
@@ -478,7 +478,7 @@
       "tag": "YOUR TURN",
       "tone": "blue",
       "items": [
-        "Open your project in Claude Code, Codex, or Cursor.",
+        "Open your project in your AI assistant.",
         "Ask: “Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.”",
         "You get presentmydiagrams/index.html, which holds only your diagrams.",
         "You need Node.js 22.12 or newer."

@@ -15,6 +15,7 @@ The build writes one HTML file, `presentmydiagrams/index.html`. This page calls 
   - The browser refuses the file's background requests to other servers.
   - The rule still allows pictures from the server that hosts the file.
   - A link opens a web page only when a reader selects it.
+  - The browser that checks pictures and exports PDF files reaches no server.
 - **Code:**
   - Only code that the build puts into the file can run.
 - **Diagram text:**
@@ -27,6 +28,7 @@ The build writes one HTML file, `presentmydiagrams/index.html`. This page calls 
 | :----------------------------------------------------------- | :--------------------------------------------- |
 | Send data or load files from another server, in many ways    | The other server receives nothing              |
 | Add new code to the open page                                | The code does not run                          |
+| Reach a server from the picture check and PDF browser        | The server receives nothing                    |
 | Put web page markup into the diagram text                    | The markup shows as text                       |
 | Open the file from a folder, a web server, or an inner frame | The diagram shows                              |
 | Build in a project that holds an older Vite and React        | The build succeeds                             |
@@ -89,10 +91,7 @@ npm audit signatures
 - **Package managers:**
   - The tests use npm.
   - The tests do not cover pnpm or Yarn.
-- **Your AI assistant:**
-  - It is not part of the package.
-  - No test covers what it sends to its provider.
 
 ## Report a security problem
 
-To report a problem privately, follow the [security policy](https://github.com/kanad13/present-my-diagrams/blob/main/.github/SECURITY.md). Company teams can also read **Using PresentMyDiagrams at work**, under More guides.
+To report a problem privately, follow the [security policy](https://github.com/kanad13/present-my-diagrams/blob/main/.github/SECURITY.md). Enterprise teams can also read **Using PresentMyDiagrams in an enterprise**, under Guides.

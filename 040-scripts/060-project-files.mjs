@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TOOL_VERSION } from './040-credits.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const USER_DIR = process.env.PMD_WORKDIR ? path.resolve(process.env.PMD_WORKDIR) : undefined;
@@ -25,8 +26,10 @@ export const BRAND_ICON = path.join(ROOT, '020-app', '050-brand-icon.svg');
 
 export const DIST_HTML = USER_DIR ? path.join(USER_DIR, 'index.html') : path.join(ROOT, 'dist', 'index.html');
 export const EXPORTS_DIR = USER_DIR ?? path.join(ROOT, 'exports');
-// The command that every message to a user names. `@latest` keeps `npx` off an older installed copy.
+// The command that starts new work. `@latest` keeps `npx` off an older installed copy.
 export const USER_COMMAND = 'npx -y present-my-diagrams@latest';
+/** The command for every follow-up. It names the running version, so a person who pinned one stays on it. */
+export const RUNNING_COMMAND = `npx -y present-my-diagrams@${TOOL_VERSION}`;
 /** The one sentence that starts every new user. The command line, the website, and the README share it. */
 export const START_SENTENCE = `Run ${USER_COMMAND} and follow its instructions to draw how our checkout works.`;
 /** How a reader of an error message recomputes positions. */
@@ -123,7 +126,7 @@ export function assertFreshBuildForWorkdir(workdir = WORKDIR, packageRoot = ROOT
     return;
   }
   const html = path.join(workdir, 'index.html');
-  const rebuild = `Run "${USER_COMMAND} build" first.`;
+  const rebuild = `Run "${RUNNING_COMMAND} build" first.`;
   if (!fs.existsSync(html)) throw new Error(`No ${html}. ${rebuild}`);
   const built = fs.statSync(html).mtimeMs;
   const changed = listDiagramIds(workdir).filter((id) => fs.statSync(path.join(workdir, `${id}.json`)).mtimeMs > built);

@@ -1,15 +1,15 @@
 ---
 slug: ai-agent-diagrams
 order: 4
-title: Maintain living diagrams with Claude Code, Codex, and Cursor | PresentMyDiagrams
+title: Keep diagrams current with your AI assistant | PresentMyDiagrams
 description: Ask your AI assistant to draw and update diagrams, with fixed rules and a file check before each build.
 h1: Let your AI assistant draw it
-lead: Describe your system or process to Claude Code, Codex, or Cursor, then ask again whenever the design changes.
+lead: Describe your system or process to your AI assistant, then ask again whenever the design changes. Works with Claude, ChatGPT, Gemini, Copilot, and local models and harnesses.
 ---
 
 ## How the loop works
 
-1. Open your project in your AI coding assistant.
+1. Open your project in your AI assistant.
 2. Say: `Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.`
 3. The assistant reads your files, writes a diagram file, and builds the page.
 4. Open `presentmydiagrams/index.html`. To change it, say the same sentence with your change.

@@ -112,6 +112,19 @@ export async function launchChromium(options = {}) {
 }
 
 /**
+ * Launches a Chromium that reaches no server.
+ *
+ * The picture check and the PDF export open only local files. An installed Chrome
+ * still calls a Google server on its own, so no host name resolves in this browser.
+ *
+ * @returns {Promise<import('playwright-core').Browser>} Running browser; the caller closes it.
+ * @throws {Error} When no Chromium, Chrome, or Edge starts.
+ */
+export function launchOffline() {
+  return launchChromium({ args: ['--host-resolver-rules=MAP * ~NOTFOUND'] });
+}
+
+/**
  * Launches headless WebKit and warns when the matching build is missing.
  *
  * @returns {Promise<import('playwright-core').Browser>} Running browser; the caller closes it.

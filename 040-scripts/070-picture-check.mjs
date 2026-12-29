@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { blockNetwork, launchChromium } from './030-browser.mjs';
+import { blockNetwork, launchOffline } from './030-browser.mjs';
 import { DIST_HTML, LAYOUT_HINT, isCommand, readDiagrams } from './060-project-files.mjs';
 
 // Below this zoom, card text is smaller than about 7 pixels.
@@ -376,7 +376,7 @@ async function verifyDiagram(browser, doc, viewerUrl, artifactsDir) {
  * @throws {Error} When no Chromium, Chrome, or Edge starts.
  */
 export async function checkPictures({ html, docs, artifactsDir }) {
-  const browser = await launchChromium();
+  const browser = await launchOffline();
   // Old pictures of deleted diagrams would mislead a reviewer.
   fs.rmSync(artifactsDir, { recursive: true, force: true });
   // The pictures show a user's diagrams, so other accounts on a shared computer must not read them.
@@ -401,7 +401,7 @@ async function main() {
   const artifactsDir = process.argv[2];
   // Without a browser the page still works, so the build reports the gap instead of failing.
   try {
-    await (await launchChromium()).close();
+    await (await launchOffline()).close();
   } catch (err) {
     console.log(`Picture not checked: ${err.message}`);
     return;

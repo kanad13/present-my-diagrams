@@ -6,7 +6,10 @@ Acceptance:
 - Every new or changed diagram completes the [authoring workflow](../030-diagrams/AGENTS.md#authoring-workflow-in-this-repository), including its picture review.
 - `npm run verify` exits 0 on a Mac, covering Chromium and WebKit.
 - A fresh assistant that gets the start sentence builds a page that keeps every fact, as the [manual gate](../090-tests/README.md#manual-verification-gates) describes.
+- No published npm version lacks a provenance record.
+- Every command that the tool prints for a follow-up names the running version.
+- The picture check and PDF export browsers reach no server.
 - Demo videos stay approved and uploaded via `node 040-scripts/120-demo-video/publish.mjs --yes` whenever visual behavior changes.
 
-Next action: Run `gh api 'repos/kanad13/present-my-diagrams/dependabot/alerts?state=open'` and fix any alert that it lists.
+Next action: Release version 2.2.0 with the enterprise wording, then run `npm run smoke:package` and `npm run smoke:site`.
 Blockers: None.

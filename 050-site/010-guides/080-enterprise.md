@@ -3,19 +3,24 @@ slug: enterprise
 order: 8
 title: Enterprise security and adoption | PresentMyDiagrams
 description: What IT and security teams check before adopting PresentMyDiagrams, including network use, releases, licenses, data handling, and limits.
-h1: Using PresentMyDiagrams at work
-lead: The tool is free, runs on your own computers, and needs no account or vendor server. This page lists what to check before your organization adopts it.
+h1: Using PresentMyDiagrams in an enterprise
+lead: Free. Open source (MIT). Never calls home. This page lists what to check before your enterprise adopts it.
 ---
+
+## In short
+
+- **Cost and license:** Free and open source, under the MIT license.
+- **Data:** The tool sends nothing out. No account, no server, no usage tracking.
+- **Assistants:** Works with Claude, ChatGPT, Gemini, Copilot, and local models and harnesses.
 
 ## What runs where
 
-| Step                      | Where it runs        | What it connects to                             |
-| :------------------------ | :------------------- | :---------------------------------------------- |
-| Get the package (`npx`)   | Your computer        | The npm package registry or your company mirror |
-| Edit with an AI assistant | Your AI assistant    | Whatever your AI provider uses                  |
-| Arrange, check, and build | Your computer        | Nothing                                         |
-| Export a PDF              | Your computer        | Nothing                                         |
-| Read a diagram            | The reader's browser | Nothing, unless the reader selects a link       |
+| Step                      | Where it runs        | What it connects to                                |
+| :------------------------ | :------------------- | :------------------------------------------------- |
+| Get the package (`npx`)   | Your computer        | The npm package registry or your enterprise mirror |
+| Arrange, check, and build | Your computer        | Nothing                                            |
+| Export a PDF              | Your computer        | Nothing                                            |
+| Read a diagram            | The reader's browser | Nothing, unless the reader selects a link          |
 
 PresentMyDiagrams collects no usage data.
 
@@ -27,7 +32,7 @@ The build writes one HTML file, `presentmydiagrams/index.html`. This page calls 
   - The file cannot contact other servers in the background.
   - Only the file's own code can run.
 
-The guide **Security and testing**, under More guides, lists the tests and their limits.
+The guide **Security and testing**, under Guides, lists the tests and their limits.
 
 ## What a shared file contains
 
@@ -40,13 +45,13 @@ The guide **Security and testing**, under More guides, lists the tests and their
 - **Nothing about your computer:**
   - The build adds no user name, computer name, or folder path of yours.
 
-## AI assistants and your data
+## AI assistants
 
-You choose the AI assistant, and it is not part of the package. A cloud assistant sends the text that it reads to its provider. Use an assistant that your organization approves. You can also edit the diagram files by hand.
+Works with Claude, ChatGPT, Gemini, Copilot, and local models and harnesses. You can also edit the diagram files by hand.
 
 ## How releases work
 
-A maintainer approves each release. GitHub Actions publishes it with a provenance record. That record is a signed statement of the source code and build behind the package. The release process stores no npm password or token.
+A maintainer approves each release, and GitHub Actions publishes it. Each version carries a provenance record. That record is a signed statement of the source code and build behind the package. The release process stores no npm password or token. The maintainer also uses Dependabot to watch dependencies and propose updates.
 
 To check the signatures of the package, run these commands in an empty folder:
 
@@ -90,16 +95,17 @@ npm sbom --sbom-format cyclonedx
   - No release test runs in Firefox or Edge.
 - **For PDF files and the picture check:**
   - Both use a Chrome, Edge, or Chromium that is already on the computer.
-  - They download no browser.
+  - They download no browser, and they need no internet connection.
 
 ## Behind a firewall
 
 - **Installing:**
-  - Point npm at your company mirror.
+  - Point npm at your enterprise mirror.
   - Without a mirror, run `npm install present-my-diagrams` in a folder on a connected computer. Copy that folder.
   - That computer needs the same operating system and processor.
 - **Working offline:**
-  - In the copied folder, run `npx present-my-diagrams`, without `@latest`. Tell your assistant to do the same.
+  - In the copied folder, start with `npx present-my-diagrams`, without `@latest`.
+  - The commands that it prints name the installed version, so they work there too.
   - Reading a built page needs no internet connection.
 
 ## Hosting and sharing
@@ -121,6 +127,12 @@ Send the file by email or chat, or put it on a file share. You can also upload i
 - **Continuity:**
   - To stay on one version, write its number in place of `latest`.
   - You can maintain your own copy of the code.
+
+## Notes for EU reviews
+
+- **GDPR:** The tool sends no data to its maker.
+- **AI Act:** The tool draws with fixed rules and has no AI model.
+- **Cyber Resilience Act:** The project is free and earns no money. The [European Commission](https://digital-strategy.ec.europa.eu/en/policies/cra-open-source) does not treat that as commercial activity.
 
 ## Report a security problem
 

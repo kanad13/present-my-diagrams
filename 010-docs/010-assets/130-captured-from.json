@@ -42,11 +42,11 @@
   "020-app/viewerLocation.ts": "5cdc559d97ec56aa",
   "020-app/viewport.ts": "71699d1063fc15c3",
   "020-app/vite-env.d.ts": "ba25481ff369fc80",
-  "030-diagrams/020-start-here-hub.json": "7c6fb99d3d631cb3",
+  "030-diagrams/020-start-here-hub.json": "a59533fe9efa7f71",
   "030-diagrams/040-multi-az-vpc.json": "c78ac0888df445aa",
   "030-diagrams/110-presentation-slide-layouts.json": "06108d9d40bdfa1d",
   "030-diagrams/990-building-blocks.json": "c756d35d8a1523b9",
   "040-scripts/020-capture-doc-assets.mjs": "cf797430800ef6c9",
   "index.html": "a9a13f94c14e8a4e",
-  "package.json (credit and version)": "cfc3695025e62261"
+  "package.json (credit and version)": "4d4c1d697a69b4fa"
 }

@@ -24,7 +24,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { blockNetwork, launchChromium } from '../040-scripts/030-browser.mjs';
-import { ROOT, START_SENTENCE, USER_COMMAND, isCommand, listDiagramIds, readDiagram } from '../040-scripts/060-project-files.mjs';
+import { ROOT, RUNNING_COMMAND, START_SENTENCE, isCommand, listDiagramIds, readDiagram } from '../040-scripts/060-project-files.mjs';
 
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const FOLDER = 'presentmydiagrams';
@@ -154,10 +154,13 @@ function assertInstructions(pmd) {
   const help = pmd(['--help']);
   const rules = pmd(['guide']);
   for (const [name, text] of [['the steps', steps], ['--help', help], ['the guide', rules]]) {
-    assert.ok(!/npx -y present-my-diagrams(?!@latest)/.test(text), `${name} names a command without @latest.`);
+    // Only the start sentence asks for the newest version. A follow-up keeps the version that printed it.
+    const followUps = text.replaceAll(START_SENTENCE, '');
+    const commands = followUps.match(/npx -y present-my-diagrams(@[\w.-]+)?/g) ?? [];
+    assert.deepEqual(commands.filter((command) => command !== RUNNING_COMMAND), [], `${name} names another version.`);
   }
   for (const part of ['guide', 'example 990-building-blocks', 'build']) {
-    assert.ok(steps.includes(`${USER_COMMAND} ${part}`), `The steps do not name "${part}".`);
+    assert.ok(steps.includes(`${RUNNING_COMMAND} ${part}`), `The steps do not name "${part}".`);
   }
   for (const [name, text] of [['the steps', steps], ['--help', help]]) {
     assert.ok(text.includes(START_SENTENCE), `${name} does not repeat the sentence that the website gives.`);
@@ -397,7 +400,7 @@ export async function runPackageCheck() {
 
     // A shared file must not name the computer that built it.
     const html = fs.readFileSync(builtHtml, 'utf8');
-    for (const local of [tmpDir, fs.realpathSync(tmpDir), path.basename(tmpDir), os.homedir(), 'present-my-diagrams-build-']) {
+    for (const local of [tmpDir, fs.realpathSync(tmpDir), path.basename(tmpDir), os.homedir(), os.hostname(), 'present-my-diagrams-build-']) {
       for (const form of [local, local.replaceAll('\\', '/'), local.replaceAll('\\', '\\\\')]) {
         assert.ok(!html.includes(form), `The built page names a local folder: ${form}`);
       }

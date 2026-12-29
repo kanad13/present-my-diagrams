@@ -532,7 +532,7 @@ function guideList(guides) {
 }
 
 const HOME_FEATURES = [
-  ['Ask in plain words', 'Claude Code, Codex, or Cursor draws the diagram and updates it when things change.'],
+  ['Ask in plain words', 'Your AI assistant draws the diagram and updates it when things change.'],
   ['Present the same picture', 'Turn it into slides that move around the diagram. No screenshots to paste.'],
   ['Reveal step by step', 'Show one box at a time so your audience follows you.'],
   ['Click for details', 'Keep the picture simple and put explanations behind boxes and lines.'],
@@ -563,8 +563,8 @@ const HOME_EXAMPLES = [
 const COMMON_QUESTIONS = [
   ['How do I draw my own diagram?', `Open your project in an AI coding assistant and say: "${START_SENTENCE}" The page it builds holds only your diagrams.`],
   ['Is it really free?', 'Yes. PresentMyDiagrams uses the MIT license for personal and work use. Your AI assistant may charge its own fee.'],
-  ['What do I need?', 'Node.js 22.12 or newer and an AI coding assistant such as Claude Code, Codex, or Cursor.'],
-  ['Where do my diagrams go?', 'Nowhere unless you move them. Diagrams stay on your computer as JSON files and one offline HTML file. A cloud AI assistant still sends what it reads to its provider.'],
+  ['What do I need?', 'Node.js 22.12 or newer and an AI assistant that can run commands: Claude, ChatGPT, Gemini, Copilot, or a local model and harness.'],
+  ['Where do my diagrams go?', 'Nowhere unless you move them. Diagrams stay on your computer as JSON files and one offline HTML file.'],
   ['What tools pair well alongside it?', 'Use Excalidraw for freehand sketching, draw.io for cloud vendor icon packs, and Mermaid for small charts inside GitHub READMEs.'],
 ];
 
@@ -584,7 +584,7 @@ function homeBody(examples) {
   };
   return `
     <section class="hero">
-      <p class="eyebrow">Free tool for Claude Code, Codex, and Cursor</p>
+      <p class="eyebrow">Free. Open source (MIT). Never calls home.</p>
       <h1>Type one sentence. Present the picture.</h1>
       <p class="lead">Your AI coding assistant draws the diagram. You get one file to open in your browser, click through, and present.</p>
       <p class="actions">${link('/demo/', 'Try the live example', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
@@ -596,7 +596,7 @@ function homeBody(examples) {
       <h2>Draw your own in one sentence</h2>
       <p>Open your project in your AI assistant and give it this. Change the last words to what you want drawn.</p>
       <pre class="prompt-block"><code>${escapeHtml(START_SENTENCE)}</code></pre>
-      <p>You get <code>presentmydiagrams/index.html</code> in your project, with your diagrams only. Each new one joins the same page. There is nothing to install first. You need Node.js 22.12 or newer.</p>
+      <p>You get <code>presentmydiagrams/index.html</code> in your project, with your diagrams only. Each new one joins the same page. There is nothing to install first. You need Node.js 22.12 or newer. Works with Claude, ChatGPT, Gemini, Copilot, and local models and harnesses.</p>
     </section>
 
     <section class="col">
@@ -611,8 +611,8 @@ function homeBody(examples) {
 
     <section class="col">
       <h2>Your diagrams stay with you</h2>
-      <p>The tool has no server and no account, and uploads nothing.</p>
-      <p class="links">${link('/enterprise/', 'Check it for company use')}${link('/security/', 'Security tests')}${link('/diagram-to-slides/', 'Diagrams as slides')}${link('/ai-agent-diagrams/', 'How the AI draws')}${link(`${MADE_WITH.repository}/blob/main/010-docs/030-user-guide.md`, 'User guide')}${link(`${MADE_WITH.repository}/blob/main/LICENSE`, 'MIT license')}</p>
+      <p>The tool sends nothing out. It has no server and no account.</p>
+      <p class="links">${link('/enterprise/', 'Check it for enterprise use')}${link('/security/', 'Security tests')}${link('/diagram-to-slides/', 'Diagrams as slides')}${link('/ai-agent-diagrams/', 'How the AI draws')}${link(`${MADE_WITH.repository}/blob/main/010-docs/030-user-guide.md`, 'User guide')}${link(`${MADE_WITH.repository}/blob/main/LICENSE`, 'MIT license')}</p>
     </section>`;
 }
 

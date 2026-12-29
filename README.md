@@ -2,7 +2,9 @@
 
 **Type one sentence. Present the picture.**
 
-PresentMyDiagrams is a free tool for Claude Code, Codex, and Cursor. Your AI assistant draws the diagram. You get one file that opens in your browser, where you click through the diagram and present it.
+**Free. Open source (MIT). Never calls home.**
+
+Your AI assistant draws the diagram. You get one file that opens in your browser, where you click through the diagram and present it. Works with Claude, ChatGPT, Gemini, Copilot, and local models and harnesses.
 
 ![A pizza order drawn as six step cards, beside a card that says what the tool is](010-docs/010-assets/010-start-here-slide.png)
 
@@ -10,7 +12,7 @@ PresentMyDiagrams is a free tool for Claude Code, Codex, and Cursor. Your AI ass
 
 ## Draw your own diagram in one sentence
 
-You need [Node.js 22.12 or newer](https://nodejs.org) and Claude Code, Codex, or Cursor. Open your project in your assistant and say:
+You need [Node.js 22.12 or newer](https://nodejs.org) and an AI assistant that can run commands in your project. Open your project in your assistant and say:
 
 ```text
 Run npx -y present-my-diagrams@latest and follow its instructions to draw how our checkout works.
@@ -34,7 +36,7 @@ Open a detail, reveal steps, and open an example.
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/a157dcc8-9ad1-475c-a26d-c6a787124276
+https://github.com/user-attachments/assets/cc2d01ff-a0c8-4d63-8246-8d4c9a8d1d91
 
 <!-- /video:hero -->
 
@@ -70,23 +72,21 @@ In a new chat, start each request with `Run npx -y present-my-diagrams@latest an
 | Lock where a card sits | Drag the card and copy the positions | [Arrange cards](010-docs/030-user-guide.md#6-adjust-and-pin-layouts-with-edit-layout) |
 | Share or print | Send `presentmydiagrams/index.html`, or export a PDF | [Export a PDF](010-docs/030-user-guide.md#export-a-pdf) |
 
-## Use it at work
+## Use it in an enterprise
 
 The tool runs on your own computer.
 
 - **Your data:**
-  - The tool has no vendor server, account, cloud upload, or tracking cookie.
+  - The tool sends nothing out. It has no vendor server, account, usage tracking, or cookie.
   - A Content Security Policy inside the built page makes the browser block background network requests.
-  - A cloud AI assistant still sends what it reads to its provider.
-  - A local AI model keeps every diagram on your computer.
-- **Sharing inside your organization:**
+- **Sharing inside your enterprise:**
   - Host the built `index.html` on an intranet, SharePoint, a Confluence attachment, or an air-gapped network.
   - The page is one file that opens in Chrome or Safari without plugins.
 - **Version control:**
   - Every diagram is a plain-text JSON file beside your source code.
   - You can compare changes in pull requests, branch with your features, and roll back.
-- **Before your organization adopts the tool:**
-  - [Using PresentMyDiagrams at work](https://presentmydiagrams.com/enterprise/) lists network use, releases, licenses, and limits.
+- **Before your enterprise adopts the tool:**
+  - [Using PresentMyDiagrams in an enterprise](https://presentmydiagrams.com/enterprise/) lists network use, releases, licenses, EU notes, and limits.
   - [Protections and their tests](https://presentmydiagrams.com/security/) shows what the checks prove.
   - [Security policy](.github/SECURITY.md) explains how to report a vulnerability.
 

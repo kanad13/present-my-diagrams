@@ -15,13 +15,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { blockNetwork, launchChromium } from './030-browser.mjs';
+import { blockNetwork, launchOffline } from './030-browser.mjs';
 import {
   DIAGRAMS_DIR,
   DIST_HTML,
   EXPORTS_DIR,
   ROOT,
-  USER_COMMAND,
+  RUNNING_COMMAND,
   WORKDIR,
   assertFreshBuildForWorkdir,
   isCommand,
@@ -135,7 +135,7 @@ export async function exportPdf(browser, diagramId, outFile, htmlFile = DIST_HTM
       await viewer.waitForTimeout(500);
       const shown = await viewer.evaluate(() => window.location.hash);
       if (shown !== address) {
-        const rebuild = WORKDIR === ROOT ? 'npm run build' : `${USER_COMMAND} build`;
+        const rebuild = WORKDIR === ROOT ? 'npm run build' : `${RUNNING_COMMAND} build`;
         throw new Error(`The viewer opened "${shown}" instead of "${address}". Run "${rebuild}" again.`);
       }
       canvases.push(await copyCanvas(viewer));
@@ -175,13 +175,13 @@ export async function exportPdf(browser, diagramId, outFile, htmlFile = DIST_HTM
 async function main() {
   const [name, ...extra] = process.argv.slice(2);
   if (!name || extra.length > 0) {
-    const command = WORKDIR === ROOT ? 'npm run export:pdf --' : `${USER_COMMAND} export-pdf`;
+    const command = WORKDIR === ROOT ? 'npm run export:pdf --' : `${RUNNING_COMMAND} export-pdf`;
     throw new Error(`Name exactly one diagram, such as: ${command} ${listDiagramIds()[0] ?? '010-checkout'}`);
   }
   assertFreshBuildForWorkdir(WORKDIR);
   const diagramId = name.replace(/\.json$/, '');
   const outFile = path.join(EXPORTS_DIR, `${diagramId}.pdf`);
-  const browser = await launchChromium();
+  const browser = await launchOffline();
   try {
     const pages = await exportPdf(browser, diagramId, outFile);
     console.log(`Wrote ${WORKDIR === ROOT ? path.relative(ROOT, outFile) : outFile} (${pages.length} page${pages.length === 1 ? '' : 's'}).`);

@@ -4,7 +4,7 @@ PresentMyDiagrams lets your AI assistant draw diagrams and slides. You describe 
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/a157dcc8-9ad1-475c-a26d-c6a787124276
+https://github.com/user-attachments/assets/cc2d01ff-a0c8-4d63-8246-8d4c9a8d1d91
 
 <!-- /video:hero -->
 
@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/a157dcc8-9ad1-475c-a26d-c6a787124276
 
 ## 1. Make Your First Diagram
 
-Install [Node.js 22.12 or newer](https://nodejs.org) and open your project in an AI coding assistant such as Claude Code, Codex, or Cursor. Keep folder paths free of `#`.
+Install [Node.js 22.12 or newer](https://nodejs.org) and open your project in an AI assistant that can run commands, such as Claude, ChatGPT (Codex), Gemini, Copilot, or a local model and harness. Keep folder paths free of `#`.
 
 Give your assistant this sentence, and change the last words to what you want drawn:
 
@@ -65,7 +65,7 @@ The examples are finished diagrams that ship with the tool. Browse them in the [
 
 <!-- video:pick-an-example -->
 
-https://github.com/user-attachments/assets/8fa9f240-3fb8-4f2f-948f-8785d993726a
+https://github.com/user-attachments/assets/3071fdcc-2cfe-4d23-90f6-6b04ea37bcf9
 
 <!-- /video:pick-an-example -->
 
@@ -127,7 +127,7 @@ In a new chat, start each request with `Run npx -y present-my-diagrams@latest an
 
 ## 3. Create and Update Diagrams with an AI Agent
 
-Open your project in Claude Code, Codex, or Cursor and describe your system or your change. Your assistant writes or edits the diagram files in `presentmydiagrams/` and builds the page. The assistant marks missing facts as `to confirm`.
+Open your project in your AI assistant and describe your system or your change. Your assistant writes or edits the diagram files in `presentmydiagrams/` and builds the page. The assistant marks missing facts as `to confirm`.
 
 <!-- video:ai-update -->
 
@@ -142,7 +142,6 @@ https://github.com/user-attachments/assets/68c81906-69a9-4b12-b273-49e3eecfb977
   - Links: *"Let readers click the database card to open its schema."*
 - **Privacy and enterprise hosting:**
   - Diagrams stay as plain-text JSON on your computer or internal server. The tool uploads nothing and tracks nothing.
-  - A cloud AI assistant sends what it reads to its provider, so use one that your organization approves.
 
 ## 4. Present Walkthroughs with Slide View
 
@@ -340,6 +339,6 @@ Diagrams use text, borders, and six semantic tones. In the [live demo](https://p
   - Pin cards farther apart using [section 6](#6-adjust-and-pin-layouts-with-edit-layout).
 - **Blank page:**
   - Open the file in Chrome or Safari.
-  - If company policy blocks scripts in local files, host the file on an intranet web server.
+  - If enterprise policy blocks scripts in local files, host the file on an intranet web server.
 - **Viewer customization:**
   - Follow [the extension steps](../020-app/README.md#architecture-and-how-to-extend).

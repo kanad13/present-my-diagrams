@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SCHEMA_FILE, START_SENTENCE, USER_COMMAND, listDiagramIds, readDiagram } from './060-project-files.mjs';
+import { RUNNING_COMMAND, SCHEMA_FILE, START_SENTENCE, USER_COMMAND, listDiagramIds, readDiagram } from './060-project-files.mjs';
 
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PKG = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
@@ -35,9 +35,9 @@ People: ask your AI assistant:
   "${START_SENTENCE}"
 
 Instructions for the assistant that a person asked to draw:
-1. Read the drawing rules:  ${USER_COMMAND} guide
-2. Read one complete file:  ${USER_COMMAND} example 990-building-blocks
-   For slides, also read:   ${USER_COMMAND} example 110-presentation-slide-layouts
+1. Read the drawing rules:  ${RUNNING_COMMAND} guide
+2. Read one complete file:  ${RUNNING_COMMAND} example 990-building-blocks
+   For slides, also read:   ${RUNNING_COMMAND} example 110-presentation-slide-layouts
    Copy field names from an example. Leave out its positions, sizes, and opensDiagram links.
 3. Read the project's files about the subject. Draw only what they and the person say.
    Write "to confirm" for a missing fact.
@@ -49,7 +49,7 @@ Instructions for the assistant that a person asked to draw:
    "opensDiagram": "<its id>". Add the card and keep everything else in that file.
    To change a diagram, edit its file.
    Set "id" to the file name without ".json". Leave out positions and sizes.
-6. Build the page:          ${USER_COMMAND} build
+6. Build the page:          ${RUNNING_COMMAND} build
    It writes index.html, README.md, and .gitignore into ${FOLDER}/.
 7. Fix each problem that build reports, and build again. Never remove or merge cards or
    facts to pass. After three tries, tell the person what is left.
@@ -66,7 +66,7 @@ const HELP_TEXT = `PresentMyDiagrams ${PKG.version}
 Ask your AI assistant:
   "${START_SENTENCE}"
 
-Commands (run as "${USER_COMMAND} <command>"):
+Commands (run as "${RUNNING_COMMAND} <command>"):
   (no command)       Print the steps for an AI assistant
   guide              Print the drawing rules
   example [name]     List the examples, or print one
@@ -139,7 +139,7 @@ function runScript(relScript, args, folder, stdio = 'inherit') {
 function requireDiagrams(folder) {
   const ids = fs.existsSync(folder) ? listDiagramIds(folder) : [];
   if (ids.length === 0) {
-    throw new Error(`No diagram files in ${folder}. Write ${path.join(folder, '010-<name>.json')} first. Run "${USER_COMMAND}" for the steps.`);
+    throw new Error(`No diagram files in ${folder}. Write ${path.join(folder, '010-<name>.json')} first. Run "${RUNNING_COMMAND}" for the steps.`);
   }
   return ids;
 }
@@ -242,7 +242,7 @@ function showExample(name) {
   const ids = listDiagramIds(EXAMPLES_DIR);
   if (!name) {
     const lines = ids.map((id) => `  ${id}  ${readDiagram(id, EXAMPLES_DIR).title}`);
-    console.log(`Examples. Print one with "${USER_COMMAND} example <name>":\n${lines.join('\n')}`);
+    console.log(`Examples. Print one with "${RUNNING_COMMAND} example <name>":\n${lines.join('\n')}`);
     return;
   }
   const id = path.basename(name, '.json');
@@ -252,7 +252,7 @@ function showExample(name) {
 
 /** Rejects arguments that a command would otherwise ignore. */
 function expectArguments(command, rest, max) {
-  if (rest.length > max) throw new Error(`Unknown argument "${rest[max]}" for ${command}. Run "${USER_COMMAND} --help".`);
+  if (rest.length > max) throw new Error(`Unknown argument "${rest[max]}" for ${command}. Run "${RUNNING_COMMAND} --help".`);
 }
 
 /** Routes one command line to its command, and rejects what it does not know. */
@@ -284,7 +284,7 @@ function main(argv) {
     check: ['090-tests/020-schema-check.mjs', 0],
     'export-pdf': ['040-scripts/050-export-pdf.mjs', 1],
   };
-  if (!Object.hasOwn(scripts, command)) throw new Error(`Unknown command "${command}". Run "${USER_COMMAND} --help".`);
+  if (!Object.hasOwn(scripts, command)) throw new Error(`Unknown command "${command}". Run "${RUNNING_COMMAND} --help".`);
   const [script, max] = scripts[command];
   expectArguments(command, rest, max);
   requireDiagrams(folder);

@@ -514,7 +514,7 @@ describe('shared helpers', () => {
       fs.utimesSync(path.join(folder, name), seconds, seconds);
     };
     at('010-a.json', 1000);
-    assert.throws(() => assertFreshBuildForWorkdir(folder), /present-my-diagrams@latest build/);
+    assert.throws(() => assertFreshBuildForWorkdir(folder), /present-my-diagrams@\d+\.\d+\.\d+ build/);
     at('index.html', 2000);
     at('010-a.pdf', 3000);
     assert.doesNotThrow(() => assertFreshBuildForWorkdir(folder));

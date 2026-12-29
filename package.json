@@ -1,7 +1,7 @@
 {
   "name": "present-my-diagrams",
-  "version": "2.1.1",
-  "description": "Type one sentence. Your AI coding assistant draws clickable diagrams and slides in one offline HTML file.",
+  "version": "2.2.0",
+  "description": "Type one sentence. Your AI assistant draws clickable diagrams and slides in one offline HTML file. Free, open source, never calls home.",
   "license": "MIT",
   "author": {
     "name": "Kunal Pathak",
@@ -24,7 +24,10 @@
     "mermaid-alternative",
     "drawio-alternative",
     "claude-code",
-    "cursor",
+    "codex",
+    "gemini",
+    "copilot",
+    "local-llm",
     "cli"
   ],
   "publishConfig": {

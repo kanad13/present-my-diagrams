@@ -31,8 +31,8 @@ Top navigation displays five links (`Examples`, `How to`, `Features`, `Get start
 | `/vs-drawio/` | draw.io alternative with AI | Compare manual shape placement and vendor icons with AI-edited JSON and pinned layout. |
 | `/diagram-to-slides/` | Diagram presentation slides | Explain slides that zoom to one part, step-by-step reveals, and live Overview switching. |
 | `/ai-agent-diagrams/` | AI-maintained architecture diagrams | Explain the closed contract, offline layout, automated checks, and human fact review. |
-| `/offline-html-diagrams/` | Offline HTML architecture diagrams | Explain zero-network viewing, enterprise self-hosting, Git-native JSON, and cloud AI boundaries. |
-| `/enterprise/` | Is this diagram tool safe for company use | State network use, shared-file contents, AI data flow, licenses, requirements, hosting, and adoption limits. |
+| `/offline-html-diagrams/` | Offline HTML architecture diagrams | Explain zero-network viewing, enterprise self-hosting, and Git-native JSON. |
+| `/enterprise/` | Is this diagram tool safe for enterprise use | State network use, shared-file contents, assistants, licenses, requirements, hosting, EU notes, and adoption limits. |
 | `/security/` | Is this diagram tool secure and tested | State each protection, the automated attack that proves it, release safeguards, and the limits of the testing. |
 | `/diagram-to-pdf/` | Export diagrams to PDF locally | Explain local PDF export (one landscape page per slide). |
 | `/privacy/` | Privacy Notice | Disclose zero cookies/analytics, Cloudflare hosting, local display preferences, and on-play GitHub/AWS video fetches. |
@@ -48,7 +48,7 @@ The page uses one centered column. It leaves file paths, folder setup, and troub
 2. **One sentence:** The sentence that runs the command, with a copy button, and the file that it creates. The command gives the assistant its steps, so the sentence needs no other setup.
 3. **Click through a finished diagram:** A tour of finished diagrams. It shows navigation, so its heading does not promise a diagram being made.
 4. **See an example by job:** A whole-diagram preview per example, with links to try it or see its sentence.
-5. **Your diagrams stay with you:** Data handling in two sentences, then links to the company-use page, security tests, two guides, the user guide, and the license.
+5. **Your diagrams stay with you:** Data handling in two sentences, then links to the enterprise page, security tests, two guides, the user guide, and the license.
 
 ## Demo Video Catalog (10 Clips)
 
