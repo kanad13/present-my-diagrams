@@ -359,6 +359,7 @@ This file holds the fixed project context and the active architectural decision 
 - Give each pattern example (`030`–`110`) a dedicated `About this example` slide (`textCard` plus `details`), excluded from Slide 1 so diagrams stay self-contained at a glance without side-panel text.
 - Require a landing hub only when a folder holds two or more diagrams. Single-diagram workspaces open directly on that diagram and rely on the viewer's built-in `i` and `?` popups for how-to videos, docs, GitHub, and shortcuts.
 - Keep schema limits, port rules, and the choice between diagram, deck, and reveal in [030-diagrams/120-authoring-rules.md](../030-diagrams/120-authoring-rules.md). Contributors read that file, and `present-my-diagrams guide` prints it to a user's assistant.
+- When no link led to the open diagram and it is not the first one, show a button at the top left that opens the first one. It reads `All examples` in the examples and `Home` elsewhere.
 - Show a high-contrast `Back to` pill (`window.history.back()`) after following any diagram link; keep the top bar free of a separate `Home` button because the `Diagrams` selector already jumps to any file.
 
 ### Rejected approaches

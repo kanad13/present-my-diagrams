@@ -18,3 +18,4 @@
 - Name no responsible person in the notices and give no personal profile. A GitHub issue is the only contact.
 - Keep lists of visitor rights and complaint routes out of the notices, unless the owner asks for them.
 - Match every claim on the site to the current viewer, schema, and scripts.
+- No check compares the guides with the viewer. When a control or key changes, update [the features page](010-guides/070-features.md) and [the how-to page](010-guides/110-how-to.md) in the same change.

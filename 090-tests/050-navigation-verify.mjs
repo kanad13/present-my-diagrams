@@ -584,6 +584,13 @@ const SCENARIOS = {
       return Math.abs(canvas.left + canvas.width / 2 - (box.left + box.width / 2));
     }, target.id);
     assert.ok(offset < 130, `the match sits ${Math.round(offset)}px away from the center`);
+
+    // Enter alone takes the first match, as the user guide says.
+    await search(page).fill('database');
+    const first = (await results(page).first().locator('span').first().innerText()).trim();
+    assert.ok((await results(page).count()) > 1, 'the query must match several cards');
+    await move(page, () => page.keyboard.press('Enter'));
+    assert.equal(await drawer(page).locator('h2').innerText(), first, 'Enter did not open the first match');
   },
 
   'keyboard shortcuts work, and form fields and the browser keep their own keys': async (page) => {

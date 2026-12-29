@@ -85,7 +85,7 @@ Your assistant runs these, and you can too. Each one starts with `npx -y present
 | `build` | Check and arrange your diagrams, write `presentmydiagrams/index.html`, and check how it looks. |
 | `export-pdf <id>` | Write one diagram or deck to `presentmydiagrams/<id>.pdf`. |
 | `layout [id]` | Size cards from their text and place unpinned cards. Pinned cards stay. |
-| `check` | Check the files and the links between diagrams. |
+| `check` | Check the files and the links between diagrams. New cards need `build` or `layout` first. |
 | `--dir <path>` | Use the diagrams of another project folder. |
 | `--version` / `--help` | Print the version or the command usage. |
 
@@ -143,7 +143,6 @@ https://github.com/user-attachments/assets/68c81906-69a9-4b12-b273-49e3eecfb977
 - **Privacy and enterprise hosting:**
   - Diagrams stay as plain-text JSON on your computer or internal server. The tool uploads nothing and tracks nothing.
   - A cloud AI assistant sends what it reads to its provider, so use one that your organization approves.
-  - A cloud AI assistant still sends what it reads to its provider.
 
 ## 4. Present Walkthroughs with Slide View
 
@@ -161,6 +160,7 @@ https://github.com/user-attachments/assets/6304c1a1-16e4-41e5-a0ad-52c55c026984
   - Select **Next** or **Prev**, or press `ArrowRight` and `ArrowLeft`.
   - Press `Home` for the first slide and `End` for the last slide.
   - Select the slide counter to jump directly to any slide.
+  - The page address records the slide and step, so a reload or a bookmark opens the same place.
 - **Checking the full canvas:**
   - Select **Overview** or press `Escape` to inspect all cards.
   - Select **Present Slides** or press an arrow key to resume on the same step.
@@ -176,6 +176,7 @@ https://github.com/user-attachments/assets/6304c1a1-16e4-41e5-a0ad-52c55c026984
 - **Ask for it:**
   - *"Export our checkout slides as a PDF."*
 - **Run it yourself:**
+  - Run `npx -y present-my-diagrams@latest build` first.
   - Run `npx -y present-my-diagrams@latest export-pdf <id>`, where `<id>` is the diagram file name without `.json`.
   - Find the output file at `presentmydiagrams/<id>.pdf`.
   - In a source clone, run `npm run export:pdf -- <id>` and find the file at `exports/<id>.pdf`.
@@ -197,7 +198,8 @@ https://github.com/user-attachments/assets/fd04f019-433e-40ff-8e41-63df8ac5b285
 
 - **Searching:**
   - Press `/` or `Cmd/Ctrl+K` and type a title, tag, subtitle, or ID.
-  - Press `ArrowDown` and `Enter` to jump to the match.
+  - Press `Enter` to open the first match, or pick another with `ArrowDown` first.
+  - The viewer moves to the card and opens its details. During slides, it shows the slide that holds the card, or Overview when no slide does.
 - **Overview map:**
   - Select **Map** to toggle the small map, and drag inside it to pan.
 
@@ -205,11 +207,13 @@ https://github.com/user-attachments/assets/fd04f019-433e-40ff-8e41-63df8ac5b285
 
 - **Box zoom:**
   - Hold the right mouse button, drag a box, and release.
-  - Press `Escape` to cancel the box.
-- **Reset and alternate controls:**
-  - Press `0` or select **Fit View** to display the entire diagram.
-  - Double right-click empty canvas to reframe the current slide or diagram.
-  - Use scroll, pinch, `+`, `-`, or the bottom-left zoom controls without a right button.
+  - Press `Escape` before you release to cancel the box.
+- **Going back:**
+  - Double right-click to return to your slide, or to the whole diagram if you are not presenting.
+  - Press `0` or select **Fit View** to leave the slide and see the whole diagram. **Present Slides** takes you back.
+- **Other zoom controls:**
+  - Scroll, press `+` or `-`, or pick a level from the zoom menu at the bottom left.
+  - A wide window also shows a zoom slider beside the menu.
 
 ![Drawing a box around part of the Multi-AZ High-Availability VPC diagram to zoom into it](010-assets/120-zoom-to-area.png)
 
@@ -223,6 +227,7 @@ https://github.com/user-attachments/assets/94c7fecd-8399-433d-9282-85a3983285cc
 
 - **Detail drawer:**
   - Select any card, line, or port button to open details.
+  - With the keyboard, press `Tab` to reach a card or line, then press `Enter`.
   - Click outside the drawer or press `Escape` to close it.
 - **Neighbor focus:**
   - Point at a card in Overview to fade unrelated cards.
@@ -307,7 +312,7 @@ https://github.com/user-attachments/assets/8ed8afa4-bbe1-45a2-a65d-7fde2c15852e
 
 ## 7. Visual Building Blocks
 
-Diagrams use text, borders, and six semantic tones. Select Building Block Reference at the bottom of the **Diagrams** list to view all elements together.
+Diagrams use text, borders, and six semantic tones. In the [live demo](https://presentmydiagrams.com/demo/), select Building Block Reference at the bottom of the **Diagrams** list to view all elements together.
 
 ![One of every card, port, and line kind in the Building Block Reference diagram](010-assets/110-building-blocks.png)
 
@@ -327,8 +332,8 @@ Diagrams use text, borders, and six semantic tones. Select Building Block Refere
   - Run `npx -y present-my-diagrams@latest build` and reload the page.
   - Confirm the file sits directly inside `presentmydiagrams/` and ends in `.json`.
 - **Schema error reported:**
-  - Run `npx -y present-my-diagrams@latest check`.
-  - Read the message for the exact file, ID, and rule.
+  - Run `npx -y present-my-diagrams@latest build`.
+  - Read each message for the exact file, ID, and rule.
 - **Line crosses a card or label:**
   - Ask your assistant to move the port to `top` or `bottom`.
   - Pin cards farther apart using [section 6](#6-adjust-and-pin-layouts-with-edit-layout).

@@ -66,7 +66,7 @@ Your assistant runs these. You can run them too. Each one starts with `npx -y pr
 | `build`             | Checks and arranges your diagrams, writes the page, and checks how it looks |
 | `export-pdf <id>`   | Writes one diagram or deck to `presentmydiagrams/<id>.pdf`               |
 | `layout [id]`       | Arranges the cards without building                                      |
-| `check`             | Checks your files without building                                       |
+| `check`             | Checks your files. New cards need `build` or `layout` first              |
 | `--dir <path>`      | Uses the diagrams of another project folder                              |
 
 ## Change the viewer

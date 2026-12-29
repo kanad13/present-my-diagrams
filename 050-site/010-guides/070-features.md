@@ -18,7 +18,7 @@ lead: Your AI assistant draws and maintains each diagram. You explore it, presen
   - Drag cards in **Edit Layout**, copy coordinates, and ask your assistant to lock them.
 - **Local checks:**
   - Automated validation catches schema errors and broken links.
-  - The source code checkout also checks for overlaps and cut-off text in a real browser.
+  - The build also opens the page in your browser and reports cut-off text, crossed lines, and overlapping cards.
 
 ## Present live slides
 
@@ -48,9 +48,10 @@ lead: Your AI assistant draws and maintains each diagram. You explore it, presen
 
 - **Card search (`/` or `Cmd/Ctrl+K`):**
   - Jump directly to any box by title, tag, subtitle, or ID.
-- **Box zoom (`Right-drag`):**
-  - Drag around any region to fill the screen.
-  - Double right-click or press `0` to reset.
+- **Zoom in on any part:**
+  - Hold the right mouse button and drag a box around the part.
+  - Double right-click to return to your slide, or to the whole diagram if you are not presenting.
+  - Press `0` or choose **Fit View** to leave the slide and see the whole diagram. **Present Slides** takes you back.
 - **Neighbor focus:**
   - Point at a card in Overview to fade unrelated boxes.
 - **Overview map (`Map`):**
