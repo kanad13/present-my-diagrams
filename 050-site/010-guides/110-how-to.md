@@ -3,7 +3,7 @@ slug: how-to
 order: 6.5
 nav: How to
 title: PresentMyDiagrams video tutorials (10 short clips) | PresentMyDiagrams
-description: Watch 10 short silent videos covering examples, AI edits, slide reveals, linked diagrams, search, pinning, dark mode, and shortcuts.
+description: Watch 10 short silent videos covering examples, AI edits, slide reveals, zoom, search, pinning, dark mode, and shortcuts.
 h1: How-to video tutorials
 lead: Ten short silent videos (four end-to-end tours and six focused tips) with on-screen step captions.
 ---
@@ -18,7 +18,7 @@ Ask your AI assistant to generate a diagram and slide deck. PresentMyDiagrams pu
 
 ### Browse the examples
 
-Open architecture, cloud, data, workflow, and slide examples from the Start Here hub and return in one click.
+Open architecture, cloud, data, workflow, and slide examples from the Start Here hub. Each one is a linked diagram, and **Back to** returns you.
 
 @video(pick-an-example "Open C4 Container and Orders Data Model from the hub, then return.")
 
@@ -36,11 +36,15 @@ Walk audiences through one diagram as slides, reveal cards gradually, jump slide
 
 ## Focused feature clips
 
-### Drill deeper and box-zoom
+### Zoom in on any part
 
-Keep the top-level diagram readable by linking detail files, zooming with a right-drag box, and returning via **Back to**.
+Make one part fill the screen while you talk about it, then go back.
 
-@video(drill-and-zoom "Open Orders Data Model, right-drag to zoom, double right-click to reset, and go back.")
+- Hold the right mouse button and drag a box around the part.
+- Double right-click to return to your slide, or to the whole diagram if you are not presenting.
+- Press `0` or choose **Fit View** to leave the slide and see the whole diagram. **Present Slides** takes you back.
+
+@video(zoom "Zoom into part of a slide, return to it, and see the whole diagram.")
 
 ### Inspect line rules and neighbors
 

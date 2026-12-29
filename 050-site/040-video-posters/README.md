@@ -15,7 +15,7 @@ Record the videos, then run `node 040-scripts/140-copy-video-posters.mjs` from t
 - [020-pick-an-example.jpg](020-pick-an-example.jpg): Still of the `pick-an-example` video.
 - [030-ai-update.jpg](030-ai-update.jpg): Still of the `ai-update` video.
 - [040-present-and-reveal.jpg](040-present-and-reveal.jpg): Still of the `present-and-reveal` video.
-- [050-drill-and-zoom.jpg](050-drill-and-zoom.jpg): Still of the `drill-and-zoom` video.
+- [050-zoom.jpg](050-zoom.jpg): Still of the `zoom` video.
 - [060-line-details.jpg](060-line-details.jpg): Still of the `line-details` video.
 - [070-find-a-card.jpg](070-find-a-card.jpg): Still of the `find-a-card` video.
 - [080-pin-positions.jpg](080-pin-positions.jpg): Still of the `pin-positions` video.

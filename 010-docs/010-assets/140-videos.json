@@ -12,10 +12,6 @@
       "url": "https://github.com/user-attachments/assets/6304c1a1-16e4-41e5-a0ad-52c55c026984",
       "sources": "88be4a32970a06cf"
     },
-    "drill-and-zoom": {
-      "url": "https://github.com/user-attachments/assets/7dcc0630-814f-41ad-9775-25f81afa80da",
-      "sources": "de234ceb27cd8410"
-    },
     "line-details": {
       "url": "https://github.com/user-attachments/assets/94c7fecd-8399-433d-9282-85a3983285cc",
       "sources": "cfab3e47a79a2790"
@@ -39,6 +35,10 @@
     "pick-an-example": {
       "url": "https://github.com/user-attachments/assets/8fa9f240-3fb8-4f2f-948f-8785d993726a",
       "sources": "b03d1f55e237aa39"
+    },
+    "zoom": {
+      "url": "https://github.com/user-attachments/assets/1814692e-c5dc-49e8-b326-66938ab5231d",
+      "sources": "793df5475726ad0c"
     }
   }
 }

@@ -40,7 +40,7 @@ lead: Your AI assistant draws and maintains each diagram. You explore it, presen
 - **Linked diagrams:**
   - Open deeper architectures or schemas with one click and return via **Back to**.
 
-@video(drill-and-zoom "Open a linked data model, zoom in with a right-drag box, and return to your slide.")
+@video(pick-an-example "Open a linked diagram from the hub and return with Back to.")
 
 ![Multi-AZ VPC diagram with the detail drawer explaining the failover rule](../../010-docs/010-assets/030-interactive-drawer.png "Policy details open beside the diagram without crowding the canvas")
 

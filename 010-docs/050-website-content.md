@@ -55,7 +55,7 @@ The page uses one centered column. It leaves file paths, folder setup, and troub
 - **Tours (4):**
   - `hero`, `pick-an-example`, `ai-update`, and `present-and-reveal`.
 - **Feature clips (6):**
-  - `drill-and-zoom`, `line-details`, `find-a-card`, `pin-positions`, `dark-theme`, and `shortcuts-help`.
+  - `zoom`, `line-details`, `find-a-card`, `pin-positions`, `dark-theme`, and `shortcuts-help`.
 
 Videos stay on GitHub as defined in [ADR-120](020-decisions.md#adr-120---demo-videos-as-github-attachments-published-by-hand) and load nothing until a visitor presses play.
 

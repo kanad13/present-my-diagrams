@@ -294,7 +294,8 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Record and publish with the scripts of the `demo-video` skill, copied unchanged into [040-scripts/120-demo-video/](../040-scripts/120-demo-video/README.md). The skill owns every rule about how a video looks, moves, and is encoded.
-- Maintain a focused 10-clip catalog (4 end-to-end tours and 6 single-feature clips) covering every major workflow and control without overlap. Embed matching clips in the README, user guide, and website.
+- Maintain a focused 10-clip catalog (4 end-to-end tours and 6 single-feature clips) covering every major workflow and control. A tour may repeat a step that a feature clip shows. Embed matching clips in the README, user guide, and website.
+- Give zoom its own clip. A clip that mixes zoom with another feature does not teach that `0` leaves the slide.
 - Keep only repository facts in [demo-video.config.mjs](../demo-video.config.mjs): what each video shows, its sources, and where addresses go.
 - Record from `dist/index.html`. Show a requested change with a second build from [130-build-video-variant.mjs](../040-scripts/130-build-video-variant.mjs), which never edits `030-diagrams/`.
 - Upload to issue 4, which stays closed and locked. Keep the addresses in [140-videos.json](010-assets/140-videos.json).

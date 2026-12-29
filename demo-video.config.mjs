@@ -12,6 +12,7 @@ const HUB = '020-start-here-hub';
 const C4 = '030-c4-container';
 const VPC = '040-multi-az-vpc';
 const ER = '080-orders-data-model';
+const CLOUD = '050-multi-plane-cloud-app';
 const SLIDES = '110-presentation-slide-layouts';
 
 const card = (id) => `.react-flow__node[data-id="${id}"]`;
@@ -172,31 +173,30 @@ export default {
       ],
     },
 
-    'drill-and-zoom': {
-      title: 'Drill into linked diagrams and box-zoom',
-      outcome: 'Go deeper without crowding one canvas, then return to your exact slide',
-      sources: diagrams(HUB, ER),
-      path: at(HUB, 'slide/2'),
-      ready: OPEN_ER,
+    zoom: {
+      title: 'Zoom in and back out',
+      outcome: 'Look closely at any part, then return to your slide or see the whole diagram',
+      sources: diagrams(CLOUD),
+      path: at(CLOUD, 'slide/2'),
+      ready: '.react-flow__node',
       steps: [
-        { do: 'click', target: OPEN_ER, say: 'Click “Open” on Orders Data Model', settle: 2000 },
         {
           do: 'box',
           button: 'right',
-          target: [card('orders'), card('payments')],
-          say: 'Right-drag a box to zoom in',
+          target: [card('api-gateway'), card('fargate')],
+          say: 'Right-drag a box to zoom into part of your slide',
           settle: 1800,
         },
-        { do: 'move', at: [120, 520] },
+        { do: 'click', button: 'right', count: 2, at: [120, 520], say: 'Double right-click to return to your slide', settle: 1800 },
+        { do: 'box', button: 'right', target: [card('dynamodb')], say: 'Right-drag to zoom in again', settle: 1800 },
         {
-          do: 'click',
-          button: 'right',
-          count: 2,
-          at: [120, 520],
-          say: 'Double right-click empty space to reset zoom',
+          do: 'key',
+          value: '0',
+          keys: ['0'],
+          say: 'Press 0, or pick “Fit View”, to leave the slide and see all',
           settle: 1800,
+          result: { target: TOGGLE, say: 'Choose “Present Slides” to go back to your slide' },
         },
-        { do: 'click', target: BACK, say: 'Click “Back to” to return to your slide', settle: 1800 },
       ],
     },
 

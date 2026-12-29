@@ -205,6 +205,12 @@ https://github.com/user-attachments/assets/fd04f019-433e-40ff-8e41-63df8ac5b285
 
 ### Zoom to an area
 
+<!-- video:zoom -->
+
+https://github.com/user-attachments/assets/1814692e-c5dc-49e8-b326-66938ab5231d
+
+<!-- /video:zoom -->
+
 - **Box zoom:**
   - Hold the right mouse button, drag a box, and release.
   - Press `Escape` before you release to cancel the box.
@@ -236,17 +242,12 @@ https://github.com/user-attachments/assets/94c7fecd-8399-433d-9282-85a3983285cc
 
 ### Open a deeper diagram
 
-<!-- video:drill-and-zoom -->
-
-https://github.com/user-attachments/assets/7dcc0630-814f-41ad-9775-25f81afa80da
-
-<!-- /video:drill-and-zoom -->
-
 - **Drill down and return:**
   - Select **Open** on a linked card, or **Open diagram** in the detail drawer.
   - Select **Back to** at the top left (or use browser Back) to restore your exact slide and step.
   - Select **All examples** at the top left to return to Start Here.
   - The button reads **Home** when your own diagram comes first.
+  - The [examples video](#examples) shows a linked diagram opening and the way back.
 
 ![The Orders Data Model diagram with the Back to button at the top left](010-assets/090-linked-diagram.png)
 
