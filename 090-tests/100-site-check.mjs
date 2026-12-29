@@ -144,21 +144,30 @@ function resolveHeaders(rules, pathname) {
   return Object.fromEntries(headers);
 }
 
-function startStaticServer(headerRules) {
+/**
+ * Serves a folder on a free local port, with the headers that the website would send.
+ *
+ * @param {Array<object>} headerRules Parsed `_headers` rules.
+ * @param {string} [root] Folder to serve. Nothing outside it is reachable.
+ * @returns {Promise<import('node:http').Server>} Server that is listening.
+ */
+export function startStaticServer(headerRules, root = SITE_DIR) {
+  const base = path.resolve(root);
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const reqPath = (req.url || '/').split('?')[0].split('#')[0];
       const appliedHeaders = resolveHeaders(headerRules, reqPath);
-      let filePath = path.join(SITE_DIR, reqPath === '/' ? 'index.html' : reqPath);
-      if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-        filePath = path.join(filePath, 'index.html');
-      }
-      if (!fs.existsSync(filePath)) {
-        const notFound = path.join(SITE_DIR, '404.html');
+      const sendNotFound = () => {
+        const notFound = path.join(base, '404.html');
         res.writeHead(404, { ...appliedHeaders, 'Content-Type': 'text/html; charset=utf-8' });
         res.end(fs.existsSync(notFound) ? fs.readFileSync(notFound) : 'Not found');
-        return;
-      }
+      };
+      const requested = path.resolve(base, reqPath === '/' ? 'index.html' : `.${reqPath}`);
+      // Any program on this computer can ask for "/../". Refuse it before any file is touched.
+      if (!requested.startsWith(base + path.sep)) return sendNotFound();
+      const isFolder = fs.existsSync(requested) && fs.statSync(requested).isDirectory();
+      const filePath = isFolder ? path.join(requested, 'index.html') : requested;
+      if (!fs.existsSync(filePath)) return sendNotFound();
       res.writeHead(200, { ...appliedHeaders, 'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream' });
       fs.createReadStream(filePath).pipe(res);
     });

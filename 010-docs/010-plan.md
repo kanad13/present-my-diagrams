@@ -11,5 +11,5 @@ Acceptance:
 - The picture check and PDF export browsers reach no server.
 - Demo videos stay approved and uploaded via `node 040-scripts/120-demo-video/publish.mjs --yes` whenever visual behavior changes.
 
-Next action: Run `gh api 'repos/kanad13/present-my-diagrams/code-scanning/alerts?state=open'`, then fix each alert or dismiss it with a reason.
+Next action: Run the cold audit of the packed package, set version 2.2.1, and push to `main`. Then run `gh api 'repos/kanad13/present-my-diagrams/code-scanning/alerts?state=open'` and confirm that it lists no alert.
 Blockers: None.

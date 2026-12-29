@@ -36,6 +36,15 @@ const NAMED_EXCEPTIONS = [
 const EMBEDDED_LICENSES = new Set(['MIT', 'ISC', 'BSD-3-Clause']);
 const INSTALL_SCRIPT_ALLOWED = new Set(['fsevents']);
 const POLICY_RE = /\s*<meta http-equiv="Content-Security-Policy"[^>]*>/;
+// Only comments can sit between the opening tags without changing what a browser loads. A browser
+// also ends one at "<!-->", "<!--->", and "--!>". Each step refuses an end, so one match cannot
+// stretch over live markup into the next comment.
+const COMMENT = String.raw`<!--(?:-?>|(?!-?>)(?:(?!--!?>)[\s\S])*--!?>)`;
+const GAP = String.raw`(?:\s|${COMMENT})*`;
+const BEFORE_POLICY_RE = new RegExp(
+  String.raw`^${GAP}<!doctype html>${GAP}<html[^<>]*>${GAP}<head>${GAP}(?:<meta charset="[\w-]+"\s*\/?>${GAP})?$`,
+  'i'
+);
 // The whole policy, apart from the script hashes. An attack on this computer cannot show
 // that a policy allows some other host, so every value is compared.
 const POLICY = {
@@ -221,8 +230,7 @@ export function findPolicyProblems(html) {
   if (!policy) return ['The built page has no security policy.'];
   const problems = [];
   // A browser does not apply a policy to what comes before it.
-  const before = html.slice(0, policy.index).replace(/<!--[\s\S]*?-->/g, '');
-  if (!/^\s*<!doctype html>\s*<html[^<>]*>\s*<head>\s*(?:<meta charset="[\w-]+"\s*\/?>\s*)?$/i.test(before))
+  if (!BEFORE_POLICY_RE.test(html.slice(0, policy.index)))
     problems.push('Something in the page comes before its security policy.');
 
   const parts = policy[1].split(';').map((part) => part.trim().split(/\s+/)).filter(([name]) => name);

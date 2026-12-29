@@ -32,6 +32,7 @@ import {
   findWorkflowProblems,
   poison,
 } from './140-security-check.mjs';
+import { listFindings } from './150-codeql-check.mjs';
 
 const FILE = '099-sample.json';
 const place = (x, y, width = 240, height = 100) => ({ position: { x, y }, width, height });
@@ -696,9 +697,16 @@ jobs:
   const securedPage = (content, before = '') =>
     `<!doctype html>\n<!-- note -->\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n${before}<meta http-equiv="Content-Security-Policy" content="${content}" />\n</head>`;
   it('accepts the expected policy', () => assert.deepEqual(findPolicyProblems(securedPage(policy)), []));
+  it('accepts comments before the policy', () =>
+    assert.deepEqual(findPolicyProblems(securedPage(policy, '<!----><!--><!-- a -> b -->\n')), []));
   for (const [name, html, message] of [
     ['a page without a policy', '<!doctype html>', 'no security policy'],
     ['a resource before the policy', securedPage(policy, '<link rel="stylesheet" href="https://a.example/x.css">'), 'comes before'],
+    // A browser ends a comment at "<!-->", "<!--->", and "--!>", so what follows is live.
+    ['a resource after an empty comment', securedPage(policy, '<!--><link href="x.css">-->'), 'comes before'],
+    ['a resource after a one-dash comment', securedPage(policy, '<!---><link href="x.css">-->'), 'comes before'],
+    ['a resource after a "--!>" comment', securedPage(policy, '<!-- a --!><link href="x.css">-->'), 'comes before'],
+    ['a resource between two comments', securedPage(policy, '<!-- a --><link href="x.css"><!-- b -->'), 'comes before'],
     ['pictures from any host', securedPage(policy.replace('data:', 'data: https:')), 'img-src'],
     ['one outside host', securedPage(`${policy}; connect-src https://a.example`), 'extra directive, connect-src'],
     ['open defaults', securedPage(policy.replace("default-src 'none'", 'default-src https:')), 'default-src'],
@@ -752,4 +760,21 @@ jobs:
       assert.match(text, /<img src=x>/);
     }
   });
+});
+
+describe('the CodeQL report reader', () => {
+  const result = (ruleId, uri) => ({
+    ruleId,
+    message: { text: 'Bad\ninput.' },
+    locations: [{ physicalLocation: { artifactLocation: { uri }, region: { startLine: 7 } } }],
+  });
+  const sarif = { runs: [{ results: [result('js/a', 'x.mjs'), result('js/b', 'x.mjs'), result('js/a', 'y.mjs')] }] };
+
+  it('lists each finding with its place and rule', () =>
+    assert.deepEqual(listFindings(sarif, [])[0], 'x.mjs:7 js/a: Bad input.'));
+  it('leaves out only the dismissed rule in the dismissed file', () =>
+    assert.deepEqual(listFindings(sarif, [{ rule: 'js/a', file: 'x.mjs' }]), [
+      'x.mjs:7 js/b: Bad input.',
+      'y.mjs:7 js/a: Bad input.',
+    ]));
 });

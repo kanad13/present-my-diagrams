@@ -14,11 +14,14 @@
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import { build } from 'esbuild';
+import { runnerImport } from 'vite';
 import {
   computeDiagramLayout,
   estimateGroupLabelMinWidth,
@@ -30,6 +33,7 @@ import { blockNetwork, launchChromium, listCachedChromium } from '../040-scripts
 import { MADE_WITH, stampCredit } from '../040-scripts/040-credits.mjs';
 import { ROOT, SCHEMA_FILE, assertFreshBuild, assertFreshBuildForWorkdir, listDiagramIds, readDiagrams } from '../040-scripts/060-project-files.mjs';
 import { countColumns, findFanEdges, getAppendixSpace, getPillPadding, getPillRowWidth } from '../020-app/cardMetrics.mjs';
+import { startStaticServer } from './100-site-check.mjs';
 
 const card = (id, extra = {}) => ({ id, kind: 'baseCard', title: id, ...extra });
 const group = (id, extra = {}) => ({ id, kind: 'labeledGroup', title: id, ...extra });
@@ -526,4 +530,65 @@ describe('shared helpers', () => {
     for (const file of ['020-b.json', '010-a.json', SCHEMA_FILE, 'README.md']) fs.writeFileSync(path.join(dir, file), '');
     assert.deepEqual(listDiagramIds(dir), ['010-a', '020-b']);
   });
+});
+
+describe('script hashes of the security policy', () => {
+  const hashOf = (code) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`;
+  let buildPolicy;
+  before(async () => {
+    ({ buildPolicy } = (await runnerImport(path.join(ROOT, 'vite.config.ts'))).module);
+  });
+
+  // The HTML parser ends a script at each of these, so a hash must stop there too.
+  for (const end of ['</script>', '</SCRIPT>', '</script >', '</script\t\n data-x>', '</script/>']) {
+    it(`hashes a script that ends with ${JSON.stringify(end)}`, () => {
+      const policy = buildPolicy(`<script>a()${end}<p></p><script type="module">b()</script>`);
+      assert.ok(policy.includes(`script-src ${hashOf('a()')} ${hashOf('b()')};`), policy);
+    });
+  }
+
+  it('reads past a tag name that only starts like the closing tag', () => {
+    const code = 'a("</scripts></script-x>")';
+    assert.ok(buildPolicy(`<script>${code}</script>`).includes(`script-src ${hashOf(code)};`));
+  });
+});
+
+describe('local web server of the site check', () => {
+  let dir;
+  let server;
+  // `fetch` removes `..` from an address before it sends it, so this asks with `node:http`.
+  const get = (route) =>
+    new Promise((resolve, reject) => {
+      http
+        .get({ host: '127.0.0.1', port: server.address().port, path: route }, (response) => {
+          let body = '';
+          response.on('data', (chunk) => (body += chunk));
+          response.on('end', () => resolve({ status: response.statusCode, body }));
+        })
+        .on('error', reject);
+    });
+  before(async () => {
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pmd-server-'));
+    for (const folder of ['site', 'site-private']) fs.mkdirSync(path.join(dir, folder));
+    fs.writeFileSync(path.join(dir, 'site', 'index.html'), 'home');
+    fs.writeFileSync(path.join(dir, 'secret.txt'), 'secret');
+    fs.writeFileSync(path.join(dir, 'site-private', 'secret.txt'), 'secret');
+    server = await startStaticServer([], path.join(dir, 'site'));
+  });
+  after(() => {
+    server.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('serves a file of its folder', async () => {
+    assert.deepEqual(await get('/'), { status: 200, body: 'home' });
+  });
+
+  for (const route of ['/../secret.txt', '/../site-private/secret.txt', '/..']) {
+    it(`serves nothing outside its folder for ${route}`, async () => {
+      const response = await get(route);
+      assert.equal(response.status, 404);
+      assert.ok(!response.body.includes('secret'), response.body);
+    });
+  }
 });

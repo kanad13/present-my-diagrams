@@ -63,6 +63,7 @@
   "scripts": {
     "dev": "vite",
     "setup:browser": "playwright install chromium webkit",
+    "setup:codeql": "node 040-scripts/170-setup-codeql.mjs",
     "layout": "node 040-scripts/010-layout.mjs",
     "capture:docs": "node 040-scripts/020-capture-doc-assets.mjs",
     "capture:site": "npm run build && node 040-scripts/100-capture-site-assets.mjs",
@@ -82,6 +83,7 @@
     "check:site": "node 090-tests/100-site-check.mjs",
     "check:package": "node 090-tests/120-package-check.mjs",
     "check:security": "node 090-tests/140-security-check.mjs",
+    "check:codeql": "node 090-tests/150-codeql-check.mjs",
     "smoke:site": "node 090-tests/110-site-smoke.mjs",
     "smoke:package": "node 090-tests/130-package-smoke.mjs",
     "verify": "npm run check:structure && npm run check:docs && npm run check:schema && npm run check:unit && npm run build && npm run check:visual && npm run check:navigation && npm run check:export && npm run build:site && npm run check:site && npm run check:package && npm run check:security"
