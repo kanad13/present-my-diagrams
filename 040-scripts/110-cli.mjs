@@ -291,6 +291,12 @@ function main(argv) {
   process.exitCode = runScript(script, rest, folder).status ?? 1;
 }
 
+// A reader such as `head` can close the pipe before the text ends. That is no error.
+process.stdout.on('error', (err) => {
+  if (err.code !== 'EPIPE') throw err;
+  process.exit(0);
+});
+
 try {
   main(process.argv.slice(2));
 } catch (err) {

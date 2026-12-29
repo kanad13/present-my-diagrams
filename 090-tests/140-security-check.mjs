@@ -42,7 +42,7 @@ const POLICY_RE = /\s*<meta http-equiv="Content-Security-Policy"[^>]*>/;
 const COMMENT = String.raw`<!--(?:-?>|(?!-?>)(?:(?!--!?>)[\s\S])*--!?>)`;
 const GAP = String.raw`(?:\s|${COMMENT})*`;
 const BEFORE_POLICY_RE = new RegExp(
-  String.raw`^${GAP}<!doctype html>${GAP}<html[^<>]*>${GAP}<head>${GAP}(?:<meta charset="[\w-]+"\s*\/?>${GAP})?$`,
+  String.raw`^${GAP}<!doctype html>${GAP}<html(?:\s[^<>]*)?>${GAP}<head>${GAP}(?:<meta charset="[\w-]+"\s*\/?>${GAP})?$`,
   'i'
 );
 // The whole policy, apart from the script hashes. An attack on this computer cannot show

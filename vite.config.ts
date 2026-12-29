@@ -117,7 +117,7 @@ const SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script[\t\n\f\r />]/gi;
 export function buildPolicy(html: string): string {
   const hashes = [...html.matchAll(SCRIPT_RE)]
     // A `text/plain` element holds data, such as the license list, and never runs.
-    .filter(([, attributes]) => !/type=["']text\/plain["']/i.test(attributes))
+    .filter(([, attributes]) => !/\stype=["']text\/plain["']/i.test(attributes))
     // Browsers turn Windows line endings into `\n` before they hash, so this does too.
     .map(([, , code]) => `'sha256-${createHash('sha256').update(code.replace(/\r\n?/g, '\n'), 'utf8').digest('base64')}'`);
   return [

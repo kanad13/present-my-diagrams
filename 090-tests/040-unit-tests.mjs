@@ -13,7 +13,7 @@
  *   relations, such as "no overlap", because the exact coordinates belong to ELK.
  */
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -547,6 +547,11 @@ describe('script hashes of the security policy', () => {
     });
   }
 
+  it('leaves out a data block, and only a data block', () => {
+    const policy = buildPolicy('<script type="text/plain" id="x">notes</script><script data-type="text/plain">b()</script>');
+    assert.ok(policy.includes(`script-src ${hashOf('b()')};`), policy);
+  });
+
   it('reads past a tag name that only starts like the closing tag', () => {
     const code = 'a("</scripts></script-x>")';
     assert.ok(buildPolicy(`<script>${code}</script>`).includes(`script-src ${hashOf(code)};`));
@@ -589,6 +594,21 @@ describe('local web server of the site check', () => {
       const response = await get(route);
       assert.equal(response.status, 404);
       assert.ok(!response.body.includes('secret'), response.body);
+    });
+  }
+});
+
+describe('command line output into a closed pipe', () => {
+  // An assistant can read only the first lines, as with `guide | head -1`.
+  for (const args of [[], ['--help'], ['guide'], ['example'], ['example', '990-building-blocks']]) {
+    it(`ends quietly for "${args.join(' ') || '(no command)'}"`, async () => {
+      const child = spawn(process.execPath, [path.join(ROOT, '040-scripts', '110-cli.mjs'), ...args]);
+      // Closes the reading end before the command writes.
+      child.stdout.destroy();
+      let errors = '';
+      child.stderr.on('data', (chunk) => (errors += chunk));
+      const code = await new Promise((resolve) => child.on('close', resolve));
+      assert.deepEqual({ code, errors }, { code: 0, errors: '' });
     });
   }
 });
