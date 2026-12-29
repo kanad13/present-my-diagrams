@@ -11,5 +11,5 @@ Acceptance:
 - The picture check and PDF export browsers reach no server.
 - Demo videos stay approved and uploaded via `node 040-scripts/120-demo-video/publish.mjs --yes` whenever visual behavior changes.
 
-Next action: Release version 2.2.0 with the enterprise wording, then run `npm run smoke:package` and `npm run smoke:site`.
+Next action: Run `gh api 'repos/kanad13/present-my-diagrams/code-scanning/alerts?state=open'`, then fix each alert or dismiss it with a reason.
 Blockers: None.
