@@ -332,6 +332,10 @@ const SCENARIOS = {
     await move(page, () => page.keyboard.press('ArrowRight'));
     assert.equal(await place(), before, 'an arrow key moved the selected card');
     assert.equal((await readDeck(page)).step, 'Step 2 of 3', 'presenting again must resume the same step');
+    // The button takes another path than the arrow keys, so it needs its own check.
+    await move(page, () => toggle(page).click());
+    await move(page, () => toggle(page).click());
+    assert.equal((await readDeck(page)).step, 'Step 2 of 3', 'Present Slides must resume the same step');
 
     await page.keyboard.press('Home');
     await page.locator('input[aria-label="Search cards"]').fill('rv-bank');

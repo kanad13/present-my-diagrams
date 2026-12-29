@@ -219,7 +219,7 @@ https://github.com/user-attachments/assets/1814692e-c5dc-49e8-b326-66938ab5231d
   - Press `0` or select **Fit View** to leave the slide and see the whole diagram. **Present Slides** takes you back.
 - **Other zoom controls:**
   - Scroll, press `+` or `-`, or pick a level from the zoom menu at the bottom left.
-  - A wide window also shows a zoom slider beside the menu.
+  - A zoom slider appears beside the menu when there is room for it.
 
 ![Drawing a box around part of the Multi-AZ High-Availability VPC diagram to zoom into it](010-assets/120-zoom-to-area.png)
 
