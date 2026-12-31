@@ -380,6 +380,10 @@ export async function runSiteCheck() {
     assert.ok(!demoCsp.includes("script-src 'none'"), 'GET /demo/ CSP must detach script-src none');
     assert.ok(demoCsp.includes("script-src 'self' 'unsafe-inline'"), 'GET /demo/ CSP must allow inline scripts');
     assert.ok(demoCsp.includes("frame-ancestors 'none'"), 'GET /demo/ CSP must include frame-ancestors none');
+    assert.ok(
+      (demoRes.headers.get('link') || '').includes(`<${SITE_ORIGIN}/demo/>; rel="canonical"`),
+      'GET /demo/ must declare Link: <https://presentmydiagrams.com/demo/>; rel="canonical"'
+    );
 
     const cssRes = await fetch(`${baseUrl}/assets/site.css`);
     assert.equal(cssRes.status, 200);

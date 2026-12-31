@@ -957,6 +957,7 @@ ${list(guides.filter((g) => !g.nav))}
 /demo/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Link: <${SITE_ORIGIN}/demo/>; rel="canonical"
 `
   );
   return { routes };
