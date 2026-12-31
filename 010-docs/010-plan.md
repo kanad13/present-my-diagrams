@@ -1,13 +1,15 @@
 # Active Plan
 
-Goal: A reader saves the current slide or diagram as PNG or SVG from **Settings**, and finds the PDF guide there, as [ADR-050](020-decisions.md#adr-050---local-playwright-checks-pdf-export-by-command-and-picture-export-in-the-viewer) describes. The owner reviews the branch `feat/viewer-export` before any release.
+Goal: Keep the examples, command line, drawing rules, docs, videos, and website consistent around one start sentence, privacy, Git-native versioning, and offline HTML delivery.
 Acceptance:
 
-- `npm run verify` exits 0 on a Mac, including the picture export check in Chromium and WebKit.
-- The picture export check fails when the export code drops a part of the picture.
-- Fresh small-model testers find **Settings**, pick the right item, and can say whether the file holds one slide or the whole diagram.
-- The user guide, README, website pages, screenshots, and demo videos describe the export.
-- The owner approves the built viewer, the local website, and the videos.
+- Every new or changed diagram completes the [authoring workflow](../030-diagrams/AGENTS.md#authoring-workflow-in-this-repository), including its picture review.
+- `npm run verify` exits 0 on a Mac, covering Chromium and WebKit.
+- A fresh assistant that gets the start sentence builds a page that keeps every fact, as the [manual gate](../090-tests/README.md#manual-verification-gates) describes.
+- No published npm version lacks a provenance record.
+- Every command that the tool prints for a follow-up names the running version.
+- The picture check and PDF export browsers reach no server.
+- Demo videos stay approved and uploaded via `node 040-scripts/120-demo-video/publish.mjs --yes` whenever visual behavior changes.
 
-Next action: Release 2.3.0 from `feat/viewer-export`: confirm that the branch workflow passes, merge into `main`, push, approve the release, confirm that the workflows and npm are current, then run `npm run smoke:site` and `npm run smoke:package`.
+Next action: Run `gh api 'repos/kanad13/present-my-diagrams/code-scanning/alerts?state=open'` and `gh pr list --state open`. Fix or dismiss each alert that the first command lists, as [ADR-160](020-decisions.md#adr-160---security-and-supply-chain-posture) describes, and review each Dependabot pull request. Run `npm run check:codeql` before a push that changes code.
 Blockers: None.
