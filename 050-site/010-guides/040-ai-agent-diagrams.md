@@ -25,4 +25,4 @@ The command gives your assistant the drawing rules, a strict file format, and fi
 
 ## Verify the facts yourself
 
-Automated checks cannot know whether a diagram accurately describes your production system, so review every box and label before sharing.
+Review every box and label before you share a diagram.

@@ -11,7 +11,7 @@ This plan defines what [presentmydiagrams.com](https://presentmydiagrams.com) pu
 - **Tool evaluators:**
   - Need honest comparisons against draw.io, Excalidraw, Mermaid, D2, and tldraw.
 - **IT, security, and legal reviewers:**
-  - Need verifiable facts on network use, releases, licenses, data handling, and limits.
+  - Need verifiable facts on network use, releases, licenses, and data handling.
 
 ## Information Architecture
 
@@ -32,8 +32,8 @@ Top navigation displays five links (`Examples`, `How to`, `Features`, `Get start
 | `/diagram-to-slides/` | Diagram presentation slides | Explain slides that zoom to one part, step-by-step reveals, and live Overview switching. |
 | `/ai-agent-diagrams/` | AI-maintained architecture diagrams | Explain the closed contract, offline layout, automated checks, and human fact review. |
 | `/offline-html-diagrams/` | Offline HTML architecture diagrams | Explain zero-network viewing, enterprise self-hosting, and Git-native JSON. |
-| `/enterprise/` | Is this diagram tool safe for enterprise use | State network use, shared-file contents, assistants, licenses, requirements, hosting, EU notes, and adoption limits. |
-| `/security/` | Is this diagram tool secure and tested | State each protection, the automated attack that proves it, release safeguards, and the limits of the testing. |
+| `/enterprise/` | Is this diagram tool safe for enterprise use | State network use, shared-file contents, assistants, licenses, requirements, hosting, and EU notes. |
+| `/security/` | Is this diagram tool secure and tested | State each protection, the automated attack that proves it, and release safeguards. |
 | `/diagram-to-pdf/` | Export diagrams to PDF locally | Explain local PDF export (one landscape page per slide). |
 | `/privacy/` | Privacy Notice | Disclose zero cookies/analytics, Cloudflare hosting, local display preferences, and on-play GitHub/AWS video fetches. |
 | `/legal/` | Legal Notice | State non-commercial status, warranty disclaimer, MIT license, and GitHub issues contact. |

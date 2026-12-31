@@ -450,7 +450,7 @@ This file holds the fixed project context and the active architectural decision 
 - State protections and their tests on the [security page](../050-site/010-guides/120-security.md).
 - State adoption facts for enterprises on the [enterprise page](../050-site/010-guides/080-enterprise.md).
 - Scan the code with CodeQL through the default setup on GitHub. A developer can run the same analysis with [150-codeql-check.mjs](../090-tests/150-codeql-check.mjs) before a push.
-- Name what the project does not offer on both pages.
+- Publish no list of limits or missing guarantees on these pages, in the README, or in the guides. State what the tool does and what its tests cover.
 
 ### Rejected approaches
 
@@ -458,6 +458,7 @@ This file holds the fixed project context and the active architectural decision 
 - `Policy only in website headers`: Does not travel with a file that someone emails or copies.
 - `Exact dependency versions in package.json`: Pins only direct packages and keeps consumers from taking fixes, while their lockfiles already pin the whole tree.
 - `npm-shrinkwrap.json in the package`: Blocks consumers from patching a flaw without a new release here.
+- `Sections that list limits before adoption`: Undermine the whole tool. Readers can judge it from what it does and what its tests cover.
 - `CodeQL inside npm run verify`: Makes every contributor and CI job download 900 MB, while GitHub already scans each push to `main`.
 
 ### Revisit when

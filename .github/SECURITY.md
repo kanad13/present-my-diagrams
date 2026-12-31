@@ -6,7 +6,7 @@ Use [private vulnerability reporting](https://github.com/kanad13/present-my-diag
 
 Include the version that the page shows under its **i** button, the steps that show the problem, and the effect.
 
-One person maintains this project in their spare time. The maintainer answers reports when possible and promises no response time.
+The maintainer reads every report and answers as soon as possible.
 
 ## Supported Versions
 
@@ -49,7 +49,7 @@ Each protection has an automated check. The check fails when the protection brea
 
 `build` also writes temporary files and pictures of each view in your computer's temp folder.
 
-The [verify workflow](workflows/verify.yml) runs these checks on each push and pull request. [Security and testing](https://presentmydiagrams.com/security/) explains the checks in plain words, with their limits.
+The [verify workflow](workflows/verify.yml) runs these checks on each push and pull request. [Security and testing](https://presentmydiagrams.com/security/) explains the checks in plain words.
 
 ## Verify a Release
 

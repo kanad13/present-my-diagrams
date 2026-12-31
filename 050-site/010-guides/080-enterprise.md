@@ -2,7 +2,7 @@
 slug: enterprise
 order: 8
 title: Enterprise security and adoption | PresentMyDiagrams
-description: What IT and security teams check before adopting PresentMyDiagrams, including network use, releases, licenses, data handling, and limits.
+description: What IT and security teams check before adopting PresentMyDiagrams, including network use, releases, licenses, and data handling.
 h1: Using PresentMyDiagrams in an enterprise
 lead: Free. Open source (MIT). Never calls home. This page lists what to check before your enterprise adopts it.
 ---
@@ -33,7 +33,7 @@ The build writes one HTML file, `presentmydiagrams/index.html`. This page calls 
   - The file cannot contact other servers in the background.
   - Only the file's own code can run.
 
-The guide **Security and testing**, under Guides, lists the tests and their limits.
+The guide **Security and testing**, under Guides, lists the tests.
 
 ## What a shared file contains
 
@@ -70,8 +70,8 @@ PresentMyDiagrams uses the [MIT license](https://github.com/kanad13/present-my-d
 | :--------------------------------------- | :-------------------------------------------------------- | :---------------------------------------------------------------------- |
 | The diagram file                         | React and its compiler runtime, React Flow, parts of D3, Zustand, Tailwind | MIT, ISC, BSD-3-Clause                                                  |
 | Build tools on the computer that builds  | Vite, `playwright-core`, and related tools                | Mostly MIT, also ISC, BSD-3-Clause, Apache-2.0, BlueOak-1.0.0, and 0BSD |
-| Build tool to check with your legal team | `elkjs`, which arranges the boxes                         | EPL-2.0 or GPL-3.0-or-later, at your choice. This project uses EPL-2.0. |
-| Build tool to check with your legal team | `lightningcss`, which processes styles                    | MPL-2.0                                                                 |
+| Build tool                               | `elkjs`, which arranges the boxes                         | EPL-2.0 or GPL-3.0-or-later, at your choice. This project uses EPL-2.0. |
+| Build tool                               | `lightningcss`, which processes styles                    | MPL-2.0                                                                 |
 
 The **i** panel in the diagram file shows the license text of each part inside the file.
 
@@ -88,12 +88,10 @@ npm sbom --sbom-format cyclonedx
   - Allow `npx` to get the package from npm or your mirror.
   - Allow the build to load native Node.js modules and to start a browser without a window.
   - The build uses your temp folder, and keeps pictures of each view there for its check.
-  - The project does not test the pnpm or Yarn installers.
 - **To read diagrams:**
   - Use a current browser.
   - Release tests run in Chromium, the open-source base of Chrome.
   - The maintainer also tests the Safari engine on a Mac.
-  - No release test runs in Firefox or Edge.
 - **For PDF files and the picture check:**
   - Both use a Chrome, Edge, or Chromium that is already on the computer.
   - They download no browser, and they need no internet connection.
@@ -112,22 +110,6 @@ npm sbom --sbom-format cyclonedx
 ## Hosting and sharing
 
 Send the file by email or chat, or put it on a file share. You can also upload it to SharePoint, attach it in Confluence, or serve it from an intranet web server. Some mail filters block HTML attachments, so share a link there instead.
-
-## Limits to know before you adopt
-
-- **Support:**
-  - One person maintains the project.
-  - It has no support contract.
-  - It has no guaranteed response time.
-- **Assurance:**
-  - It has no security certification, independent security audit, or formal accessibility report.
-  - The MIT license gives no warranty.
-- **Access control:**
-  - The viewer has no user accounts, access control, or activity log.
-  - Use the permissions of your file share and your Git history.
-- **Continuity:**
-  - To stay on one version, write its number in place of `latest`.
-  - You can maintain your own copy of the code.
 
 ## Notes for EU reviews
 

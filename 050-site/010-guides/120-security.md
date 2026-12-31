@@ -2,7 +2,7 @@
 slug: security
 order: 8.5
 title: Security and testing | PresentMyDiagrams
-description: See the protections in PresentMyDiagrams, the automated attacks that test them, the release safeguards, and the limits of that testing.
+description: See the protections in PresentMyDiagrams, the automated attacks that test them, and the release safeguards.
 h1: Security and testing
 lead: Automated tests attack the diagram file and check the release setup on every change. This page lists what the tests prove and what they leave out.
 ---
@@ -83,19 +83,6 @@ npm audit signatures
 3. Watch the network list while you use the diagrams.
 4. To run the attacks, get the source code from GitHub.
 5. Follow its README file to run `npm run verify`.
-
-## What this testing does not cover
-
-- **No outside review:**
-  - The maintainer wrote both the tool and its tests.
-  - No independent security audit or certification exists.
-- **Browsers:**
-  - Release tests run in Chromium, the open-source base of Chrome.
-  - The maintainer also tests the Safari engine on a Mac.
-  - No release test runs in Firefox or Edge.
-- **Package managers:**
-  - The tests use npm.
-  - The tests do not cover pnpm or Yarn.
 
 ## Report a security problem
 

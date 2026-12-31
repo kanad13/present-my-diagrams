@@ -87,7 +87,7 @@ The tool runs on your own computer.
   - Every diagram is a plain-text JSON file beside your source code.
   - You can compare changes in pull requests, branch with your features, and roll back.
 - **Before your enterprise adopts the tool:**
-  - [Using PresentMyDiagrams in an enterprise](https://presentmydiagrams.com/enterprise/) lists network use, releases, licenses, EU notes, and limits.
+  - [Using PresentMyDiagrams in an enterprise](https://presentmydiagrams.com/enterprise/) lists network use, releases, licenses, and EU notes.
   - [Protections and their tests](https://presentmydiagrams.com/security/) shows what the checks prove.
   - [Security policy](.github/SECURITY.md) explains how to report a vulnerability.
 
@@ -98,10 +98,10 @@ The [tool comparison](010-docs/040-tool-comparison.md) covers draw.io, Excalidra
 - **Choose PresentMyDiagrams when:**
   - Your systems change often, and you do not want to drag boxes or fix arrows.
   - Readers need to click, search, open linked diagrams, or step through slides.
-- **Choose another tool when:**
-  - Use Excalidraw for freehand sketches and sticky notes.
-  - Use draw.io for icon packs from cloud vendors.
-  - Use Mermaid for charts that show inside a GitHub README.
+- **Pair it with other tools:**
+  - Excalidraw for freehand sketches and sticky notes.
+  - draw.io for icon packs from cloud vendors.
+  - Mermaid for charts that show inside a GitHub README.
 
 ## Change the viewer
 

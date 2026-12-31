@@ -184,9 +184,6 @@ Use a picture to put a slide into a presentation, a document, or a chat. You nee
   - For the whole diagram, select **Overview** first.
   - The file keeps your light or dark theme.
   - Buttons, panels, and hidden cards stay out. So do the detail drawers that open on a click.
-- **In other apps:**
-  - The file names its fonts and does not contain them, so another computer can draw text slightly differently.
-  - Some drawing tools leave emoji blank.
 
 <!-- video:save-picture -->
 
