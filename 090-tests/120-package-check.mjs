@@ -398,9 +398,19 @@ export async function runPackageCheck() {
       assert.ok(fs.existsSync(path.join(consumerDir, 'node_modules', name, 'package.json')), `build deleted the installed ${name}.`);
     }
 
-    // A shared file must not name the computer that built it.
+    // A shared file must not name the computer that built it. Skip short generic hostnames
+    // such as "Mac" that appear inside normal JS/browser strings (for example, MacIntel).
+    const hostname = os.hostname();
+    const localStrings = [
+      tmpDir,
+      fs.realpathSync(tmpDir),
+      path.basename(tmpDir),
+      os.homedir(),
+      ...(hostname.length > 4 ? [hostname] : []),
+      'present-my-diagrams-build-',
+    ];
     const html = fs.readFileSync(builtHtml, 'utf8');
-    for (const local of [tmpDir, fs.realpathSync(tmpDir), path.basename(tmpDir), os.homedir(), os.hostname(), 'present-my-diagrams-build-']) {
+    for (const local of localStrings) {
       for (const form of [local, local.replaceAll('\\', '/'), local.replaceAll('\\', '\\\\')]) {
         assert.ok(!html.includes(form), `The built page names a local folder: ${form}`);
       }
