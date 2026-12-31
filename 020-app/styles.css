@@ -10,6 +10,14 @@
 /* Diagram folders hold a user's own files. Tailwind must not read them for class names, or their words reach the page. */
 @source not "../030-diagrams";
 @custom-variant dark (&:where(.dark, .dark *));
+/* Hover styles switch off while a picture is saved, so a card under the pointer saves at rest. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover:not([data-pmd-exporting] *) {
+      @slot;
+    }
+  }
+}
 @import "@xyflow/react/dist/style.css";
 
 :root {
@@ -139,4 +147,9 @@ body,
 .pmd-paused .pmd-status-pulse::after,
 .pmd-paused .pmd-status-spin {
   animation-play-state: paused;
+}
+
+/* A picture shows final colors and shadows, never a frame of a transition. */
+[data-pmd-exporting] * {
+  transition: none !important;
 }

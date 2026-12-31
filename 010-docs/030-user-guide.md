@@ -4,7 +4,7 @@ PresentMyDiagrams lets your AI assistant draw diagrams and slides. You describe 
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/cc2d01ff-a0c8-4d63-8246-8d4c9a8d1d91
+https://github.com/user-attachments/assets/8583f626-5da1-4033-8905-db19816f2821
 
 <!-- /video:hero -->
 
@@ -15,7 +15,7 @@ https://github.com/user-attachments/assets/cc2d01ff-a0c8-4d63-8246-8d4c9a8d1d91
 | Draw your first diagram | [1. Make Your First Diagram](#1-make-your-first-diagram) |
 | Pick between diagram, deck, reveal, or linked files | [2. Choose Your Outcome](#2-choose-your-outcome) |
 | Create or edit a diagram with an AI assistant | [3. Create and Update Diagrams with an AI Agent](#3-create-and-update-diagrams-with-an-ai-agent) |
-| Present slides or export a PDF | [4. Present Walkthroughs with Slide View](#4-present-walkthroughs-with-slide-view) |
+| Present slides, save a picture, or export a PDF | [4. Present Walkthroughs with Slide View](#4-present-walkthroughs-with-slide-view) |
 | Search, zoom, read details, change theme, or use shortcuts | [5. Explore and Inspect Diagrams](#5-explore-and-inspect-diagrams) |
 | Drag cards and lock their positions | [6. Adjust and Pin Layouts with Edit Layout](#6-adjust-and-pin-layouts-with-edit-layout) |
 | Learn every card, table, group, port, and line kind | [7. Visual Building Blocks](#7-visual-building-blocks) |
@@ -65,7 +65,7 @@ The examples are finished diagrams that ship with the tool. Browse them in the [
 
 <!-- video:pick-an-example -->
 
-https://github.com/user-attachments/assets/3071fdcc-2cfe-4d23-90f6-6b04ea37bcf9
+https://github.com/user-attachments/assets/700ac444-9458-4966-88c8-a482bf60539d
 
 <!-- /video:pick-an-example -->
 
@@ -131,7 +131,7 @@ Open your project in your AI assistant and describe your system or your change. 
 
 <!-- video:ai-update -->
 
-https://github.com/user-attachments/assets/68c81906-69a9-4b12-b273-49e3eecfb977
+https://github.com/user-attachments/assets/df9656e0-7a3c-441d-9c62-5b2bfbd23a9b
 
 <!-- /video:ai-update -->
 
@@ -151,7 +151,7 @@ A diagram with slides displays a slide bar at the bottom center. Slide View fram
 
 <!-- video:present-and-reveal -->
 
-https://github.com/user-attachments/assets/6304c1a1-16e4-41e5-a0ad-52c55c026984
+https://github.com/user-attachments/assets/38338e1d-acca-43b3-a2e8-930cff46cca0
 
 <!-- /video:present-and-reveal -->
 
@@ -170,7 +170,33 @@ https://github.com/user-attachments/assets/6304c1a1-16e4-41e5-a0ad-52c55c026984
 
 ![Presentation Slide Layouts Slide 3 fully revealed in Slide View](010-assets/050-slide-walkthrough.png)
 
+### Save a picture
+
+Use a picture to put a slide into a presentation, a document, or a chat. You need no command and no internet.
+
+- **Save it:**
+  - Select **Settings** at the bottom right.
+  - Select **Picture (PNG)** for slides, documents, and chat.
+  - Select **Drawing you can edit (SVG)** for a drawing tool, or for a picture that stays sharp at any size.
+  - Find the file in your downloads folder. Its name says the diagram, slide, and step.
+- **What the file holds:**
+  - In Slide View, the file holds the current slide at the current reveal step, with its title and caption.
+  - For the whole diagram, select **Overview** first.
+  - The file keeps your light or dark theme.
+  - Buttons, panels, and hidden cards stay out. So do the detail drawers that open on a click.
+- **In other apps:**
+  - The file names its fonts and does not contain them, so another computer can draw text slightly differently.
+  - Some drawing tools leave emoji blank.
+
+<!-- video:save-picture -->
+
+https://github.com/user-attachments/assets/5a1a7380-2e9d-4a62-b5f9-f7aff99034a9
+
+<!-- /video:save-picture -->
+
 ### Export a PDF
+
+A PDF holds one page per slide. In **Settings**, **PDF instructions** opens this topic on the website, which needs the internet.
 
 - **Ask for it:**
   - *"Export our checkout slides as a PDF."*
@@ -191,7 +217,7 @@ Rest the pointer on any control to read its tooltip and shortcut key.
 
 <!-- video:find-a-card -->
 
-https://github.com/user-attachments/assets/fd04f019-433e-40ff-8e41-63df8ac5b285
+https://github.com/user-attachments/assets/61ce52c8-5b84-4e2b-b4ca-024556c863ac
 
 <!-- /video:find-a-card -->
 
@@ -206,7 +232,7 @@ https://github.com/user-attachments/assets/fd04f019-433e-40ff-8e41-63df8ac5b285
 
 <!-- video:zoom -->
 
-https://github.com/user-attachments/assets/1814692e-c5dc-49e8-b326-66938ab5231d
+https://github.com/user-attachments/assets/60a00ad7-4e1d-4637-bba1-234dcc55a5af
 
 <!-- /video:zoom -->
 
@@ -226,7 +252,7 @@ https://github.com/user-attachments/assets/1814692e-c5dc-49e8-b326-66938ab5231d
 
 <!-- video:line-details -->
 
-https://github.com/user-attachments/assets/94c7fecd-8399-433d-9282-85a3983285cc
+https://github.com/user-attachments/assets/ad6c9ca6-47c5-492b-9a21-010323a6ca5a
 
 <!-- /video:line-details -->
 
@@ -254,7 +280,7 @@ https://github.com/user-attachments/assets/94c7fecd-8399-433d-9282-85a3983285cc
 
 <!-- video:dark-theme -->
 
-https://github.com/user-attachments/assets/0570c2ca-1a91-4ec6-9e65-1a4e1111206b
+https://github.com/user-attachments/assets/2c61312c-4e0b-4348-aee3-aecb37a665f3
 
 <!-- /video:dark-theme -->
 
@@ -262,6 +288,7 @@ https://github.com/user-attachments/assets/0570c2ca-1a91-4ec6-9e65-1a4e1111206b
   - Select **Settings** at the bottom right, then select **Theme** (`System`, `Light`, or `Dark`).
   - Select **Pause Motion** to stop animated dots, pulsing statuses, and zoom animations.
   - Motion starts paused when your system requests reduced motion.
+  - The same popup saves a picture. See [Save a picture](#save-a-picture).
 
 ![Dark mode view of the Multi-AZ High-Availability VPC diagram](010-assets/060-dark-mode-vpc.png)
 
@@ -269,7 +296,7 @@ https://github.com/user-attachments/assets/0570c2ca-1a91-4ec6-9e65-1a4e1111206b
 
 <!-- video:shortcuts-help -->
 
-https://github.com/user-attachments/assets/d23fbecc-0c39-4f93-b3e4-8bebd56e714a
+https://github.com/user-attachments/assets/f95dd0bb-2cab-45a8-bc20-b4d8d0252f62
 
 <!-- /video:shortcuts-help -->
 
@@ -296,7 +323,7 @@ Dragging a card in the browser leaves the JSON file unchanged. Copy moved coordi
 
 <!-- video:pin-positions -->
 
-https://github.com/user-attachments/assets/8ed8afa4-bbe1-45a2-a65d-7fde2c15852e
+https://github.com/user-attachments/assets/1ddab0dc-0056-4716-8933-7b24162942c4
 
 <!-- /video:pin-positions -->
 

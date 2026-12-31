@@ -1,44 +1,48 @@
 {
   "clips": {
     "hero": {
-      "url": "https://github.com/user-attachments/assets/cc2d01ff-a0c8-4d63-8246-8d4c9a8d1d91",
-      "sources": "966f4fa7babce4e0"
+      "url": "https://github.com/user-attachments/assets/8583f626-5da1-4033-8905-db19816f2821",
+      "sources": "95b6abbda703b811"
     },
     "ai-update": {
-      "url": "https://github.com/user-attachments/assets/68c81906-69a9-4b12-b273-49e3eecfb977",
-      "sources": "27aa3966676cf624"
+      "url": "https://github.com/user-attachments/assets/df9656e0-7a3c-441d-9c62-5b2bfbd23a9b",
+      "sources": "c19b1bc62979a9f6"
     },
     "present-and-reveal": {
-      "url": "https://github.com/user-attachments/assets/6304c1a1-16e4-41e5-a0ad-52c55c026984",
-      "sources": "88be4a32970a06cf"
+      "url": "https://github.com/user-attachments/assets/38338e1d-acca-43b3-a2e8-930cff46cca0",
+      "sources": "d60269892d827457"
     },
     "line-details": {
-      "url": "https://github.com/user-attachments/assets/94c7fecd-8399-433d-9282-85a3983285cc",
-      "sources": "cfab3e47a79a2790"
+      "url": "https://github.com/user-attachments/assets/ad6c9ca6-47c5-492b-9a21-010323a6ca5a",
+      "sources": "a648a701be2c1a38"
     },
     "find-a-card": {
-      "url": "https://github.com/user-attachments/assets/fd04f019-433e-40ff-8e41-63df8ac5b285",
-      "sources": "8dbf7def32782c4a"
+      "url": "https://github.com/user-attachments/assets/61ce52c8-5b84-4e2b-b4ca-024556c863ac",
+      "sources": "3ed65a02888b0d22"
     },
     "pin-positions": {
-      "url": "https://github.com/user-attachments/assets/8ed8afa4-bbe1-45a2-a65d-7fde2c15852e",
-      "sources": "3a7aefe570c6538f"
+      "url": "https://github.com/user-attachments/assets/1ddab0dc-0056-4716-8933-7b24162942c4",
+      "sources": "3b47c5d1c8433a5a"
     },
     "dark-theme": {
-      "url": "https://github.com/user-attachments/assets/0570c2ca-1a91-4ec6-9e65-1a4e1111206b",
-      "sources": "81d84f532c51a3d6"
+      "url": "https://github.com/user-attachments/assets/2c61312c-4e0b-4348-aee3-aecb37a665f3",
+      "sources": "9aeb903e761cc189"
     },
     "shortcuts-help": {
-      "url": "https://github.com/user-attachments/assets/d23fbecc-0c39-4f93-b3e4-8bebd56e714a",
-      "sources": "95e2c1a64493535c"
+      "url": "https://github.com/user-attachments/assets/f95dd0bb-2cab-45a8-bc20-b4d8d0252f62",
+      "sources": "0dff0e73527090d9"
     },
     "pick-an-example": {
-      "url": "https://github.com/user-attachments/assets/3071fdcc-2cfe-4d23-90f6-6b04ea37bcf9",
-      "sources": "b5a97b1a28b560c8"
+      "url": "https://github.com/user-attachments/assets/700ac444-9458-4966-88c8-a482bf60539d",
+      "sources": "8e096478d49faf5c"
     },
     "zoom": {
-      "url": "https://github.com/user-attachments/assets/1814692e-c5dc-49e8-b326-66938ab5231d",
-      "sources": "793df5475726ad0c"
+      "url": "https://github.com/user-attachments/assets/60a00ad7-4e1d-4637-bba1-234dcc55a5af",
+      "sources": "4d64259853b8c9ce"
+    },
+    "save-picture": {
+      "url": "https://github.com/user-attachments/assets/5a1a7380-2e9d-4a62-b5f9-f7aff99034a9",
+      "sources": "748d9971dad05574"
     }
   }
 }

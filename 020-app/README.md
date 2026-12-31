@@ -15,6 +15,7 @@ Read [AGENTS.md](AGENTS.md) and [types.ts](types.ts) before you change a compone
 - [020-edges/README.md](020-edges/README.md): Lines with moving dots, buttons, or values from both cards.
 - [030-controls/README.md](030-controls/README.md): Search, zoom, and slide controls.
 - [040-misc/README.md](040-misc/README.md): Detail drawer, Edit Layout panel, and popups (`AboutPanel`, `ShortcutsPanel`, `SettingsPanel`).
+- [060-export/README.md](060-export/README.md): Saves the current slide or diagram as a PNG or SVG file.
 - [App.tsx](App.tsx): The page: header, canvas, view movement, keyboard shortcuts, and panels.
 - [main.tsx](main.tsx): Entry point.
 - [types.ts](types.ts): TypeScript types that match the diagram schema.

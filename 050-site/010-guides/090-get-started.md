@@ -66,6 +66,10 @@ Start each request with `Run npx -y present-my-diagrams@latest and follow its in
 
 @video(ai-update "Ask in plain words. Your assistant updates the diagram, arranges it, and opens the new card.")
 
+## Save a picture
+
+Open `presentmydiagrams/index.html`, select **Settings**, and select **Picture (PNG)** or **Drawing you can edit (SVG)**. No command is needed.
+
 ## Commands
 
 Your assistant runs these. You can run them too. Each one starts with `npx -y present-my-diagrams@latest`.

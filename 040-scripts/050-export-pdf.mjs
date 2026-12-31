@@ -2,7 +2,7 @@
  * Exports one diagram or deck from a built page to a PDF file.
  *
  * Architectural Purpose:
- *   Gives readers a printable copy without adding an export button or a PDF
+ *   Gives readers a printable copy without adding a PDF button or a PDF
  *   library to the viewer. The browser that already runs the checks prints it.
  *
  * Approach & Invariants:

@@ -1,5 +1,5 @@
 /**
- * Popup (`SettingsPanel`) holding infrequent viewer controls: Theme, Motion, and Edit Layout.
+ * Popup (`SettingsPanel`) holding infrequent viewer controls: Theme, Motion, Edit Layout, and saving.
  *
  * Architectural Purpose:
  *   Keeps the top bar focused on diagram switching and search by grouping display
@@ -12,6 +12,8 @@
 import { useRef } from 'react';
 import type { ThemePreference } from '../theme';
 import { useReturnFocus } from '../useReturnFocus';
+import { ExportSection } from './ExportSection';
+import type { ExportTarget } from './ExportSection';
 
 const ICON_SVG = 'h-3.5 w-3.5 shrink-0';
 const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500';
@@ -64,10 +66,11 @@ interface SettingsPanelProps {
   onToggleMotion: () => void;
   onToggleEditLayout: () => void;
   onClose: () => void;
+  exportTarget: ExportTarget;
 }
 
 /**
- * Renders Theme, Motion, and Edit Layout controls above the bottom-right dock.
+ * Renders Theme, Motion, Edit Layout, and save controls above the bottom-right dock.
  *
  * @param props - Viewer setting states and callbacks.
  * @returns Popup dialog anchored above the bottom-right dock.
@@ -80,6 +83,7 @@ export function SettingsPanel({
   onToggleMotion,
   onToggleEditLayout,
   onClose,
+  exportTarget,
 }: SettingsPanelProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
   useReturnFocus(panelRef, 'always');
@@ -91,7 +95,7 @@ export function SettingsPanel({
       role="dialog"
       aria-label="Viewer settings"
       data-pmd-settings-panel="true"
-      className="w-72 max-w-[85cqw] rounded-lg border border-slate-200 bg-white/95 p-3 text-xs shadow-lg backdrop-blur-xs focus:outline-none dark:border-slate-700 dark:bg-slate-900/95"
+      className="max-h-[calc(100dvh-9rem)] w-72 max-w-[85cqw] overflow-y-auto rounded-lg border border-slate-200 bg-white/95 p-3 text-xs shadow-lg backdrop-blur-xs focus:outline-none dark:border-slate-700 dark:bg-slate-900/95"
     >
       <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-1.5 dark:border-slate-800">
         <span className="font-mono text-[10px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300">
@@ -158,6 +162,8 @@ export function SettingsPanel({
           </span>
         </button>
       </div>
+
+      <ExportSection target={exportTarget} rowClassName={`${ROW_BASE} ${QUIET_ROW} aria-disabled:opacity-50`} />
     </div>
   );
 }

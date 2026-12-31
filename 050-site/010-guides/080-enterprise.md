@@ -20,6 +20,7 @@ lead: Free. Open source (MIT). Never calls home. This page lists what to check b
 | Get the package (`npx`)   | Your computer        | The npm package registry or your enterprise mirror |
 | Arrange, check, and build | Your computer        | Nothing                                            |
 | Export a PDF              | Your computer        | Nothing                                            |
+| Save a PNG or SVG picture | The reader's browser | Nothing                                            |
 | Read a diagram            | The reader's browser | Nothing, unless the reader selects a link          |
 
 PresentMyDiagrams collects no usage data.

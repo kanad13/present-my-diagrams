@@ -3,7 +3,7 @@ slug: features
 order: 7
 nav: Features
 title: Features of the interactive diagram viewer | PresentMyDiagrams
-description: AI authoring, live slides, step reveals, detail drawers, linked diagrams, search, box zoom, dark mode, and local PDF export.
+description: AI authoring, live slides, step reveals, detail drawers, linked diagrams, search, box zoom, dark mode, PNG and SVG pictures, and PDF export.
 h1: Interactive diagram features
 lead: Your AI assistant draws and maintains each diagram. You explore it, present it, and share one offline file.
 ---
@@ -73,6 +73,9 @@ lead: Your AI assistant draws and maintains each diagram. You explore it, presen
   - Save files on internal servers, intranets, SharePoint, or air-gapped networks.
 - **Git-native history:**
   - Diff structured JSON in pull requests and roll back changes alongside source code.
+- **PNG and SVG pictures:**
+  - Save the current slide, or the whole diagram, from **Settings**.
+  - Your browser makes the file, with no upload.
 - **Local PDF export:**
   - Print one landscape page per slide directly on your machine.
 - **Shareable URL hash:**

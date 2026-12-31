@@ -114,7 +114,7 @@ This file holds the fixed project context and the active architectural decision 
 
 ---
 
-## ADR-050 - Local Playwright checks and PDF export without export buttons
+## ADR-050 - Local Playwright checks, PDF export by command, and picture export in the viewer
 
 ### Selected approach
 
@@ -125,14 +125,20 @@ This file holds the fixed project context and the active architectural decision 
 - Refuse a build that is older than its source files.
 - Derive the expected result of each visual check from the diagram JSON, so the check also covers diagrams that users add.
 - Export PDF files with `npm run export:pdf -- <id>`, which prints the viewer's own canvas.
-- Support Chrome and Safari on a Mac. Run the navigation and security checks in Chromium and, on a Mac, in WebKit, the engine of Safari. Every other script uses Chromium.
+- Let a reader save the current slide or diagram as PNG or SVG from **Settings**, so sharing a picture needs no command line.
+- Draw the picture with the viewer's own code in [020-app/060-export](../020-app/060-export/README.md). It reads the elements on the screen and writes plain SVG shapes and text. PNG is that SVG drawn on a canvas.
+- Keep the exported SVG free of scripts, `foreignObject`, embedded pages, images, and links, and escape all diagram text.
+- Save only what the slide shows: no faded or hidden cards, no panels, and no buttons.
+- Link from **Settings** to the PDF guide on the website. The link opens only on click, so the file still calls no server by itself.
+- Support Chrome and Safari on a Mac. Run the navigation, security, and picture export checks in Chromium and, on a Mac, in WebKit, the engine of Safari. Every other script uses Chromium.
 - Launch browsers only through [030-browser.mjs](../040-scripts/030-browser.mjs), so every script picks them by the same rules. The copied demo video scripts in ADR-120 are the exception.
 - See [090-tests/README.md](../090-tests/README.md) for the list of checks and the CI (continuous integration) triggers.
 
 ### Rejected approaches
 
-- `html-to-image`: Adds a second renderer to the viewer, with its own differences from the real page.
-- `Export, share, or PDF buttons in the viewer`: Add controls and browser differences that a local command avoids.
+- `html-to-image`: Wraps page markup inside SVG, which drawing tools outside the browser show as blank, and adds a dependency.
+- `dom-to-svg`: Has no release since 2022 and needs patches to draw these cards.
+- `PDF button in the viewer`: A browser cannot make the one-page-per-slide file without a print dialog for every slide.
 - `A PDF library such as pdf-lib`: Merges pages that one print call already produces.
 - `PowerPoint export`: Turns live cards and lines into shapes that nobody can edit sensibly.
 - `Browser files in the repository`: Add more than 100 MB that every Playwright update replaces.
@@ -140,7 +146,8 @@ This file holds the fixed project context and the active architectural decision 
 
 ### Revisit when
 
-- Readers need to download an image or a PDF from `dist/index.html` itself.
+- A card or line style cannot be drawn by the export code without large new work.
+- Readers need embedded fonts, one file for a whole deck, or a PDF without a command.
 
 ---
 

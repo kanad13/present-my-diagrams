@@ -9,7 +9,7 @@ Extends [../AGENTS.md](../AGENTS.md) for files inside `020-app/`.
 
 ## Local Rules
 
-- **No network and no added libraries:** Follow [ADR-010](../010-docs/020-decisions.md#adr-010---single-file-react-flow-viewer-on-vite) to [ADR-050](../010-docs/020-decisions.md#adr-050---local-playwright-checks-and-pdf-export-without-export-buttons): no web fonts, remote images, icon packs, layout engine, or export library.
+- **No network and no added libraries:** Follow [ADR-010](../010-docs/020-decisions.md#adr-010---single-file-react-flow-viewer-on-vite) to [ADR-050](../010-docs/020-decisions.md#adr-050---local-playwright-checks-pdf-export-by-command-and-picture-export-in-the-viewer): no web fonts, remote images, icon packs, layout engine, or export library.
 - **One owner per rule:**
   - Slide moves and reveals: [slideNavigation.ts](slideNavigation.ts)
   - Page addresses and history: [viewerLocation.ts](viewerLocation.ts)

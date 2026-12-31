@@ -7,6 +7,10 @@ h1: Save a diagram as PDF
 lead: Make printable PDF handouts on your own computer. No diagram goes to a converter service.
 ---
 
+## Only need a picture?
+
+Open `presentmydiagrams/index.html` and select **Settings** at the bottom right. Then select **Picture (PNG)** or **Drawing you can edit (SVG)**. The file saves the current slide, or the whole diagram in Overview. You need no command and no internet.
+
 ## Ask for it
 
 ```

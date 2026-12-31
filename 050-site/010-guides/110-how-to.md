@@ -70,6 +70,12 @@ Adjust theme and freeze moving lines or zoom animations from **Settings**.
 
 @video(dark-theme "Switch Theme to Dark and toggle Pause Motion.")
 
+### Save a slide as a picture
+
+Put a slide into a presentation, a document, or a chat. Your browser makes the PNG or SVG file.
+
+@video(save-picture "Open Settings and save the slide as a picture, then save the whole diagram.")
+
 ### Shortcuts, video links, and licenses
 
 Reach every keyboard shortcut, link to these videos, source code, and bundled MIT/ISC/BSD license texts inside the offline file.

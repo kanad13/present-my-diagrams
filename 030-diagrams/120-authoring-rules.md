@@ -43,6 +43,7 @@ Decide what to build from the user's own words before you write any JSON. Users 
 - **Ask only when it matters:** Ask one question when the words fit two outcomes that look clearly different. Otherwise decide, because the user can redirect you after your one-line statement.
 - **Combine outcomes:** A request can need several rows. For example, "present it step by step and let people click into payments" needs a revealing deck and a linked diagram.
 - **Same subject, new outcome:** When a diagram of the subject exists, add the slides to that file and leave out `initialView`. The diagram then still opens as the user knows it.
+- **Picture requests:** For a PNG or SVG, build first. Then tell the user to open the page, select **Settings**, and select **Picture (PNG)** or **Drawing you can edit (SVG)**. Slide View saves the current slide, and Overview saves the whole diagram. No command makes these files.
 - **PDF requests:** Build first, then export the diagram with the `export-pdf` command and give the user the path of the PDF. Each PDF holds one diagram file, so export every linked diagram too. Tell the user that reveal steps print complete.
 - **Follow the strongest words:** An explicit request, such as "no slides", overrides every row.
 

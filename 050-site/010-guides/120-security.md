@@ -21,6 +21,10 @@ The build writes one HTML file, `presentmydiagrams/index.html`. This page calls 
 - **Diagram text:**
   - Titles, notes, and labels show as plain text.
   - Web page markup in that text does not run.
+- **Saved pictures:**
+  - The reader's browser makes each PNG and SVG file. No server takes part.
+  - An SVG file holds shapes and text, with no script, link, or embedded page.
+  - The file holds the text that the slide or diagram shows. Treat it like a screenshot when you share it.
 
 ## The attacks that run on each change
 
@@ -30,6 +34,7 @@ The build writes one HTML file, `presentmydiagrams/index.html`. This page calls 
 | Add new code to the open page                                | The code does not run                          |
 | Reach a server from the picture check and PDF browser        | The server receives nothing                    |
 | Put web page markup into the diagram text                    | The markup shows as text                       |
+| Put web page markup into a card, then save an SVG picture    | The file keeps it as text and stays valid      |
 | Open the file from a folder, a web server, or an inner frame | The diagram shows                              |
 | Build in a project that holds an older Vite and React        | The build succeeds                             |
 | Build, then compare the installed packages                   | No package disappears                          |

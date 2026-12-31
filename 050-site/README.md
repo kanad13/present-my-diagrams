@@ -10,6 +10,8 @@ Run `npm run build:site` from the repository root to build the website and copy 
 
 To review the site before publishing, run `npm run build:site`, then `npm run preview:site`, and open the address that it prints.
 
+To watch new videos on the local site before you upload them, record them, run `node 040-scripts/140-copy-video-posters.mjs`, then run `PMD_LOCAL_VIDEOS=1 npm run build:site`.
+
 ## Contents
 
 - [AGENTS.md](AGENTS.md): Scope guard and rules for website content and assets.

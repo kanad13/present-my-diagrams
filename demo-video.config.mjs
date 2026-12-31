@@ -2,7 +2,7 @@
  * What each demo video shows. The demo-video scripts in 040-scripts/120-demo-video/
  * own the look, the pointer, the timing, and the file size.
  *
- * Catalog: 4 end-to-end tours + 6 focused single-feature clips (10 total).
+ * Catalog: 4 end-to-end tours + 7 focused single-feature clips (11 total).
  */
 const VIEWER = ['020-app', 'index.html', 'vite.config.ts', '040-scripts/040-credits.mjs'];
 const diagrams = (...ids) => [...VIEWER, ...ids.map((id) => `030-diagrams/${id}.json`)];
@@ -251,6 +251,30 @@ export default {
           target: 'button:has-text("Copy Positions")',
           say: 'Click “Copy Positions”, then paste to your AI',
           settle: 1800,
+        },
+      ],
+    },
+
+    'save-picture': {
+      title: 'Save a slide as a picture',
+      outcome: 'Get a PNG or SVG file of one slide or the whole diagram, with no upload',
+      sources: diagrams(VPC),
+      path: at(VPC, 'slide/1'),
+      ready: TOGGLE,
+      steps: [
+        { do: 'click', target: SETTINGS, say: 'Click the gear to open “Settings”' },
+        {
+          do: 'click',
+          target: '[data-pmd-export="png"]',
+          say: 'Click “Picture (PNG)” to save this slide',
+          result: { target: '[data-pmd-export-status]', say: 'The picture is in your downloads folder' },
+        },
+        { do: 'click', target: TOGGLE, say: 'Click “Overview” to show the whole diagram', settle: 1800 },
+        {
+          do: 'click',
+          target: '[data-pmd-export="svg"]',
+          say: 'Click “Drawing you can edit (SVG)” to save everything',
+          result: { target: '[data-pmd-export-status]', say: 'A drawing that stays sharp at any size' },
         },
       ],
     },

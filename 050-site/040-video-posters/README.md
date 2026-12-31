@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Holds the still shown on the website before a reader plays each of the 10 demo videos.
+Holds the still shown on the website before a reader plays each of the 11 demo videos.
 
 ## Start Here
 
@@ -19,8 +19,9 @@ Record the videos, then run `node 040-scripts/140-copy-video-posters.mjs` from t
 - [060-line-details.jpg](060-line-details.jpg): Still of the `line-details` video.
 - [070-find-a-card.jpg](070-find-a-card.jpg): Still of the `find-a-card` video.
 - [080-pin-positions.jpg](080-pin-positions.jpg): Still of the `pin-positions` video.
-- [090-dark-theme.jpg](090-dark-theme.jpg): Still of the `dark-theme` video.
-- [100-shortcuts-help.jpg](100-shortcuts-help.jpg): Still of the `shortcuts-help` video.
+- [090-save-picture.jpg](090-save-picture.jpg): Still of the `save-picture` video.
+- [100-dark-theme.jpg](100-dark-theme.jpg): Still of the `dark-theme` video.
+- [110-shortcuts-help.jpg](110-shortcuts-help.jpg): Still of the `shortcuts-help` video.
 
 ## Navigation
 

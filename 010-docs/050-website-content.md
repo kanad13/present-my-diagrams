@@ -24,7 +24,7 @@ Top navigation displays five links (`Examples`, `How to`, `Features`, `Get start
 | `/examples/` | AI diagram and slide examples | Show all 10 examples, with preview images, in one gallery. |
 | `/examples/<slug>/` | One query per diagram pattern (C4, VPC, ER, RAG, swimlane, slides) | Provide a preview, a sentence to copy, layout rules, structure counts, and a deep link into `/demo/`. |
 | `/how-to/` | PresentMyDiagrams video tutorials | Present the 10-clip video catalog (4 tours and 6 feature clips) mapped to reader tasks. |
-| `/features/` | Interactive diagram viewer features | List viewer, authoring, navigation, sharing, and PDF export capabilities in one sheet. |
+| `/features/` | Interactive diagram viewer features | List viewer, authoring, navigation, sharing, picture saving, and PDF export capabilities in one sheet. |
 | `/get-started/` | Get started with AI diagrams | Give the sentence, the folder it creates, more things to ask, the commands, and the source clone. |
 | `/compare/` | AI diagram tool comparison | Compare PresentMyDiagrams honestly with Mermaid, D2, draw.io, Excalidraw, and tldraw. |
 | `/vs-mermaid/` | Mermaid alternative with slides | Compare inline Markdown charts with clickable diagrams and slides. |

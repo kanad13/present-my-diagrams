@@ -213,13 +213,19 @@ function poster(name) {
   return path.join(POSTERS_SRC, file);
 }
 
+// A local preview plays the recordings on this computer, so a person can watch them before an upload.
+// The publishing build never sets this, so it still fails on a video that has no address.
+const LOCAL_VIDEOS = process.env.PMD_LOCAL_VIDEOS === '1';
+
 /** Videos that some page plays, so the build copies only their stills. */
 const played = new Set();
 
 /** Draws one silent video that downloads nothing until the reader presses play. */
 function video(name, caption) {
   const clip = DEMO.clips[name];
-  const url = JSON.parse(fs.readFileSync(VIDEOS_FILE, 'utf8')).clips[name]?.url;
+  const url = LOCAL_VIDEOS
+    ? `/assets/video-${name}.mp4`
+    : JSON.parse(fs.readFileSync(VIDEOS_FILE, 'utf8')).clips[name]?.url;
   if (!clip || !url) throw new Error(`050-site: no published video named ${name}. Check demo-video.config.mjs and 140-videos.json.`);
   played.add(name);
   return `<figure><video class="shot" controls muted playsinline preload="none" width="1280" height="720" poster="/assets/video-${name}.jpg" aria-label="${escapeHtml(clip.title)}" src="${escapeHtml(url)}"></video><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
@@ -539,7 +545,7 @@ const HOME_FEATURES = [
   ['Go deeper', 'Open a second diagram from any box, then return to the same slide.'],
   ['Tidy without dragging', 'Boxes are arranged for you. Pin the ones you want to place yourself.'],
   ['Works offline', 'Everything is one file. No server, account, or upload.'],
-  ['Share or print', 'Send the file, or export a PDF with one page per slide.'],
+  ['Share or print', 'Send the file, save a slide as a picture, or export a PDF.'],
 ];
 
 /** The sentence a reader copies. It names the command, so the assistant reads the drawing rules first. */
@@ -874,6 +880,9 @@ ${pages
   );
   // Plain-text copies for AI agents: a short index, and one file with the text of every page.
   for (const name of played) write(`assets/video-${name}.jpg`, fs.readFileSync(poster(name)));
+  if (LOCAL_VIDEOS) {
+    for (const name of played) write(`assets/video-${name}.mp4`, fs.readFileSync(path.join(ROOT, DEMO.outDir, `${name}.mp4`)));
+  }
   const list = (entries) => entries.map((g) => `- [${g.h1}](${SITE_ORIGIN}/${g.slug}/): ${g.description}`).join('\n');
   const raw = `${MADE_WITH.repository.replace('github.com', 'raw.githubusercontent.com')}/main`;
   const exampleList = examples.map((t) => `- [${t.h1}](${SITE_ORIGIN}/examples/${t.slug}/): ${t.seoDescription}`).join('\n');

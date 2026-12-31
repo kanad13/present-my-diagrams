@@ -36,7 +36,7 @@ Open a detail, reveal steps, and open an example.
 
 <!-- video:hero -->
 
-https://github.com/user-attachments/assets/cc2d01ff-a0c8-4d63-8246-8d4c9a8d1d91
+https://github.com/user-attachments/assets/8583f626-5da1-4033-8905-db19816f2821
 
 <!-- /video:hero -->
 
@@ -46,7 +46,7 @@ Ask for a change in one sentence. Your assistant edits the diagram file and buil
 
 <!-- video:ai-update -->
 
-https://github.com/user-attachments/assets/68c81906-69a9-4b12-b273-49e3eecfb977
+https://github.com/user-attachments/assets/df9656e0-7a3c-441d-9c62-5b2bfbd23a9b
 
 <!-- /video:ai-update -->
 
@@ -56,7 +56,7 @@ Reveal one step at a time, jump to any slide, and see all slides at once.
 
 <!-- video:present-and-reveal -->
 
-https://github.com/user-attachments/assets/6304c1a1-16e4-41e5-a0ad-52c55c026984
+https://github.com/user-attachments/assets/38338e1d-acca-43b3-a2e8-930cff46cca0
 
 <!-- /video:present-and-reveal -->
 
@@ -70,6 +70,7 @@ In a new chat, start each request with `Run npx -y present-my-diagrams@latest an
 | Explain something to new people | *"Make slides that show new hires how checkout works."* | [Present](010-docs/030-user-guide.md#4-present-walkthroughs-with-slide-view) |
 | Search, zoom, and read details | Press `/`, right-drag, or click | [Explore](010-docs/030-user-guide.md#5-explore-and-inspect-diagrams) |
 | Lock where a card sits | Drag the card and copy the positions | [Arrange cards](010-docs/030-user-guide.md#6-adjust-and-pin-layouts-with-edit-layout) |
+| Put a slide in a document or chat | **Settings**, then **Picture (PNG)** or **Drawing you can edit (SVG)** | [Save a picture](010-docs/030-user-guide.md#save-a-picture) |
 | Share or print | Send `presentmydiagrams/index.html`, or export a PDF | [Export a PDF](010-docs/030-user-guide.md#export-a-pdf) |
 
 ## Use it in an enterprise

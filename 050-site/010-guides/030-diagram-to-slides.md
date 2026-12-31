@@ -15,6 +15,8 @@ Each slide zooms smoothly to one part of the diagram and fades the rest. Your au
 
 @video(present-and-reveal "Step through reveals, jump slides, switch to Overview, and resume on the same step.")
 
+Need a slide in another tool? Open **Settings** and select **Picture (PNG)** to save the slide you are on.
+
 ## Example prompts
 
 In a new chat, start each request with `Run npx -y present-my-diagrams@latest and follow its instructions to`, then your goal. In the same chat, plain words are enough.

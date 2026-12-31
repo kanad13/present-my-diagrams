@@ -1,6 +1,6 @@
 {
   "name": "present-my-diagrams",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Type one sentence. Your AI assistant draws clickable diagrams and slides in one offline HTML file. Free, open source, never calls home.",
   "license": "MIT",
   "author": {
@@ -80,13 +80,14 @@
     "check:visual": "node 090-tests/030-visual-verify.mjs",
     "check:navigation": "node 090-tests/050-navigation-verify.mjs",
     "check:export": "node 090-tests/060-export-verify.mjs",
+    "check:image-export": "node 090-tests/160-image-export-verify.mjs",
     "check:site": "node 090-tests/100-site-check.mjs",
     "check:package": "node 090-tests/120-package-check.mjs",
     "check:security": "node 090-tests/140-security-check.mjs",
     "check:codeql": "node 090-tests/150-codeql-check.mjs",
     "smoke:site": "node 090-tests/110-site-smoke.mjs",
     "smoke:package": "node 090-tests/130-package-smoke.mjs",
-    "verify": "npm run check:structure && npm run check:docs && npm run check:schema && npm run check:unit && npm run build && npm run check:visual && npm run check:navigation && npm run check:export && npm run build:site && npm run check:site && npm run check:package && npm run check:security"
+    "verify": "npm run check:structure && npm run check:docs && npm run check:schema && npm run check:unit && npm run build && npm run check:visual && npm run check:navigation && npm run check:export && npm run check:image-export && npm run build:site && npm run check:site && npm run check:package && npm run check:security"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

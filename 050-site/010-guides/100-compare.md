@@ -45,5 +45,6 @@ PresentMyDiagrams optimizes for structured, Git-versioned, privacy-first diagram
   - Pair with Mermaid.
 - **Printable handouts:**
   - Export local landscape PDFs with one page per slide.
+  - Save one slide as a PNG or SVG picture from the diagram file.
 - **Self-hosted control:**
   - Store plain-text JSON in your repo and build one offline HTML file with zero vendor cloud.

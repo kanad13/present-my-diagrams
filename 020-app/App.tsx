@@ -734,6 +734,14 @@ function DiagramWorkspace({
                     onToggleMotion={() => setMotionChoice(!isMotionOn)}
                     onToggleEditLayout={() => setShowEditLayout((prev) => !prev)}
                     onClose={() => setOpenPopup(null)}
+                    exportTarget={{
+                      diagramId: activeDoc.id,
+                      diagramTitle: activeDoc.title,
+                      isSlide: hasSlides && viewMode === 'slides',
+                      slide: position.slide,
+                      step: position.step,
+                      hasSteps: Boolean(slides[position.slide]?.steps),
+                    }}
                   />
                 ) : null}
                 <div
@@ -755,7 +763,7 @@ function DiagramWorkspace({
                     type="button"
                     data-pmd-settings="true"
                     aria-label="Toggle viewer settings"
-                    title="Open theme, motion, and layout settings"
+                    title="Settings: theme, motion, layout, and save a picture"
                     aria-expanded={openPopup === 'settings'}
                     onClick={() => setOpenPopup((prev) => (prev === 'settings' ? null : 'settings'))}
                     className={`relative ${BAR_BUTTON} ${openPopup === 'settings' ? PRESSED_BUTTON : QUIET_BUTTON}`}
@@ -789,7 +797,12 @@ function DiagramWorkspace({
               onFrameArea={frameArea}
               onReset={resetView}
             />
-            {showEditLayout ? <EditLayoutPanel key={activeDoc.id} onClose={() => setShowEditLayout(false)} /> : null}
+            {showEditLayout ? (
+              // The canvas is its own layer, so this panel would cover the Settings popup in the same corner.
+              <div className={openPopup === 'settings' ? 'invisible' : ''}>
+                <EditLayoutPanel key={activeDoc.id} onClose={() => setShowEditLayout(false)} />
+              </div>
+            ) : null}
           </div>
           <DetailDrawer payload={detail} onClose={() => setDetail(null)} />
         </main>
