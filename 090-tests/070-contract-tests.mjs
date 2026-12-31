@@ -785,3 +785,29 @@ describe('the CodeQL report reader', () => {
     assert.equal(listFindings(two, [{ rule: 'js/a', file: 'x.mjs', hash: 'aa:1' }]).length, 1);
   });
 });
+
+// ADR-170: public text shows what the tool does, and lists nothing it lacks.
+describe('public wording', () => {
+  const guides = fs.readdirSync(path.join(ROOT, '050-site/010-guides')).filter((file) => /^\d.*\.md$/.test(file));
+  const pages = [
+    'README.md',
+    '010-docs/030-user-guide.md',
+    '010-docs/040-tool-comparison.md',
+    '040-scripts/090-build-site.mjs',
+    ...guides.map((file) => `050-site/010-guides/${file}`),
+  ];
+  const banned = {
+    'a heading about limits': /^#+ .*\b(limits?|does not cover|not supported)\b/im,
+    'a table row where the first tool column says No': /^\|[^|\n]+\| No(?=\s*[|,(])/m,
+    'a note about missing support or tests': /\b(no support contract|not certified|does not test|no release test|does not do|one person maintains)\b/i,
+    'advice to use another tool': /\b(choose another tool|pick (draw\.io|excalidraw|mermaid|tldraw)|use mermaid gitgraph instead)\b/i,
+  };
+
+  it('keeps lists of limits out of public pages and examples', () => {
+    const examples = fs.readdirSync(path.join(ROOT, '030-diagrams')).filter((file) => /^\d.*\.json$/.test(file));
+    for (const file of [...pages, ...examples.map((name) => `030-diagrams/${name}`)]) {
+      const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+      for (const [what, pattern] of Object.entries(banned)) assert.doesNotMatch(text, pattern, `${file} has ${what}`);
+    }
+  });
+});

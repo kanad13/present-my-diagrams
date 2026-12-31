@@ -301,7 +301,7 @@ This file holds the fixed project context and the active architectural decision 
 ### Selected approach
 
 - Record and publish with the scripts of the `demo-video` skill, copied unchanged into [040-scripts/120-demo-video/](../040-scripts/120-demo-video/README.md). The skill owns every rule about how a video looks, moves, and is encoded.
-- Maintain a focused 10-clip catalog (4 end-to-end tours and 6 single-feature clips) covering every major workflow and control. A tour may repeat a step that a feature clip shows. Embed matching clips in the README, user guide, and website.
+- Maintain a focused 11-clip catalog (4 end-to-end tours and 7 single-feature clips) covering every major workflow and control. A tour may repeat a step that a feature clip shows. Embed matching clips in the README, user guide, and website.
 - Give zoom its own clip. A clip that mixes zoom with another feature does not teach that `0` leaves the slide.
 - Keep only repository facts in [demo-video.config.mjs](../demo-video.config.mjs): what each video shows, its sources, and where addresses go.
 - Record from `dist/index.html`. Show a requested change with a second build from [130-build-video-variant.mjs](../040-scripts/130-build-video-variant.mjs), which never edits `030-diagrams/`.
@@ -450,7 +450,6 @@ This file holds the fixed project context and the active architectural decision 
 - State protections and their tests on the [security page](../050-site/010-guides/120-security.md).
 - State adoption facts for enterprises on the [enterprise page](../050-site/010-guides/080-enterprise.md).
 - Scan the code with CodeQL through the default setup on GitHub. A developer can run the same analysis with [150-codeql-check.mjs](../090-tests/150-codeql-check.mjs) before a push.
-- Publish no list of limits or missing guarantees on these pages, in the README, or in the guides. State what the tool does and what its tests cover.
 
 ### Rejected approaches
 
@@ -458,7 +457,6 @@ This file holds the fixed project context and the active architectural decision 
 - `Policy only in website headers`: Does not travel with a file that someone emails or copies.
 - `Exact dependency versions in package.json`: Pins only direct packages and keeps consumers from taking fixes, while their lockfiles already pin the whole tree.
 - `npm-shrinkwrap.json in the package`: Blocks consumers from patching a flaw without a new release here.
-- `Sections that list limits before adoption`: Undermine the whole tool. Readers can judge it from what it does and what its tests cover.
 - `CodeQL inside npm run verify`: Makes every contributor and CI job download 900 MB, while GitHub already scans each push to `main`.
 
 ### Revisit when
@@ -480,9 +478,12 @@ This file holds the fixed project context and the active architectural decision 
 - Say that the tool works with Claude, ChatGPT, Gemini, Copilot, and local models and harnesses.
 - Call the adopting organization an enterprise.
 - State facts for EU reviews on the enterprise page, and never a compliance grade.
+- Show what the tool does. Publish no list of limits, missing features, untested setups, or advice to use another tool. In comparisons, keep only rows where the tool has the feature, and keep every cell true.
+- Keep facts that protect a reader or the owner: who can read a shared file, the requirements, and the legal page.
 
 ### Rejected approaches
 
+- `Lists of limits, "No" rows, and "choose another tool" advice`: Undermine the tool that the page presents.
 - `Notes about AI providers`: Invite the same note for every sync client and remote.
 - `Claims about the whole setup, such as "nothing leaves your enterprise"`: Depend on software that the tool does not control.
 - `Cursor in the list of assistants`: The owner leaves it out.

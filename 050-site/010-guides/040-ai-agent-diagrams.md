@@ -22,7 +22,3 @@ lead: Describe your system or process to your AI assistant, then ask again whene
 ## Why smaller models stay reliable
 
 The command gives your assistant the drawing rules, a strict file format, and finished examples. Your assistant writes structure and text, and the layout engine sets sizes and positions. The file check catches broken links and wrong structure. A picture check then opens the page in your browser. It reports cut-off text, crossed lines, and overlapping cards, and the assistant fixes them.
-
-## Verify the facts yourself
-
-Review every box and label before you share a diagram.

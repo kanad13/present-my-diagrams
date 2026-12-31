@@ -109,7 +109,7 @@ npm sbom --sbom-format cyclonedx
 
 ## Hosting and sharing
 
-Send the file by email or chat, or put it on a file share. You can also upload it to SharePoint, attach it in Confluence, or serve it from an intranet web server. Some mail filters block HTML attachments, so share a link there instead.
+Send the file by email or chat, or put it on a file share. You can also upload it to SharePoint, attach it in Confluence, or serve it from an intranet web server.
 
 ## Notes for EU reviews
 

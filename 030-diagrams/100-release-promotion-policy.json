@@ -270,7 +270,7 @@
         "Keep the Emergency Hotfix -> Nightly backport as a dashed bottom return path.",
         "Use steps reveal (Slide 2) to separate normal promotion from incident patching.",
         "Drivers: Policy gates, approvals, and return paths communicate release rules more clearly than unnamed commit dots.",
-        "When NOT to use: If you need exact commit SHA history or branch timelines, use Mermaid gitGraph instead.",
+        "Scope: The diagram shows the promotion rules. Commit history stays in Git.",
         "How to adapt: Rename branches to match your repo (e.g., develop, main, staging), edit gate button details with real CI checks and reviewers, and leave this slide out of your diagram."
       ],
       "pinned": true,

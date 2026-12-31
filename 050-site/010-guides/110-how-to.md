@@ -2,10 +2,10 @@
 slug: how-to
 order: 6.5
 nav: How to
-title: PresentMyDiagrams video tutorials (10 short clips) | PresentMyDiagrams
-description: Watch 10 short silent videos covering examples, AI edits, slide reveals, zoom, search, pinning, dark mode, and shortcuts.
+title: PresentMyDiagrams video tutorials (11 short clips) | PresentMyDiagrams
+description: Watch 11 short silent videos covering examples, AI edits, slide reveals, zoom, search, pinning, dark mode, and shortcuts.
 h1: How-to video tutorials
-lead: Ten short silent videos (four end-to-end tours and six focused tips) with on-screen step captions.
+lead: Eleven short silent videos (four end-to-end tours and seven focused tips) with on-screen step captions.
 ---
 
 ## Guided tours

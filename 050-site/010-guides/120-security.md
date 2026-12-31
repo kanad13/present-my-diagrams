@@ -4,7 +4,7 @@ order: 8.5
 title: Security and testing | PresentMyDiagrams
 description: See the protections in PresentMyDiagrams, the automated attacks that test them, and the release safeguards.
 h1: Security and testing
-lead: Automated tests attack the diagram file and check the release setup on every change. This page lists what the tests prove and what they leave out.
+lead: Automated tests attack the diagram file and check the release setup on every change. This page lists what the tests prove.
 ---
 
 ## The diagram file
@@ -13,7 +13,6 @@ The build writes one HTML file, `presentmydiagrams/index.html`. This page calls 
 
 - **Network:**
   - The browser refuses the file's background requests to other servers.
-  - The rule still allows pictures from the server that hosts the file.
   - A link opens a web page only when a reader selects it.
   - The browser that checks pictures and exports PDF files reaches no server.
 - **Code:**
@@ -51,7 +50,6 @@ Each network attack also runs against a copy of the file with no policy. There, 
 - **Publishing:**
   - GitHub Actions publishes each version from the public source code with [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
   - The release process stores no npm password or token.
-  - The website upload uses one stored token for the hosting service, Cloudflare.
   - A maintainer approves each release.
   - For a new version, the website goes live only after the package release.
   - Each version carries a provenance record.
@@ -64,8 +62,6 @@ Each network attack also runs against a copy of the file with no policy. There, 
 - **Dependencies:**
   - A dependency is a package that this package needs.
   - The package works when installed with `--ignore-scripts`, which skips install scripts.
-  - Users receive one dependency with an install script, `fsevents`.
-  - `fsevents` is an optional file watcher on macOS.
   - A new dependency with a license outside the allowed list and its named exceptions stops the tests.
 
 To check the signatures of the package, run these commands in an empty folder:

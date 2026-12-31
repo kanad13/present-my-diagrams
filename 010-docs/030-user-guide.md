@@ -193,7 +193,7 @@ https://github.com/user-attachments/assets/5a1a7380-2e9d-4a62-b5f9-f7aff99034a9
 
 ### Export a PDF
 
-A PDF holds one page per slide. In **Settings**, **PDF instructions** opens this topic on the website, which needs the internet.
+A PDF holds one page per slide. In **Settings**, **PDF instructions** opens this topic on the website.
 
 - **Ask for it:**
   - *"Export our checkout slides as a PDF."*

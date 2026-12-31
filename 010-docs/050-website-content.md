@@ -9,7 +9,7 @@ This plan defines what [presentmydiagrams.com](https://presentmydiagrams.com) pu
 - **Developers using AI coding assistants:**
   - Need one sentence that works in their own project, commands, and schema reliability.
 - **Tool evaluators:**
-  - Need honest comparisons against draw.io, Excalidraw, Mermaid, D2, and tldraw.
+  - Need accurate comparisons against draw.io, Excalidraw, Mermaid, D2, and tldraw.
 - **IT, security, and legal reviewers:**
   - Need verifiable facts on network use, releases, licenses, and data handling.
 
@@ -23,14 +23,14 @@ Top navigation displays five links (`Examples`, `How to`, `Features`, `Get start
 | `/demo/` | Interactive diagram live demo | Serve a byte-identical online copy of `dist/index.html` with zero sign-up. |
 | `/examples/` | AI diagram and slide examples | Show all 10 examples, with preview images, in one gallery. |
 | `/examples/<slug>/` | One query per diagram pattern (C4, VPC, ER, RAG, swimlane, slides) | Provide a preview, a sentence to copy, layout rules, structure counts, and a deep link into `/demo/`. |
-| `/how-to/` | PresentMyDiagrams video tutorials | Present the 10-clip video catalog (4 tours and 6 feature clips) mapped to reader tasks. |
+| `/how-to/` | PresentMyDiagrams video tutorials | Present the 11-clip video catalog (4 tours and 7 feature clips) mapped to reader tasks. |
 | `/features/` | Interactive diagram viewer features | List viewer, authoring, navigation, sharing, picture saving, and PDF export capabilities in one sheet. |
 | `/get-started/` | Get started with AI diagrams | Give the sentence, the folder it creates, more things to ask, the commands, and the source clone. |
-| `/compare/` | AI diagram tool comparison | Compare PresentMyDiagrams honestly with Mermaid, D2, draw.io, Excalidraw, and tldraw. |
-| `/vs-mermaid/` | Mermaid alternative with slides | Compare inline Markdown charts with clickable diagrams and slides. |
-| `/vs-drawio/` | draw.io alternative with AI | Compare manual shape placement and vendor icons with AI-edited JSON and pinned layout. |
+| `/compare/` | AI diagram tool comparison | Show what PresentMyDiagrams does beside Mermaid, D2, draw.io, Excalidraw, and tldraw. |
+| `/vs-mermaid/` | Mermaid alternative with slides | Show what clickable diagrams and slides add to Markdown charts. |
+| `/vs-drawio/` | draw.io alternative with AI | Show AI-edited JSON and pinned layout beside manual shape placement. |
 | `/diagram-to-slides/` | Diagram presentation slides | Explain slides that zoom to one part, step-by-step reveals, and live Overview switching. |
-| `/ai-agent-diagrams/` | AI-maintained architecture diagrams | Explain the closed contract, offline layout, automated checks, and human fact review. |
+| `/ai-agent-diagrams/` | AI-maintained architecture diagrams | Explain the closed contract, offline layout, and automated checks. |
 | `/offline-html-diagrams/` | Offline HTML architecture diagrams | Explain zero-network viewing, enterprise self-hosting, and Git-native JSON. |
 | `/enterprise/` | Is this diagram tool safe for enterprise use | State network use, shared-file contents, assistants, licenses, requirements, hosting, and EU notes. |
 | `/security/` | Is this diagram tool secure and tested | State each protection, the automated attack that proves it, and release safeguards. |
@@ -50,12 +50,12 @@ The page uses one centered column. It leaves file paths, folder setup, and troub
 4. **See an example by job:** A whole-diagram preview per example, with links to try it or see its sentence.
 5. **Your diagrams stay with you:** Data handling in two sentences, then links to the enterprise page, security tests, two guides, the user guide, and the license.
 
-## Demo Video Catalog (10 Clips)
+## Demo Video Catalog (11 Clips)
 
 - **Tours (4):**
   - `hero`, `pick-an-example`, `ai-update`, and `present-and-reveal`.
-- **Feature clips (6):**
-  - `zoom`, `line-details`, `find-a-card`, `pin-positions`, `dark-theme`, and `shortcuts-help`.
+- **Feature clips (7):**
+  - `zoom`, `line-details`, `find-a-card`, `pin-positions`, `save-picture`, `dark-theme`, and `shortcuts-help`.
 
 Videos stay on GitHub as defined in [ADR-120](020-decisions.md#adr-120---demo-videos-as-github-attachments-published-by-hand) and load nothing until a visitor presses play.
 

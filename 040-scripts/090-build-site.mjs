@@ -568,10 +568,9 @@ const HOME_EXAMPLES = [
 /** Short answers for readers that take the site as text, in `llms-full.txt`. */
 const COMMON_QUESTIONS = [
   ['How do I draw my own diagram?', `Open your project in an AI coding assistant and say: "${START_SENTENCE}" The page it builds holds only your diagrams.`],
-  ['Is it really free?', 'Yes. PresentMyDiagrams uses the MIT license for personal and work use. Your AI assistant may charge its own fee.'],
+  ['Is it really free?', 'Yes. PresentMyDiagrams uses the MIT license for personal and work use.'],
   ['What do I need?', 'Node.js 22.12 or newer and an AI assistant that can run commands: Claude, ChatGPT, Gemini, Copilot, or a local model and harness.'],
   ['Where do my diagrams go?', 'Nowhere unless you move them. Diagrams stay on your computer as JSON files and one offline HTML file.'],
-  ['What tools pair well alongside it?', 'Use Excalidraw for freehand sketching, draw.io for cloud vendor icon packs, and Mermaid for small charts inside GitHub READMEs.'],
 ];
 
 /** A clip served from the site itself, unlike the clips that video() plays from GitHub. */
@@ -595,7 +594,7 @@ function homeBody(examples) {
       <p class="lead">Your AI coding assistant draws the diagram. You get one file to open in your browser, click through, and present.</p>
       <p class="actions">${link('/demo/', 'Try the live example', 'button')}${link(MADE_WITH.repository, 'Get it free on GitHub', 'button secondary')}</p>
       <div class="stage">${localVideo('hero-loop', 'Animation: a typed sentence becomes a pizza order diagram, presented step by step', 'autoplay loop controls')}</div>
-      <p class="sub-note">An animation, sped up. A real drawing takes a minute or two.</p>
+      <p class="sub-note">An animation, sped up.</p>
     </section>
 
     <section class="col" id="quickstart">

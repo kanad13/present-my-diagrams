@@ -1,6 +1,6 @@
 # Tool Comparison: PresentMyDiagrams and Alternatives
 
-PresentMyDiagrams draws structured diagrams and slides that an AI assistant keeps up to date. Other tools give you more drawing freedom or vendor icons. The matrix compares them by need.
+PresentMyDiagrams draws structured diagrams and slides that an AI assistant keeps up to date. The matrix compares it with other tools by need.
 
 ## Side-by-Side Matrix
 
@@ -15,9 +15,7 @@ PresentMyDiagrams draws structured diagrams and slides that an AI assistant keep
 | **Details on click** | Side drawer | Links and tooltips | Links | Links and tooltips | Custom code |
 | **Moving lines** | Built in | Built in | No | Built in | Custom code |
 | **Light and dark theme** | Follows the system | Follows the system | Follows the system | Set in the diagram; D2 can follow the system | Built in |
-| **Drag and drop by hand** | Drag, copy the positions, and rebuild | Built in | Built in | No | Built in |
-| **Shows inside GitHub Markdown** | No (link to the file) | As an image | As an image | Mermaid yes; D2 as an image | No |
-| **Cloud vendor icons** | No | Built-in library | Community libraries | Icon links (D2) | Custom code |
+| **Drag and drop by hand** | Built in, with positions you can pin | Built in | Built in | No | Built in |
 
 ## Each Tool
 
@@ -25,8 +23,6 @@ PresentMyDiagrams draws structured diagrams and slides that an AI assistant keep
   - Best for structured diagrams and decks maintained by AI agents.
   - Readers get search, a detail drawer, slides, and linked diagrams in one offline HTML file.
   - Plain-text JSON lives in Git for pull-request diffs and enterprise or air-gapped hosting.
-  - Requires Node.js 22.12 or newer and a local rebuild after each edit.
-  - Does not do freehand sketching, sticky notes, vendor icons, or live editing by several people. Use Excalidraw or draw.io for those.
 - **draw.io (`diagrams.net`):**
   - Best for manual placement and built-in cloud vendor icons.
   - Offers a large shape library, pages, layers, and full manual control.
@@ -46,15 +42,11 @@ PresentMyDiagrams draws structured diagrams and slides that an AI assistant keep
   - Provides React shapes and starter kits for AI agents.
   - Source is visible; production use needs a trial, commercial license, or granted hobby license.
 
-## Which One to Pick
+## Where PresentMyDiagrams Fits
 
-- **AI-maintained, Git-versioned diagrams for exploration and slides:**
-  - PresentMyDiagrams
-- **Vendor icons and manual placement:**
-  - draw.io
-- **Live team sketching:**
-  - Excalidraw
-- **Small diagram inside GitHub Markdown:**
-  - Mermaid
-- **Custom whiteboard application:**
-  - tldraw
+- **AI-maintained, Git-versioned diagrams:**
+  - Ask for a change in one sentence, and commit the plain-text result.
+- **Exploring and presenting one picture:**
+  - Readers search, click for details, open linked diagrams, and step through slides.
+- **Sharing:**
+  - Send one offline HTML file, or save PNG, SVG, or PDF.

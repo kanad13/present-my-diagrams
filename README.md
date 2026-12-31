@@ -91,17 +91,14 @@ The tool runs on your own computer.
   - [Protections and their tests](https://presentmydiagrams.com/security/) shows what the checks prove.
   - [Security policy](.github/SECURITY.md) explains how to report a vulnerability.
 
-## Is PresentMyDiagrams the right tool?
+## Why PresentMyDiagrams
 
 The [tool comparison](010-docs/040-tool-comparison.md) covers draw.io, Excalidraw, Mermaid, D2, and tldraw.
 
-- **Choose PresentMyDiagrams when:**
-  - Your systems change often, and you do not want to drag boxes or fix arrows.
-  - Readers need to click, search, open linked diagrams, or step through slides.
-- **Pair it with other tools:**
-  - Excalidraw for freehand sketches and sticky notes.
-  - draw.io for icon packs from cloud vendors.
-  - Mermaid for charts that show inside a GitHub README.
+- **Your systems change often:**
+  - Your assistant updates the diagram, so you do not drag boxes or fix arrows.
+- **Your readers explore:**
+  - They click, search, open linked diagrams, and step through slides.
 
 ## Change the viewer
 
@@ -116,7 +113,7 @@ npm run build
 
 ## Find your way around
 
-- [User guide](010-docs/030-user-guide.md), with 10 short videos
+- [User guide](010-docs/030-user-guide.md), with 11 short videos
 - [Active plan](010-docs/010-plan.md) and [architectural decisions](010-docs/020-decisions.md)
 - [Rules for writing diagram files](030-diagrams/120-authoring-rules.md)
 - [Checks that `npm run verify` runs](090-tests/README.md)
